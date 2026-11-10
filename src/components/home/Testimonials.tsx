@@ -37,7 +37,7 @@ export default function Testimonials() {
           style={{ animation: `${dir === 1 ? 'slide-in-right' : 'slide-in-left'} 0.55s cubic-bezier(0.22,1,0.36,1) both` }}
         >
           <div className="flex w-full flex-col items-start gap-[18px]">
-            <img alt="" src="/assets/6626a.svg" className="block h-[18.048px] w-[24px]" />
+            <img alt="" src="./assets/6626a.svg" className="block h-[18.048px] w-[24px]" />
             <p className="w-full font-['Hanken_Grotesk:Bold'] text-[18px] leading-[26px] font-bold text-[#16130f] [word-break:break-word]">{t.quote}</p>
           </div>
           <div className="flex w-full items-center gap-[18px]">
@@ -57,7 +57,7 @@ export default function Testimonials() {
             onClick={() => go(index - 1, -1)}
             className="flex size-[42px] items-center justify-center rounded-[100px] border border-solid border-[#ebebeb] bg-white p-3 transition-all duration-300 hover:-translate-x-0.5 hover:border-[#4a3aff] hover:shadow-[0_6px_14px_rgba(74,58,255,0.2)] active:scale-90"
           >
-            <img alt="" src="/assets/fae32.svg" className="block h-[12px] w-[15.083px]" />
+            <img alt="" src="./assets/fae32.svg" className="block h-[12px] w-[15.083px]" />
           </button>
           <div className="flex items-start gap-2">
             {testimonials.map((p, i) => (
@@ -76,7 +76,7 @@ export default function Testimonials() {
             onClick={() => go(index + 1, 1)}
             className="flex size-[42px] items-center justify-center rounded-[100px] border border-solid border-[#ebebeb] bg-white p-3 transition-all duration-300 hover:translate-x-0.5 hover:border-[#4a3aff] hover:shadow-[0_6px_14px_rgba(74,58,255,0.2)] active:scale-90"
           >
-            <img alt="" src="/assets/0515d.svg" className="block h-[12px] w-[15.083px]" />
+            <img alt="" src="./assets/0515d.svg" className="block h-[12px] w-[15.083px]" />
           </button>
         </div>
       </div>

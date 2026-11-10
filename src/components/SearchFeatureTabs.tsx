@@ -7,7 +7,7 @@ const tabs = [
     label: 'WebMD Spotlight',
     heading: 'WebMD Spotlight',
     body: 'A prominent module displays useful condition and medication information, including definitions and quick links.',
-    image: '/assets/slots/10096.png',
+    image: './assets/slots/10096.png',
   },
   {
     id: 'filters',
@@ -15,7 +15,7 @@ const tabs = [
     label: 'Search Filters',
     heading: 'Search Filters',
     body: "Introduced content-type filters to help users filter search results by article, news, slideshow, and other content. This meant users didn't have to wade through content they weren't interested in and gave them more control over their search.",
-    image: '/assets/slots/14433.png',
+    image: './assets/slots/14433.png',
   },
   {
     id: 'slideshows',
@@ -23,7 +23,7 @@ const tabs = [
     label: 'Slideshows',
     heading: 'Slideshows',
     body: 'Redesigned how slideshow content appeared in the search results (more of an article layout, really). Clearer content hierarchy and a much improved presentation meant users could more easily preview relevant content and explore the visuals.',
-    image: '/assets/slots/14444.png',
+    image: './assets/slots/14444.png',
   },
 ]
 

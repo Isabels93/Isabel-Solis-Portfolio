@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -88,7 +88,7 @@ export default function Tmt() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/tmt-motion.gif" poster="/assets/hero/tmt.png" title="TMT" />
+          <CaseHeroVideo src="./assets/video/tmt-motion.gif" poster="./assets/hero/tmt.png" title="TMT" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -192,7 +192,7 @@ export default function Tmt() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/15034.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15034.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start leading-[normal] relative shrink-0 w-full">
@@ -204,8 +204,8 @@ export default function Tmt() {
             </p>
           </div>
           <div className="content-stretch flex gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/15040.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/15041.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/15040.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/15041.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
           </div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">
@@ -358,7 +358,7 @@ export default function Tmt() {
               <p className="leading-[normal]">By connecting onboarding, lessons, exercises, tasks, and progress into a single journey, Train My Tongue became less about accessing therapy content and more about helping users build momentum around their treatment.</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/15082.png" className="h-[400px] shrink-0 w-full max-w-[600px] object-cover block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15082.png" className="h-[400px] shrink-0 w-full max-w-[600px] object-cover block rounded-[8px]" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

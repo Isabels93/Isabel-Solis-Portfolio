@@ -24,7 +24,7 @@ export default function Home() {
           <ul className="grid min-w-px flex-1 grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3">
             {skills.map((s, i) => (
               <Reveal as="li" key={s} delay={i * 70} className="group flex items-center gap-[6px] font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] text-black">
-                <img alt="" src="/assets/7f5f2.svg" className="block size-[12px] transition-transform duration-300 group-hover:scale-150" />
+                <img alt="" src="./assets/7f5f2.svg" className="block size-[12px] transition-transform duration-300 group-hover:scale-150" />
                 {s}
               </Reveal>
             ))}
@@ -40,10 +40,10 @@ export default function Home() {
 
       <section className="flex w-full flex-col items-start bg-white px-5 py-8 md:px-10 lg:px-[40px] md:py-10 lg:py-[60px]">
         <Reveal className="relative flex w-full flex-col items-end justify-center overflow-clip rounded-[24px] p-5 md:p-10 lg:p-[60px]">
-          <img alt="" src="/assets/8459f.png" className="pointer-events-none absolute inset-0 size-full rounded-[24px] object-cover opacity-80" />
+          <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full rounded-[24px] object-cover opacity-80" />
           <div className="relative flex w-full flex-col items-start gap-4">
             <div className="flex items-center gap-2 rounded-[12px] border border-solid border-[#c4c4c4] bg-white px-3 py-[6px]">
-              <img alt="" src="/assets/9ef4c.svg" className="block size-[16px]" />
+              <img alt="" src="./assets/9ef4c.svg" className="block size-[16px]" />
               <p className="font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] whitespace-nowrap text-black">Portfolio</p>
             </div>
             <div className="flex w-full flex-col items-center justify-center gap-6 overflow-clip rounded-[18px] border border-solid border-[#e5e5e5] bg-white p-6 shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] md:p-10 lg:p-[60px]">

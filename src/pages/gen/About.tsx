@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import AutoplayVideo from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -364,8 +364,8 @@ export default function AboutMe() {
                 <div className="flex-none rotate-[12.83deg]">
                   <div className="border-12 border-solid border-white h-[230.769px] overflow-hidden relative rounded-[24px] w-[200px]">
                     <AutoplayVideo
-                      src="/assets/video/about-ollie.mp4"
-                      poster="/assets/about-ollie-photo.png"
+                      src="./assets/video/about-ollie.mp4"
+                      poster="./assets/about-ollie-photo.png"
                       label="Ollie outside of work"
                       className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
                     />

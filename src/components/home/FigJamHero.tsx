@@ -24,11 +24,11 @@ type Piece = {
 }
 
 const PIECES: Piece[] = [
-  { id: 'avatar', kind: 'avatar', src: '/assets/fbf7e.png', rot: 0, size: 224, dx: -512, y: 227, alt: 'Isabel Solis' },
-  { id: 'dog', kind: 'polaroid', src: '/assets/65ea2.png', rot: -16.1, size: 120, dx: -141, y: 279, alt: 'Isabel’s dog' },
-  { id: 'heart', kind: 'sticker', src: '/assets/heart.png', rot: 0, size: 71, dx: -6, y: 337, alt: 'Heart sticker' },
-  { id: 'star', kind: 'sticker', src: '/assets/star.png', rot: 0, size: 70, dx: 475, y: 442, alt: 'Star sticker' },
-  { id: 'elmo', kind: 'polaroid', src: '/assets/elmo.gif', rot: 14.45, size: 120, dx: 567 - 60, y: 538, alt: 'Everything is fine' },
+  { id: 'avatar', kind: 'avatar', src: './assets/fbf7e.png', rot: 0, size: 224, dx: -512, y: 227, alt: 'Isabel Solis' },
+  { id: 'dog', kind: 'polaroid', src: './assets/65ea2.png', rot: -16.1, size: 120, dx: -141, y: 279, alt: 'Isabel’s dog' },
+  { id: 'heart', kind: 'sticker', src: './assets/heart.png', rot: 0, size: 71, dx: -6, y: 337, alt: 'Heart sticker' },
+  { id: 'star', kind: 'sticker', src: './assets/star.png', rot: 0, size: 70, dx: 475, y: 442, alt: 'Star sticker' },
+  { id: 'elmo', kind: 'polaroid', src: './assets/elmo.gif', rot: 14.45, size: 120, dx: 567 - 60, y: 538, alt: 'Everything is fine' },
 ]
 
 const STICKY_COLORS = ['#ffe58a', '#ffc9de', '#bfe7ff', '#c8f2c2', '#e3d3ff']
@@ -319,7 +319,7 @@ export default function FigJamHero() {
       onDoubleClick={onDouble}
       className="relative flex w-full flex-col items-center justify-center gap-[60px] overflow-clip bg-white px-5 pt-5 pb-[100px] md:p-10 lg:px-[40px] lg:py-[80px]"
     >
-      <img alt="" src="/assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
+      <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
 
       <div className="relative z-30 w-full">
         <SiteNav />

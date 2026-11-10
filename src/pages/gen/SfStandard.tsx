@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
 const imgImages = `${assetPathPrefix}/268b2.png`;
 const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/e60d2.png`;
@@ -47,7 +47,7 @@ export default function SfStandard() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/sf-standard.mp4" poster="/assets/hero/sf.png" title="SF Standard" />
+          <CaseHeroVideo src="./assets/video/sf-standard.mp4" poster="./assets/hero/sf.png" title="SF Standard" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -353,7 +353,7 @@ export default function SfStandard() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/9976.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/9976.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
@@ -438,7 +438,7 @@ export default function SfStandard() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/9986.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/9986.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">

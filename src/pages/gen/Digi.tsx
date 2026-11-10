@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -82,7 +82,7 @@ export default function Digi() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/digi.mp4" poster="/assets/hero/digi.png" title="Digi" />
+          <CaseHeroVideo src="./assets/video/digi.mp4" poster="./assets/hero/digi.png" title="Digi" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -250,7 +250,7 @@ export default function Digi() {
               <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImages} />
               <div className="content-stretch flex h-[647.852px] items-start p-[10px] relative shrink-0 w-full" />
             </div>
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/15130.png" className="flex-[1_0_0] h-[364px] min-w-px object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/15130.png" className="flex-[1_0_0] h-[364px] min-w-px object-cover block rounded-[8px]" />
           </div>
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
@@ -332,7 +332,7 @@ export default function Digi() {
               <p className="leading-[normal]">By narrowing the scope, prioritizing visual discovery, and designing around the existing Figma workflow, Digi became less about creating another destination for designers and more about making something they were already doing feel easier.</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/15163.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15163.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

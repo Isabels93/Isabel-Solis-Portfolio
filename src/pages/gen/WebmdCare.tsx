@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -81,7 +81,7 @@ export default function TheWebMdCareSaaSPlatform() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/webmd-care.mp4" poster="/assets/hero/care.png" title="WebMD Care" />
+          <CaseHeroVideo src="./assets/video/webmd-care.mp4" poster="./assets/hero/care.png" title="WebMD Care" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -194,7 +194,7 @@ export default function TheWebMdCareSaaSPlatform() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/14934.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14934.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
@@ -291,7 +291,7 @@ export default function TheWebMdCareSaaSPlatform() {
               The focus of the research changed from just improving the search results to helping with the broader process of making decisions about care.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/14948.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14948.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[60px] items-start p-[24px] relative shrink-0 w-full">
@@ -374,7 +374,7 @@ export default function TheWebMdCareSaaSPlatform() {
               <p className="leading-[normal]">The use of filters decreased the search space, the provider profiles gave more meaningful context, the reviews introduced an extra level of transparency, and the information on appointment availability helped transform research into action.</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/14963.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14963.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">
@@ -437,7 +437,7 @@ export default function TheWebMdCareSaaSPlatform() {
               </p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/14988.png" className="h-[745px] shrink-0 w-full object-cover block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14988.png" className="h-[745px] shrink-0 w-full object-cover block rounded-[8px]" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex gap-[60px] items-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-start min-w-px relative">
@@ -450,7 +450,7 @@ export default function TheWebMdCareSaaSPlatform() {
               <p className="leading-[normal]">I created an experience which allowed people to find a suitable option and at the same time feel confident enough to take action by enhancing the search structure, the provider information, the reviews, and the scheduling process.</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/14993.png" className="h-[400px] shrink-0 w-full max-w-[600px] object-cover block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14993.png" className="h-[400px] shrink-0 w-full max-w-[600px] object-cover block rounded-[8px]" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

@@ -61,7 +61,7 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
         <span className="relative block size-5 shrink-0 overflow-hidden rounded-full" aria-hidden>
           <img
             alt=""
-            src="/assets/about-ollie-avatar.png"
+            src="./assets/about-ollie-avatar.png"
             className="absolute top-[-44.91%] left-[-7.32%] h-[154.06%] w-[115.73%] max-w-none"
           />
         </span>
@@ -80,7 +80,7 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
         aria-label="Home"
         className="group flex h-[51px] w-[53px] shrink-0 items-center justify-center rounded-[6px] border-4 border-solid border-white bg-[#f5f5f5] p-3 transition-transform duration-300 hover:rotate-[-6deg] hover:scale-105"
       >
-        <img alt="" src="/assets/c4a6c.svg" className="block h-[24.546px] w-[24px] transition-transform duration-500 group-hover:rotate-[360deg]" />
+        <img alt="" src="./assets/c4a6c.svg" className="block h-[24.546px] w-[24px] transition-transform duration-500 group-hover:rotate-[360deg]" />
       </Link>
 
       {/* Desktop pills */}

@@ -21,7 +21,7 @@ export default function Portfolio() {
         <SiteNav />
         <div className="relative flex w-full flex-col items-start gap-[14px]">
           <div className="flex items-center gap-2 rounded-[12px] border border-solid border-[#c4c4c4] bg-white px-3 py-[6px]">
-            <img alt="" src="/assets/55a14.svg" className="block size-[15.25px]" />
+            <img alt="" src="./assets/55a14.svg" className="block size-[15.25px]" />
             <p className="font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] whitespace-nowrap text-black">Case Studies</p>
           </div>
           <div className="flex w-full flex-col items-center justify-center overflow-clip rounded-[18px] border border-solid border-[#e5e5e5] bg-white p-6 shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] md:p-10 lg:p-[60px]">

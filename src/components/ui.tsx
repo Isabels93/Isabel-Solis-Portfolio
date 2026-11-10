@@ -5,7 +5,7 @@ import { Link } from '../lib/router'
 export function DotBackground({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`relative overflow-clip bg-white ${className}`}>
-      <img alt="" src="/assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
+      <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
       {children}
     </div>
   )
@@ -43,7 +43,7 @@ export function LinkArrow() {
         <span className="flex-none rotate-[46deg]">
           <span className="relative block size-[9px]">
             <span className="absolute inset-[-8.33%]">
-              <img alt="" src="/assets/7056f.svg" className="block size-full" />
+              <img alt="" src="./assets/7056f.svg" className="block size-full" />
             </span>
           </span>
         </span>
@@ -63,7 +63,7 @@ export function Tag({ children }: { children: ReactNode }) {
 export function CircleArrow({ className = '' }: { className?: string }) {
   return (
     <span className={`flex size-[42px] shrink-0 items-center justify-center rounded-[21px] bg-[#e9dbec] p-[13px] transition-all duration-300 group-hover:rotate-[45deg] group-hover:bg-[#4a3aff] ${className}`}>
-      <img alt="" src="/assets/42be1.svg" className="block size-[16px] transition-[filter] duration-300 group-hover:invert" />
+      <img alt="" src="./assets/42be1.svg" className="block size-[16px] transition-[filter] duration-300 group-hover:invert" />
     </span>
   )
 }

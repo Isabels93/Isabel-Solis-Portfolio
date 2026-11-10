@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -78,7 +78,7 @@ export default function Atomic() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/atomic.mp4" poster="/assets/hero/atomic.png" title="Atomic Design System" />
+          <CaseHeroVideo src="./assets/video/atomic.mp4" poster="./assets/hero/atomic.png" title="Atomic Design System" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -394,7 +394,7 @@ export default function Atomic() {
             </p>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[16px] text-black w-full">{`I released Atomic into the Figma Community after carrying out two weeks' worth of iteration and testing. The project showed me that designing a system isn't simply about producing reusable components; the bigger challenge is establishing a common language designers can understand, trust, and build on. It led me to think beyond individual interfaces and focus on the systems that make consistent product design possible.`}</p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/15245.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15245.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

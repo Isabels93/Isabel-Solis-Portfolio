@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -79,7 +79,7 @@ export default function GinHouse() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/gin-house.mp4" poster="/assets/hero/gin.png" title="Gin House Jazz Club" />
+          <CaseHeroVideo src="./assets/video/gin-house.mp4" poster="./assets/hero/gin.png" title="Gin House Jazz Club" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -285,7 +285,7 @@ export default function GinHouse() {
             </p>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[16px] text-black w-full">{`The project showed that creating something new doesn't necessarily mean moving away from what already exists. For Gin House Jazz Club, the building, its history, and its connection to Del Rio provided the foundation. My job was to take those qualities and turn them into a visual identity that would keep the story intact while still allowing it to evolve The result is a brand linked to its history without being defined by it.`}</p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/15315.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15315.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

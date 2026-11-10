@@ -4,7 +4,7 @@ import { SiteCopyright } from '../../components/SiteFooter'
 import AutoplayVideo from '../../components/AutoplayVideo'
 import { Link } from '../../lib/router'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconArrow = `${assetPathPrefix}/42be1.svg`;
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
@@ -113,7 +113,7 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
       {isJornal1 && (
         <>
           <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
-            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[12px] rounded-tl-[12px] size-full" src="/assets/journal/brain.jpg" />
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[12px] rounded-tl-[12px] size-full" src="./assets/journal/brain.jpg" />
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative">
             <div className="content-stretch flex gap-[10px] items-center relative shrink-0 w-full">
@@ -189,8 +189,8 @@ export default function Journal() {
         <div className="bg-white content-stretch flex flex-[1_0_0] gap-[40px] items-center justify-center min-w-px pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
           <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
             <AutoplayVideo
-              src="/assets/journal/chatgpt.mp4"
-              poster="/assets/journal/brain.jpg"
+              src="./assets/journal/chatgpt.mp4"
+              poster="./assets/journal/brain.jpg"
               label="Enhancing Design Thinking Workshops with ChatGPT article preview"
               className="absolute inset-0 size-full object-cover"
             />
@@ -312,7 +312,7 @@ export default function Journal() {
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative overflow-hidden rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <AutoplayVideo
-                  src="/assets/journal/persuasive-technology.mp4"
+                  src="./assets/journal/persuasive-technology.mp4"
                   poster={imgImages2}
                   label="Persuasive Technology article preview"
                   className="absolute inset-0 size-full object-cover"
@@ -431,8 +431,8 @@ export default function Journal() {
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
-                  src="/assets/video/crazy8.mp4"
-                  poster="/assets/journal/workshop.jpg"
+                  src="./assets/video/crazy8.mp4"
+                  poster="./assets/journal/workshop.jpg"
                   label="Virtual Crazy 8s workshop article preview"
                   className="absolute inset-0 size-full object-cover"
                 />
@@ -490,8 +490,8 @@ export default function Journal() {
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
-                  src="/assets/journal/neurodiversity.mp4"
-                  poster="/assets/journal/neuro.jpg"
+                  src="./assets/journal/neurodiversity.mp4"
+                  poster="./assets/journal/neuro.jpg"
                   label="Neurodiversity in the workplace article preview"
                   className="absolute inset-0 size-full object-cover"
                 />
@@ -551,8 +551,8 @@ export default function Journal() {
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
-                  src="/assets/journal/storytelling.mp4"
-                  poster="/assets/journal/narrative.jpg"
+                  src="./assets/journal/storytelling.mp4"
+                  poster="./assets/journal/narrative.jpg"
                   label="Storytelling with data article preview"
                   className="absolute inset-0 size-full object-cover"
                 />

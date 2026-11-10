@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -81,7 +81,7 @@ export default function AssociaBook() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/associa-book.mp4" poster="/assets/hero/associa.png" title="The Associa Book" />
+          <CaseHeroVideo src="./assets/video/associa-book.mp4" poster="./assets/hero/associa.png" title="The Associa Book" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -192,7 +192,7 @@ export default function AssociaBook() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/14834.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14834.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
@@ -242,8 +242,8 @@ export default function AssociaBook() {
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">{`The project's focus shifted from simply translating content from print to web to deciding which elements should stay familiar and which could be improved through digital means.`}</p>
           </div>
           <div className="content-stretch flex gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/14855.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/14856.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/14855.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/14856.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
           </div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">
@@ -303,7 +303,7 @@ export default function AssociaBook() {
               My process began with developing personas and low-fidelity concepts before proceeding to creative, peer, and executive reviews. The navigation was based on the printed table of contents, ensuring that there was a continuous link between the two versions rather than requiring current users to get used to a totally new structure. After the direction had been approved, I created the microsite in Webflow and made the staging version available for testing.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/14863.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14863.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">
@@ -372,7 +372,7 @@ export default function AssociaBook() {
               The most interesting aspect of this project was deciding what not to change. There can be pressure to redesign everything when a publication moves from print to digital, but one advantage of the current Associa Book was that it was familiar. The more focused solution kept the aspects users already knew while using the web to improve accessibility, portability, and sharing. One opportunity I would revisit is the PDF download. Because downloading the book remained an important user need, I would give that action greater prominence earlier in the experience rather than requiring users to reach the bottom of the page.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/14892.png" className="h-[400px] shrink-0 w-full max-w-[600px] object-cover block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14892.png" className="h-[400px] shrink-0 w-full max-w-[600px] object-cover block rounded-[8px]" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

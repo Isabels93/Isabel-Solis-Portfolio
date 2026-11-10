@@ -12,13 +12,13 @@ export function SocialButtons({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center gap-[14px] ${className}`}>
       <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={base}>
-        <img alt="" src="/assets/7f7c5.svg" className="block size-[12px]" />
+        <img alt="" src="./assets/7f7c5.svg" className="block size-[12px]" />
       </a>
       <a href={SOCIAL.medium} target="_blank" rel="noreferrer" aria-label="Medium" className={base}>
-        <img alt="" src="/assets/08e51.svg" className="block h-[12px] w-[15.083px]" />
+        <img alt="" src="./assets/08e51.svg" className="block h-[12px] w-[15.083px]" />
       </a>
       <a href={SOCIAL.figma} target="_blank" rel="noreferrer" aria-label="Figma Community" className={base}>
-        <img alt="" src="/assets/57606.svg" className="block h-[12px] w-[7.693px]" />
+        <img alt="" src="./assets/57606.svg" className="block h-[12px] w-[7.693px]" />
       </a>
     </div>
   )

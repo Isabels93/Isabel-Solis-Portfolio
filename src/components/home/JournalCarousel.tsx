@@ -55,7 +55,7 @@ export default function JournalCarousel() {
                   <img alt="" src={post.image} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 )}
                 <span className="absolute top-3 left-3 flex items-center gap-2 rounded-[16777200px] bg-black px-3 py-[6px] font-['Hanken_Grotesk:SemiBold'] text-[14px] leading-[normal] font-semibold text-white">
-                  <img alt="" src="/assets/08e51.svg" className="block h-[12px] w-[15.083px] brightness-0 invert" />
+                  <img alt="" src="./assets/08e51.svg" className="block h-[12px] w-[15.083px] brightness-0 invert" />
                   Medium
                 </span>
               </div>
@@ -89,10 +89,10 @@ export default function JournalCarousel() {
           </div>
           <div className="flex items-start gap-2">
             <button type="button" aria-label="Previous posts" disabled={edge.start} onClick={() => step(-1)} className={arrowBtn}>
-              <img alt="" src="/assets/fae32.svg" className="block h-[12px] w-[15.083px]" />
+              <img alt="" src="./assets/fae32.svg" className="block h-[12px] w-[15.083px]" />
             </button>
             <button type="button" aria-label="Next posts" disabled={edge.end} onClick={() => step(1)} className={arrowBtn}>
-              <img alt="" src="/assets/0515d.svg" className="block h-[12px] w-[15.083px]" />
+              <img alt="" src="./assets/0515d.svg" className="block h-[12px] w-[15.083px]" />
             </button>
           </div>
         </div>

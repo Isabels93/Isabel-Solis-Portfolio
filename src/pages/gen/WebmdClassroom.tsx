@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -78,7 +78,7 @@ export default function WebMdClassroom() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/classroom.mp4" poster="/assets/hero/classroom.png" title="WebMD Classroom" />
+          <CaseHeroVideo src="./assets/video/classroom.mp4" poster="./assets/hero/classroom.png" title="WebMD Classroom" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -278,7 +278,7 @@ export default function WebMdClassroom() {
               <p className="leading-[normal]">{`Rather than including any new UI features, I concentrated on improving the current structure by making the lesson focus more clear, ensuring more predictable navigation, establishing a stronger hierarchy, and enhancing the app's performance on mobile devices.`}</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/10280.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10280.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[60px] items-start p-[24px] relative shrink-0 w-full">

@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -74,7 +74,7 @@ export default function WebMdPharmaceuticalDatabase() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/pharma.mp4" poster="/assets/hero/pharma.png" title="WebMD Pharmaceutical Database" />
+          <CaseHeroVideo src="./assets/video/pharma.mp4" poster="./assets/hero/pharma.png" title="WebMD Pharmaceutical Database" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -184,7 +184,7 @@ export default function WebMdPharmaceuticalDatabase() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/10170.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10170.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
@@ -279,7 +279,7 @@ export default function WebMdPharmaceuticalDatabase() {
               The research changed the project’s focus. Instead of just reorganizing drug pages, we aimed to make the information easier to find and understand. We wanted the experience to guide people from their question to the right answer, without making them learn the whole pharmaceutical database first.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/10185.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10185.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[60px] items-start p-[24px] relative shrink-0 w-full">
@@ -342,7 +342,7 @@ export default function WebMdPharmaceuticalDatabase() {
               The WebMD Monograph redesign is now live. The final product brings together clearer medication information, improved imagery, stronger content hierarchy, and supporting tools designed to make dense drug information easier to scan, understand, and navigate across devices.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/10194.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10194.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">

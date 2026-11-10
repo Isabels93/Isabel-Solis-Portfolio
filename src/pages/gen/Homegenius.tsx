@@ -3,7 +3,7 @@ import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
-const assetPathPrefix = "/assets";
+const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -87,7 +87,7 @@ export default function Homegenius() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="/assets/video/homegenius.mp4" poster="/assets/hero/homegenius.png" title="Homegenius Wizard" />
+          <CaseHeroVideo src="./assets/video/homegenius.mp4" poster="./assets/hero/homegenius.png" title="Homegenius Wizard" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
@@ -325,13 +325,13 @@ export default function Homegenius() {
             </div>
           </div>
           <div className="content-stretch flex flex-col items-start relative rounded-[16px] shrink-0 w-full">
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/10398.png" className="h-[400px] shrink-0 w-full object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10398.png" className="h-[400px] shrink-0 w-full object-cover block rounded-[8px]" />
           </div>
           <div className="content-stretch flex flex-col items-start relative rounded-[16px] shrink-0 w-full">
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/10400.png" className="h-[400px] shrink-0 w-full object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10400.png" className="h-[400px] shrink-0 w-full object-cover block rounded-[8px]" />
           </div>
           <div className="content-stretch flex flex-col items-start relative rounded-[16px] shrink-0 w-full">
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/10402.png" className="h-[600px] shrink-0 w-full object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10402.png" className="h-[600px] shrink-0 w-full object-cover block rounded-[8px]" />
           </div>
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
@@ -346,8 +346,8 @@ export default function Homegenius() {
             </div>
           </div>
           <div className="content-stretch flex gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/10408.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
-            <img loading="lazy" decoding="async" alt="" src="/assets/slots/10409.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10408.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10409.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
           </div>
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">

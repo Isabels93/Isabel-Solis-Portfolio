@@ -170,7 +170,7 @@ export default function AskAi() {
             <PageTag>Ask Ollie</PageTag>
             <div className="flex w-full items-start justify-center gap-10 overflow-clip rounded-[18px] border border-solid border-[#e5e5e5] bg-white p-6 shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] md:p-10 lg:p-[60px] max-md:flex-col">
               <div className="relative size-[90px] shrink-0 overflow-hidden rounded-full bg-black md:size-[97px]">
-                <img src="/assets/ollie-ai-avatar.gif" alt="Ollie" className="absolute top-[12.95%] left-[13.31%] size-[74.7%] max-w-none" />
+                <img src="./assets/ollie-ai-avatar.gif" alt="Ollie" className="absolute top-[12.95%] left-[13.31%] size-[74.7%] max-w-none" />
               </div>
               <div className="flex min-w-px flex-1 flex-col items-start gap-4 text-[#2a2a28] [word-break:break-word]">
                 <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[34px] leading-[normal] font-medium md:text-[44px] lg:text-[55px]">Ask Ollie</h1>
@@ -188,7 +188,7 @@ export default function AskAi() {
           <Reveal className="flex min-w-px flex-1 flex-col items-start self-stretch rounded-[12px] bg-white drop-shadow-[0_4px_5px_rgba(0,0,0,0.1)]">
             <div className="flex w-full items-center gap-3 rounded-t-[12px] bg-[#16150f] px-6 py-[18px]">
               <div className="relative size-[60px] shrink-0 overflow-hidden rounded-full bg-black">
-                <img src="/assets/about-ollie-avatar.png" alt="Ollie" className="absolute top-[-23.49%] left-[4.88%] h-[119.57%] w-[89.82%] max-w-none" />
+                <img src="./assets/about-ollie-avatar.png" alt="Ollie" className="absolute top-[-23.49%] left-[4.88%] h-[119.57%] w-[89.82%] max-w-none" />
               </div>
               <div className="flex min-w-px flex-1 flex-col items-start gap-[6px]">
                 <p className="w-full font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] text-white">Ollie</p>
