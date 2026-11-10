@@ -4,33 +4,10 @@ import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "/assets";
-const imgImageEarlyFlowMappingAnnotatingEveryDecisionPointWhereUsersDroppedOff = "/assets/c4c06.png";
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
 const imgImages = `${assetPathPrefix}/268b2.png`;
 const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/e60d2.png`;
 const imgImageWebMdSearchFinalExperience1 = `${assetPathPrefix}/b5441.png`;
-
-type ImagesProps = {
-  className?: string;
-  image?: "Case Study Small Image";
-};
-
-function Images({ className, image = "Case Study Small Image" }: ImagesProps) {
-  return (
-    <div className={className || "border border-[#c4c4c4] border-solid content-stretch flex flex-col h-[406.625px] items-start overflow-clip relative rounded-[8px] w-[453.5px]"}>
-      <div className="bg-[#e7e0d4] content-stretch flex flex-col items-center justify-center max-h-[450px] overflow-clip relative shrink-0 w-full">
-        <div className="h-[332.625px] relative shrink-0 w-full">
-          <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImageEarlyFlowMappingAnnotatingEveryDecisionPointWhereUsersDroppedOff} />
-        </div>
-      </div>
-      <div className="bg-[#f3f5fd] content-stretch flex flex-[1_0_0] flex-col items-start justify-center min-h-px px-[20px] py-[16px] relative w-full">
-        <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
-          Early flow mapping — annotating every decision point where users dropped off.
-        </p>
-      </div>
-    </div>
-  );
-}
 
 export default function SfStandard() {
   return (
@@ -255,10 +232,6 @@ export default function SfStandard() {
               <p className="leading-[normal] mb-0">As a result of the research I moved away from the idea of just redesigning the interface and started to focus on improving the various moments that surround the content.</p>
               <p className="leading-[normal]">It meant concentrating on the way people find stories, on how smoothly they go through an article, and on what takes place after they have finished reading.</p>
             </div>
-          </div>
-          <div className="content-stretch flex gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <Images className="border border-[#c4c4c4] border-solid content-stretch flex flex-[1_0_0] flex-col h-[406.625px] items-start min-w-px overflow-clip relative rounded-[8px]" />
-            <Images className="border border-[#c4c4c4] border-solid content-stretch flex flex-[1_0_0] flex-col h-[406.625px] items-start min-w-px overflow-clip relative rounded-[8px]" />
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
