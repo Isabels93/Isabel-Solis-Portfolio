@@ -2,6 +2,7 @@ import SearchFeatureTabs from '../components/SearchFeatureTabs'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import { SiteCopyright } from '../components/SiteFooter'
+import { CaseHeroVideo } from '../components/AutoplayVideo'
 
 const assetPathPrefix = "/assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -78,7 +79,7 @@ export default function WebMdSearch() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/hero/search.png" className="block h-auto w-full max-w-[500px] shrink-0 rounded-[18px]" />
+          <CaseHeroVideo src="/assets/video/webmd-search.mp4" poster="/assets/hero/search.png" title="WebMD Search" />
         </div>
       </div>
       <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">

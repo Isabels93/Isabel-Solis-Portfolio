@@ -204,6 +204,32 @@
   }
 }
 
+/* Journal cards use one shared grid contract so every card in a row has the
+   same image, body, and footer geometry as the desktop Figma component. */
+.journal-card-row > div {
+  height: 100%;
+}
+
+.journal-card-row > div > div:nth-child(2) {
+  flex: 1 1 auto;
+}
+
+.journal-card-row > div > div:nth-child(2) > p:first-of-type {
+  min-height: 64px;
+}
+
+.journal-card-row > div > div:nth-child(2) > div:nth-of-type(2) {
+  display: -webkit-box;
+  min-height: 46px;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.journal-card-row > div > div:nth-child(2) > div:nth-of-type(3) {
+  margin-top: auto;
+}
+
 @keyframes slide-in-right {
   from {
     opacity: 0;

@@ -11,7 +11,7 @@ const pills = [
 
 /**
  * Top navigation shared by every page.
- * Desktop (lg+) shows the five pills inline; smaller screens collapse them into a hamburger menu.
+ * Wide desktop shows the five pills inline; narrower screens collapse them into a hamburger menu.
  * `bar` renders the flat white variant used on the Journal page.
  */
 type SiteNavProps = {
@@ -37,7 +37,7 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
         buttonRef.current?.focus()
       }
     }
-    const mq = window.matchMedia('(min-width: 1024px)')
+    const mq = window.matchMedia('(min-width: 1080px)')
     const onMq = () => mq.matches && setOpen(false)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -84,7 +84,7 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
       </Link>
 
       {/* Desktop pills */}
-      <div className="hidden items-center justify-between lg:flex lg:w-[796px]">
+      <div className="hidden w-[796px] shrink-0 items-center gap-6 min-[1080px]:flex">
         {pills.map((p) => {
           const active = path === p.match || path.startsWith(`${p.match}/`)
           return (
@@ -108,7 +108,7 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((o) => !o)}
-        className="relative flex size-12 shrink-0 items-center justify-center rounded-[14px] border-4 border-solid border-white bg-[#f5f5f5] transition-transform duration-300 active:scale-90 lg:hidden"
+        className="relative flex size-12 shrink-0 items-center justify-center rounded-[14px] border-4 border-solid border-white bg-[#f5f5f5] transition-transform duration-300 active:scale-90 min-[1080px]:hidden"
       >
         <span className="sr-only">Menu</span>
         <span aria-hidden className="relative block h-[14px] w-[20px]">
@@ -120,14 +120,14 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
 
       {/* Mobile / tablet panel */}
       <div
-        className={`fixed inset-0 top-0 z-[-1] bg-black/30 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        className={`fixed inset-0 top-0 z-[-1] bg-black/30 backdrop-blur-[2px] transition-opacity duration-300 min-[1080px]:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         onClick={() => setOpen(false)}
         aria-hidden
       />
       <div
         id="mobile-menu"
         ref={panelRef}
-        className={`absolute inset-x-3 top-[calc(100%-4px)] origin-top rounded-[20px] border border-solid border-[#e5e5e5] bg-white p-3 shadow-[0_24px_48px_rgba(0,0,0,0.18)] transition-all duration-300 md:inset-x-6 lg:hidden ${
+        className={`absolute inset-x-3 top-[calc(100%-4px)] origin-top rounded-[20px] border border-solid border-[#e5e5e5] bg-white p-3 shadow-[0_24px_48px_rgba(0,0,0,0.18)] transition-all duration-300 md:inset-x-6 min-[1080px]:hidden ${
           open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-2 scale-[0.98] opacity-0'
         }`}
       >

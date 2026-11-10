@@ -68,8 +68,8 @@ export default function Contact() {
         </div>
       </div>
       <div className="bg-white content-stretch flex flex-col items-center justify-center p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col gap-[32px] items-start max-w-[1000px] relative shrink-0">
-          <a href="mailto:isabel@isabelsolis.com" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center max-w-[800px] p-[32px] relative rounded-[16px] shrink-0 w-full max-w-[800px] flex-wrap">
+        <div className="content-stretch flex w-full max-w-[800px] flex-col gap-[32px] items-start relative shrink-0">
+          <a href="mailto:isabel@isabelsolis.com" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
             <div className="bg-[#f3f5fd] content-stretch flex items-center justify-center relative rounded-[12px] shrink-0 size-[50px]">
               <div className="relative shrink-0 size-[22px]">
                 <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" height="22" src={img} width="22" />
@@ -84,7 +84,7 @@ export default function Contact() {
               </p>
             </div>
           </a>
-          <a href="https://www.linkedin.com/in/isabelsolis" target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center max-w-[800px] p-[32px] relative rounded-[16px] shrink-0 w-full max-w-[800px] flex-wrap">
+          <a href="https://www.linkedin.com/in/isabelsolis" target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
             <div className="relative shrink-0 size-[50px]">
               <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons} />
             </div>
@@ -97,7 +97,7 @@ export default function Contact() {
               </p>
             </div>
           </a>
-          <a href="https://medium.com/@isabelsolis" target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center max-w-[800px] p-[32px] relative rounded-[16px] shrink-0 w-full max-w-[800px] flex-wrap">
+          <a href="https://medium.com/@isabelsolis" target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
             <div className="relative shrink-0 size-[50px]">
               <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons1} />
             </div>

@@ -154,7 +154,13 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
 export default function Journal() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <SiteNav variant="bar" />
+      <div className="relative flex w-full flex-col items-center justify-center overflow-clip p-5 md:p-10 lg:p-[80px]">
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute inset-0 bg-white" />
+          <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none object-cover opacity-80" src={imgContainer} />
+        </div>
+        <SiteNav variant="hero" ollieMode="ask" />
+      </div>
       <div className="bg-white content-stretch flex items-center justify-center p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
         <div className="bg-white content-stretch flex flex-[1_0_0] gap-[40px] items-center justify-center min-w-px pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
           <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/brain.jpg" /></div>
@@ -171,7 +177,7 @@ export default function Journal() {
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] text-black w-full">
               Enhancing Design Thinking Workshops with ChatGPT: A New Era of Collaborative Problem-Solving
             </p>
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-full">
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-full [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
               Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. Enter ChatGPT — a tool capable of enhancing collaboration, fostering creativity, and accelerating ideation in design thinking workshops.
             </p>
             <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
@@ -209,7 +215,7 @@ export default function Journal() {
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
           </div>
-          <div className="content-stretch flex gap-[32px] items-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
+          <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-[32px] md:grid-cols-3">
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages1} />
@@ -361,7 +367,7 @@ export default function Journal() {
               </div>
             </div>
           </div>
-          <div className="content-stretch flex gap-[32px] items-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
+          <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-[32px] md:grid-cols-3">
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/workshop.jpg" /></div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">

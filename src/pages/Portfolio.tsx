@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal'
 import { ArrowLink, DotBackground } from '../components/ui'
 import { Link, usePath } from '../lib/router'
 import { caseStudies, categories, type CaseCategory } from '../data/caseStudies'
+import AutoplayVideo from '../components/AutoplayVideo'
 
 const slugToCategory: Record<string, CaseCategory> = { '': 'ux', ux: 'ux', product: 'product', figma: 'figma', brand: 'brand' }
 const categoryToSlug: Record<CaseCategory, string> = { ux: '/portfolio', product: '/portfolio/product', figma: '/portfolio/figma', brand: '/portfolio/brand' }
@@ -54,8 +55,13 @@ export default function Portfolio() {
           {items.map((c, i) => (
             <Reveal key={c.slug} delay={i * 70} className="w-full">
               <article className="group flex w-full items-center justify-center gap-6 md:gap-10 max-md:flex-col max-md:items-stretch">
-                <Link to={c.to} aria-label={c.title} className="relative block h-[260px] w-full shrink-0 overflow-hidden rounded-[12px] sm:h-[300px] md:h-[300px] md:max-h-[400px] md:min-w-px md:max-w-[400px] md:flex-1">
-                  <img alt={`${c.title} preview`} src={c.thumb} className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
+                <Link to={c.to} aria-label={c.title} className="relative block h-[260px] w-full shrink-0 overflow-hidden rounded-[12px] border border-solid border-[#e6e6e6] bg-white sm:h-[300px] md:h-[300px] md:max-h-[400px] md:min-w-px md:max-w-[400px] md:flex-1">
+                  <AutoplayVideo
+                    src={c.video}
+                    poster={c.thumb}
+                    label={`${c.title} preview`}
+                    className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  />
                 </Link>
                 <div className="flex min-w-px flex-1 flex-col items-start justify-center gap-8">
                   <div className="flex w-full flex-col items-start gap-4 [word-break:break-word]">
