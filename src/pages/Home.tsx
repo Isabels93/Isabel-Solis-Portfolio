@@ -15,7 +15,7 @@ export default function Home() {
 
       <ExperienceStack />
 
-      <section className="flex w-full flex-col items-center justify-center p-5 md:p-10 lg:p-[80px]">
+      <section className="flex w-full flex-col items-center justify-center p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
         <Reveal className="flex w-full items-center justify-center gap-10 rounded-[16px] border border-solid border-[#c4c4c4] bg-white p-6 md:gap-[60px] md:p-8 lg:p-[40px] max-md:flex-col max-md:items-stretch">
           <div className="flex min-w-px flex-1 flex-col items-start gap-3 text-left [word-break:break-word]">
             <p className="w-full font-['Montserrat:Regular'] text-[12px] leading-[16px] tracking-[1.6px] text-[#444] uppercase">Skills</p>
@@ -38,7 +38,7 @@ export default function Home() {
 
       <JournalCarousel />
 
-      <section className="flex w-full flex-col items-start bg-white px-5 py-8 md:px-10 lg:px-[80px] md:py-10 lg:py-[60px]">
+      <section className="flex w-full flex-col items-start bg-white px-5 py-8 md:px-10 lg:px-[40px] md:py-10 lg:py-[60px]">
         <Reveal className="relative flex w-full flex-col items-end justify-center overflow-clip rounded-[24px] p-5 md:p-10 lg:p-[60px]">
           <img alt="" src="/assets/8459f.png" className="pointer-events-none absolute inset-0 size-full rounded-[24px] object-cover opacity-80" />
           <div className="relative flex w-full flex-col items-start gap-4">

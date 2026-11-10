@@ -25,7 +25,7 @@ export default function Testimonials() {
   const t = testimonials[index]
 
   return (
-    <section className="flex w-full flex-col items-start bg-[#f3f5fd] p-5 md:p-10 lg:p-[80px]">
+    <section className="flex w-full flex-col items-start bg-[#f3f5fd] p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
       <div
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}

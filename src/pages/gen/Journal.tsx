@@ -154,14 +154,14 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
 export default function Journal() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="relative flex w-full flex-col items-center justify-center overflow-clip p-5 md:p-10 lg:p-[80px]">
+      <div className="relative flex w-full flex-col items-center justify-center overflow-clip p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
         <div aria-hidden className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-white" />
           <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none object-cover opacity-80" src={imgContainer} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
       </div>
-      <div className="bg-white content-stretch flex items-center justify-center p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex items-center justify-center p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="bg-white content-stretch flex flex-[1_0_0] gap-[40px] items-center justify-center min-w-px pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
           <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/brain.jpg" /></div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative">
@@ -210,7 +210,7 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
@@ -513,7 +513,7 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
@@ -569,7 +569,7 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#6b6a62] text-[12px] tracking-[1.6px] uppercase w-full">
@@ -616,7 +616,7 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start px-5 md:px-10 lg:px-[80px] py-8 md:py-10 lg:py-[60px] relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start px-5 md:px-10 lg:px-[40px] py-8 md:py-10 lg:py-[60px] relative shrink-0 w-full">
         <div className="content-stretch flex flex-col items-end justify-center p-6 md:p-10 lg:p-[60px] relative rounded-[24px] shrink-0 w-full">
           <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover opacity-80 pointer-events-none rounded-[24px] size-full" src={imgContainer} />
           <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">

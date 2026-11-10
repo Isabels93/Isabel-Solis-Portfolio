@@ -317,7 +317,7 @@ export default function FigJamHero() {
       onPointerMove={onBoardMove}
       onPointerLeave={() => setPointer(null)}
       onDoubleClick={onDouble}
-      className="relative flex w-full flex-col items-center justify-center gap-[60px] overflow-clip bg-white px-5 pt-5 pb-[100px] md:p-10 lg:p-[80px]"
+      className="relative flex w-full flex-col items-center justify-center gap-[60px] overflow-clip bg-white px-5 pt-5 pb-[100px] md:p-10 lg:px-[40px] lg:py-[80px]"
     >
       <img alt="" src="/assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
 

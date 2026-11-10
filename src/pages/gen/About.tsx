@@ -52,7 +52,7 @@ function Button({ className, type = "Filled" }: ButtonProps) {
 export default function AboutMe() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col gap-[60px] lg:gap-[80px] items-center justify-center overflow-clip p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col gap-[60px] lg:gap-[80px] items-center justify-center overflow-clip p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
@@ -96,7 +96,7 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex gap-[100px] items-center p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+      <div className="bg-white content-stretch flex gap-[100px] items-center p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
         <div className="content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-start min-w-px relative">
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[normal] relative shrink-0 text-[32px] text-black w-full whitespace-pre-wrap">
@@ -162,7 +162,7 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[60px] items-start relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
@@ -226,7 +226,7 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-black content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="bg-black content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="[word-break:break-word] content-stretch flex flex-col gap-[60px] items-start relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-white w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
@@ -279,7 +279,7 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
@@ -348,7 +348,7 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="content-stretch flex flex-col min-h-[399px] lg:h-[399px] items-center justify-center p-6 md:p-10 lg:p-[60px] relative rounded-[24px] shrink-0 w-full">
           <div className="content-stretch flex gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <div className="content-stretch flex items-center justify-center relative shrink-0 max-md:origin-top max-md:scale-[0.78] max-md:-mb-12 max-md:self-center">

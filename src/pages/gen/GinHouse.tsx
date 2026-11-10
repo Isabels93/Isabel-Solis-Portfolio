@@ -46,7 +46,7 @@ function Button({ className, type = "Circle Button" }: ButtonProps) {
 export default function GinHouse() {
   return (
     <div className="bg-white content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col gap-[60px] items-center justify-center overflow-clip p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col gap-[60px] items-center justify-center overflow-clip p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
@@ -82,7 +82,7 @@ export default function GinHouse() {
           <CaseHeroVideo src="/assets/video/gin-house.mp4" poster="/assets/hero/gin.png" title="Gin House Jazz Club" />
         </div>
       </div>
-      <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="border-[#c4c4c4] border-b border-solid border-t content-stretch grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:flex items-center relative shrink-0 w-full">
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
             <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">

@@ -17,7 +17,7 @@ export default function Portfolio() {
 
   return (
     <div className="flex w-full flex-col items-start bg-white">
-      <DotBackground className="flex w-full flex-col items-start justify-center gap-[60px] p-5 md:p-10 lg:p-[80px]">
+      <DotBackground className="flex w-full flex-col items-start justify-center gap-[60px] p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
         <SiteNav />
         <div className="relative flex w-full flex-col items-start gap-[14px]">
           <div className="flex items-center gap-2 rounded-[12px] border border-solid border-[#c4c4c4] bg-white px-3 py-[6px]">
@@ -50,7 +50,7 @@ export default function Portfolio() {
         </div>
       </DotBackground>
 
-      <section className="flex w-full flex-col items-start p-5 md:p-10 lg:p-[80px]">
+      <section className="flex w-full flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
         <div key={active} className="flex w-full flex-col items-start gap-[60px] border-t border-solid border-white">
           {items.map((c, i) => (
             <Reveal key={c.slug} delay={i * 70} className="w-full">
