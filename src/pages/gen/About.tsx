@@ -4,51 +4,9 @@ import { SiteCopyright } from '../../components/SiteFooter'
 import AutoplayVideo from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
-const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
-const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
 const imgImages = `${assetPathPrefix}/fbf7e.png`;
 const imgRectangle548 = `${assetPathPrefix}/29abb.png`;
-const imgIcons = `${assetPathPrefix}/f1051.svg`;
-const imgIcons1 = `${assetPathPrefix}/57606.svg`;
-
-type IconsProps = {
-  className?: string;
-  icon?: "Medium" | "Linkden";
-};
-
-function Icons({ className, icon = "Linkden" }: IconsProps) {
-  const isLinkden = icon === "Linkden";
-  return (
-    <div className={className || `relative ${isLinkden ? "size-[12px]" : "h-[12px] w-[15.083px]"}`} id={isLinkden ? "node-1_98" : "node-1_96"}>
-      {icon === "Medium" && (
-        <div className="absolute inset-[0_-6.08%_0_0]">
-          <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIconMedium} />
-        </div>
-      )}
-      {isLinkden && <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLinkden} />}
-    </div>
-  );
-}
-
-type ButtonProps = {
-  className?: string;
-  type?: "Filled" | "Circle Button";
-};
-
-function Button({ className, type = "Filled" }: ButtonProps) {
-  const isCircleButton = type === "Circle Button";
-  return (
-    <div className={className || `content-stretch flex items-center justify-center relative rounded-[100px] ${isCircleButton ? "bg-white border border-[#ebebeb] border-solid p-[12px] size-[42px]" : "bg-[#4a3aff] p-[14px] w-[150px]"}`} id={isCircleButton ? "node-1_115" : "node-1_109"}>
-      {type === "Filled" && (
-        <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
-          Button
-        </p>
-      )}
-      {isCircleButton && <Icons className="h-[12px] relative shrink-0 w-[15.083px]" icon="Medium" />}
-    </div>
-  );
-}
 
 export default function AboutMe() {
   return (
@@ -78,19 +36,6 @@ export default function AboutMe() {
                     Isabel Solis
                   </p>
                   <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[32px] relative shrink-0 text-[24px] w-full">{`Senior Product Designer `}</p>
-                </div>
-                <div className="content-stretch flex gap-[14px] items-center relative shrink-0 w-full">
-                  <div className="bg-white border border-[#ebebeb] border-solid content-stretch flex items-center justify-center p-[12px] relative rounded-[100px] shrink-0 size-[42px]">
-                    <div className="relative shrink-0 size-[12px]">
-                      <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcons} />
-                    </div>
-                  </div>
-                  <Button className="bg-white border border-[#ebebeb] border-solid content-stretch flex items-center justify-center p-[12px] relative rounded-[100px] shrink-0 size-[42px]" type="Circle Button" />
-                  <div className="bg-white border border-[#ebebeb] border-solid content-stretch flex items-center justify-center p-[12px] relative rounded-[100px] shrink-0 size-[42px]">
-                    <div className="h-[12px] relative shrink-0 w-[7.693px]">
-                      <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcons1} />
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
