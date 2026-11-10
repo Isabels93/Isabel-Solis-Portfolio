@@ -1,0 +1,71 @@
+import { useState } from 'react'
+
+const tabs = [
+  {
+    id: 'spotlight',
+    emoji: '🌟',
+    label: 'WebMD Spotlight',
+    heading: 'WebMD Spotlight',
+    body: 'A prominent module displays useful condition and medication information, including definitions and quick links.',
+    image: '/assets/slots/10096.png',
+  },
+  {
+    id: 'filters',
+    emoji: '🔎',
+    label: 'Search Filters',
+    heading: 'Search Filters',
+    body: "Introduced content-type filters to help users filter search results by article, news, slideshow, and other content. This meant users didn't have to wade through content they weren't interested in and gave them more control over their search.",
+    image: '/assets/slots/14433.png',
+  },
+  {
+    id: 'slideshows',
+    emoji: '🌠',
+    label: 'Slideshows',
+    heading: 'Slideshows',
+    body: 'Redesigned how slideshow content appeared in the search results (more of an article layout, really). Clearer content hierarchy and a much improved presentation meant users could more easily preview relevant content and explore the visuals.',
+    image: '/assets/slots/14444.png',
+  },
+]
+
+/** Tabbed feature walkthrough: filter chips and pagination dots both drive the active slide. */
+export default function SearchFeatureTabs() {
+  const [active, setActive] = useState(0)
+  const tab = tabs[active]
+  return (
+    <>
+      <div role="tablist" className="hide-scrollbar flex w-full items-start gap-6 overflow-x-auto font-['Hanken_Grotesk:SemiBold'] text-[16px] leading-[normal] font-semibold whitespace-nowrap">
+        {tabs.map((t, i) => (
+          <button
+            key={t.id}
+            role="tab"
+            aria-selected={i === active}
+            type="button"
+            onClick={() => setActive(i)}
+            className={`flex shrink-0 items-center justify-center gap-3 rounded-[16777200px] px-3 py-[6px] transition-all duration-300 hover:-translate-y-0.5 ${
+              i === active ? 'bg-[#4a3aff] text-white shadow-[0_8px_18px_rgba(74,58,255,0.3)]' : 'bg-[#f5f5f5] text-black hover:bg-[#ebebeb]'
+            }`}
+          >
+            <span>{t.emoji}</span>
+            <span>{t.label}</span>
+          </button>
+        ))}
+      </div>
+      <div key={tab.id} className="flex w-full flex-col items-start gap-4 [word-break:break-word]" style={{ animation: 'fade-up 0.5s cubic-bezier(0.22,1,0.36,1) both' }}>
+        <p className="w-full font-['Hanken_Grotesk:Medium'] text-[24px] leading-[32px] font-medium text-[#0a0a0a]">{tab.heading}</p>
+        <p className="w-full font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] font-normal text-black">{tab.body}</p>
+      </div>
+      <img key={tab.image} alt={`${tab.label} screenshot`} src={tab.image} className="block h-auto w-full rounded-[8px]" style={{ animation: 'fade-up 0.5s cubic-bezier(0.22,1,0.36,1) both' }} />
+      <div className="flex items-start gap-2">
+        {tabs.map((t, i) => (
+          <button
+            key={t.id}
+            type="button"
+            aria-label={`Show ${t.label}`}
+            onClick={() => setActive(i)}
+            className={`h-[8px] rounded-[16777200px] transition-all duration-300 ${i === active ? 'w-[32px] bg-[#4a3aff]' : 'w-[8px] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
+          />
+        ))}
+      </div>
+    </>
+  )
+}

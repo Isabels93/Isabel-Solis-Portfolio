@@ -1,0 +1,153 @@
+export type CaseCategory = 'ux' | 'product' | 'figma' | 'brand'
+
+export type CaseStudy = {
+  slug: string
+  title: string
+  eyebrow: string
+  blurb: string
+  thumb: string
+  category: CaseCategory
+  /** Route used by the "View Case Study" link; external entries open in a new tab. */
+  to: string
+  cta: string
+}
+
+export const categories: { id: CaseCategory; label: string }[] = [
+  { id: 'ux', label: 'User Experience' },
+  { id: 'product', label: 'Product Design' },
+  { id: 'figma', label: 'Figma Community' },
+  { id: 'brand', label: 'Brand Identity' },
+]
+
+export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'sf-standard',
+    title: 'SF Standard',
+    eyebrow: 'Media Industry + B2C',
+    blurb: 'An expert-led design system for a space-tech startup, balancing scientific rigor with human warmth.',
+    thumb: '/assets/thumbs/sf-standard.jpg',
+    category: 'ux',
+    to: '/case/sf-standard',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'webmd-search',
+    title: 'WebMD Search',
+    eyebrow: 'Health + B2C',
+    blurb: 'Improving the way people find health information by providing clearer results, a more distinct content hierarchy, and better methods for navigation.',
+    thumb: '/assets/thumbs/webmd-search.jpg',
+    category: 'ux',
+    to: '/case/webmd-search',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'webmd-classroom',
+    title: 'WebMD Classroom',
+    eyebrow: 'Health + Education + B2C',
+    blurb: 'Making it easier to navigate and improving the way content progresses so that people can go through health education without losing their context.',
+    thumb: '/assets/thumbs/webmd-classroom.jpg',
+    category: 'ux',
+    to: '/case/webmd-classroom',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'webmd-pharma',
+    title: 'WebMD Pharmaceutical Database Platform',
+    eyebrow: 'Health + Pharmaceuticals',
+    blurb: 'An expert-led design system for a space-tech startup, balancing scientific rigor with human warmth.',
+    thumb: '/assets/thumbs/webmd-pharma.jpg',
+    category: 'ux',
+    to: '/case/webmd-pharma',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'homegenius',
+    title: 'Homegenius Wizard',
+    eyebrow: 'Real Estate + B2B + B2C',
+    blurb: 'Helping homebuyers find local agents who offer personalized support throughout the home search process.',
+    thumb: '/assets/thumbs/homegenius.jpg',
+    category: 'ux',
+    to: '/case/homegenius',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'associa',
+    title: 'The Associa Book',
+    eyebrow: 'Real Estate + HOA + B2B + B2C',
+    blurb: 'An expert-led design system for a space-tech startup, balancing scientific rigor with human warmth.',
+    thumb: '/assets/thumbs/associa.jpg',
+    category: 'ux',
+    to: '/case/associa',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'webmd-care',
+    title: 'The WebMD Care (SaaS) Platform',
+    eyebrow: 'Health + B2C+SaaS',
+    blurb: 'Helping patients book appointments and connect with the right healthcare provider.',
+    thumb: '/assets/thumbs/webmd-care.jpg',
+    category: 'product',
+    to: '/case/webmd-care',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'webmd-pharma-app',
+    title: 'WebMD Pharmaceutical Database App',
+    eyebrow: 'Health + Pharmaceuticals',
+    blurb: 'Users can get help with finding information about medications, how to use them, and their side effects at any time and from any place.',
+    thumb: '/assets/thumbs/webmd-pharma-app.jpg',
+    category: 'product',
+    to: '/case/webmd-pharma',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'tmt',
+    title: 'TMT',
+    eyebrow: 'Speech Therapy + Education + B2C',
+    blurb: 'With expert guidance, structured exercises, and continuous support, personalized tongue therapy is provided.',
+    thumb: '/assets/thumbs/tmt.jpg',
+    category: 'product',
+    to: '/case/tmt',
+    cta: 'View Case Study',
+  },
+  {
+    slug: 'digi',
+    title: 'Digi - An Illustration Figma Plugin',
+    eyebrow: 'Figma Plugin',
+    blurb: 'Creating Digi - A Figma Plugin for Custom Avatars',
+    thumb: '/assets/thumbs/digi.jpg',
+    category: 'figma',
+    to: '/case/digi',
+    cta: 'View In Figma',
+  },
+  {
+    slug: 'crazy-8s',
+    title: "Virtual Crazy 8's Workshop",
+    eyebrow: 'Figma Resource + Workshop',
+    blurb: "How to Conduct a Virtual Crazy 8's Workshop Exercise for Rapid Ideation.",
+    thumb: '/assets/thumbs/crazy8.jpg',
+    category: 'figma',
+    to: 'https://www.figma.com/community',
+    cta: 'View In Figma',
+  },
+  {
+    slug: 'atomic',
+    title: 'Atomic - Design System',
+    eyebrow: 'Figma Resource + Design System',
+    blurb: 'The structure of a design system from the point of view of atomic-level design thinking.',
+    thumb: '/assets/thumbs/atomic.jpg',
+    category: 'figma',
+    to: '/case/atomic',
+    cta: 'View In Figma',
+  },
+  {
+    slug: 'gin-house',
+    title: 'Gin House Jazz Club',
+    eyebrow: 'Logo + Brand Design',
+    blurb: 'Helping patients book appointments and connect with the right healthcare provider.',
+    thumb: '/assets/thumbs/gin-house.jpg',
+    category: 'brand',
+    to: '/case/gin-house',
+    cta: 'View Case Study',
+  },
+]

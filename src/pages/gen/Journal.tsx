@@ -1,0 +1,643 @@
+import SiteNav from '../../components/SiteNav'
+import SiteFooter from '../../components/SiteFooter'
+import { SiteCopyright } from '../../components/SiteFooter'
+
+const assetPathPrefix = "/assets";
+const imgIconArrow = `${assetPathPrefix}/42be1.svg`;
+const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
+const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
+const imgIconsPortfolio = `${assetPathPrefix}/9ef4c.svg`;
+const imgArrow = `${assetPathPrefix}/7056f.svg`;
+const imgImages = "/assets/268b2.png";
+const imgIcons = `${assetPathPrefix}/b3d13.svg`;
+const imgSocialIcons = `${assetPathPrefix}/71f35.svg`;
+const imgImages1 = `${assetPathPrefix}/18307.png`;
+const imgImages2 = `${assetPathPrefix}/dae52.png`;
+const imgImages3 = `${assetPathPrefix}/347dc.png`;
+const imgContainer = `${assetPathPrefix}/8459f.png`;
+const imgSocialIcons1 = `${assetPathPrefix}/af402.svg`;
+
+type IconsProps = {
+  className?: string;
+  icon?: "Arrow" | "Medium" | "Linkden";
+};
+
+function Icons({ className, icon = "Linkden" }: IconsProps) {
+  const isLinkden = icon === "Linkden";
+  const isMedium = icon === "Medium";
+  return (
+    <div className={className || `relative ${isLinkden ? "size-[12px]" : isMedium ? "h-[12px] w-[15.083px]" : "size-[16px]"}`} id={isLinkden ? "node-1_98" : isMedium ? "node-1_96" : "node-1_88"}>
+      {["Arrow", "Linkden"].includes(icon) && <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={isLinkden ? imgIconLinkden : imgIconArrow} />}
+      {isMedium && (
+        <div className="absolute inset-[0_-6.08%_0_0]">
+          <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIconMedium} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function IconsPortfolio({ className }: { className?: string }) {
+  return (
+    <div className={className || "relative size-[16px]"}>
+      <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconsPortfolio} />
+    </div>
+  );
+}
+
+function LinkIconsProperty23({ className }: { className?: string }) {
+  return (
+    <div className={className || "aspect-[6.75/6.75] relative w-[16px]"}>
+      <div className="-translate-x-1/2 -translate-y-1/2 absolute flex items-center justify-center left-[calc(50%+0.5px)] size-[12.726px] top-[calc(50%-0.5px)]">
+        <div className="flex-none rotate-46">
+          <div className="relative size-[9px]">
+            <div className="absolute inset-[-8.33%]">
+              <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgArrow} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+type FilterProps = {
+  className?: string;
+  type?: "Outline";
+};
+
+function Filter({ className, type = "Outline" }: FilterProps) {
+  return (
+    <div className={className || "border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px]"}>
+      <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+        Filter Chip
+      </p>
+    </div>
+  );
+}
+
+type CardsProps = {
+  className?: string;
+  type?: "Jornal-1" | "Social";
+};
+
+function Cards({ className, type = "Jornal-1" }: CardsProps) {
+  const isJornal1 = type === "Jornal-1";
+  const isSocial = type === "Social";
+  return (
+    <div className={className || `bg-white border-[#e6e6e6] border-solid content-stretch flex relative rounded-[12px] ${isSocial ? "border flex-col gap-[16px] items-start p-[24px] w-[346.656px]" : "border-b gap-[40px] items-center justify-center pr-[40px] w-full max-w-[971px]"}`} id={isSocial ? "node-1_259" : "node-1_224"}>
+      {isJornal1 && (
+        <>
+          <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[12px] rounded-tl-[12px] size-full" src="/assets/journal/brain.jpg" />
+          </div>
+          <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative">
+            <div className="content-stretch flex gap-[10px] items-center relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                Aug 2024
+              </p>
+              <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                7 min read
+              </p>
+            </div>
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] text-black w-full">
+              The Hidden Cost of Skipping Discovery
+            </p>
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-full">
+              Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. Enter ChatGPT — a tool capable of enhancing collaboration, fostering creativity, and accelerating ideation in design thinking workshops.
+            </p>
+            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
+              <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                <Filter className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0" />
+                <Filter className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0" />
+              </div>
+              <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+              </div>
+            </div>
+          </div>
+          <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-[16777200px] top-[20px]">
+            <div className="h-[12px] relative shrink-0 w-[15.083px]">
+              <div className="absolute inset-[0_-6.08%_0_0]">
+                <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+              </div>
+            </div>
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+              Medium
+            </p>
+          </div>
+        </>
+      )}
+      {isSocial && (
+        <>
+          <div className="relative shrink-0 size-[50px]">
+            <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons} />
+          </div>
+          <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+              LinkedIn
+            </p>
+          </div>
+          <div className="content-stretch flex gap-[14px] items-center justify-center relative shrink-0">
+            <p className="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[16px] text-black underline whitespace-nowrap">
+              Link
+            </p>
+            <LinkIconsProperty23 className="relative shrink-0 size-[16px]" />
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+export default function Journal() {
+  return (
+    <div className="content-stretch flex flex-col items-center justify-center relative size-full">
+      <SiteNav variant="bar" />
+      <div className="bg-white content-stretch flex items-center justify-center p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+        <div className="bg-white content-stretch flex flex-[1_0_0] gap-[40px] items-center justify-center min-w-px pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
+          <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/brain.jpg" /></div>
+          <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative">
+            <div className="content-stretch flex gap-[10px] items-center relative shrink-0 w-full">
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                Sep 9, 2024
+              </p>
+              <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                4 min read
+              </p>
+            </div>
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] text-black w-full">
+              Enhancing Design Thinking Workshops with ChatGPT: A New Era of Collaborative Problem-Solving
+            </p>
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-full">
+              Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. Enter ChatGPT — a tool capable of enhancing collaboration, fostering creativity, and accelerating ideation in design thinking workshops.
+            </p>
+            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
+              <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                    AI
+                  </p>
+                </div>
+                <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                    UX Research
+                  </p>
+                </div>
+              </div>
+              <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+              </div>
+            </div>
+          </div>
+          <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-[16777200px] top-[20px]">
+            <div className="h-[12px] relative shrink-0 w-[15.083px]">
+              <div className="absolute inset-[0_-6.08%_0_0]">
+                <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+              </div>
+            </div>
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+              Medium
+            </p>
+          </div>
+        </div>
+      </div>
+      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
+          </div>
+          <div className="content-stretch flex gap-[32px] items-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
+                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages1} />
+              </div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
+                <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      UX
+                    </p>
+                  </div>
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      Research
+                    </p>
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] min-w-full relative shrink-0 text-[24px] text-black w-[min-content]">
+                  Teresa Torres’ Continuous Discovery Habits
+                </p>
+                <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
+                  <p className="leading-[normal] mb-0">In the fast-paced world of product design, it’s not enough to rely solely on intuition or occasional user feedback. Teresa Torres’ Continuous Discovery Habits has been transformative in helping designers like me keep a pulse on what truly matters: understanding users’ evolving needs and integrating this knowledge into every phase of product development. Here’s how I integrate her habits into my UX and UI process to create impactful, user-centered designs.</p>
+                  <p className="leading-[normal]">​</p>
+                </div>
+                <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[18px] items-center pt-[12px] relative shrink-0 w-full flex-wrap">
+                  <div className="content-stretch flex flex-[1_0_0] gap-[10px] items-center min-w-px relative">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      Jan 2025
+                    </p>
+                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      3 min read
+                    </p>
+                  </div>
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                    <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+                  </div>
+                </div>
+              </div>
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+                <div className="h-[12px] relative shrink-0 w-[15.083px]">
+                  <div className="absolute inset-[0_-6.08%_0_0]">
+                    <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+                  Medium
+                </p>
+              </div>
+            </div>
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
+                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages2} />
+              </div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
+                <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      Psychology
+                    </p>
+                  </div>
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      UX
+                    </p>
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] min-w-full relative shrink-0 text-[24px] text-black w-[min-content]">
+                  Persuasive Technology: The Good, The Bad, and The Ugly
+                </p>
+                <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
+                  <p className="leading-[normal] mb-0">Many adults in the workforce are neurodiverse and often mask it. They fear social pressures, judgment, and the possibility of being fired due to their neurodiversity. Before we delve further into this issue, let’s discuss what neurodiversity is.</p>
+                  <p className="leading-[normal]">​</p>
+                </div>
+                <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[18px] items-center pt-[12px] relative shrink-0 w-full flex-wrap">
+                  <div className="content-stretch flex flex-[1_0_0] gap-[10px] items-center min-w-px relative">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      JaN 2025
+                    </p>
+                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      4 min read
+                    </p>
+                  </div>
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                    <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+                  </div>
+                </div>
+              </div>
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+                <div className="h-[12px] relative shrink-0 w-[15.083px]">
+                  <div className="absolute inset-[0_-6.08%_0_0]">
+                    <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+                  Medium
+                </p>
+              </div>
+            </div>
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
+                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages3} />
+              </div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
+                <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      UX
+                    </p>
+                  </div>
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      Research
+                    </p>
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] min-w-full relative shrink-0 text-[24px] text-black w-[min-content]">
+                  Lessons from The Culture Map by Erin Meyer
+                </p>
+                <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
+                  <p className="leading-[normal] mb-0">In a world where businesses transcend borders and remote teams span continents, understanding cultural differences is more crucial than ever. Erin Meyer’s The Culture Map offers a powerful lens through which to decode the subtle (and sometimes not-so-subtle) nuances of cross-cultural communication. As someone who deeply values how design and communication shape experiences, I found Meyer’s insights particularly impactful for navigating international collaborations and fostering stronger connections.</p>
+                  <p className="leading-[normal]">​</p>
+                </div>
+                <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[18px] items-center pt-[12px] relative shrink-0 w-full flex-wrap">
+                  <div className="content-stretch flex flex-[1_0_0] gap-[10px] items-center min-w-px relative">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      Jan 2025
+                    </p>
+                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      3 min read
+                    </p>
+                  </div>
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                    <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+                  </div>
+                </div>
+              </div>
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+                <div className="h-[12px] relative shrink-0 w-[15.083px]">
+                  <div className="absolute inset-[0_-6.08%_0_0]">
+                    <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+                  Medium
+                </p>
+              </div>
+            </div>
+          </div>
+          <div className="content-stretch flex gap-[32px] items-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/workshop.jpg" /></div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
+                <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      UX
+                    </p>
+                  </div>
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      Research
+                    </p>
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] min-w-full relative shrink-0 text-[24px] text-black w-[min-content]">{`How to Conduct a Virtual Workshop Crazy 8's Exercise`}</p>
+                <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
+                  <p className="leading-[normal] mb-0">The Crazy 8s exercise is a powerful tool for generating a wide range of ideas in a short time. When conducted virtually, it can be just as effective with the right tools and setup. Here is a step-by-step guide on how to run a successful virtual Crazy 8s session.</p>
+                  <p className="leading-[normal]">​</p>
+                </div>
+                <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[18px] items-center pt-[12px] relative shrink-0 w-full flex-wrap">
+                  <div className="content-stretch flex flex-[1_0_0] gap-[10px] items-center min-w-px relative">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      Sep 22, 2024
+                    </p>
+                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      3 min read
+                    </p>
+                  </div>
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                    <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+                  </div>
+                </div>
+              </div>
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+                <div className="h-[12px] relative shrink-0 w-[15.083px]">
+                  <div className="absolute inset-[0_-6.08%_0_0]">
+                    <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+                  Medium
+                </p>
+              </div>
+            </div>
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/neuro.jpg" /></div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
+                <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      Psychology
+                    </p>
+                  </div>
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      Corporate Culture
+                    </p>
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] min-w-full relative shrink-0 text-[24px] text-black w-[min-content]">
+                  Challenging Stereotypes of Neurodiversity in the Workplace
+                </p>
+                <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
+                  <p className="leading-[normal] mb-0">Many adults in the workforce are neurodiverse and often mask it. They fear social pressures, judgment, and the possibility of being fired due to their neurodiversity. Before we delve further into this issue, let’s discuss what neurodiversity is.</p>
+                  <p className="leading-[normal]">​</p>
+                </div>
+                <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[18px] items-center pt-[12px] relative shrink-0 w-full flex-wrap">
+                  <div className="content-stretch flex flex-[1_0_0] gap-[10px] items-center min-w-px relative">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      Sep 9, 2024
+                    </p>
+                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      3 min read
+                    </p>
+                  </div>
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                    <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+                  </div>
+                </div>
+              </div>
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+                <div className="h-[12px] relative shrink-0 w-[15.083px]">
+                  <div className="absolute inset-[0_-6.08%_0_0]">
+                    <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+                  Medium
+                </p>
+              </div>
+            </div>
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/narrative.jpg" /></div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
+                <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      UX
+                    </p>
+                  </div>
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      Storytelling
+                    </p>
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] min-w-full relative shrink-0 text-[24px] text-black w-[min-content]">
+                  Engaging User Experiences through Insightful Narratives
+                </p>
+                <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
+                  <p className="leading-[normal] mb-0">Data is everywhere. It drives decisions, fuels innovations, and shapes user experiences across industries. However, the true value of data isn’t in its collection but in how it’s presented. By weaving data into stories, we can make complex information engaging, memorable, and actionable. We’ll explore how storytelling with data enhances UX design, turning raw numbers into powerful narratives that connect with users.</p>
+                  <p className="leading-[normal]">​</p>
+                </div>
+                <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[18px] items-center pt-[12px] relative shrink-0 w-full flex-wrap">
+                  <div className="content-stretch flex flex-[1_0_0] gap-[10px] items-center min-w-px relative">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      Sep 9, 2024
+                    </p>
+                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                      4 min read
+                    </p>
+                  </div>
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                    <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+                  </div>
+                </div>
+              </div>
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+                <div className="h-[12px] relative shrink-0 w-[15.083px]">
+                  <div className="absolute inset-[0_-6.08%_0_0]">
+                    <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+                  </div>
+                </div>
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+                  Medium
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-black w-full">
+            <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
+              Topics
+            </p>
+            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
+              Things I Tend to Think and Write About
+            </p>
+          </div>
+          <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
+            <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full flex-wrap">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  📱Product Design
+                </p>
+              </div>
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  👩🏻‍💻 UX Design
+                </p>
+              </div>
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  🤖 AI + Design
+                </p>
+              </div>
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  ⚙️ Design Systems
+                </p>
+              </div>
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  🧠 Psychology
+                </p>
+              </div>
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  ♿️ Accessibility
+                </p>
+              </div>
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  🤝 Collaboration
+                </p>
+              </div>
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  🎨 UI Design
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
+            <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#6b6a62] text-[12px] tracking-[1.6px] uppercase w-full">
+              MORE FROM ME
+            </p>
+            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">
+              Writing, Projects, and Design Experiments
+            </p>
+          </div>
+          <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
+            <Cards className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]" type="Social" />
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+              <div className="relative shrink-0 size-[50px]">
+                <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons1} />
+              </div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+                  Medium
+                </p>
+              </div>
+              <div className="content-stretch flex gap-[14px] items-center justify-center relative shrink-0">
+                <p className="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[16px] text-black underline whitespace-nowrap">
+                  Link
+                </p>
+                <LinkIconsProperty23 className="relative shrink-0 size-[16px]" />
+              </div>
+            </div>
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+              <div className="relative shrink-0 size-[50px]">
+                <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons} />
+              </div>
+              <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+                  Figma Community
+                </p>
+              </div>
+              <div className="content-stretch flex gap-[14px] items-center justify-center relative shrink-0">
+                <p className="[text-underline-position:from-font] [word-break:break-word] decoration-from-font decoration-solid font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[16px] text-black underline whitespace-nowrap">
+                  Link
+                </p>
+                <LinkIconsProperty23 className="relative shrink-0 size-[16px]" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="bg-white content-stretch flex flex-col items-start px-5 md:px-10 lg:px-[80px] py-8 md:py-10 lg:py-[60px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col items-end justify-center p-6 md:p-10 lg:p-[60px] relative rounded-[24px] shrink-0 w-full">
+          <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover opacity-80 pointer-events-none rounded-[24px] size-full" src={imgContainer} />
+          <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
+            <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-[12px] shrink-0">
+              <IconsPortfolio className="relative shrink-0 size-[16px]" />
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black whitespace-nowrap">
+                Portfolio
+              </p>
+            </div>
+            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-center justify-center overflow-clip p-6 md:p-10 lg:p-[60px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#16150f] text-[32px] md:text-[40px] lg:text-[48px] text-center w-full">
+                Design in practice
+              </p>
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[32px] relative shrink-0 text-[#2a2a28] text-[24px] text-center w-full">
+                Projects that show how I turn complex problems into thoughtful experiences.
+              </p>
+              <div className="bg-[#4a3aff] content-stretch flex items-center justify-center max-w-[200px] p-[14px] relative rounded-[100px] shrink-0 w-full">
+                <p className="[word-break:break-word] flex-[1_0_0] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-px relative text-[16px] text-center text-white">
+                  View Work
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <SiteFooter withCopyright={false} />
+      <SiteCopyright />
+    </div>
+  );
+}

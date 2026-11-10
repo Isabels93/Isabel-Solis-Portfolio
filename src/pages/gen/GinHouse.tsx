@@ -1,0 +1,294 @@
+import SiteNav from '../../components/SiteNav'
+import SiteFooter from '../../components/SiteFooter'
+import { SiteCopyright } from '../../components/SiteFooter'
+
+const assetPathPrefix = "/assets";
+const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
+const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
+const imgHeroSection = `${assetPathPrefix}/8459f.png`;
+const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/4c163.png`;
+const imgImages = `${assetPathPrefix}/2b2d4.png`;
+const imgImages1 = `${assetPathPrefix}/283f4.png`;
+
+type IconsProps = {
+  className?: string;
+  icon?: "Medium" | "Linkden";
+};
+
+function Icons({ className, icon = "Linkden" }: IconsProps) {
+  const isLinkden = icon === "Linkden";
+  return (
+    <div className={className || `relative ${isLinkden ? "size-[12px]" : "h-[12px] w-[15.083px]"}`} id={isLinkden ? "node-1_98" : "node-1_96"}>
+      {icon === "Medium" && (
+        <div className="absolute inset-[0_-6.08%_0_0]">
+          <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIconMedium} />
+        </div>
+      )}
+      {isLinkden && <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgIconLinkden} />}
+    </div>
+  );
+}
+
+type ButtonProps = {
+  className?: string;
+  type?: "Circle Button";
+};
+
+function Button({ className, type = "Circle Button" }: ButtonProps) {
+  return (
+    <div className={className || "bg-white border border-[#ebebeb] border-solid content-stretch flex items-center justify-center p-[12px] relative rounded-[100px] size-[42px]"}>
+      <Icons className="h-[12px] relative shrink-0 w-[15.083px]" icon="Medium" />
+    </div>
+  );
+}
+
+export default function GinHouse() {
+  return (
+    <div className="bg-white content-stretch flex flex-col items-center justify-center relative size-full">
+      <div className="content-stretch flex flex-col gap-[60px] items-center justify-center overflow-clip p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+        <div aria-hidden className="absolute inset-0 pointer-events-none">
+          <div className="absolute bg-white inset-0" />
+          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+        </div>
+        <SiteNav variant="hero" />
+        <div className="content-stretch flex gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+          <div className="content-stretch flex flex-[1_0_0] flex-col gap-[14px] items-start min-w-px relative">
+            <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-[8px] shrink-0">
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black whitespace-nowrap">
+                Gin House
+              </p>
+            </div>
+            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-start justify-center overflow-clip p-5 md:p-8 lg:p-[40px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
+              <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[42px] relative shrink-0 text-[#2a2a28] text-[32px] w-full">
+                  Gin House Jazz Club
+                </p>
+              </div>
+              <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[10px] py-[4px] relative rounded-[16777200px] shrink-0">
+                  <p className="[word-break:break-word] font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] text-black tracking-[1.6px] uppercase whitespace-nowrap">
+                    Brand Design
+                  </p>
+                </div>
+                <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[10px] py-[4px] relative rounded-[16777200px] shrink-0">
+                  <p className="[word-break:break-word] font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] text-black tracking-[1.6px] uppercase whitespace-nowrap">
+                    logo
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <img loading="lazy" decoding="async" alt="" src="/assets/hero/gin.png" className="block h-auto w-full max-w-[500px] shrink-0 rounded-[18px]" />
+        </div>
+      </div>
+      <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:p-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-b border-solid border-t content-stretch grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:flex items-center relative shrink-0 w-full">
+          <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
+            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">{`Product `}</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
+                Gin House Jazz Club
+              </p>
+            </div>
+          </div>
+          <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+              Skills
+            </p>
+            <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[16px] w-full">
+              <p className="leading-[normal] mb-0">Logo Design</p>
+              <p className="leading-[normal] mb-0">Brand Identity</p>
+              <p className="leading-[normal]">Brand Documentation</p>
+            </div>
+          </div>
+          <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+                My Role
+              </p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
+                Lead Product Designer
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
+            <div className="[word-break:break-word] border-[#c4c4c4] lg:border-l border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+                Source
+              </p>
+              <a className="[text-underline-position:from-font] block cursor-pointer decoration-from-font decoration-solid font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] underline w-full" href="https://ginhousejazzclub.com/" target="_blank">
+                ginhousejazzclub.com
+              </a>
+              <a className="[text-underline-position:from-font] block cursor-pointer decoration-from-font decoration-solid font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] underline w-full" href="https://texashighways.com/culture/a-historic-landmark-in-del-rio-is-reborn-as-gin-house-jazz-club/" target="_blank">
+                texashighways.com
+              </a>
+            </div>
+          </div>
+        </div>
+        <div className="content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            What is the Gin House Jazz Club?
+          </p>
+          <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
+            <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
+                🏡
+              </p>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px relative text-black">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+                The Place
+              </p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
+                The Gin House Jazz Club is a historic landmark in Del Rio, Texas, bringing music, culture, and community back to a building that has been in the area for over a hundred years.
+              </p>
+            </div>
+          </div>
+          <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
+            <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
+                🎨
+              </p>
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px relative text-black">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+                The Brand
+              </p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
+                The kind of identity required to record that history while presenting the Gin House as a refined, friendly place for a new generation of visitors. The aim was not to reproduce the past, but to use it to give the brand character.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start leading-[normal] relative shrink-0 w-full">
+            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+              Research and Early Thinking
+            </p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">
+              My first step was to investigate the architectural history and cultural importance of the original Cassinelli Gin House. Instead of seeing the building merely as the site of the business, I started to see it as part of the brand itself. Its history created an opportunity to incorporate nostalgia and storytelling into its identity, while jazz added a more expressive, up-to-date element. The intersection formed the basis of the visual direction.
+            </p>
+          </div>
+          <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[8px] shrink-0 w-full">
+            <div className="content-stretch flex h-[647.852px] items-start p-[10px] relative shrink-0 w-full">
+              <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none size-full" src={imgImageWebMdSearchFinalExperience} />
+            </div>
+          </div>
+        </div>
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            Designing the Identity
+          </p>
+          <div className="content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[60px] items-center justify-center pr-[40px] relative rounded-[12px] shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+              <div className="flex-[1_0_0] h-[300px] max-w-[450px] min-w-px relative rounded-bl-[12px] rounded-tl-[12px]">
+                <div className="absolute inset-0 overflow-hidden pointer-events-none rounded-bl-[12px] rounded-tl-[12px]">
+                  <img loading="lazy" decoding="async" alt="" className="absolute h-[226.52%] left-[-130.54%] max-w-none top-[-104.55%] w-[268.47%]" src={imgImages} />
+                </div>
+              </div>
+              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative text-black">
+                <p className="font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] w-full">
+                  Making the building part of the brand
+                </p>
+                <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[16px] w-full whitespace-pre-wrap">
+                  <p className="leading-[normal] mb-0">{`The logo features a hand-drawn image of the historic Gin House, making the architecture one of the identity's most recognizable elements. Instead of separating the venue from its history, the design makes that history visible.`}</p>
+                  <p className="leading-[normal] mb-0">​</p>
+                  <p className="leading-[normal]">{`The illustration is paired with typography, adding another layer of contrast. SantaElia Script gives character and expressiveness to the identity, while Nunito Sans ensures clarity and balance. The illustration, combined with the typography, has a settled appearance but doesn't come across as too formal.`}</p>
+                </div>
+              </div>
+            </div>
+            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[60px] items-center justify-center pr-[40px] relative rounded-[12px] shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+              <div className="flex-[1_0_0] h-[300px] max-w-[450px] min-w-px relative rounded-bl-[12px] rounded-tl-[12px]">
+                <div aria-hidden className="absolute inset-0 pointer-events-none rounded-bl-[12px] rounded-tl-[12px]">
+                  <div className="absolute bg-[#fbf8f4] inset-0 rounded-bl-[12px] rounded-tl-[12px]" />
+                  <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-contain rounded-bl-[12px] rounded-tl-[12px] size-full" src={imgImages1} />
+                </div>
+              </div>
+              <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative text-black">
+                <p className="font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] w-full">
+                  Building an identity beyond the logo
+                </p>
+                <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[16px] w-full whitespace-pre-wrap">
+                  <p className="leading-[normal] mb-0">It was meant to translate across signage, clothing, digital experiences, and other brand materials, while keeping the same identifiable personality.</p>
+                  <p className="leading-[normal] mb-0">​</p>
+                  <p className="leading-[normal]">This required the visual system to be distinctive enough to feel connected to the Gin House, yet simple enough to work across formats.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">
+            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">
+              Turning Research Into Direction
+            </p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">
+              The experience was influenced by four major decisions.
+            </p>
+          </div>
+          <div className="content-stretch flex items-start relative shrink-0 w-full">
+            <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[12px] tracking-[1.6px] uppercase w-[40px]">
+              01
+            </p>
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px relative">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+                Let the building become the hero
+              </p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[1000px] relative shrink-0 text-[16px] text-black w-full">
+                Placing the Gin House at the center ties the identity to a location and history another venue cannot easily duplicate.
+              </p>
+            </div>
+          </div>
+          <div className="content-stretch flex items-start relative shrink-0 w-full">
+            <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[12px] tracking-[1.6px] uppercase w-[40px]">
+              02
+            </p>
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px relative">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+                Balance rustic character with refinement
+              </p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[1000px] relative shrink-0 text-[16px] text-black w-full">{`To recognize the building's history without making it feel like a historical exhibition, the brand combined rustic visual features with more refined typography to achieve this balance.`}</p>
+            </div>
+          </div>
+          <div className="content-stretch flex items-start relative shrink-0 w-full">
+            <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[12px] tracking-[1.6px] uppercase w-[40px]">
+              03
+            </p>
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px relative">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+                Use typography to introduce personality
+              </p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[1000px] relative shrink-0 text-[16px] text-black w-full">
+                SantaElia Script gives the text movement and expression, while Nunito Sans ensures the clarity needed for supporting information.
+              </p>
+            </div>
+          </div>
+          <div className="content-stretch flex items-start relative shrink-0 w-full">
+            <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[12px] tracking-[1.6px] uppercase w-[40px]">
+              04
+            </p>
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px relative">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+                Design beyond the logo
+              </p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[1000px] relative shrink-0 text-[16px] text-black w-full">
+                The identity had to remain recognizable across signage, clothing, and digital applications, so versatility became essential to the visual system.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start leading-[normal] relative shrink-0 w-full">
+            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+              Reflection
+            </p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[16px] text-black w-full">{`The project showed that creating something new doesn't necessarily mean moving away from what already exists. For Gin House Jazz Club, the building, its history, and its connection to Del Rio provided the foundation. My job was to take those qualities and turn them into a visual identity that would keep the story intact while still allowing it to evolve The result is a brand linked to its history without being defined by it.`}</p>
+          </div>
+          <img loading="lazy" decoding="async" alt="" src="/assets/slots/15315.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+        </div>
+      </div>
+      <SiteFooter withCopyright={false} />
+      <SiteCopyright />
+    </div>
+  );
+}

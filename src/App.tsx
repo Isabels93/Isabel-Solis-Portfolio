@@ -1,0 +1,57 @@
+import { lazy, Suspense, type ComponentType } from 'react'
+import { RouterProvider, usePath } from './lib/router'
+import { useUnlocked } from './lib/access'
+
+const Home = lazy(() => import('./pages/Home'))
+const Portfolio = lazy(() => import('./pages/Portfolio'))
+const About = lazy(() => import('./pages/gen/About'))
+const AskAi = lazy(() => import('./pages/AskAi'))
+const Journal = lazy(() => import('./pages/gen/Journal'))
+const Contact = lazy(() => import('./pages/gen/Contact'))
+const Password = lazy(() => import('./pages/Password'))
+
+const cases: Record<string, ComponentType> = {
+  'sf-standard': lazy(() => import('./pages/gen/SfStandard')),
+  'webmd-search': lazy(() => import('./pages/WebmdSearchPage')),
+  'webmd-classroom': lazy(() => import('./pages/gen/WebmdClassroom')),
+  'webmd-pharma': lazy(() => import('./pages/gen/WebmdPharma')),
+  homegenius: lazy(() => import('./pages/gen/Homegenius')),
+  associa: lazy(() => import('./pages/gen/Associa')),
+  'webmd-care': lazy(() => import('./pages/gen/WebmdCare')),
+  tmt: lazy(() => import('./pages/gen/Tmt')),
+  digi: lazy(() => import('./pages/gen/Digi')),
+  atomic: lazy(() => import('./pages/gen/Atomic')),
+  'gin-house': lazy(() => import('./pages/gen/GinHouse')),
+}
+
+function Routes() {
+  const path = usePath()
+  const unlocked = useUnlocked()
+  let Page: ComponentType = Home
+  if (path === '/') Page = Home
+  else if (path.startsWith('/portfolio')) Page = Portfolio
+  else if (path === '/about') Page = About
+  else if (path === '/ai') Page = AskAi
+  else if (path === '/journal') Page = Journal
+  else if (path === '/contact') Page = Contact
+  else if (path === '/password') Page = Password
+  else if (path.startsWith('/case/')) Page = cases[path.replace('/case/', '')] ?? Portfolio
+
+  if (!unlocked && (path.startsWith('/portfolio') || path.startsWith('/case/'))) Page = Password
+
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <div key={path} className="page-enter">
+        <Page />
+      </div>
+    </Suspense>
+  )
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <Routes />
+    </RouterProvider>
+  )
+}

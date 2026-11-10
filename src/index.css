@@ -1,0 +1,241 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap');
+@import 'tailwindcss';
+
+/* Faces resolved from the Figma file; each cssFamily keeps the exact "Family:Style" name used by the design. */
+@font-face {
+  font-family: 'Bricolage Grotesque:SemiBold';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  src:
+    url('/fonts/BricolageGrotesque_opsz_wdth_wght__1.ttf') format('truetype'),
+    url('https://static.figma.com/font/BricolageGrotesque_opsz_wdth_wght__1');
+}
+@font-face {
+  font-family: 'Hanken Grotesk:Bold';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  src:
+    url('/fonts/HankenGrotesk_wght__1.ttf') format('truetype'),
+    url('https://static.figma.com/font/HankenGrotesk_wght__1');
+}
+@font-face {
+  font-family: 'Hanken Grotesk:Medium';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+  src:
+    url('/fonts/HankenGrotesk_wght__1.ttf') format('truetype'),
+    url('https://static.figma.com/font/HankenGrotesk_wght__1');
+}
+@font-face {
+  font-family: 'Hanken Grotesk:Regular';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src:
+    url('/fonts/HankenGrotesk_wght__1.ttf') format('truetype'),
+    url('https://static.figma.com/font/HankenGrotesk_wght__1');
+}
+@font-face {
+  font-family: 'Hanken Grotesk:SemiBold';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  src:
+    url('/fonts/HankenGrotesk_wght__1.ttf') format('truetype'),
+    url('https://static.figma.com/font/HankenGrotesk_wght__1');
+}
+@font-face {
+  font-family: 'Manrope:Medium';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 500;
+  src:
+    url('/fonts/Manrope_wght__1.ttf') format('truetype'),
+    url('https://static.figma.com/font/Manrope_wght__1');
+}
+@font-face {
+  font-family: 'Manrope:Regular';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src:
+    url('/fonts/Manrope_wght__1.ttf') format('truetype'),
+    url('https://static.figma.com/font/Manrope_wght__1');
+}
+@font-face {
+  font-family: 'Manrope:SemiBold';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 600;
+  src:
+    url('/fonts/Manrope_wght__1.ttf') format('truetype'),
+    url('https://static.figma.com/font/Manrope_wght__1');
+}
+@font-face {
+  font-family: 'Montserrat:Regular';
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+  src:
+    url('/fonts/Montserrat_wght__2.ttf') format('truetype'),
+    url('https://static.figma.com/font/Montserrat_wght__2');
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #2a2a28;
+    font-family: 'Hanken Grotesk:Regular', 'Hanken Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img {
+    max-width: none;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(var(--r, 0deg));
+  }
+  60% {
+    transform: scale(1.18) rotate(var(--r, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--r, 0deg));
+  }
+}
+@keyframes float-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes bubble-out {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes ping-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.page-enter {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .page-enter {
+    animation: none;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}

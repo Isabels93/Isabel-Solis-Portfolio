@@ -1,0 +1,144 @@
+import { useEffect, useRef } from 'react'
+import { ArrowLink, PrimaryButton } from '../ui'
+
+type Job = { company: string; role: string; blurb: string; domain: string; url: string; logo: string; contain?: boolean }
+
+const jobs: Job[] = [
+  {
+    company: 'Good Sam',
+    role: 'Sr. Product Designer',
+    blurb: 'Creating connected digital experiences and collaborating with members of the product, engineering, and business teams to turn complicated requirements into more clear customer journeys.',
+    domain: 'Goodsam.com',
+    url: 'https://www.goodsam.com',
+    logo: '/assets/c2957.png',
+  },
+  {
+    company: 'Homegenius',
+    role: 'Sr. Product Designer',
+    blurb: 'Designing the user experience strategy and product for real estate platforms so that people can more easily make complicated financial and property decisions using simple digital tools.',
+    domain: 'Homegenius.com',
+    url: 'https://www.homegenius.com',
+    logo: '/assets/c767a.png',
+  },
+  {
+    company: 'WebMD',
+    role: 'Lead Product Designer',
+    blurb: 'Led research and product design for search and health education tools, making it easier for people to find and understand reliable health information.',
+    domain: 'Webmd.com',
+    url: 'https://www.webmd.com',
+    logo: '/assets/35773.png',
+  },
+  {
+    company: 'Associa',
+    role: 'Senior Product Designer',
+    blurb: 'I led UX research and strategy, developing product solutions that improved the user experience. I also mentored designers and helped build a collaborative work environment.',
+    domain: 'associaonline.com',
+    url: 'https://www.associaonline.com',
+    logo: '/assets/1b1f1.png',
+    contain: true,
+  },
+]
+
+const STICKY_TOP = 104
+const STEP = 22
+
+/**
+ * Employment cards that pin to the top of the viewport and overlap one another as you scroll,
+ * so the whole history is read in a single short scroll. Earlier cards recede (scale, dim) as the next one covers them.
+ */
+export default function ExperienceStack() {
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([])
+  const wrapRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const n = jobs.length
+      for (let i = 0; i < n; i++) {
+        const card = cardRefs.current[i]
+        const next = wrapRefs.current[i + 1]
+        if (!card) continue
+        let depth = 0
+        // How far the following card has travelled over this one (0 = not touching, 1 = fully stacked).
+        if (next) {
+          const top = next.getBoundingClientRect().top
+          const stuckAt = STICKY_TOP + (i + 1) * STEP
+          const approach = 520
+          depth = Math.min(1, Math.max(0, (stuckAt + approach - top) / approach))
+        }
+        // Cards further back keep receding while later cards pile on.
+        let behind = 0
+        for (let j = i + 1; j < n; j++) {
+          const w = wrapRefs.current[j]
+          if (!w) continue
+          const top = w.getBoundingClientRect().top
+          const stuckAt = STICKY_TOP + j * STEP
+          behind += Math.min(1, Math.max(0, (stuckAt + 520 - top) / 520))
+        }
+        const p = reduce ? 0 : Math.min(behind, 3)
+        const scale = 1 - p * 0.035
+        card.style.transform = `scale(${scale.toFixed(4)})`
+        card.style.filter = `brightness(${(1 - Math.min(depth, 1) * 0.04 - p * 0.015).toFixed(3)})`
+        card.style.boxShadow = `0 ${6 + depth * 10}px ${18 + depth * 22}px rgba(30, 20, 120, ${0.05 + depth * 0.09})`
+      }
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  return (
+    <section id="experience" className="relative flex w-full items-start gap-10 bg-[#f3f5fd] p-5 md:gap-[60px] md:p-10 lg:p-[80px] max-md:flex-col">
+      <div className="flex min-w-px flex-1 flex-col items-start gap-6 md:sticky" style={{ top: STICKY_TOP }}>
+        <div className="flex w-full flex-col items-start gap-[14px] text-left text-black [word-break:break-word]">
+          <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[36px] leading-[normal] font-semibold">Experience</p>
+          <p className="w-full font-['Manrope:Regular'] text-[18px] leading-[1.6] font-normal">
+            For the past 10 years I have been involved in the design of digital products in such fields as health, real estate, membership, financial services, and various other complex systems.
+          </p>
+        </div>
+        <PrimaryButton onClick={() => window.open('mailto:isabel@isabelsolis.com?subject=Resume%20request', '_blank')}>Download Resume</PrimaryButton>
+      </div>
+
+      <div className="flex min-w-px flex-1 flex-col items-start pb-6">
+        {jobs.map((job, i) => (
+          <div
+            key={job.company}
+            ref={(el) => {
+              wrapRefs.current[i] = el
+            }}
+            className="sticky w-full pb-6 md:pb-8"
+            style={{ top: STICKY_TOP + i * STEP, zIndex: i + 1 }}
+          >
+            <div
+              ref={(el) => {
+                cardRefs.current[i] = el
+              }}
+              className="flex w-full origin-top flex-col items-start justify-center gap-4 overflow-clip rounded-[10px] border border-solid border-[#f5f5f5] bg-white p-6 will-change-transform md:p-8"
+            >
+              <div className="relative size-[60px] shrink-0 overflow-hidden rounded-[6px]">
+                <img alt={`${job.company} logo`} src={job.logo} className={`absolute inset-0 size-full rounded-[6px] ${job.contain ? 'object-contain' : 'object-cover'}`} />
+              </div>
+              <p className="w-full font-['Hanken_Grotesk:Bold'] text-[24px] leading-[normal] font-bold text-[#2a2a28] [word-break:break-word]">
+                {job.company} | <span className="font-['Hanken_Grotesk:Regular'] font-normal">{job.role}</span>
+              </p>
+              <div className="flex w-full flex-col items-start gap-[18px]">
+                <p className="w-full font-['Manrope:Regular'] text-[18px] leading-[1.6] font-normal text-[#444] [word-break:break-word]">{job.blurb}</p>
+                <ArrowLink to={job.url}>{job.domain}</ArrowLink>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+}
