@@ -386,8 +386,8 @@ export default function FigJamHero() {
             }}
           >
             {isPolaroid ? (
-              <div className="size-full rounded-[4px] border-8 border-solid border-white bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.2),0_0_2px_0_rgba(0,0,0,0.08),0_2px_6px_0_rgba(0,0,0,0.1)]">
-                <img alt={p.alt} src={p.src} draggable={false} className={`size-full rounded-[4px] ${p.id === 'dog' ? 'object-bottom object-cover' : 'object-cover'}`} />
+              <div className="size-full overflow-clip rounded-[4px] border-8 border-solid border-white bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.2),0_0_2px_0_rgba(0,0,0,0.08),0_2px_6px_0_rgba(0,0,0,0.1)]">
+                <img alt={p.alt} src={p.src} draggable={false} className={`block size-full rounded-[4px] ${p.id === 'dog' ? 'object-bottom' : 'object-cover'}`} />
               </div>
             ) : (
               <img

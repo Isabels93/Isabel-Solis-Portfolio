@@ -1,6 +1,7 @@
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
+import AutoplayVideo from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "/assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -361,7 +362,14 @@ export default function AboutMe() {
               </div>
               <div className="flex h-[269.413px] items-center justify-center relative shrink-0 w-[246.243px]">
                 <div className="flex-none rotate-[12.83deg]">
-                  <div className="border-12 border-solid border-white h-[230.769px] relative rounded-[24px] w-[200px]"><img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[24px] size-full" src="/assets/about-ollie-photo.png" /></div>
+                  <div className="border-12 border-solid border-white h-[230.769px] overflow-hidden relative rounded-[24px] w-[200px]">
+                    <AutoplayVideo
+                      src="/assets/video/about-ollie.m4v"
+                      poster="/assets/about-ollie-photo.png"
+                      label="Ollie outside of work"
+                      className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
