@@ -17,12 +17,12 @@ export default function Password() {
 
   return (
     <div className="flex w-full flex-col items-center justify-center">
-      <DotBackground className="flex min-h-[calc(100vh-44px)] w-full flex-col items-center p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
+      <DotBackground className="flex min-h-[calc(100vh-44px)] w-full flex-col items-center p-5 md:p-10 lg:p-[80px]">
         <div className="relative flex w-full flex-col items-center justify-center gap-[60px]">
           <SiteNav />
-          <div className="flex w-full max-w-[1000px] flex-col items-start justify-center gap-[14px]">
+          <div className="flex w-full max-w-[800px] flex-col items-start justify-center gap-[14px]">
             <PageTag>🔒 Password</PageTag>
-            <form onSubmit={submit} className="flex w-full max-w-[800px] flex-col items-center justify-center gap-6 overflow-clip self-center rounded-[18px] border border-solid border-[#e5e5e5] bg-white p-6 shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] md:p-10 lg:p-[60px]">
+            <form onSubmit={submit} className="flex w-full flex-col items-center justify-center gap-6 overflow-clip rounded-[18px] border border-solid border-[#e5e5e5] bg-white p-6 shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] md:p-10 lg:p-[60px]">
               <div className="flex w-full flex-col items-start gap-3 [word-break:break-word]">
                 <p className="w-full font-['Montserrat:Regular'] text-[12px] leading-[16px] tracking-[1.6px] text-[#646464] uppercase">Portfolio access</p>
                 <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[26px] leading-[normal] font-semibold text-[#16150f] md:text-[32px] lg:text-[36px]">Enter password</p>
