@@ -14,13 +14,44 @@ type AutoplayVideoProps = {
 export default function AutoplayVideo({ src, poster, className = '', label }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const isAnimatedImage = /\.gif(?:$|\?)/i.test(src)
+  const videoType = /\.(?:mp4|m4v)(?:$|\?)/i.test(src) ? 'video/mp4' : /\.webm(?:$|\?)/i.test(src) ? 'video/webm' : undefined
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    void video.play().catch(() => {
-      // The poster remains visible if a browser-level autoplay preference blocks playback.
-    })
+
+    const ensurePlayback = () => {
+      video.defaultMuted = true
+      video.muted = true
+      if (!video.paused) return
+      void video.play().catch(() => {
+        // The poster remains visible if a browser-level autoplay preference blocks playback.
+      })
+    }
+
+    ensurePlayback()
+    video.addEventListener('loadeddata', ensurePlayback)
+    video.addEventListener('canplay', ensurePlayback)
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) ensurePlayback()
+      },
+      { threshold: 0.1 },
+    )
+    observer.observe(video)
+
+    const resumeVisibleVideo = () => {
+      if (document.visibilityState === 'visible') ensurePlayback()
+    }
+    document.addEventListener('visibilitychange', resumeVisibleVideo)
+
+    return () => {
+      video.removeEventListener('loadeddata', ensurePlayback)
+      video.removeEventListener('canplay', ensurePlayback)
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', resumeVisibleVideo)
+    }
   }, [src])
 
   if (isAnimatedImage) {
@@ -39,7 +70,7 @@ export default function AutoplayVideo({ src, poster, className = '', label }: Au
       poster={poster}
       className={className}
     >
-      <source src={src} />
+      <source src={src} type={videoType} />
     </video>
   )
 }

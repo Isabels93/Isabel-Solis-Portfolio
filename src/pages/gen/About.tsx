@@ -364,7 +364,7 @@ export default function AboutMe() {
                 <div className="flex-none rotate-[12.83deg]">
                   <div className="border-12 border-solid border-white h-[230.769px] overflow-hidden relative rounded-[24px] w-[200px]">
                     <AutoplayVideo
-                      src="/assets/video/about-ollie.m4v"
+                      src="/assets/video/about-ollie.mp4"
                       poster="/assets/about-ollie-photo.png"
                       label="Ollie outside of work"
                       className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full"
