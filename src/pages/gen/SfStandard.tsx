@@ -221,7 +221,6 @@ export default function SfStandard() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="/assets/slots/9959.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
