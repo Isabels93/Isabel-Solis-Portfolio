@@ -1,6 +1,8 @@
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
+import AutoplayVideo from '../../components/AutoplayVideo'
+import { Link } from '../../lib/router'
 
 const assetPathPrefix = "/assets";
 const imgIconArrow = `${assetPathPrefix}/42be1.svg`;
@@ -8,7 +10,6 @@ const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
 const imgIconsPortfolio = `${assetPathPrefix}/9ef4c.svg`;
 const imgArrow = `${assetPathPrefix}/7056f.svg`;
-const imgImages = "/assets/268b2.png";
 const imgIcons = `${assetPathPrefix}/b3d13.svg`;
 const imgSocialIcons = `${assetPathPrefix}/71f35.svg`;
 const imgImages1 = `${assetPathPrefix}/18307.png`;
@@ -16,6 +17,22 @@ const imgImages2 = `${assetPathPrefix}/dae52.png`;
 const imgImages3 = `${assetPathPrefix}/347dc.png`;
 const imgContainer = `${assetPathPrefix}/8459f.png`;
 const imgSocialIcons1 = `${assetPathPrefix}/af402.svg`;
+
+const articleLinks = {
+  chatgpt: 'https://medium.com/design-bootcamp/enhancing-design-thinking-workshops-with-chatgpt-a-new-era-of-collaborative-problem-solving-93ab8bc834cc',
+  discovery: 'https://medium.com/design-bootcamp/using-teresa-torres-continuous-discovery-habits-in-my-ux-and-ui-design-process-9b19a5db0843',
+  persuasive: 'https://medium.com/@isolis/persuasive-technology-the-good-the-bad-and-the-ugly-5402bb47c8f8',
+  culture: 'https://medium.com/@isolis/bridging-global-divides-lessons-from-the-culture-map-by-erin-meyer-89eecab8ece7',
+  crazy8: 'https://medium.com/design-bootcamp/how-to-conduct-a-virtual-crazy-8s-exercise-for-rapid-ideation-67d26c33efb0',
+  neurodiversity: 'https://medium.com/@isolis/beyond-the-labels-challenging-stereotypes-of-neurodiversity-in-the-workplace-6ecef8acb695',
+  storytelling: 'https://medium.com/design-bootcamp/storytelling-with-data-crafting-engaging-user-experiences-through-insightful-narratives-8268de964ee1',
+} as const;
+
+const socialLinks = {
+  linkedin: 'https://www.linkedin.com/in/isabel-solis/',
+  medium: 'https://medium.com/@isolis',
+  figma: 'https://www.figma.com/@isabelsolis',
+} as const;
 
 type IconsProps = {
   className?: string;
@@ -85,7 +102,14 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
   const isJornal1 = type === "Jornal-1";
   const isSocial = type === "Social";
   return (
-    <div className={className || `bg-white border-[#e6e6e6] border-solid content-stretch flex relative rounded-[12px] ${isSocial ? "border flex-col gap-[16px] items-start p-[24px] w-[346.656px]" : "border-b gap-[40px] items-center justify-center pr-[40px] w-full max-w-[971px]"}`} id={isSocial ? "node-1_259" : "node-1_224"}>
+    <a
+      href={isSocial ? socialLinks.linkedin : undefined}
+      target={isSocial ? '_blank' : undefined}
+      rel={isSocial ? 'noreferrer' : undefined}
+      aria-label={isSocial ? 'Visit Isabel Solis on LinkedIn' : undefined}
+      className={className || `bg-white border-[#e6e6e6] border-solid content-stretch flex relative rounded-[12px] ${isSocial ? "border flex-col gap-[16px] items-start p-[24px] w-[346.656px]" : "border-b gap-[40px] items-center justify-center pr-[40px] w-full max-w-[971px]"}`}
+      id={isSocial ? "node-1_259" : "node-1_224"}
+    >
       {isJornal1 && (
         <>
           <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
@@ -147,7 +171,7 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
           </div>
         </>
       )}
-    </div>
+    </a>
   );
 }
 
@@ -163,7 +187,14 @@ export default function Journal() {
       </div>
       <div className="bg-white content-stretch flex items-center justify-center p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="bg-white content-stretch flex flex-[1_0_0] gap-[40px] items-center justify-center min-w-px pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
-          <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/brain.jpg" /></div>
+          <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
+            <AutoplayVideo
+              src="/assets/journal/chatgpt.mp4"
+              poster="/assets/journal/brain.jpg"
+              label="Enhancing Design Thinking Workshops with ChatGPT article preview"
+              className="absolute inset-0 size-full object-cover"
+            />
+          </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative">
             <div className="content-stretch flex gap-[10px] items-center relative shrink-0 w-full">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
@@ -193,9 +224,15 @@ export default function Journal() {
                   </p>
                 </div>
               </div>
-              <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+              <a
+                href={articleLinks.chatgpt}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Read Enhancing Design Thinking Workshops with ChatGPT on Medium"
+                className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+              >
                 <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
-              </div>
+              </a>
             </div>
           </div>
           <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-[16777200px] top-[20px]">
@@ -250,9 +287,15 @@ export default function Journal() {
                       3 min read
                     </p>
                   </div>
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                  <a
+                    href={articleLinks.discovery}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Read Teresa Torres’ Continuous Discovery Habits on Medium"
+                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                  >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
-                  </div>
+                  </a>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
@@ -267,8 +310,13 @@ export default function Journal() {
               </div>
             </div>
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
-              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
-                <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages2} />
+              <div className="h-[300px] relative overflow-hidden rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
+                <AutoplayVideo
+                  src="/assets/journal/persuasive-technology.mp4"
+                  poster={imgImages2}
+                  label="Persuasive Technology article preview"
+                  className="absolute inset-0 size-full object-cover"
+                />
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
@@ -300,9 +348,15 @@ export default function Journal() {
                       4 min read
                     </p>
                   </div>
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                  <a
+                    href={articleLinks.persuasive}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Read Persuasive Technology: The Good, The Bad, and The Ugly on Medium"
+                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                  >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
-                  </div>
+                  </a>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
@@ -350,9 +404,15 @@ export default function Journal() {
                       3 min read
                     </p>
                   </div>
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                  <a
+                    href={articleLinks.culture}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Read Lessons from The Culture Map by Erin Meyer on Medium"
+                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                  >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
-                  </div>
+                  </a>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
@@ -369,7 +429,14 @@ export default function Journal() {
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-[32px] md:grid-cols-3">
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
-              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/workshop.jpg" /></div>
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
+                <AutoplayVideo
+                  src="/assets/video/crazy8.mp4"
+                  poster="/assets/journal/workshop.jpg"
+                  label="Virtual Crazy 8s workshop article preview"
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
                   <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
@@ -398,9 +465,15 @@ export default function Journal() {
                       3 min read
                     </p>
                   </div>
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                  <a
+                    href={articleLinks.crazy8}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Read How to Conduct a Virtual Workshop Crazy 8's Exercise on Medium"
+                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                  >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
-                  </div>
+                  </a>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
@@ -415,7 +488,14 @@ export default function Journal() {
               </div>
             </div>
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
-              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/neuro.jpg" /></div>
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
+                <AutoplayVideo
+                  src="/assets/journal/neurodiversity.mp4"
+                  poster="/assets/journal/neuro.jpg"
+                  label="Neurodiversity in the workplace article preview"
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
                   <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
@@ -446,9 +526,15 @@ export default function Journal() {
                       3 min read
                     </p>
                   </div>
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                  <a
+                    href={articleLinks.neurodiversity}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Read Challenging Stereotypes of Neurodiversity in the Workplace on Medium"
+                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                  >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
-                  </div>
+                  </a>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
@@ -463,7 +549,14 @@ export default function Journal() {
               </div>
             </div>
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
-              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden"><img alt="" className="absolute inset-0 size-full object-cover" src="/assets/journal/narrative.jpg" /></div>
+              <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
+                <AutoplayVideo
+                  src="/assets/journal/storytelling.mp4"
+                  poster="/assets/journal/narrative.jpg"
+                  label="Storytelling with data article preview"
+                  className="absolute inset-0 size-full object-cover"
+                />
+              </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
                   <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
@@ -494,9 +587,15 @@ export default function Journal() {
                       4 min read
                     </p>
                   </div>
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+                  <a
+                    href={articleLinks.storytelling}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label="Read Engaging User Experiences through Insightful Narratives on Medium"
+                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                  >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
-                  </div>
+                  </a>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
@@ -581,7 +680,7 @@ export default function Journal() {
           </div>
           <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
             <Cards className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]" type="Social" />
-            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+            <a href={socialLinks.medium} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Medium" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
               <div className="relative shrink-0 size-[50px]">
                 <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons1} />
               </div>
@@ -596,8 +695,8 @@ export default function Journal() {
                 </p>
                 <LinkIconsProperty23 className="relative shrink-0 size-[16px]" />
               </div>
-            </div>
-            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+            </a>
+            <a href={socialLinks.figma} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Figma Community" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
               <div className="relative shrink-0 size-[50px]">
                 <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons} />
               </div>
@@ -612,7 +711,7 @@ export default function Journal() {
                 </p>
                 <LinkIconsProperty23 className="relative shrink-0 size-[16px]" />
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>
@@ -633,11 +732,11 @@ export default function Journal() {
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[32px] relative shrink-0 text-[#2a2a28] text-[24px] text-center w-full">
                 Projects that show how I turn complex problems into thoughtful experiences.
               </p>
-              <div className="bg-[#4a3aff] content-stretch flex items-center justify-center max-w-[200px] p-[14px] relative rounded-[100px] shrink-0 w-full">
+              <Link to="/portfolio" className="bg-[#4a3aff] content-stretch flex items-center justify-center max-w-[200px] p-[14px] relative rounded-[100px] shrink-0 w-full transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(74,58,255,0.35)]">
                 <p className="[word-break:break-word] flex-[1_0_0] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-px relative text-[16px] text-center text-white">
                   View Work
                 </p>
-              </div>
+              </Link>
             </div>
           </div>
         </div>

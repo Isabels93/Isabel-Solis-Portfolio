@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { journalPosts } from '../../data/journal'
-import { Link } from '../../lib/router'
+import AutoplayVideo from '../AutoplayVideo'
 import { CircleArrow, PrimaryButton, Tag } from '../ui'
 
 /** Horizontally scrolling journal strip with a live progress bar and arrow controls. */
@@ -47,9 +47,13 @@ export default function JournalCarousel() {
 
         <div ref={scroller} onScroll={measure} className="hide-scrollbar flex w-full snap-x snap-mandatory items-start gap-6 overflow-x-auto pr-5 md:pr-10 lg:pr-[40px]">
           {journalPosts.map((post, i) => (
-            <Link key={post.title} to="/journal" className="group flex w-[min(428px,80vw)] shrink-0 snap-start flex-col items-start bg-white md:w-[428.258px]">
+            <a key={post.title} href={post.url} target="_blank" rel="noreferrer" aria-label={`Read ${post.title} on Medium`} className="group flex w-[min(428px,80vw)] shrink-0 snap-start flex-col items-start bg-white md:w-[428.258px]">
               <div className="relative aspect-[428.2578125/321.1875] w-full shrink-0 overflow-hidden rounded-[16px]">
-                <img alt="" src={post.image} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                {post.video ? (
+                  <AutoplayVideo src={post.video} poster={post.image} label={`${post.title} article preview`} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                ) : (
+                  <img alt="" src={post.image} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                )}
                 <span className="absolute top-3 left-3 flex items-center gap-2 rounded-[16777200px] bg-black px-3 py-[6px] font-['Hanken_Grotesk:SemiBold'] text-[14px] leading-[normal] font-semibold text-white">
                   <img alt="" src="/assets/08e51.svg" className="block h-[12px] w-[15.083px] brightness-0 invert" />
                   Medium
@@ -73,7 +77,7 @@ export default function JournalCarousel() {
                 </div>
                 <CircleArrow />
               </div>
-            </Link>
+            </a>
           ))}
         </div>
 

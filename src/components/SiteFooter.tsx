@@ -1,8 +1,8 @@
 import { Link } from '../lib/router'
 
 export const SOCIAL = {
-  linkedin: 'https://www.linkedin.com/in/isabelsolis',
-  medium: 'https://medium.com/@isabelsolis',
+  linkedin: 'https://www.linkedin.com/in/isabel-solis/',
+  medium: 'https://medium.com/@isolis',
   figma: 'https://www.figma.com/@isabelsolis',
 }
 

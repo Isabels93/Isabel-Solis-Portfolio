@@ -69,7 +69,7 @@ export default function Contact() {
       </div>
       <div className="bg-white content-stretch flex flex-col items-center justify-center p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="content-stretch flex w-full max-w-[800px] flex-col gap-[32px] items-start relative shrink-0">
-          <a href="mailto:isabel@isabelsolis.com" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
+          <a href="mailto:isabelcsolisdesign@gmail.com" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
             <div className="bg-[#f3f5fd] content-stretch flex items-center justify-center relative rounded-[12px] shrink-0 size-[50px]">
               <div className="relative shrink-0 size-[22px]">
                 <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" height="22" src={img} width="22" />
@@ -80,11 +80,11 @@ export default function Contact() {
                 Email
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[16px] w-full">
-                isabel@isabelsolis.com
+                isabelcsolisdesign@gmail.com
               </p>
             </div>
           </a>
-          <a href="https://www.linkedin.com/in/isabelsolis" target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
+          <a href="https://www.linkedin.com/in/isabel-solis/" target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
             <div className="relative shrink-0 size-[50px]">
               <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons} />
             </div>
@@ -93,11 +93,11 @@ export default function Contact() {
                 LinkedIn
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[16px] w-full">
-                linkedin.com/in/isabelsolis
+                linkedin.com/in/isabel-solis
               </p>
             </div>
           </a>
-          <a href="https://medium.com/@isabelsolis" target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
+          <a href="https://medium.com/@isolis" target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
             <div className="relative shrink-0 size-[50px]">
               <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons1} />
             </div>
@@ -106,7 +106,7 @@ export default function Contact() {
                 Medium
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[16px] w-full">
-                medium.com/@isabelsolis
+                medium.com/@isolis
               </p>
             </div>
           </a>
