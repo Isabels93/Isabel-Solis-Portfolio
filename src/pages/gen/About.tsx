@@ -25,7 +25,7 @@ export default function AboutMe() {
               </p>
             </div>
             <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex gap-[60px] items-center justify-center overflow-clip p-6 md:p-10 lg:p-[60px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-              <div className="relative shrink-0 size-[120px] md:size-[150px]">
+              <div className="relative shrink-0 size-[120px] md:size-[150px] lg:size-[200px]">
                 <div className="absolute inset-[-4%_-6%_-8%_-6%]">
                   <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" height="224" src={imgImages} width="224" />
                 </div>
