@@ -47,7 +47,7 @@ export default function AssociaBook() {
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
-        <SiteNav variant="hero" />
+        <SiteNav variant="hero" ollieMode="ask" />
         <div className="content-stretch flex gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[14px] items-start min-w-px relative">
             <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-[8px] shrink-0">
