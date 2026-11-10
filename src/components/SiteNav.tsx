@@ -53,11 +53,11 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
 
   const pillBase = "flex items-center justify-center rounded-[18px] border-4 border-solid border-white p-3 text-center font-['Hanken_Grotesk:Regular'] text-[16px] leading-[16px] whitespace-nowrap capitalize transition-all duration-300"
 
-  const pillLabel = (to: string, label: string) => {
-    if (to !== '/ai' || ollieMode !== 'ask') return label
+  const pillLabel = (to: string, label: string, desktop = false) => {
+    if (to !== '/ai' || (!desktop && ollieMode !== 'ask')) return label
 
     return (
-      <span className="flex items-center justify-center gap-2">
+      <span className="flex items-center justify-center gap-3">
         <span className="relative block size-5 shrink-0 overflow-hidden rounded-full" aria-hidden>
           <img
             alt=""
@@ -92,9 +92,9 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
               key={p.to}
               to={p.to}
               aria-current={active ? 'page' : undefined}
-              className={`${pillBase} w-[140px] max-w-[140px] hover:-translate-y-[3px] hover:scale-[1.04] hover:shadow-[0_8px_18px_rgba(0,0,0,0.12)] active:scale-95 ${p.cls} ${active ? 'shadow-[0_0_0_2px_rgba(74,58,255,0.35)]' : ''}`}
+              className={`${pillBase} w-[140px] max-w-[140px] hover:-translate-y-[3px] hover:scale-[1.04] hover:shadow-[0_8px_18px_rgba(0,0,0,0.12)] active:scale-95 ${p.cls}`}
             >
-              {pillLabel(p.to, p.label)}
+              {pillLabel(p.to, p.label, true)}
             </Link>
           )
         })}
