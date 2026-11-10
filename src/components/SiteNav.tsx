@@ -14,7 +14,12 @@ const pills = [
  * Desktop (lg+) shows the five pills inline; smaller screens collapse them into a hamburger menu.
  * `bar` renders the flat white variant used on the Journal page.
  */
-export default function SiteNav({ variant = 'hero' }: { variant?: 'hero' | 'bar' }) {
+type SiteNavProps = {
+  variant?: 'hero' | 'bar'
+  ollieMode?: 'compact' | 'ask'
+}
+
+export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: SiteNavProps) {
   const path = usePath()
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -48,6 +53,23 @@ export default function SiteNav({ variant = 'hero' }: { variant?: 'hero' | 'bar'
 
   const pillBase = "flex items-center justify-center rounded-[18px] border-4 border-solid border-white p-3 text-center font-['Hanken_Grotesk:Regular'] text-[16px] leading-[16px] whitespace-nowrap capitalize transition-all duration-300"
 
+  const pillLabel = (to: string, label: string) => {
+    if (to !== '/ai' || ollieMode !== 'ask') return label
+
+    return (
+      <span className="flex items-center justify-center gap-2">
+        <span className="relative block size-5 shrink-0 overflow-hidden rounded-full" aria-hidden>
+          <img
+            alt=""
+            src="/assets/about-ollie-avatar.png"
+            className="absolute top-[-44.91%] left-[-7.32%] h-[154.06%] w-[115.73%] max-w-none"
+          />
+        </span>
+        <span>Ask Ollie</span>
+      </span>
+    )
+  }
+
   return (
     <nav
       aria-label="Primary"
@@ -72,7 +94,7 @@ export default function SiteNav({ variant = 'hero' }: { variant?: 'hero' | 'bar'
               aria-current={active ? 'page' : undefined}
               className={`${pillBase} w-[140px] max-w-[140px] hover:-translate-y-[3px] hover:scale-[1.04] hover:shadow-[0_8px_18px_rgba(0,0,0,0.12)] active:scale-95 ${p.cls} ${active ? 'shadow-[0_0_0_2px_rgba(74,58,255,0.35)]' : ''}`}
             >
-              {p.label}
+              {pillLabel(p.to, p.label)}
             </Link>
           )
         })}
@@ -120,7 +142,7 @@ export default function SiteNav({ variant = 'hero' }: { variant?: 'hero' | 'bar'
             return (
               <li key={p.to} style={{ transitionDelay: open ? `${60 + i * 40}ms` : '0ms' }} className={`transition-all duration-300 ${open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'}`}>
                 <Link to={p.to} aria-current={active ? 'page' : undefined} className={`${pillBase} w-full ${p.cls} ${active ? 'shadow-[0_0_0_2px_rgba(74,58,255,0.45)]' : ''}`}>
-                  {p.label}
+                  {pillLabel(p.to, p.label)}
                 </Link>
               </li>
             )

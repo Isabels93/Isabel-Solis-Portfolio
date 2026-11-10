@@ -57,7 +57,7 @@ export default function AboutMe() {
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
-        <SiteNav variant="hero" />
+        <SiteNav variant="hero" ollieMode="ask" />
         <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[14px] items-start max-w-[1000px] relative shrink-0 w-full">
             <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex items-center px-[12px] py-[6px] relative rounded-[8px] shrink-0">
@@ -361,7 +361,7 @@ export default function AboutMe() {
               </div>
               <div className="flex h-[269.413px] items-center justify-center relative shrink-0 w-[246.243px]">
                 <div className="flex-none rotate-[12.83deg]">
-                  <div className="border-12 border-solid border-white h-[230.769px] relative rounded-[24px] w-[200px]"><img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full" src="/assets/65ea2.png" /></div>
+                  <div className="border-12 border-solid border-white h-[230.769px] relative rounded-[24px] w-[200px]"><img alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[12px] size-full" src="/assets/about-ollie-photo.png" /></div>
                 </div>
               </div>
             </div>
