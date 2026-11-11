@@ -163,8 +163,8 @@ export default function AskAi() {
 
   return (
     <div className="flex w-full flex-col items-center justify-center">
-      <DotBackground className="flex w-full flex-col items-center justify-center p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
-        <div className="relative flex w-full flex-col items-center justify-center gap-[60px]">
+      <DotBackground className="flex w-full flex-col items-center justify-center px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px]">
+        <div className="relative flex w-full flex-col items-center justify-center gap-6 md:gap-[60px]">
           <SiteNav ollieMode="ask" />
           <div className="flex w-full max-w-[1000px] flex-col items-start gap-[14px]">
             <PageTag>Ask Ollie</PageTag>
@@ -183,7 +183,7 @@ export default function AskAi() {
         </div>
       </DotBackground>
 
-      <section className="flex w-full flex-col items-start bg-white p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
+      <section className="flex w-full flex-col items-start bg-white px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px]">
         <div className="flex w-full items-start gap-10 md:gap-[60px] max-md:flex-col max-md:items-stretch">
           <Reveal className="flex min-w-px flex-1 flex-col items-start self-stretch rounded-[12px] bg-white drop-shadow-[0_4px_5px_rgba(0,0,0,0.1)]">
             <div className="flex w-full items-center gap-3 rounded-t-[12px] bg-[#16150f] px-6 py-[18px]">

@@ -98,7 +98,7 @@ export default function ExperienceStack() {
   }, [])
 
   return (
-    <section id="experience" className="relative flex w-full items-start gap-10 bg-[#f3f5fd] p-5 md:gap-[60px] md:p-10 lg:px-[40px] lg:py-[80px] max-md:flex-col">
+    <section id="experience" className="relative flex w-full items-start gap-6 bg-[#f3f5fd] px-6 py-8 md:gap-[60px] md:p-10 lg:px-[40px] lg:py-[80px] max-md:flex-col">
       <div className="flex min-w-px flex-1 flex-col items-start gap-6 md:sticky" style={{ top: STICKY_TOP }}>
         <div className="flex w-full flex-col items-start gap-[14px] text-left text-black [word-break:break-word]">
           <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[36px] leading-[normal] font-semibold">Experience</p>

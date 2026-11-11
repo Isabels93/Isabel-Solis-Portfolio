@@ -46,20 +46,20 @@ function Button({ className, type = "Circle Button" }: ButtonProps) {
 export default function WebMdSearch() {
   return (
     <div className="bg-white content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col gap-[60px] items-center justify-center overflow-clip p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center overflow-clip px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
-        <div className="content-stretch flex gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+        <div className="content-stretch flex gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[14px] items-start min-w-px relative">
             <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-[8px] shrink-0">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black whitespace-nowrap">
                 WebMD
               </p>
             </div>
-            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-start justify-center overflow-clip p-5 md:p-8 lg:p-[40px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
+            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-start justify-center overflow-clip px-6 py-8 md:p-8 lg:p-[40px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[42px] relative shrink-0 text-[#2a2a28] text-[32px] w-full">
                   WebMD Search Experience
@@ -82,17 +82,17 @@ export default function WebMdSearch() {
           <CaseHeroVideo src="./assets/video/webmd-search.mp4" poster="./assets/hero/search.png" title="WebMD Search" />
         </div>
       </div>
-      <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="border-[#c4c4c4] border-b border-solid border-t content-stretch grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:flex items-center relative shrink-0 w-full">
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">{`Product `}</p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
                 WebMD Search
               </p>
             </div>
           </div>
-          <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+          <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
             <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
               Skills
             </p>
@@ -104,7 +104,7 @@ export default function WebMdSearch() {
             </div>
           </div>
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                 My Role
               </p>
@@ -114,7 +114,7 @@ export default function WebMdSearch() {
             </div>
           </div>
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] border-[#c4c4c4] lg:border-l border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+            <div className="[word-break:break-word] border-[#c4c4c4] lg:border-l border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                 Source
               </p>
@@ -124,7 +124,7 @@ export default function WebMdSearch() {
             </div>
           </div>
         </div>
-        <div className="content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">{`What does WebMD Search do? `}</p>
           <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">{`With WebMD Search, individuals can find information on a wide range of subjects, including symptoms, conditions, medications, treatments, and other health-related topics. For most users, search isn't really for browsing; it's for getting answers to questions they already have, so relevance, clarity, and trust matter most.`}</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
@@ -158,8 +158,8 @@ export default function WebMdSearch() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">{`The Challenge `}</p>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[16px] w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">People often came to WebMD via external search engines rather than using the WebMD Search feature to begin with.</p>
@@ -188,7 +188,7 @@ export default function WebMdSearch() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Research and Early Thinking
@@ -242,14 +242,14 @@ export default function WebMdSearch() {
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/10076.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start leading-[normal] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start leading-[normal] relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Turning Research Into Direction
             </p>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">{`The issue wasn't that there wasn't enough content; it was that the right content wasn't standing out. WebMD already contained a great deal of useful health information,, and the opportunity was to give it a stronger structure. It therefore involved prioritizing hierarchy, relevance, filtering, consistency, and the difference between editorial information and advertising.`}</p>
           </div>
-          <div className="content-stretch flex gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+          <div className="content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[8px]">
               <div className="content-stretch flex flex-col items-center justify-center max-h-[450px] overflow-clip relative shrink-0 w-full">
                 <div className="h-[332.625px] relative shrink-0 w-full">
@@ -264,7 +264,7 @@ export default function WebMdSearch() {
             </div>
             <img loading="lazy" decoding="async" alt="" src="./assets/slots/10083.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
           </div>
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
               What I heard
             </p>
@@ -320,7 +320,7 @@ export default function WebMdSearch() {
             </div>
           </div>
         </div>
-        <div className="bg-white border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="bg-white border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Designing a Clearer Search Experience
@@ -331,7 +331,7 @@ export default function WebMdSearch() {
           </div>
           <SearchFeatureTabs />
         </div>
-        <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">
               Key Design Decisions
@@ -392,7 +392,7 @@ export default function WebMdSearch() {
           </div>
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col items-start justify-center pt-[80px] relative shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Reflection
             </p>

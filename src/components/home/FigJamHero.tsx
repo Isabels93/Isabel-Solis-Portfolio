@@ -317,7 +317,7 @@ export default function FigJamHero() {
       onPointerMove={onBoardMove}
       onPointerLeave={() => setPointer(null)}
       onDoubleClick={onDouble}
-      className="relative flex w-full flex-col items-center justify-center gap-[60px] overflow-clip bg-white px-5 pt-5 pb-[100px] md:p-10 lg:px-[40px] lg:py-[80px]"
+      className="relative flex w-full flex-col items-center justify-center gap-6 md:gap-[60px] overflow-clip bg-white px-6 pt-8 pb-[100px] md:p-10 lg:px-[40px] lg:py-[80px]"
     >
       <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
 
@@ -326,7 +326,7 @@ export default function FigJamHero() {
       </div>
 
       {/* hero copy */}
-      <div className="relative z-[5] flex w-full max-w-[1000px] flex-col items-start gap-[60px]">
+      <div className="relative z-[5] flex w-full max-w-[1000px] flex-col items-start gap-6 md:gap-[60px]">
         <div className="h-[200px] w-[200px]" aria-hidden />
         <div className="flex w-full flex-col items-start gap-6">
           <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[34px] leading-[normal] font-medium text-[#2a2a28] md:text-[44px] lg:text-[55px]">

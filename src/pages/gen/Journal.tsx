@@ -12,6 +12,7 @@ const imgIconsPortfolio = `${assetPathPrefix}/9ef4c.svg`;
 const imgArrow = `${assetPathPrefix}/7056f.svg`;
 const imgIcons = `${assetPathPrefix}/b3d13.svg`;
 const imgSocialIcons = `${assetPathPrefix}/71f35.svg`;
+const imgFigmaCommunity = `${assetPathPrefix}/figma-community.svg`;
 const imgImages1 = `${assetPathPrefix}/18307.png`;
 const imgImages2 = `${assetPathPrefix}/dae52.png`;
 const imgImages3 = `${assetPathPrefix}/347dc.png`;
@@ -107,7 +108,7 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
       target={isSocial ? '_blank' : undefined}
       rel={isSocial ? 'noreferrer' : undefined}
       aria-label={isSocial ? 'Visit Isabel Solis on LinkedIn' : undefined}
-      className={className || `bg-white border-[#e6e6e6] border-solid content-stretch flex relative rounded-[12px] ${isSocial ? "border flex-col gap-[16px] items-start p-[24px] w-[346.656px]" : "border-b gap-[40px] items-center justify-center pr-[40px] w-full max-w-[971px]"}`}
+      className={className || `bg-white border-[#e6e6e6] border-solid content-stretch flex relative rounded-[12px] ${isSocial ? "border flex-col gap-[16px] items-start p-[24px] w-[346.656px]" : "border-b gap-6 md:gap-[40px] items-center justify-center pr-[40px] w-full max-w-[971px]"}`}
       id={isSocial ? "node-1_259" : "node-1_224"}
     >
       {isJornal1 && (
@@ -178,15 +179,9 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
 export default function Journal() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="relative flex w-full flex-col items-center justify-center overflow-clip p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
-        <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-white" />
-          <img loading="lazy" decoding="async" alt="" className="absolute size-full max-w-none object-cover opacity-80" src={imgContainer} />
-        </div>
-        <SiteNav variant="hero" ollieMode="ask" />
-      </div>
-      <div className="bg-white content-stretch flex items-center justify-center p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="bg-white content-stretch flex flex-[1_0_0] gap-[40px] items-center justify-center min-w-px pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
+      <SiteNav variant="bar" ollieMode="ask" />
+      <div className="bg-white content-stretch flex items-center justify-center px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+        <div className="bg-white content-stretch flex flex-[1_0_0] gap-6 md:gap-[40px] items-center justify-center min-w-px pr-0 md:pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
           <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
             <AutoplayVideo
               src="./assets/journal/chatgpt.mp4"
@@ -247,12 +242,12 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
           </div>
-          <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-[32px] md:grid-cols-3">
+          <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[32px] md:grid-cols-3">
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages1} />
@@ -427,7 +422,7 @@ export default function Journal() {
               </div>
             </div>
           </div>
-          <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-[32px] md:grid-cols-3">
+          <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[32px] md:grid-cols-3">
             <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
@@ -612,8 +607,8 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
+      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
               Topics
@@ -668,8 +663,8 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#6b6a62] text-[12px] tracking-[1.6px] uppercase w-full">
               MORE FROM ME
@@ -697,8 +692,8 @@ export default function Journal() {
               </div>
             </a>
             <a href={socialLinks.figma} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Figma Community" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
-              <div className="relative shrink-0 size-[50px]">
-                <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons} />
+              <div className="bg-[#a259ff] content-stretch flex items-center justify-center relative rounded-[12px] shrink-0 size-[50px]">
+                <img loading="lazy" decoding="async" alt="" className="block h-[24px] w-[15.386px] max-w-none" src={imgFigmaCommunity} />
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
@@ -715,7 +710,7 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start px-5 md:px-10 lg:px-[40px] py-8 md:py-10 lg:py-[60px] relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start px-6 md:px-10 lg:px-[40px] py-8 md:py-10 lg:py-[60px] relative shrink-0 w-full">
         <div className="content-stretch flex flex-col items-end justify-center p-6 md:p-10 lg:p-[60px] relative rounded-[24px] shrink-0 w-full">
           <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover opacity-80 pointer-events-none rounded-[24px] size-full" src={imgContainer} />
           <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">

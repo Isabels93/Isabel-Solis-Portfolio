@@ -36,7 +36,7 @@ export default function JournalCarousel() {
 
   return (
     <section className="flex w-full flex-col items-start bg-white py-12 pl-5 md:py-16 lg:py-[80px] md:pl-10 lg:pl-[40px]">
-      <div className="flex w-full flex-col items-start gap-[60px]">
+      <div className="flex w-full flex-col items-start gap-6 md:gap-[60px]">
         <div className="flex w-full items-center justify-between gap-6 pr-5 md:pr-10 lg:pr-[40px] max-sm:flex-col max-sm:items-start">
           <div className="flex min-w-px flex-1 flex-col items-start gap-3 text-left [word-break:break-word]">
             <p className="w-full font-['Montserrat:Regular'] text-[12px] leading-[16px] tracking-[1.6px] text-[#444] uppercase">FROM My JOURNAL</p>

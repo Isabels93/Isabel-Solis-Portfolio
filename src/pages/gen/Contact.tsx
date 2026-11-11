@@ -45,12 +45,12 @@ function Button({ className, type = "Circle Button" }: ButtonProps) {
 export default function Contact() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col items-center justify-center overflow-clip p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col items-center justify-center overflow-clip px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
-        <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full">
           <SiteNav variant="hero" />
           <div className="content-stretch flex flex-col gap-[14px] items-start max-w-[1000px] relative shrink-0 w-full">
             <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex items-center px-[12px] py-[6px] relative rounded-[8px] shrink-0">
@@ -67,8 +67,8 @@ export default function Contact() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-center justify-center p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex w-full max-w-[800px] flex-col gap-[32px] items-start relative shrink-0">
+      <div className="bg-white content-stretch flex flex-col items-center justify-center px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex w-full max-w-[800px] flex-col gap-6 md:gap-[32px] items-start relative shrink-0">
           <a href="mailto:isabelcsolisdesign@gmail.com" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_14px_30px_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-end justify-center p-[32px] relative rounded-[16px] shrink-0 w-full max-sm:flex-wrap">
             <div className="bg-[#f3f5fd] content-stretch flex items-center justify-center relative rounded-[12px] shrink-0 size-[50px]">
               <div className="relative shrink-0 size-[22px]">

@@ -73,7 +73,7 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
   return (
     <nav
       aria-label="Primary"
-      className={`relative z-40 flex w-full items-center justify-between gap-4 p-4 md:p-6 ${variant === 'bar' ? 'border-b border-solid border-[rgba(196,196,196,0.4)] bg-white' : ''}`}
+      className={`relative z-40 flex w-full items-center justify-between gap-4 p-6 ${variant === 'bar' ? 'border-b border-solid border-[rgba(196,196,196,0.4)] bg-white' : ''}`}
     >
       <Link
         to="/"

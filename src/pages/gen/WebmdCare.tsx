@@ -43,20 +43,20 @@ function Button({ className, type = "Circle Button" }: ButtonProps) {
 export default function TheWebMdCareSaaSPlatform() {
   return (
     <div className="bg-white content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col gap-[60px] items-center justify-center overflow-clip p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center overflow-clip px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
-        <div className="content-stretch flex gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+        <div className="content-stretch flex gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[14px] items-start min-w-px relative">
             <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-[8px] shrink-0">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black whitespace-nowrap">
                 WebMD
               </p>
             </div>
-            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-start justify-center overflow-clip p-5 md:p-8 lg:p-[40px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
+            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-start justify-center overflow-clip px-6 py-8 md:p-8 lg:p-[40px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[42px] relative shrink-0 text-[#2a2a28] text-[32px] w-full">
                   WebMD Care
@@ -84,10 +84,10 @@ export default function TheWebMdCareSaaSPlatform() {
           <CaseHeroVideo src="./assets/video/webmd-care.mp4" poster="./assets/hero/care.png" title="WebMD Care" />
         </div>
       </div>
-      <div className="content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="border-[#c4c4c4] border-b border-solid border-t content-stretch grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:flex items-center relative shrink-0 w-full">
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">{`Product `}</p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
                 WebMD’s Care App
@@ -95,7 +95,7 @@ export default function TheWebMdCareSaaSPlatform() {
             </div>
           </div>
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                 Skills
               </p>
@@ -109,7 +109,7 @@ export default function TheWebMdCareSaaSPlatform() {
             </div>
           </div>
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                 My Role
               </p>
@@ -119,7 +119,7 @@ export default function TheWebMdCareSaaSPlatform() {
             </div>
           </div>
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] border-[#c4c4c4] lg:border-l border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-5 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
+            <div className="[word-break:break-word] border-[#c4c4c4] lg:border-l border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                 Source
               </p>
@@ -132,7 +132,7 @@ export default function TheWebMdCareSaaSPlatform() {
             </div>
           </div>
         </div>
-        <div className="content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
             What is WebMD Care?
           </p>
@@ -170,8 +170,8 @@ export default function TheWebMdCareSaaSPlatform() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">{`The Challenge `}</p>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[16px] w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">Getting a healthcare provider is not just a matter of looking for a name or a specialty. People would like to know whether the provider will accept their insurance, what other patients have experienced, if appointments are available, and whether they feel at ease in trusting that provider with their care.</p>
@@ -196,7 +196,7 @@ export default function TheWebMdCareSaaSPlatform() {
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/14934.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Research and Early Thinking
@@ -207,7 +207,7 @@ export default function TheWebMdCareSaaSPlatform() {
               <p className="leading-[1.6]">The research showed that merely providing the relevant options was not sufficient; users also needed some context in order to feel confident about making their choice.</p>
             </div>
           </div>
-          <div className="content-stretch flex flex-col gap-[60px] items-start relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-start relative shrink-0 w-full">
             <div className="content-stretch flex gap-[24px] items-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
                 <div className="content-stretch flex gap-[16px] items-center justify-center relative shrink-0 w-full flex-wrap">
@@ -282,8 +282,8 @@ export default function TheWebMdCareSaaSPlatform() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[32px] items-start leading-[normal] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start leading-[normal] relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Turning Research Into Direction
             </p>
@@ -345,8 +345,8 @@ export default function TheWebMdCareSaaSPlatform() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-center justify-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Designing Around the Healthcare Decision
             </p>
@@ -376,7 +376,7 @@ export default function TheWebMdCareSaaSPlatform() {
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/14963.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-[60px] items-start py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">
               Turning Research Into Direction
@@ -439,8 +439,8 @@ export default function TheWebMdCareSaaSPlatform() {
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/14988.png" className="h-[745px] shrink-0 w-full object-cover block rounded-[8px]" />
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex gap-[60px] items-center py-12 md:py-16 lg:py-[80px] relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-          <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-start min-w-px relative">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex gap-6 md:gap-[60px] items-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+          <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[32px] items-start min-w-px relative">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Reflection
             </p>

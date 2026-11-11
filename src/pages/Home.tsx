@@ -15,13 +15,13 @@ export default function Home() {
 
       <ExperienceStack />
 
-      <section className="flex w-full flex-col items-center justify-center p-5 md:p-10 lg:px-[40px] lg:py-[80px]">
+      <section className="flex w-full flex-col items-center justify-center px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px]">
         <Reveal className="flex w-full items-center justify-center gap-10 rounded-[16px] border border-solid border-[#c4c4c4] bg-white p-6 md:gap-[60px] md:p-8 lg:p-[40px] max-md:flex-col max-md:items-stretch">
           <div className="flex min-w-px flex-1 flex-col items-start gap-3 text-left [word-break:break-word]">
             <p className="w-full font-['Montserrat:Regular'] text-[12px] leading-[16px] tracking-[1.6px] text-[#444] uppercase">Skills</p>
             <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[26px] leading-[normal] font-semibold text-black md:text-[32px] lg:text-[36px]">Designing across systems, services, and high-stakes moments.</p>
           </div>
-          <ul className="grid min-w-px flex-1 grid-cols-2 gap-x-6 gap-y-6 md:grid-cols-3">
+          <ul className="grid min-w-px flex-1 grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 md:gap-x-6 md:gap-y-6">
             {skills.map((s, i) => (
               <Reveal as="li" key={s} delay={i * 70} className="group flex items-center gap-[6px] font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] text-black">
                 <img alt="" src="./assets/7f5f2.svg" className="block size-[12px] transition-transform duration-300 group-hover:scale-150" />
@@ -38,8 +38,8 @@ export default function Home() {
 
       <JournalCarousel />
 
-      <section className="flex w-full flex-col items-start bg-white px-5 py-8 md:px-10 lg:px-[40px] md:py-10 lg:py-[60px]">
-        <Reveal className="relative flex w-full flex-col items-end justify-center overflow-clip rounded-[24px] p-5 md:p-10 lg:p-[60px]">
+      <section className="flex w-full flex-col items-start bg-white px-6 py-8 md:px-10 lg:px-[40px] md:py-10 lg:py-[60px]">
+        <Reveal className="relative flex w-full flex-col items-end justify-center overflow-clip rounded-[24px] px-6 py-8 md:p-10 lg:p-[60px]">
           <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full rounded-[24px] object-cover opacity-80" />
           <div className="relative flex w-full flex-col items-start gap-4">
             <div className="flex items-center gap-2 rounded-[12px] border border-solid border-[#c4c4c4] bg-white px-3 py-[6px]">

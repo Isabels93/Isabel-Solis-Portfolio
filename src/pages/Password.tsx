@@ -17,8 +17,8 @@ export default function Password() {
 
   return (
     <div className="flex w-full flex-col items-center justify-center">
-      <DotBackground className="flex min-h-[calc(100vh-44px)] w-full flex-col items-center p-5 md:p-10 lg:p-[80px]">
-        <div className="relative flex w-full flex-col items-center justify-center gap-[60px]">
+      <DotBackground className="flex min-h-[calc(100vh-44px)] w-full flex-col items-center px-6 py-8 md:p-10 lg:p-[80px]">
+        <div className="relative flex w-full flex-col items-center justify-center gap-6 md:gap-[60px]">
           <SiteNav />
           <div className="flex w-full max-w-[800px] flex-col items-start justify-center gap-[14px]">
             <PageTag>🔒 Password</PageTag>

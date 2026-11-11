@@ -11,7 +11,7 @@ const imgRectangle548 = `${assetPathPrefix}/29abb.png`;
 export default function AboutMe() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col gap-[60px] lg:gap-[80px] items-center justify-center overflow-clip p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col gap-6 md:gap-[60px] lg:gap-[80px] items-center justify-center overflow-clip px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
@@ -24,7 +24,7 @@ export default function AboutMe() {
                 👩🏻 About Me
               </p>
             </div>
-            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex gap-[60px] items-center justify-center overflow-clip p-6 md:p-10 lg:p-[60px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex gap-6 md:gap-[60px] items-center justify-center overflow-clip p-6 md:p-10 lg:p-[60px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
               <div className="relative shrink-0 size-[120px] md:size-[150px] lg:size-[200px]">
                 <div className="absolute inset-[-4%_-6%_-8%_-6%]">
                   <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" height="224" src={imgImages} width="224" />
@@ -42,8 +42,8 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex gap-[100px] items-center p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-        <div className="content-stretch flex flex-[1_0_0] flex-col gap-[32px] items-start min-w-px relative">
+      <div className="bg-white content-stretch flex gap-[100px] items-center px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+        <div className="content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[32px] items-start min-w-px relative">
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[normal] relative shrink-0 text-[32px] text-black w-full whitespace-pre-wrap">
               {`Designing with intention, `}
@@ -61,7 +61,7 @@ export default function AboutMe() {
             </p>
           </div>
         </div>
-        <div className="[word-break:break-word] bg-[#f3f5fd] border border-[#e5e5e5] border-solid content-stretch flex flex-[213.664_0_0] flex-col gap-[32px] items-start max-w-[500px] min-w-px p-5 md:p-8 lg:p-[40px] relative rounded-[20px]">
+        <div className="[word-break:break-word] bg-[#f3f5fd] border border-[#e5e5e5] border-solid content-stretch flex flex-[213.664_0_0] flex-col gap-6 md:gap-[32px] items-start max-w-[500px] min-w-px px-6 py-8 md:p-8 lg:p-[40px] relative rounded-[20px]">
           <p className="font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] text-black w-full">
             Quick facts
           </p>
@@ -108,8 +108,8 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col gap-[60px] items-start relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[60px] items-start relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
               What I Bring to the Table
@@ -118,8 +118,8 @@ export default function AboutMe() {
               Success comes from blending product thinking, research, design, and the curiosity to keep asking why.
             </p>
           </div>
-          <div className="content-stretch flex flex-col gap-[40px] items-start relative shrink-0 w-full">
-            <div className="content-stretch flex gap-[40px] items-center justify-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch">
+          <div className="content-stretch flex flex-col gap-6 md:gap-[40px] items-start relative shrink-0 w-full">
+            <div className="content-stretch flex gap-6 md:gap-[40px] items-center justify-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch">
               <div className="bg-[#f3f5fd] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[16px]">
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                   Product strategy
@@ -143,7 +143,7 @@ export default function AboutMe() {
                 </p>
               </div>
             </div>
-            <div className="content-stretch flex gap-[40px] items-center justify-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch">
+            <div className="content-stretch flex gap-6 md:gap-[40px] items-center justify-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch">
               <div className="bg-[#f3f5fd] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-[16px]">
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                   Systems thinking
@@ -172,8 +172,8 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-black content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="[word-break:break-word] content-stretch flex flex-col gap-[60px] items-start relative shrink-0 w-full">
+      <div className="bg-black content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+        <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[60px] items-start relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-white w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
               Design Philosophy
@@ -182,7 +182,7 @@ export default function AboutMe() {
               How I think about design
             </p>
           </div>
-          <div className="content-stretch flex gap-[32px] items-start relative shrink-0 w-full flex-wrap">
+          <div className="content-stretch flex gap-6 md:gap-[32px] items-start relative shrink-0 w-full flex-wrap max-md:flex-col max-md:items-stretch">
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] min-h-[150px] items-start min-w-px relative rounded-[16px]">
               <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0 w-full">
                 <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#c4c4c4] text-[12px] tracking-[1.6px] uppercase w-full">
@@ -225,8 +225,8 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col gap-[60px] items-center justify-center relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
               Toolkit
@@ -235,7 +235,7 @@ export default function AboutMe() {
               Tools change. The way I solve problems doesn’t.
             </p>
           </div>
-          <div className="content-stretch flex flex-col gap-[32px] items-start relative shrink-0 w-full">
+          <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <div className="content-stretch flex gap-[24px] items-center relative shrink-0 w-full flex-wrap">
               <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
@@ -294,9 +294,9 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start p-5 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
         <div className="content-stretch flex flex-col min-h-[399px] lg:h-[399px] items-center justify-center p-6 md:p-10 lg:p-[60px] relative rounded-[24px] shrink-0 w-full">
-          <div className="content-stretch flex gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+          <div className="content-stretch flex gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <div className="content-stretch flex items-center justify-center relative shrink-0 max-md:origin-top max-md:scale-[0.78] max-md:-mb-12 max-md:self-center">
               <div className="flex h-[272.428px] items-center justify-center mr-[-64px] relative shrink-0 w-[250.051px]">
                 <div className="flex-none rotate-[-14.05deg]">
