@@ -20,9 +20,10 @@ export function PageTag({ children }: { children: ReactNode }) {
   )
 }
 
-export function PrimaryButton({ children, to, onClick, className = '' }: { children: ReactNode; to?: string; onClick?: () => void; className?: string }) {
+export function PrimaryButton({ children, to, href, download, onClick, className = '' }: { children: ReactNode; to?: string; href?: string; download?: string; onClick?: () => void; className?: string }) {
   const cls = `inline-flex items-center justify-center rounded-[100px] bg-[#4a3aff] p-[14px] font-['Hanken_Grotesk:SemiBold'] text-[16px] font-semibold whitespace-nowrap text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3a2bd9] hover:shadow-[0_10px_24px_rgba(74,58,255,0.35)] active:scale-95 ${className}`
   if (to) return <Link to={to} className={cls}>{children}</Link>
+  if (href) return <a href={href} download={download} className={cls}>{children}</a>
   return <button type="button" onClick={onClick} className={cls}>{children}</button>
 }
 

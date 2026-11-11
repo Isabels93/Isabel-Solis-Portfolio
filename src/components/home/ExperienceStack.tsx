@@ -106,7 +106,7 @@ export default function ExperienceStack() {
             For the past 10 years I have been involved in the design of digital products in such fields as health, real estate, membership, financial services, and various other complex systems.
           </p>
         </div>
-        <PrimaryButton onClick={() => window.open('mailto:isabelcsolisdesign@gmail.com?subject=Resume%20request', '_blank')}>Download Resume</PrimaryButton>
+        <PrimaryButton href="./assets/IsabelSolis-Resume.pdf" download="IsabelSolis-Resume.pdf">Download Resume</PrimaryButton>
       </div>
 
       <div className="flex min-w-px flex-1 flex-col items-start pb-6">

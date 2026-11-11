@@ -27,7 +27,7 @@ export function SocialButtons({ className = '' }: { className?: string }) {
 export function SiteCopyright() {
   return (
     <div className="flex w-full items-center justify-center bg-black px-6 py-3 md:px-[100px]">
-      <p className="text-center font-['Hanken_Grotesk:Regular'] text-[14px] text-white">© Isabel Solis — 2024 | All rights reserved.</p>
+      <p className="text-center font-['Hanken_Grotesk:Regular'] text-[14px] text-white">© Isabel Solis — 2026 | All rights reserved.</p>
     </div>
   )
 }
