@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CaseStudyLoopVideo } from './AutoplayVideo'
 
 const tabs = [
   {
@@ -8,6 +9,7 @@ const tabs = [
     heading: 'WebMD Spotlight',
     body: 'A prominent module displays useful condition and medication information, including definitions and quick links.',
     image: './assets/slots/10096.png',
+    video: './assets/video/webmd-search-spotlight.mp4',
   },
   {
     id: 'filters',
@@ -16,6 +18,7 @@ const tabs = [
     heading: 'Search Filters',
     body: "Introduced content-type filters to help users filter search results by article, news, slideshow, and other content. This meant users didn't have to wade through content they weren't interested in and gave them more control over their search.",
     image: './assets/slots/14433.png',
+    video: './assets/video/webmd-search-filters.mp4',
   },
   {
     id: 'slideshows',
@@ -24,6 +27,7 @@ const tabs = [
     heading: 'Slideshows',
     body: 'Redesigned how slideshow content appeared in the search results (more of an article layout, really). Clearer content hierarchy and a much improved presentation meant users could more easily preview relevant content and explore the visuals.',
     image: './assets/slots/14444.png',
+    video: './assets/video/webmd-search-slideshows.mp4',
   },
 ]
 
@@ -54,7 +58,13 @@ export default function SearchFeatureTabs() {
         <p className="w-full font-['Hanken_Grotesk:Medium'] text-[24px] leading-[32px] font-medium text-[#0a0a0a]">{tab.heading}</p>
         <p className="w-full font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] font-normal text-black">{tab.body}</p>
       </div>
-      <img key={tab.image} alt={`${tab.label} screenshot`} src={tab.image} className="block h-auto w-full rounded-[8px]" style={{ animation: 'fade-up 0.5s cubic-bezier(0.22,1,0.36,1) both' }} />
+      <CaseStudyLoopVideo
+        key={tab.video}
+        src={tab.video}
+        poster={tab.image}
+        label={`${tab.label} product walkthrough`}
+        className="case-study-loop-video--tab"
+      />
       <div className="flex items-start gap-2">
         {tabs.map((t, i) => (
           <button

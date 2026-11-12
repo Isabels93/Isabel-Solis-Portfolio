@@ -246,11 +246,16 @@ export default function Digi() {
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">{`Giving the illustrations most of the interface. As Digi operates within such a small plugin window hierarchy became absolutely critical. Rather than clutter the interface up with controls, navigation and all sorts of other stuff, I just gave the illustrations the bulk of the visual space. The supporting UI remains secondary so the designer can just scan the options and make a decision without having to spend any time getting to grips with how the plugin works. The experience was intended to feel familiar in line with Figma's existing interaction patterns rather than be a completely new design language.`}</p>
           </div>
           <div className="case-study-image-pair case-study-image-pair--short content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <div className="content-stretch flex flex-[1_0_0] flex-col h-[364px] items-start min-w-px overflow-clip relative rounded-[8px]">
-              <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImages} />
-              <div className="content-stretch flex h-[647.852px] items-start p-[10px] relative shrink-0 w-full" />
-            </div>
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/15130.png" className="flex-[1_0_0] h-[364px] min-w-px object-cover block rounded-[8px]" />
+            <figure className="case-study-image-card case-study-image-card--media-only">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="Digi illustration assets open in Adobe Illustrator" src={imgImages} />
+              </div>
+            </figure>
+            <figure className="case-study-image-card case-study-image-card--media-only">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="Digi SVG illustration source code open in Visual Studio Code" src="./assets/e53b6.png" />
+              </div>
+            </figure>
           </div>
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">

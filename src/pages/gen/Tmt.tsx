@@ -204,8 +204,18 @@ export default function Tmt() {
             </p>
           </div>
           <div className="case-study-image-pair content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/15040.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/15041.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+            <figure className="case-study-image-card">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="Train My Tongue empathy map" src="./assets/00584.png" />
+              </div>
+              <figcaption>TMT Empathy Map</figcaption>
+            </figure>
+            <figure className="case-study-image-card">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="Train My Tongue user journey from consideration through negotiation" src="./assets/a6685.png" />
+              </div>
+              <figcaption>TMT User Journey</figcaption>
+            </figure>
           </div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">

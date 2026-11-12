@@ -1,7 +1,7 @@
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo } from '../../components/AutoplayVideo'
+import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -342,7 +342,11 @@ export default function WebMdPharmaceuticalDatabase() {
               The WebMD Monograph redesign is now live. The final product brings together clearer medication information, improved imagery, stronger content hierarchy, and supporting tools designed to make dense drug information easier to scan, understand, and navigate across devices.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10194.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <CaseStudyLoopVideo
+            src="./assets/video/webmd-pharma-desktop.m4v"
+            poster="./assets/slots/10194.png"
+            label="WebMD pharmaceutical database live product walkthrough"
+          />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">

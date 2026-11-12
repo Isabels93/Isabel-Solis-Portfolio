@@ -250,19 +250,18 @@ export default function WebMdSearch() {
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">{`The issue wasn't that there wasn't enough content; it was that the right content wasn't standing out. WebMD already contained a great deal of useful health information,, and the opportunity was to give it a stronger structure. It therefore involved prioritizing hierarchy, relevance, filtering, consistency, and the difference between editorial information and advertising.`}</p>
           </div>
           <div className="case-study-image-pair content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[8px]">
-              <div className="content-stretch flex flex-col items-center justify-center max-h-[450px] overflow-clip relative shrink-0 w-full">
-                <div className="h-[332.625px] relative shrink-0 w-full">
-                  <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-contain pointer-events-none size-full" src={imgImageEarlyFlowMappingAnnotatingEveryDecisionPointWhereUsersDroppedOff} />
-                </div>
+            <figure className="case-study-image-card">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="WebMD Search user journey map for a patient looking for information about a skin rash" src={imgImageEarlyFlowMappingAnnotatingEveryDecisionPointWhereUsersDroppedOff} />
               </div>
-              <div className="bg-[#f3f5fd] content-stretch flex flex-col h-[72px] items-start justify-center px-[20px] py-[16px] relative shrink-0 w-full">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
-                  WebMD Search User Journey Map
-                </p>
+              <figcaption>WebMD Search User Journey Map</figcaption>
+            </figure>
+            <figure className="case-study-image-card">
+              <div className="case-study-image-card__media case-study-image-card__media--composite-crop">
+                <img loading="lazy" decoding="async" alt="Previous WebMD mobile search results experience" src="./assets/slots/10083.png" />
               </div>
-            </div>
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10083.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+              <figcaption>Previous WebMD search experience.</figcaption>
+            </figure>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">

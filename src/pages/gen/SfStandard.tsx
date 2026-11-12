@@ -1,7 +1,7 @@
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo } from '../../components/AutoplayVideo'
+import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -438,7 +438,11 @@ export default function SfStandard() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/9986.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <CaseStudyLoopVideo
+            src="./assets/video/sf-standard-final.mp4"
+            poster="./assets/slots/9986.png"
+            label="SF Standard article experience walkthrough"
+          />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">

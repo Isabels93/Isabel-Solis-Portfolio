@@ -1,7 +1,7 @@
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo } from '../../components/AutoplayVideo'
+import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -242,8 +242,18 @@ export default function AssociaBook() {
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">{`The project's focus shifted from simply translating content from print to web to deciding which elements should stay familiar and which could be improved through digital means.`}</p>
           </div>
           <div className="case-study-image-pair content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/14855.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/14856.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+            <figure className="case-study-image-card">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="Associa board member and sales associate user persona" src="./assets/e78df.png" />
+              </div>
+              <figcaption>User Persona: Board Members and Sales Associates</figcaption>
+            </figure>
+            <figure className="case-study-image-card">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="Associa website information architecture sitemap" src="./assets/5808c.png" />
+              </div>
+              <figcaption>Feedback That Informs: Refining Design Through Email Engagement Data</figcaption>
+            </figure>
           </div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">
@@ -303,7 +313,11 @@ export default function AssociaBook() {
               My process began with developing personas and low-fidelity concepts before proceeding to creative, peer, and executive reviews. The navigation was based on the printed table of contents, ensuring that there was a continuous link between the two versions rather than requiring current users to get used to a totally new structure. After the direction had been approved, I created the microsite in Webflow and made the staging version available for testing.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14863.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <CaseStudyLoopVideo
+            src="./assets/video/associa-book-figma.mp4"
+            poster="./assets/slots/14863.png"
+            label="Associa Book design file walkthrough"
+          />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">

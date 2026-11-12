@@ -1,7 +1,7 @@
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo } from '../../components/AutoplayVideo'
+import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -374,7 +374,11 @@ export default function TheWebMdCareSaaSPlatform() {
               <p className="leading-[normal]">The use of filters decreased the search space, the provider profiles gave more meaningful context, the reviews introduced an extra level of transparency, and the information on appointment availability helped transform research into action.</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14963.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <CaseStudyLoopVideo
+            src="./assets/video/webmd-care-figma.mp4"
+            poster="./assets/slots/14963.png"
+            label="WebMD Care design workflow walkthrough"
+          />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">

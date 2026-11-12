@@ -5,13 +5,14 @@ type AutoplayVideoProps = {
   poster?: string
   className?: string
   label: string
+  playWhenVisible?: boolean
 }
 
 /**
  * Muted inline playback is required by browsers for reliable autoplay.
  * Calling play again after mount also covers pages restored from the browser cache.
  */
-export default function AutoplayVideo({ src, poster, className = '', label }: AutoplayVideoProps) {
+export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = false }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const isAnimatedImage = /\.gif(?:$|\?)/i.test(src)
   const videoType = /\.(?:mp4|m4v)(?:$|\?)/i.test(src) ? 'video/mp4' : /\.webm(?:$|\?)/i.test(src) ? 'video/webm' : undefined
@@ -20,39 +21,63 @@ export default function AutoplayVideo({ src, poster, className = '', label }: Au
     const video = videoRef.current
     if (!video) return
 
+    let retryTimer: number | undefined
+    let isIntersecting = !playWhenVisible
+
     const ensurePlayback = () => {
+      window.clearTimeout(retryTimer)
       video.defaultMuted = true
       video.muted = true
-      if (!video.paused) return
+      video.playsInline = true
+      if (!video.paused && !video.ended) return
       void video.play().catch(() => {
-        // The poster remains visible if a browser-level autoplay preference blocks playback.
+        // Retry once the media has buffered enough for browsers that reject
+        // an early play() call while the route is still mounting.
+        retryTimer = window.setTimeout(() => {
+          if (document.visibilityState === 'visible') void video.play().catch(() => undefined)
+        }, 750)
       })
     }
 
-    ensurePlayback()
-    video.addEventListener('loadeddata', ensurePlayback)
-    video.addEventListener('canplay', ensurePlayback)
+    const resumeWhenAllowed = () => {
+      if (!playWhenVisible || isIntersecting) ensurePlayback()
+    }
+
+    resumeWhenAllowed()
+    video.addEventListener('loadedmetadata', resumeWhenAllowed)
+    video.addEventListener('loadeddata', resumeWhenAllowed)
+    video.addEventListener('canplay', resumeWhenAllowed)
+    video.addEventListener('canplaythrough', resumeWhenAllowed)
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) ensurePlayback()
+        isIntersecting = Boolean(entry?.isIntersecting)
+        if (isIntersecting) ensurePlayback()
+        else if (playWhenVisible) video.pause()
       },
       { threshold: 0.1 },
     )
     observer.observe(video)
 
     const resumeVisibleVideo = () => {
-      if (document.visibilityState === 'visible') ensurePlayback()
+      if (document.visibilityState === 'visible') resumeWhenAllowed()
     }
     document.addEventListener('visibilitychange', resumeVisibleVideo)
+    window.addEventListener('focus', resumeWhenAllowed)
+    window.addEventListener('pageshow', resumeWhenAllowed)
 
     return () => {
-      video.removeEventListener('loadeddata', ensurePlayback)
-      video.removeEventListener('canplay', ensurePlayback)
+      window.clearTimeout(retryTimer)
+      video.removeEventListener('loadedmetadata', resumeWhenAllowed)
+      video.removeEventListener('loadeddata', resumeWhenAllowed)
+      video.removeEventListener('canplay', resumeWhenAllowed)
+      video.removeEventListener('canplaythrough', resumeWhenAllowed)
       observer.disconnect()
       document.removeEventListener('visibilitychange', resumeVisibleVideo)
+      window.removeEventListener('focus', resumeWhenAllowed)
+      window.removeEventListener('pageshow', resumeWhenAllowed)
     }
-  }, [src])
+  }, [playWhenVisible, src])
 
   if (isAnimatedImage) {
     return <img src={src} alt={label} className={className} />
@@ -62,16 +87,36 @@ export default function AutoplayVideo({ src, poster, className = '', label }: Au
     <video
       ref={videoRef}
       aria-label={label}
-      autoPlay
+      autoPlay={!playWhenVisible}
       muted
       loop
       playsInline
-      preload="auto"
+      preload={playWhenVisible ? 'metadata' : 'auto'}
+      disablePictureInPicture
       poster={poster}
       className={className}
     >
       <source src={src} type={videoType} />
     </video>
+  )
+}
+
+type CaseStudyLoopVideoProps = {
+  src: string
+  poster: string
+  label: string
+  className?: string
+}
+
+/**
+ * Shared presentation for the wide, in-page walkthroughs used throughout the
+ * case studies. The frame follows the 1280 × 647.852 media slot from Figma.
+ */
+export function CaseStudyLoopVideo({ src, poster, label, className = '' }: CaseStudyLoopVideoProps) {
+  return (
+    <div data-lightbox-exclude className={`case-study-loop-video ${className}`.trim()}>
+      <AutoplayVideo src={src} poster={poster} label={label} className="case-study-loop-video__media" playWhenVisible />
+    </div>
   )
 }
 
