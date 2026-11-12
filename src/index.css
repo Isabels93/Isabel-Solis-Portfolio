@@ -299,12 +299,14 @@
    height. Keep both cards identical even when their source images have very
    different aspect ratios, and letterbox transparent areas on white. */
 .case-study-image-pair {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch !important;
 }
 
 .case-study-image-pair > * {
   flex: 1 1 0% !important;
-  width: 0;
+  width: 100%;
   min-width: 0;
   height: 406.625px !important;
   min-height: 406.625px;
@@ -368,8 +370,8 @@
 }
 
 @media (max-width: 1023px) {
-  .case-study-image-pair > * {
-    width: 100%;
+  .case-study-image-pair {
+    display: flex !important;
   }
 }
 
