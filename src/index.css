@@ -1,6 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap');
 @import 'tailwindcss';
 
+:root {
+  --site-body-text: #444;
+  --site-title-text: #16150f;
+  --site-hover-shadow: 0 6px 14px rgba(74, 58, 255, 0.2);
+}
+
 /* Faces resolved from the Figma file; each cssFamily keeps the exact "Family:Style" name used by the design. */
 @font-face {
   font-family: 'Bricolage Grotesque:SemiBold';
@@ -91,7 +97,7 @@
   body {
     margin: 0;
     background: #fff;
-    color: #2a2a28;
+    color: var(--site-body-text);
     font-family: 'Hanken Grotesk:Regular', 'Hanken Grotesk', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
@@ -181,6 +187,89 @@
 
 .page-enter {
   animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* Shared typography colors. Generated Figma pages use several equivalent dark
+   utilities, so normalize them here while preserving intentional inverse text. */
+.page-enter :where(
+    [class~='text-black'],
+    [class~='text-[#444]'],
+    [class~='text-[#0a0a0a]'],
+    [class~='text-[#16150f]'],
+    [class~='text-[#16130f]'],
+    [class~='text-[#15140f]'],
+    [class~='text-[#2a2a28]'],
+    [class~='text-[#646464]'],
+    [class~='text-[#6b6a62]'],
+    [class~='text-[#757575]'],
+    [class~='text-[#888]']
+  ) {
+  color: var(--site-body-text) !important;
+}
+
+.page-enter :where(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    [class*="font-['Hanken_Grotesk:Bold']"][class~='text-[18px]'],
+    [class*="font-['Hanken_Grotesk:Bold']"][class~='text-[24px]'],
+    [class*="font-['Hanken_Grotesk:SemiBold']"][class~='text-[26px]'],
+    [class*="font-['Hanken_Grotesk:SemiBold']"][class~='text-[32px]'],
+    [class*="font-['Hanken_Grotesk:SemiBold']"][class~='text-[36px]'],
+    [class*="font-['Hanken_Grotesk:Medium']"][class~='text-[24px]'],
+    [class*="font-['Hanken_Grotesk:Medium']"][class~='text-[32px]'],
+    [class*="font-['Hanken_Grotesk:Medium']"][class~='text-[34px]'],
+    [class*="font-['Hanken_Grotesk:SemiBold']"][class~='text-[16px]'][class~='truncate'],
+    [class*="font-['Bricolage_Grotesque:SemiBold']"]
+  ) {
+  color: var(--site-title-text) !important;
+}
+
+.page-enter :where([class~='text-white'], [class*='text-white/']) {
+  color: #fff !important;
+}
+
+/* One purple hover elevation for every control that already uses a hover shadow. */
+@media (hover: hover) {
+  .page-enter [class*='hover:shadow-']:not(:disabled):hover {
+    box-shadow: var(--site-hover-shadow) !important;
+  }
+}
+
+.journal-article-arrow {
+  transition:
+    transform 300ms ease,
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+@media (hover: hover) {
+  .journal-article-card:hover .journal-article-arrow,
+  .journal-article-arrow:hover {
+    transform: rotate(45deg);
+    background: #4a3aff;
+    box-shadow: var(--site-hover-shadow);
+  }
+
+  .journal-article-card:hover .journal-article-arrow img,
+  .journal-article-arrow:hover img {
+    filter: invert(1);
+  }
+}
+
+.journal-article-arrow:focus-visible {
+  outline: 3px solid rgba(74, 58, 255, 0.35);
+  outline-offset: 3px;
+  transform: rotate(45deg);
+  background: #4a3aff;
+  box-shadow: var(--site-hover-shadow);
+}
+
+.journal-article-arrow:focus-visible img {
+  filter: invert(1);
 }
 
 .hide-scrollbar {

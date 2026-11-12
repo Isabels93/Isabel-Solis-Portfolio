@@ -181,7 +181,7 @@ export default function Journal() {
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
       <SiteNav variant="bar" ollieMode="ask" />
       <div className="bg-white content-stretch flex items-center justify-center px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="bg-white content-stretch flex flex-[1_0_0] gap-6 md:gap-[40px] items-center justify-center min-w-px pr-0 md:pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
+        <div className="journal-article-card group bg-white content-stretch flex flex-[1_0_0] gap-6 md:gap-[40px] items-center justify-center min-w-px pr-0 md:pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
           <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
             <AutoplayVideo
               src="./assets/journal/chatgpt.mp4"
@@ -224,7 +224,7 @@ export default function Journal() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Read Enhancing Design Thinking Workshops with ChatGPT on Medium"
-                className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
               >
                 <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
               </a>
@@ -248,7 +248,7 @@ export default function Journal() {
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[32px] md:grid-cols-3">
-            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages1} />
               </div>
@@ -287,7 +287,7 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Teresa Torres’ Continuous Discovery Habits on Medium"
-                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
@@ -304,7 +304,7 @@ export default function Journal() {
                 </p>
               </div>
             </div>
-            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative overflow-hidden rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <AutoplayVideo
                   src="./assets/journal/persuasive-technology.mp4"
@@ -348,7 +348,7 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Persuasive Technology: The Good, The Bad, and The Ugly on Medium"
-                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
@@ -365,7 +365,7 @@ export default function Journal() {
                 </p>
               </div>
             </div>
-            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages3} />
               </div>
@@ -404,7 +404,7 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Lessons from The Culture Map by Erin Meyer on Medium"
-                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
@@ -423,7 +423,7 @@ export default function Journal() {
             </div>
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[32px] md:grid-cols-3">
-            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/video/crazy8.mp4"
@@ -465,7 +465,7 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read How to Conduct a Virtual Workshop Crazy 8's Exercise on Medium"
-                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
@@ -482,7 +482,7 @@ export default function Journal() {
                 </p>
               </div>
             </div>
-            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/journal/neurodiversity.mp4"
@@ -526,7 +526,7 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Challenging Stereotypes of Neurodiversity in the Workplace on Medium"
-                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
@@ -543,7 +543,7 @@ export default function Journal() {
                 </p>
               </div>
             </div>
-            <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/journal/storytelling.mp4"
@@ -587,7 +587,7 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Engaging User Experiences through Insightful Narratives on Medium"
-                    className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px] transition-transform hover:scale-110"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
