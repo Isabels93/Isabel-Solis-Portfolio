@@ -304,7 +304,7 @@
 
 .case-study-image-pair > * {
   flex: 1 1 0% !important;
-  width: 100%;
+  width: 0;
   min-width: 0;
   height: 406.625px !important;
   min-height: 406.625px;
@@ -365,6 +365,12 @@
   font-size: 16px;
   font-weight: 400;
   line-height: normal;
+}
+
+@media (max-width: 1023px) {
+  .case-study-image-pair > * {
+    width: 100%;
+  }
 }
 
 .case-study-media img[data-case-study-media='true']:focus-visible {
