@@ -245,7 +245,7 @@ export default function Digi() {
             </p>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">{`Giving the illustrations most of the interface. As Digi operates within such a small plugin window hierarchy became absolutely critical. Rather than clutter the interface up with controls, navigation and all sorts of other stuff, I just gave the illustrations the bulk of the visual space. The supporting UI remains secondary so the designer can just scan the options and make a decision without having to spend any time getting to grips with how the plugin works. The experience was intended to feel familiar in line with Figma's existing interaction patterns rather than be a completely new design language.`}</p>
           </div>
-          <div className="content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+          <div className="case-study-image-pair case-study-image-pair--short content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <div className="content-stretch flex flex-[1_0_0] flex-col h-[364px] items-start min-w-px overflow-clip relative rounded-[8px]">
               <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImages} />
               <div className="content-stretch flex h-[647.852px] items-start p-[10px] relative shrink-0 w-full" />

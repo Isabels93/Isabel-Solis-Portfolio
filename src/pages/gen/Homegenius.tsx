@@ -13,6 +13,8 @@ const imgImages1 = `${assetPathPrefix}/fafd2.png`;
 const imgImages2 = `${assetPathPrefix}/69c7b.png`;
 const imgImages3 = `${assetPathPrefix}/77c39.png`;
 const imgImageWebMdSearchFinalExperience1 = `${assetPathPrefix}/e2cef.png`;
+const imgBudgetStep = `${assetPathPrefix}/6ca99.png`;
+const imgAutofillStep = `${assetPathPrefix}/02f62.png`;
 
 type IconsProps = {
   className?: string;
@@ -345,9 +347,19 @@ export default function Homegenius() {
               <p className="leading-[normal]">For returning users, existing information could be pre-filled to avoid unnecessary work, and location-aware interactions, along with map features, made it easier to communicate geographic preferences than relying solely on text fields.</p>
             </div>
           </div>
-          <div className="content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10408.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10409.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
+          <div className="case-study-image-pair content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+            <figure className="case-study-image-card">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="Homegenius budget step showing an approximate price range" src={imgBudgetStep} />
+              </div>
+              <figcaption>Budget Step Homegenius</figcaption>
+            </figure>
+            <figure className="case-study-image-card">
+              <div className="case-study-image-card__media">
+                <img loading="lazy" decoding="async" alt="Homegenius contact information step with autofill annotations" src={imgAutofillStep} />
+              </div>
+              <figcaption>Early flow mapping — annotating every decision point where users dropped off.</figcaption>
+            </figure>
           </div>
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">

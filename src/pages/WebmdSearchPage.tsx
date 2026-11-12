@@ -249,7 +249,7 @@ export default function WebMdSearch() {
             </p>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">{`The issue wasn't that there wasn't enough content; it was that the right content wasn't standing out. WebMD already contained a great deal of useful health information,, and the opportunity was to give it a stronger structure. It therefore involved prioritizing hierarchy, relevance, filtering, consistency, and the difference between editorial information and advertising.`}</p>
           </div>
-          <div className="content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+          <div className="case-study-image-pair content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-[1_0_0] flex-col items-start min-w-px overflow-clip relative rounded-[8px]">
               <div className="content-stretch flex flex-col items-center justify-center max-h-[450px] overflow-clip relative shrink-0 w-full">
                 <div className="h-[332.625px] relative shrink-0 w-full">

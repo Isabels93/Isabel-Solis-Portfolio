@@ -241,7 +241,7 @@ export default function AssociaBook() {
             </p>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">{`The project's focus shifted from simply translating content from print to web to deciding which elements should stay familiar and which could be improved through digital means.`}</p>
           </div>
-          <div className="content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+          <div className="case-study-image-pair content-stretch flex gap-6 md:gap-[60px] items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <img loading="lazy" decoding="async" alt="" src="./assets/slots/14855.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
             <img loading="lazy" decoding="async" alt="" src="./assets/slots/14856.png" className="flex-[1_0_0] h-[406.625px] min-w-px object-cover block rounded-[8px]" />
           </div>
