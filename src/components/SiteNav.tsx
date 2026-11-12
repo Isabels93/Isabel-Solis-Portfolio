@@ -19,7 +19,7 @@ type SiteNavProps = {
   ollieMode?: 'compact' | 'ask'
 }
 
-export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: SiteNavProps) {
+export default function SiteNav({ variant = 'hero' }: SiteNavProps) {
   const path = usePath()
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -53,8 +53,8 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
 
   const pillBase = "flex items-center justify-center rounded-[18px] border-4 border-solid border-white p-3 text-center font-['Hanken_Grotesk:Regular'] text-[16px] leading-[16px] whitespace-nowrap capitalize transition-all duration-300"
 
-  const pillLabel = (to: string, label: string, desktop = false) => {
-    if (to !== '/ai' || (!desktop && ollieMode !== 'ask')) return label
+  const pillLabel = (to: string, label: string) => {
+    if (to !== '/ai') return label
 
     return (
       <span className="flex items-center justify-center gap-3">
@@ -94,7 +94,7 @@ export default function SiteNav({ variant = 'hero', ollieMode = 'compact' }: Sit
               aria-current={active ? 'page' : undefined}
               className={`${pillBase} w-[140px] max-w-[140px] hover:-translate-y-[3px] hover:scale-[1.04] hover:shadow-[0_8px_18px_rgba(0,0,0,0.12)] active:scale-95 ${p.cls}`}
             >
-              {pillLabel(p.to, p.label, true)}
+              {pillLabel(p.to, p.label)}
             </Link>
           )
         })}
