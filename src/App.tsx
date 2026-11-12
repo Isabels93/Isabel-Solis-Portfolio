@@ -1,6 +1,7 @@
 import { lazy, Suspense, type ComponentType } from 'react'
 import { RouterProvider, usePath } from './lib/router'
 import { useUnlocked } from './lib/access'
+import CaseStudyMedia from './components/CaseStudyMedia'
 
 const Home = lazy(() => import('./pages/Home'))
 const Portfolio = lazy(() => import('./pages/Portfolio'))
@@ -39,10 +40,13 @@ function Routes() {
 
   if (!unlocked && (path.startsWith('/portfolio') || path.startsWith('/case/'))) Page = Password
 
+  const page = <Page />
+  const content = path.startsWith('/case/') && unlocked ? <CaseStudyMedia>{page}</CaseStudyMedia> : page
+
   return (
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
       <div key={path} className="page-enter">
-        <Page />
+        {content}
       </div>
     </Suspense>
   )

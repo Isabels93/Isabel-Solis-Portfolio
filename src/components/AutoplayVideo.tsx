@@ -83,11 +83,13 @@ type CaseHeroVideoProps = {
 
 export function CaseHeroVideo({ src, poster, title }: CaseHeroVideoProps) {
   return (
-    <AutoplayVideo
-      src={src}
-      poster={poster}
-      label={`${title} project preview`}
-      className="aspect-[5/4] w-full max-w-[500px] shrink-0 rounded-[18px] border border-solid border-[#e5e5e5] bg-white object-cover shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]"
-    />
+    <div data-lightbox-exclude className="w-full max-w-[500px] shrink-0">
+      <AutoplayVideo
+        src={src}
+        poster={poster}
+        label={`${title} project preview`}
+        className="aspect-[5/4] w-full rounded-[18px] border border-solid border-[#e5e5e5] bg-white object-cover shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]"
+      />
+    </div>
   )
 }

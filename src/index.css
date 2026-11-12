@@ -190,6 +190,32 @@
   display: none;
 }
 
+/* Case-study screenshots often contain important labels and annotations.
+   Keep the complete composition visible and make non-hero content media openable. */
+.case-study-media img[data-case-study-media='true'] {
+  background: #fff;
+  cursor: zoom-in !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  pointer-events: auto !important;
+}
+
+.case-study-media img[data-case-study-media='true']:not(.absolute) {
+  height: auto !important;
+  max-height: none !important;
+}
+
+.case-study-media img[data-case-study-media='true'].absolute {
+  inset: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.case-study-media img[data-case-study-media='true']:focus-visible {
+  outline: 3px solid #4a3aff;
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
