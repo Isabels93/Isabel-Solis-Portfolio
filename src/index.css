@@ -307,11 +307,15 @@
   width: 100%;
   min-width: 0;
   height: 406.625px !important;
+  min-height: 406.625px;
+  max-height: 406.625px;
   background: #fff;
 }
 
 .case-study-image-pair--short > * {
   height: 364px !important;
+  min-height: 364px;
+  max-height: 364px;
 }
 
 .case-study-image-pair > img,
