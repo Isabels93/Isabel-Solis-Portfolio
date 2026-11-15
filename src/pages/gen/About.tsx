@@ -178,7 +178,7 @@ export default function AboutMe() {
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
               Design Philosophy
             </p>
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] text-white md:text-[32px] lg:text-[36px] w-full">
               How I think about design
             </p>
           </div>
