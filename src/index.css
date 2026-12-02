@@ -5,6 +5,211 @@
   --site-body-text: #444;
   --site-title-text: #16150f;
   --site-hover-shadow: 0 6px 14px rgba(74, 58, 255, 0.2);
+  --section-inline: 24px;
+  --section-block: 32px;
+  --section-gap: 24px;
+  --site-radius: 12px;
+  --detail-radius: var(--site-radius);
+  --panel-radius: var(--site-radius);
+  --figjam-cursor: url('/assets/figjam-cursor.svg') 1 1;
+  --control-border: 1px solid #757575;
+  --action-color: #4a3aff;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-inline: 40px;
+    --section-block: 40px;
+    --section-gap: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --section-inline: 80px;
+    --section-block: 80px;
+    --section-gap: 60px;
+  }
+}
+
+.section-shell {
+  padding: var(--section-block) var(--section-inline);
+}
+
+.section-gap {
+  gap: var(--section-gap);
+}
+
+.hero-frame {
+  inline-size: 100%;
+  max-inline-size: 1200px;
+  margin-inline: auto;
+}
+
+.hero-card {
+  --hero-card-padding: 24px;
+}
+
+.hero-card--padded {
+  padding: var(--hero-card-padding);
+}
+
+.case-hero-layout {
+  display: grid;
+  gap: var(--section-gap);
+}
+
+.case-hero-copy {
+  gap: 14px;
+}
+
+@media (width < 768px) {
+  .about-polaroids {
+    scale: 0.78;
+  }
+}
+
+@media (width < 360px) {
+  .about-polaroids {
+    scale: 0.68;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-card {
+    --hero-card-padding: 40px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-card {
+    --hero-card-padding: 60px;
+  }
+
+  .case-hero-copy > .hero-card {
+    --hero-card-padding: 40px;
+  }
+
+  /* Keep the eyebrow above both panels so their top and bottom edges align. */
+  .case-hero-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+
+  .case-hero-copy {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    justify-items: start;
+  }
+
+  .case-hero-media {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* Neighboring case-study groups share one gap across their separator. */
+.case-study-section {
+  padding-block: calc(var(--section-gap) / 2);
+}
+
+.case-study-section:last-child {
+  padding-block-end: 0;
+}
+
+@utility rounded-detail {
+  border-radius: var(--detail-radius);
+}
+
+@utility rounded-panel {
+  border-radius: var(--panel-radius);
+}
+
+@media (any-pointer: fine) {
+  body {
+    cursor: var(--figjam-cursor), auto;
+  }
+
+  a[href],
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: var(--figjam-cursor), pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+}
+
+.site-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: var(--detail-radius);
+  background: var(--action-color);
+  color: #fff;
+  font: 600 16px / normal 'Hanken Grotesk:SemiBold', system-ui, sans-serif;
+  text-align: center;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+
+.site-button--icon {
+  padding: 0;
+}
+
+.design-in-practice-cta {
+  width: min(100%, 300px);
+  min-width: 0;
+  max-width: 300px;
+}
+
+.site-button--large-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.site-button--compact {
+  padding: 8px 12px;
+}
+
+.site-button--start {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.site-button--icon img {
+  filter: brightness(0) invert(1);
+}
+
+@media (hover: hover) {
+  .site-button:not(:disabled):hover {
+    background: #3a2bd9;
+    box-shadow: var(--site-hover-shadow);
+  }
+}
+
+.site-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.site-button:focus-visible,
+.site-field:focus-visible {
+  outline: 2px solid var(--action-color);
+  outline-offset: 3px;
+}
+
+.site-field {
+  min-width: 0;
+  border: var(--control-border);
+  border-radius: var(--detail-radius);
+}
+
+.site-field[aria-invalid='true'] {
+  border-color: #b42318;
 }
 
 /* Faces resolved from the Figma file; each cssFamily keeps the exact "Family:Style" name used by the design. */
@@ -332,7 +537,7 @@
   flex-direction: column;
   overflow: hidden;
   border: 1px solid #c4c4c4;
-  border-radius: 8px;
+  border-radius: var(--detail-radius);
   background: #fff;
 }
 
@@ -397,7 +602,7 @@
   aspect-ratio: 1280 / 647.852;
   flex: 0 0 auto;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: var(--detail-radius);
   background: #fff;
 }
 

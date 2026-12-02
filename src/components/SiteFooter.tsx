@@ -8,7 +8,7 @@ export const SOCIAL = {
 
 export function SocialButtons({ className = '' }: { className?: string }) {
   const base =
-    'flex size-[42px] shrink-0 items-center justify-center rounded-[100px] border border-solid border-[#ebebeb] bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:shadow-[0_8px_16px_rgba(0,0,0,0.18)]'
+    'flex size-[42px] shrink-0 items-center justify-center rounded-detail border border-solid border-[#ebebeb] bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:shadow-[0_8px_16px_rgba(0,0,0,0.18)]'
   return (
     <div className={`flex items-center gap-[14px] ${className}`}>
       <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={base}>
@@ -43,8 +43,8 @@ const links = [
 export default function SiteFooter({ withCopyright = true }: { withCopyright?: boolean }) {
   return (
     <>
-      <footer className="flex w-full flex-col items-center justify-center p-4 md:p-8 lg:p-[40px]">
-        <div className="flex w-full flex-wrap items-center justify-between gap-6 rounded-[12px] bg-black p-6 md:p-8 lg:p-[40px]">
+      <footer className="flex w-full flex-col items-center justify-center section-shell">
+        <div className="flex w-full flex-wrap items-center justify-between gap-6 rounded-detail bg-black p-6 md:p-8 lg:p-[40px]">
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 text-[14px] leading-[1.6] whitespace-nowrap text-white">
             {links.map((l) => (
               <Link key={l.to} to={l.to} className={`${l.font} relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-white after:transition-all after:duration-300 hover:after:w-full`}>

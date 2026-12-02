@@ -12,20 +12,20 @@ const imgImageWebMdSearchFinalExperience1 = `${assetPathPrefix}/b5441.png`;
 export default function SfStandard() {
   return (
     <div className="bg-white content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center overflow-clip px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
-        <div className="content-stretch flex gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-          <div className="content-stretch flex flex-[1_0_0] flex-col gap-[14px] items-start min-w-px relative">
-            <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-[8px] shrink-0">
+        <div className="hero-frame case-hero-layout">
+          <div className="case-hero-copy flex min-w-0 flex-col items-start">
+            <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-detail shrink-0">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black whitespace-nowrap">
                 SF Standard
               </p>
             </div>
-            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-start justify-center overflow-clip px-6 py-8 md:p-8 lg:p-[40px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
+            <div className="hero-card hero-card--padded bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-start justify-center overflow-clip relative rounded-panel shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[42px] relative shrink-0 text-[#2a2a28] text-[32px] w-full whitespace-pre-wrap">
                   Making Local News More Accessible
@@ -34,12 +34,12 @@ export default function SfStandard() {
                 </p>
               </div>
               <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[10px] py-[4px] relative rounded-[16777200px] shrink-0">
+                <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[10px] py-[4px] relative rounded-detail shrink-0">
                   <p className="[word-break:break-word] font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] text-black tracking-[1.6px] uppercase whitespace-nowrap">
                     Media Industry
                   </p>
                 </div>
-                <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[10px] py-[4px] relative rounded-[16777200px] shrink-0">
+                <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[10px] py-[4px] relative rounded-detail shrink-0">
                   <p className="[word-break:break-word] font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] text-black tracking-[1.6px] uppercase whitespace-nowrap">
                     B2C
                   </p>
@@ -50,7 +50,7 @@ export default function SfStandard() {
           <CaseHeroVideo src="./assets/video/sf-standard.mp4" poster="./assets/hero/sf.png" title="SF Standard" />
         </div>
       </div>
-      <div className="content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
+      <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="border-[#c4c4c4] border-b border-solid border-t content-stretch grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:flex items-center relative shrink-0 w-full">
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
             <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] h-full items-start min-w-px px-6 md:px-[32px] py-8 md:py-10 lg:py-[60px] relative text-black">
@@ -93,7 +93,7 @@ export default function SfStandard() {
             </div>
           </div>
         </div>
-        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
             What is that SF Standard Experience?
           </p>
@@ -102,8 +102,8 @@ export default function SfStandard() {
             <p className="leading-[normal] mb-0">​</p>
             <p className="leading-[normal]">For this idea, I examined the whole reading process, from coming across a story to working through an article and deciding what to read next.</p>
           </div>
-          <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
-            <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+          <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-detail shrink-0 w-full flex-wrap">
+            <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                 📰
               </p>
@@ -117,8 +117,8 @@ export default function SfStandard() {
               </p>
             </div>
           </div>
-          <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
-            <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+          <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-detail shrink-0 w-full flex-wrap">
+            <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                 🗞️
               </p>
@@ -133,7 +133,7 @@ export default function SfStandard() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">{`The Challenge `}</p>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[16px] w-full whitespace-pre-wrap">
@@ -141,8 +141,8 @@ export default function SfStandard() {
               <p className="leading-[normal] mb-0">​</p>
               <p className="leading-[normal]">Initially readers do not find relevant stories quickly, since long blocks of text make articles more difficult to scan and the experience gives them little assistance in deciding which story to read next.</p>
             </div>
-            <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
-              <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+            <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-detail shrink-0 w-full flex-wrap">
+              <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                   ❓
                 </p>
@@ -157,8 +157,8 @@ export default function SfStandard() {
               </div>
             </div>
           </div>
-          <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-[8px] shrink-0 w-full">
-            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-[8px] size-full" src={imgImages} />
+          <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-detail shrink-0 w-full">
+            <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-detail size-full" src={imgImages} />
             <div className="content-stretch flex h-[647.852px] items-start p-[10px] relative shrink-0 w-full">
               <div aria-hidden className="absolute inset-0 pointer-events-none">
                 <div className="absolute bg-white inset-0" />
@@ -167,7 +167,7 @@ export default function SfStandard() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Research and Early Thinking
@@ -175,8 +175,8 @@ export default function SfStandard() {
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[16px] w-full">
               Before making any changes, I wanted to find out how people read news online. Rather than start with features, I focused on behavior. To find out what encouraged people to continue reading and what caused them to leave, I carried out surveys, prepared an empathy map, and conducted competitive analysis. A pattern began to appear: people wanted control over the amount of attention reading needed.
             </p>
-            <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
-              <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+            <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-detail shrink-0 w-full flex-wrap">
+              <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                   🔎
                 </p>
@@ -190,8 +190,8 @@ export default function SfStandard() {
                 </p>
               </div>
             </div>
-            <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
-              <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+            <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-detail shrink-0 w-full flex-wrap">
+              <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                   📖
                 </p>
@@ -205,8 +205,8 @@ export default function SfStandard() {
                 </p>
               </div>
             </div>
-            <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-[8px] shrink-0 w-full flex-wrap">
-              <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+            <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[18px] items-start p-[32px] relative rounded-detail shrink-0 w-full flex-wrap">
+              <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                   🤳
                 </p>
@@ -222,7 +222,7 @@ export default function SfStandard() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Turning Research Into Direction
@@ -236,7 +236,7 @@ export default function SfStandard() {
             <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
               What I heard
             </p>
-            <div className="border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">
+            <div className="border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-detail shrink-0 text-[16px] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[60px] items-start p-[24px] relative shrink-0 w-full">
                 <p className="flex-[1_0_0] min-w-px relative">
                   Insights
@@ -280,7 +280,7 @@ export default function SfStandard() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Finding the Right Opportunities
@@ -294,7 +294,7 @@ export default function SfStandard() {
             </div>
           </div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-            <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-[8px] shrink-0 text-[16px] text-black w-full">
+            <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-detail shrink-0 text-[16px] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[60px] items-start p-[24px] relative shrink-0 w-full">
                 <p className="flex-[1_0_0] min-w-px relative">
                   Research signal
@@ -353,9 +353,9 @@ export default function SfStandard() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/9976.png" className="shrink-0 w-full h-auto block rounded-[8px]" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/slots/9976.png" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Designing Around the Reading Experience
@@ -366,9 +366,9 @@ export default function SfStandard() {
           </div>
           <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
             <div className="content-stretch flex gap-[24px] items-center relative shrink-0 w-full flex-wrap">
-              <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+              <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-detail">
                 <div className="content-stretch flex gap-[16px] items-center justify-center relative shrink-0 w-full flex-wrap">
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                       🎧
                     </p>
@@ -383,9 +383,9 @@ export default function SfStandard() {
                   Audio articles are a great way to stay informed whilst on the move, whilst doing other things, or just taking a break from the screen.
                 </p>
               </div>
-              <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+              <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-detail">
                 <div className="content-stretch flex gap-[16px] items-center justify-center relative shrink-0 w-full flex-wrap">
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                       🧐
                     </p>
@@ -402,9 +402,9 @@ export default function SfStandard() {
               </div>
             </div>
             <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full flex-wrap">
-              <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+              <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-detail">
                 <div className="content-stretch flex gap-[16px] items-center justify-center relative shrink-0 w-full flex-wrap">
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                       📄
                     </p>
@@ -419,9 +419,9 @@ export default function SfStandard() {
                   I looked at a more deliberate space for discussion which could take engagement beyond the article.
                 </p>
               </div>
-              <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+              <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-detail">
                 <div className="content-stretch flex gap-[16px] items-center justify-center relative shrink-0 w-full flex-wrap">
-                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-[6px] shrink-0 size-[32px]">
+                  <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[32px]">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-[16px]">
                       🔎
                     </p>
@@ -444,7 +444,7 @@ export default function SfStandard() {
             label="SF Standard article experience walkthrough"
           />
         </div>
-        <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col gap-6 md:gap-[60px] items-start py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full">
+        <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">
               Key Design Decisions
@@ -506,7 +506,7 @@ export default function SfStandard() {
             </div>
           </div>
         </div>
-        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex gap-6 md:gap-[60px] items-center py-8 md:py-16 lg:py-[80px] relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+        <div className="border-[#c4c4c4] border-solid border-t content-stretch flex section-gap items-center case-study-section relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[32px] items-start min-w-px relative">
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Reflection
@@ -517,7 +517,7 @@ export default function SfStandard() {
               <p className="leading-[normal]">If I carried on with the work, I would carry out tests with a wider group of readers and find out which of the changes have the greatest effect on people continuing to read and on the number of return visits.</p>
             </div>
           </div>
-          <div className="content-stretch flex flex-col h-[400px] items-start overflow-clip relative rounded-[8px] shrink-0 w-full max-w-[600px]">
+          <div className="content-stretch flex flex-col h-[400px] items-start overflow-clip relative rounded-detail shrink-0 w-full max-w-[600px]">
             <div className="content-stretch flex h-[647.852px] items-start p-[10px] relative shrink-0 w-full">
               <div className="absolute inset-0 overflow-hidden pointer-events-none">
                 <img loading="lazy" decoding="async" alt="" className="absolute h-full left-[-38.86%] max-w-none top-[-29.49%] w-[161.99%]" src={imgImageWebMdSearchFinalExperience1} />

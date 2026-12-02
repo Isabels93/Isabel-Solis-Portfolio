@@ -2,7 +2,7 @@ import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import AutoplayVideo from '../../components/AutoplayVideo'
-import { Link } from '../../lib/router'
+import { PrimaryButton } from '../../components/ui'
 
 const assetPathPrefix = "./assets";
 const imgIconArrow = `${assetPathPrefix}/42be1.svg`;
@@ -86,7 +86,7 @@ type FilterProps = {
 
 function Filter({ className, type = "Outline" }: FilterProps) {
   return (
-    <div className={className || "border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px]"}>
+    <div className={className || "border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail"}>
       <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
         Filter Chip
       </p>
@@ -108,12 +108,12 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
       target={isSocial ? '_blank' : undefined}
       rel={isSocial ? 'noreferrer' : undefined}
       aria-label={isSocial ? 'Visit Isabel Solis on LinkedIn' : undefined}
-      className={className || `bg-white border-[#e6e6e6] border-solid content-stretch flex relative rounded-[12px] ${isSocial ? "border flex-col gap-[16px] items-start p-[24px] w-[346.656px]" : "border-b gap-6 md:gap-[40px] items-center justify-center pr-[40px] w-full max-w-[971px]"}`}
+      className={className || `bg-white border-[#e6e6e6] border-solid content-stretch flex relative rounded-detail ${isSocial ? "border flex-col gap-[16px] items-start p-[24px] w-[346.656px]" : "border-b gap-6 md:gap-[40px] items-center justify-center pr-[40px] w-full max-w-[971px]"}`}
       id={isSocial ? "node-1_259" : "node-1_224"}
     >
       {isJornal1 && (
         <>
-          <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
+          <div className="h-[220px] w-full md:h-auto md:self-stretch md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
             <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-bl-[12px] rounded-tl-[12px] size-full" src="./assets/journal/brain.jpg" />
           </div>
           <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative">
@@ -121,7 +121,7 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                 Aug 2024
               </p>
-              <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+              <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                 7 min read
               </p>
@@ -134,15 +134,15 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
             </p>
             <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
               <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                <Filter className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0" />
-                <Filter className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0" />
+                <Filter className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0" />
+                <Filter className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0" />
               </div>
-              <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]">
+              <div className="bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]">
                 <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
               </div>
             </div>
           </div>
-          <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-[16777200px] top-[20px]">
+          <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-detail top-[20px]">
             <div className="h-[12px] relative shrink-0 w-[15.083px]">
               <div className="absolute inset-[0_-6.08%_0_0]">
                 <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
@@ -180,8 +180,8 @@ export default function Journal() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
       <SiteNav variant="bar" ollieMode="ask" />
-      <div className="bg-white content-stretch flex items-center justify-center px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="journal-article-card group bg-white content-stretch flex flex-[1_0_0] gap-6 md:gap-[40px] items-center justify-center min-w-px pr-0 md:pr-[40px] relative rounded-[12px] max-md:flex-col max-md:items-stretch">
+      <div className="bg-white content-stretch flex items-center justify-center section-shell relative shrink-0 w-full">
+        <div className="hero-frame hero-card journal-article-card group bg-white content-stretch flex gap-6 md:gap-[40px] items-center justify-center min-w-px pr-0 md:pr-[40px] relative rounded-detail max-md:flex-col max-md:items-stretch">
           <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
             <AutoplayVideo
               src="./assets/journal/chatgpt.mp4"
@@ -195,7 +195,7 @@ export default function Journal() {
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                 Sep 9, 2024
               </p>
-              <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+              <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                 4 min read
               </p>
@@ -208,12 +208,12 @@ export default function Journal() {
             </p>
             <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
               <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                   <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                     AI
                   </p>
                 </div>
-                <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                   <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                     UX Research
                   </p>
@@ -224,13 +224,13 @@ export default function Journal() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Read Enhancing Design Thinking Workshops with ChatGPT on Medium"
-                className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
+                className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
               >
                 <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
               </a>
             </div>
           </div>
-          <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-[16777200px] top-[20px]">
+          <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-detail top-[20px]">
             <div className="h-[12px] relative shrink-0 w-[15.083px]">
               <div className="absolute inset-[0_-6.08%_0_0]">
                 <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
@@ -242,24 +242,24 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[32px] md:grid-cols-3">
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages1} />
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       UX
                     </p>
                   </div>
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       Research
                     </p>
@@ -277,7 +277,7 @@ export default function Journal() {
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       Jan 2025
                     </p>
-                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       3 min read
                     </p>
@@ -287,13 +287,13 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Teresa Torres’ Continuous Discovery Habits on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
                 </div>
               </div>
-              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-detail top-[19.5px]">
                 <div className="h-[12px] relative shrink-0 w-[15.083px]">
                   <div className="absolute inset-[0_-6.08%_0_0]">
                     <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
@@ -304,7 +304,7 @@ export default function Journal() {
                 </p>
               </div>
             </div>
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[300px] relative overflow-hidden rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <AutoplayVideo
                   src="./assets/journal/persuasive-technology.mp4"
@@ -315,12 +315,12 @@ export default function Journal() {
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       Psychology
                     </p>
                   </div>
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       UX
                     </p>
@@ -338,7 +338,7 @@ export default function Journal() {
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       JaN 2025
                     </p>
-                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       4 min read
                     </p>
@@ -348,13 +348,13 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Persuasive Technology: The Good, The Bad, and The Ugly on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
                 </div>
               </div>
-              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-detail top-[19.5px]">
                 <div className="h-[12px] relative shrink-0 w-[15.083px]">
                   <div className="absolute inset-[0_-6.08%_0_0]">
                     <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
@@ -365,18 +365,18 @@ export default function Journal() {
                 </p>
               </div>
             </div>
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full">
                 <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[12px] rounded-tr-[12px] size-full" src={imgImages3} />
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       UX
                     </p>
                   </div>
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       Research
                     </p>
@@ -394,7 +394,7 @@ export default function Journal() {
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       Jan 2025
                     </p>
-                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       3 min read
                     </p>
@@ -404,13 +404,13 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Lessons from The Culture Map by Erin Meyer on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
                 </div>
               </div>
-              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-detail top-[19.5px]">
                 <div className="h-[12px] relative shrink-0 w-[15.083px]">
                   <div className="absolute inset-[0_-6.08%_0_0]">
                     <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
@@ -423,7 +423,7 @@ export default function Journal() {
             </div>
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[32px] md:grid-cols-3">
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/video/crazy8.mp4"
@@ -434,12 +434,12 @@ export default function Journal() {
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       UX
                     </p>
                   </div>
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       Research
                     </p>
@@ -455,7 +455,7 @@ export default function Journal() {
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       Sep 22, 2024
                     </p>
-                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       3 min read
                     </p>
@@ -465,13 +465,13 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read How to Conduct a Virtual Workshop Crazy 8's Exercise on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
                 </div>
               </div>
-              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-detail top-[19.5px]">
                 <div className="h-[12px] relative shrink-0 w-[15.083px]">
                   <div className="absolute inset-[0_-6.08%_0_0]">
                     <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
@@ -482,7 +482,7 @@ export default function Journal() {
                 </p>
               </div>
             </div>
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/journal/neurodiversity.mp4"
@@ -493,12 +493,12 @@ export default function Journal() {
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       Psychology
                     </p>
                   </div>
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       Corporate Culture
                     </p>
@@ -516,7 +516,7 @@ export default function Journal() {
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       Sep 9, 2024
                     </p>
-                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       3 min read
                     </p>
@@ -526,13 +526,13 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Challenging Stereotypes of Neurodiversity in the Workplace on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
                 </div>
               </div>
-              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-detail top-[19.5px]">
                 <div className="h-[12px] relative shrink-0 w-[15.083px]">
                   <div className="absolute inset-[0_-6.08%_0_0]">
                     <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
@@ -543,7 +543,7 @@ export default function Journal() {
                 </p>
               </div>
             </div>
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-[12px]">
+            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[300px] relative rounded-tl-[12px] rounded-tr-[12px] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/journal/storytelling.mp4"
@@ -554,12 +554,12 @@ export default function Journal() {
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start p-[18px] relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       UX
                     </p>
                   </div>
-                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-[16777200px] shrink-0">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                       Storytelling
                     </p>
@@ -577,7 +577,7 @@ export default function Journal() {
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       Sep 9, 2024
                     </p>
-                    <div className="bg-[#444] relative rounded-[33554400px] shrink-0 size-[3px]" />
+                    <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
                     <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
                       4 min read
                     </p>
@@ -587,13 +587,13 @@ export default function Journal() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label="Read Engaging User Experiences through Insightful Narratives on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-[21px] shrink-0 size-[32px]"
+                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
                   >
                     <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
                   </a>
                 </div>
               </div>
-              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-[16777200px] top-[19.5px]">
+              <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[19.5px] px-[12px] py-[6px] rounded-detail top-[19.5px]">
                 <div className="h-[12px] relative shrink-0 w-[15.083px]">
                   <div className="absolute inset-[0_-6.08%_0_0]">
                     <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
@@ -607,8 +607,8 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full">
+      <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-black w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
               Topics
@@ -619,42 +619,42 @@ export default function Journal() {
           </div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="content-stretch flex gap-[16px] items-center relative shrink-0 w-full flex-wrap">
-              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
                   📱Product Design
                 </p>
               </div>
-              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
                   👩🏻‍💻 UX Design
                 </p>
               </div>
-              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
                   🤖 AI + Design
                 </p>
               </div>
-              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
                   ⚙️ Design Systems
                 </p>
               </div>
-              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
                   🧠 Psychology
                 </p>
               </div>
-              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
                   ♿️ Accessibility
                 </p>
               </div>
-              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
                   🤝 Collaboration
                 </p>
               </div>
-              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-[16777200px] shrink-0">
+              <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
                 <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
                   🎨 UI Design
                 </p>
@@ -663,8 +663,8 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col gap-6 md:gap-[60px] items-center justify-center relative shrink-0 w-full">
+      <div className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#6b6a62] text-[12px] tracking-[1.6px] uppercase w-full">
               MORE FROM ME
@@ -674,8 +674,8 @@ export default function Journal() {
             </p>
           </div>
           <div className="content-stretch flex gap-[24px] items-start relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
-            <Cards className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]" type="Social" />
-            <a href={socialLinks.medium} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Medium" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
+            <Cards className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-detail" type="Social" />
+            <a href={socialLinks.medium} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Medium" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-detail">
               <div className="relative shrink-0 size-[50px]">
                 <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons1} />
               </div>
@@ -691,8 +691,8 @@ export default function Journal() {
                 <LinkIconsProperty23 className="relative shrink-0 size-[16px]" />
               </div>
             </a>
-            <a href={socialLinks.figma} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Figma Community" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-[12px]">
-              <div className="bg-[#a259ff] content-stretch flex items-center justify-center relative rounded-[12px] shrink-0 size-[50px]">
+            <a href={socialLinks.figma} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Figma Community" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px p-[24px] relative rounded-detail">
+              <div className="bg-[#a259ff] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[50px]">
                 <img loading="lazy" decoding="async" alt="" className="block h-[24px] w-[15.386px] max-w-none" src={imgFigmaCommunity} />
               </div>
               <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
@@ -710,28 +710,24 @@ export default function Journal() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start px-6 md:px-10 lg:px-[40px] py-8 md:py-10 lg:py-[60px] relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col items-end justify-center p-6 md:p-10 lg:p-[60px] relative rounded-[24px] shrink-0 w-full">
-          <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover opacity-80 pointer-events-none rounded-[24px] size-full" src={imgContainer} />
+      <div className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+        <div className="content-stretch flex flex-col items-end justify-center p-6 md:p-10 lg:p-[60px] relative rounded-panel shrink-0 w-full">
+          <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover opacity-80 pointer-events-none rounded-panel size-full" src={imgContainer} />
           <div className="content-stretch flex flex-col gap-[16px] items-start relative shrink-0 w-full">
-            <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-[12px] shrink-0">
+            <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex gap-[8px] items-center px-[12px] py-[6px] relative rounded-detail shrink-0">
               <IconsPortfolio className="relative shrink-0 size-[16px]" />
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black whitespace-nowrap">
                 Portfolio
               </p>
             </div>
-            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-center justify-center overflow-clip p-6 md:p-10 lg:p-[60px] relative rounded-[18px] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
+            <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-center justify-center overflow-clip p-6 md:p-10 lg:p-[60px] relative rounded-panel shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#16150f] text-[32px] md:text-[40px] lg:text-[48px] text-center w-full">
                 Design in practice
               </p>
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[32px] relative shrink-0 text-[#2a2a28] text-[24px] text-center w-full">
                 Projects that show how I turn complex problems into thoughtful experiences.
               </p>
-              <Link to="/portfolio" className="bg-[#4a3aff] content-stretch flex items-center justify-center max-w-[200px] p-[14px] relative rounded-[100px] shrink-0 w-full transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(74,58,255,0.35)]">
-                <p className="[word-break:break-word] flex-[1_0_0] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-px relative text-[16px] text-center text-white">
-                  View Work
-                </p>
-              </Link>
+              <PrimaryButton to="/portfolio" className="design-in-practice-cta">View Work</PrimaryButton>
             </div>
           </div>
         </div>

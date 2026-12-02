@@ -14,17 +14,17 @@ export function DotBackground({ children, className = '' }: { children: ReactNod
 /** Small outlined caption tag above hero cards. */
 export function PageTag({ children }: { children: ReactNode }) {
   return (
-    <div className="flex items-center gap-2 self-start rounded-[8px] border border-solid border-[#c4c4c4] bg-white px-3 py-[6px]">
+    <div className="flex items-center gap-2 self-start rounded-detail border border-solid border-[#c4c4c4] bg-white px-3 py-[6px]">
       <p className="font-['Hanken_Grotesk:Regular'] text-[16px] leading-[16px] whitespace-nowrap text-black capitalize">{children}</p>
     </div>
   )
 }
 
-export function PrimaryButton({ children, to, href, download, onClick, className = '' }: { children: ReactNode; to?: string; href?: string; download?: string; onClick?: () => void; className?: string }) {
-  const cls = `inline-flex items-center justify-center rounded-[100px] bg-[#4a3aff] p-[14px] font-['Hanken_Grotesk:SemiBold'] text-[16px] font-semibold whitespace-nowrap text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#3a2bd9] hover:shadow-[0_10px_24px_rgba(74,58,255,0.35)] active:scale-95 ${className}`
+export function PrimaryButton({ children, to, href, download, onClick, type = 'button', className = '' }: { children: ReactNode; to?: string; href?: string; download?: string; onClick?: () => void; type?: 'button' | 'submit'; className?: string }) {
+  const cls = `site-button min-w-[150px] max-w-full ${className}`
   if (to) return <Link to={to} className={cls}>{children}</Link>
   if (href) return <a href={href} download={download} className={cls}>{children}</a>
-  return <button type="button" onClick={onClick} className={cls}>{children}</button>
+  return <button type={type} onClick={onClick} className={cls}>{children}</button>
 }
 
 /** Underlined "Link ↗" row with the rotated arrow icon from the design. */
@@ -55,7 +55,7 @@ export function LinkArrow() {
 
 export function Tag({ children }: { children: ReactNode }) {
   return (
-    <span className="flex flex-col items-start rounded-[16777200px] border border-solid border-[#757575] px-[10px] py-1">
+    <span className="flex flex-col items-start rounded-detail border border-solid border-[#757575] px-[10px] py-1">
       <span className="font-['Montserrat:Regular'] text-[12px] leading-[16px] tracking-[1.6px] whitespace-nowrap text-black uppercase">{children}</span>
     </span>
   )
@@ -63,7 +63,7 @@ export function Tag({ children }: { children: ReactNode }) {
 
 export function CircleArrow({ className = '' }: { className?: string }) {
   return (
-    <span className={`flex size-[42px] shrink-0 items-center justify-center rounded-[21px] bg-[#e9dbec] p-[13px] transition-all duration-300 group-hover:rotate-[45deg] group-hover:bg-[#4a3aff] ${className}`}>
+    <span className={`flex size-[42px] shrink-0 items-center justify-center rounded-detail bg-[#e9dbec] p-[13px] transition-all duration-300 group-hover:rotate-[45deg] group-hover:bg-[#4a3aff] ${className}`}>
       <img alt="" src="./assets/42be1.svg" className="block size-[16px] transition-[filter] duration-300 group-hover:invert" />
     </span>
   )

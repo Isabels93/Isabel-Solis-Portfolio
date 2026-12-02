@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import SiteNav from '../components/SiteNav'
 import { SiteCopyright } from '../components/SiteFooter'
-import { DotBackground, PageTag } from '../components/ui'
+import { DotBackground, PageTag, PrimaryButton } from '../components/ui'
 import { Link, navigate } from '../lib/router'
 import { tryUnlock } from '../lib/access'
 
@@ -17,12 +17,12 @@ export default function Password() {
 
   return (
     <div className="flex w-full flex-col items-center justify-center">
-      <DotBackground className="flex min-h-[calc(100vh-44px)] w-full flex-col items-center px-6 py-8 md:p-10 lg:p-[80px]">
-        <div className="relative flex w-full flex-col items-center justify-center gap-6 md:gap-[60px]">
+      <DotBackground className="flex min-h-[calc(100vh-44px)] w-full flex-col items-center section-shell">
+        <div className="relative flex w-full flex-col items-center justify-center section-gap">
           <SiteNav />
-          <div className="flex w-full max-w-[800px] flex-col items-start justify-center gap-[14px]">
+          <div className="flex w-full hero-frame flex-col items-start justify-center gap-[14px]">
             <PageTag>🔒 Password</PageTag>
-            <form onSubmit={submit} className="flex w-full flex-col items-center justify-center gap-6 overflow-clip rounded-[18px] border border-solid border-[#e5e5e5] bg-white p-6 shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] md:p-10 lg:p-[60px]">
+            <form onSubmit={submit} className="hero-card hero-card--padded flex w-full flex-col items-center justify-center gap-6 overflow-clip rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)]">
               <div className="flex w-full flex-col items-start gap-3 [word-break:break-word]">
                 <p className="w-full font-['Montserrat:Regular'] text-[12px] leading-[16px] tracking-[1.6px] text-[#646464] uppercase">Portfolio access</p>
                 <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[26px] leading-[normal] font-semibold text-[#16150f] md:text-[32px] lg:text-[36px]">Enter password</p>
@@ -42,14 +42,14 @@ export default function Password() {
                   }}
                   placeholder="Enter password"
                   aria-invalid={error}
-                  className={`w-full rounded-[12px] border border-solid bg-white p-4 font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] outline-none transition-colors placeholder:text-[#646464] focus:border-[#4a3aff] ${error ? 'border-red-400' : 'border-[#c4c4c4]'}`}
+                  className="site-field w-full bg-white p-4 text-[16px] placeholder:text-[#646464]"
                   style={error ? { animation: 'shake 0.4s' } : undefined}
                 />
                 {error && <p className="font-['Hanken_Grotesk:Regular'] text-[14px] text-red-500">That password isn't right. Please try again.</p>}
               </div>
-              <button type="submit" className="flex w-full max-w-[250px] items-center justify-center rounded-[100px] bg-[#4a3aff] p-[14px] font-['Hanken_Grotesk:SemiBold'] text-[16px] leading-[normal] font-semibold whitespace-nowrap text-white transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(74,58,255,0.35)] active:scale-95">
+              <PrimaryButton type="submit" className="max-w-[250px] w-full">
                 View Portfolio
-              </button>
+              </PrimaryButton>
               <p className="w-full text-center font-['Hanken_Grotesk:Regular'] text-[16px] leading-[20px] text-[#757575]">
                 Need access?{' '}
                 <Link to="/contact" className="font-['Hanken_Grotesk:SemiBold'] font-semibold text-black underline [text-underline-position:from-font]">

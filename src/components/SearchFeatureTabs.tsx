@@ -45,7 +45,7 @@ export default function SearchFeatureTabs() {
             aria-selected={i === active}
             type="button"
             onClick={() => setActive(i)}
-            className={`flex shrink-0 items-center justify-center gap-3 rounded-[16777200px] px-3 py-[6px] transition-all duration-300 hover:-translate-y-0.5 ${
+            className={`flex shrink-0 items-center justify-center gap-3 rounded-detail px-3 py-[6px] transition-all duration-300 hover:-translate-y-0.5 ${
               i === active ? 'bg-[#4a3aff] text-white shadow-[0_8px_18px_rgba(74,58,255,0.3)]' : 'bg-[#f5f5f5] text-black hover:bg-[#ebebeb]'
             }`}
           >
@@ -72,7 +72,7 @@ export default function SearchFeatureTabs() {
             type="button"
             aria-label={`Show ${t.label}`}
             onClick={() => setActive(i)}
-            className={`h-[8px] rounded-[16777200px] transition-all duration-300 ${i === active ? 'w-[32px] bg-[#4a3aff]' : 'w-[8px] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
+            className={`h-[8px] rounded-detail transition-all duration-300 ${i === active ? 'w-[32px] bg-[#4a3aff]' : 'w-[8px] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
           />
         ))}
       </div>

@@ -25,11 +25,11 @@ export default function Testimonials() {
   const t = testimonials[index]
 
   return (
-    <section className="flex w-full flex-col items-start bg-[#f3f5fd] px-6 py-8 md:p-10 lg:px-[40px] lg:py-[80px]">
+    <section className="flex w-full flex-col items-start bg-[#f3f5fd] section-shell">
       <div
         onMouseEnter={() => (paused.current = true)}
         onMouseLeave={() => (paused.current = false)}
-        className="flex w-full flex-col items-end justify-center gap-[18px] overflow-hidden rounded-[24px] border border-solid border-[#e6e6e6] bg-white p-6 md:p-10 lg:p-[60px]"
+        className="flex w-full flex-col items-end justify-center gap-[18px] overflow-hidden rounded-panel border border-solid border-[#e6e6e6] bg-white p-6 md:p-10 lg:p-[60px]"
       >
         <div
           key={index}
@@ -55,7 +55,7 @@ export default function Testimonials() {
             type="button"
             aria-label="Previous testimonial"
             onClick={() => go(index - 1, -1)}
-            className="flex size-[42px] items-center justify-center rounded-[100px] border border-solid border-[#ebebeb] bg-white p-3 transition-all duration-300 hover:-translate-x-0.5 hover:border-[#4a3aff] hover:shadow-[0_6px_14px_rgba(74,58,255,0.2)] active:scale-90"
+            className="site-button site-button--icon size-[42px]"
           >
             <img alt="" src="./assets/fae32.svg" className="block h-[12px] w-[15.083px]" />
           </button>
@@ -66,7 +66,7 @@ export default function Testimonials() {
                 type="button"
                 aria-label={`Show testimonial from ${p.name}`}
                 onClick={() => go(i)}
-                className={`h-[8px] rounded-[16777200px] transition-all duration-500 ${i === index ? 'w-[32px] bg-[#4a3aff]' : 'w-[8px] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
+                className={`h-[8px] rounded-detail transition-all duration-500 ${i === index ? 'w-[32px] bg-[#4a3aff]' : 'w-[8px] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
               />
             ))}
           </div>
@@ -74,7 +74,7 @@ export default function Testimonials() {
             type="button"
             aria-label="Next testimonial"
             onClick={() => go(index + 1, 1)}
-            className="flex size-[42px] items-center justify-center rounded-[100px] border border-solid border-[#ebebeb] bg-white p-3 transition-all duration-300 hover:translate-x-0.5 hover:border-[#4a3aff] hover:shadow-[0_6px_14px_rgba(74,58,255,0.2)] active:scale-90"
+            className="site-button site-button--icon size-[42px]"
           >
             <img alt="" src="./assets/0515d.svg" className="block h-[12px] w-[15.083px]" />
           </button>

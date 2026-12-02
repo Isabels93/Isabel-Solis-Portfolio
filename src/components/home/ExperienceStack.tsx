@@ -30,7 +30,7 @@ const jobs: Job[] = [
   },
   {
     company: 'Associa',
-    role: 'Senior Product Designer',
+    role: 'Product Design Leader',
     blurb: 'I led UX research and strategy, developing product solutions that improved the user experience. I also mentored designers and helped build a collaborative work environment.',
     domain: 'associaonline.com',
     url: 'https://www.associaonline.com',
@@ -98,7 +98,7 @@ export default function ExperienceStack() {
   }, [])
 
   return (
-    <section id="experience" className="relative flex w-full items-start gap-6 bg-[#f3f5fd] px-6 py-8 md:gap-[60px] md:p-10 lg:px-[40px] lg:py-[80px] max-md:flex-col">
+    <section id="experience" className="relative flex w-full items-start bg-[#f3f5fd] section-shell section-gap max-md:flex-col">
       <div className="flex min-w-px flex-1 flex-col items-start gap-6 md:sticky" style={{ top: STICKY_TOP }}>
         <div className="flex w-full flex-col items-start gap-[14px] text-left text-black [word-break:break-word]">
           <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[36px] leading-[normal] font-semibold">Experience</p>
@@ -123,10 +123,10 @@ export default function ExperienceStack() {
               ref={(el) => {
                 cardRefs.current[i] = el
               }}
-              className="flex w-full origin-top flex-col items-start justify-center gap-4 overflow-clip rounded-[10px] border border-solid border-[#f5f5f5] bg-white p-6 will-change-transform md:p-8"
+              className="flex w-full origin-top flex-col items-start justify-center gap-4 overflow-clip rounded-detail border border-solid border-[#f5f5f5] bg-white p-6 will-change-transform md:p-8"
             >
-              <div className="relative size-[60px] shrink-0 overflow-hidden rounded-[6px]">
-                <img alt={`${job.company} logo`} src={job.logo} className={`absolute inset-0 size-full rounded-[6px] ${job.contain ? 'object-contain' : 'object-cover'}`} />
+              <div className="relative size-[60px] shrink-0 overflow-hidden rounded-detail">
+                <img alt={`${job.company} logo`} src={job.logo} className={`absolute inset-0 size-full rounded-detail ${job.contain ? 'object-contain' : 'object-cover'}`} />
               </div>
               <p className="w-full font-['Hanken_Grotesk:Bold'] text-[24px] leading-[normal] font-bold text-[#2a2a28] [word-break:break-word]">
                 {job.company} | <span className="font-['Hanken_Grotesk:Regular'] font-normal">{job.role}</span>

@@ -123,13 +123,13 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
         type="button"
         aria-label="Close image viewer"
         onClick={onClose}
-        className="absolute top-4 right-4 z-[102] flex size-12 items-center justify-center rounded-full border border-white/30 bg-white text-[28px] leading-none text-black shadow-lg transition-transform hover:scale-105 active:scale-95 md:top-6 md:right-6"
+        className="site-button site-button--icon site-button--large-icon absolute top-4 right-4 z-[102] size-12 shadow-lg md:top-6 md:right-6"
       >
         ×
       </button>
 
       <div
-        className="relative flex h-[calc(100dvh-112px)] w-full items-center justify-center overflow-hidden rounded-[12px]"
+        className="relative flex h-[calc(100dvh-112px)] w-full items-center justify-center overflow-hidden rounded-detail"
         onWheel={(event) => {
           event.preventDefault()
           changeZoom(zoom + (event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP))
@@ -153,13 +153,13 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
         />
       </div>
 
-      <div className="absolute bottom-4 left-1/2 z-[102] flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/20 bg-black/80 p-2 text-white shadow-xl backdrop-blur md:bottom-6">
+      <div className="absolute bottom-4 left-1/2 z-[102] flex -translate-x-1/2 items-center gap-2 rounded-panel border border-white/20 bg-black/80 p-2 text-white shadow-xl backdrop-blur md:bottom-6">
         <button
           type="button"
           aria-label="Zoom out"
           disabled={zoom <= MIN_ZOOM}
           onClick={() => changeZoom(zoom - ZOOM_STEP)}
-          className="flex size-11 items-center justify-center rounded-full bg-white/10 text-[24px] transition-colors hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-35"
+          className="site-button site-button--icon site-button--large-icon size-11"
         >
           −
         </button>
@@ -167,7 +167,7 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
           type="button"
           aria-label="Reset zoom"
           onClick={() => changeZoom(1)}
-          className="min-w-[72px] rounded-full px-3 py-2 font-['Hanken_Grotesk:SemiBold'] text-[14px] font-semibold transition-colors hover:bg-white/10"
+          className="site-button site-button--compact h-11 min-w-[72px]"
         >
           {Math.round(zoom * 100)}%
         </button>
@@ -176,7 +176,7 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
           aria-label="Zoom in"
           disabled={zoom >= MAX_ZOOM}
           onClick={() => changeZoom(zoom + ZOOM_STEP)}
-          className="flex size-11 items-center justify-center rounded-full bg-white/10 text-[24px] transition-colors hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-35"
+          className="site-button site-button--icon site-button--large-icon size-11"
         >
           +
         </button>

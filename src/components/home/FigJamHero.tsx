@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react'
 import SiteNav from '../SiteNav'
 import { SocialButtons } from '../SiteFooter'
 
@@ -16,19 +16,15 @@ type Piece = {
   kind: 'avatar' | 'polaroid' | 'sticker'
   src: string
   rot: number
-  size: number
-  /** offset from the horizontal centre of the board and from its top edge (design coordinates at 1440px) */
-  dx: number
-  y: number
   alt: string
 }
 
 const PIECES: Piece[] = [
-  { id: 'avatar', kind: 'avatar', src: './assets/fbf7e.png', rot: 0, size: 224, dx: -512, y: 227, alt: 'Isabel Solis' },
-  { id: 'dog', kind: 'polaroid', src: './assets/65ea2.png', rot: -16.1, size: 120, dx: -141, y: 279, alt: 'Isabel’s dog' },
-  { id: 'heart', kind: 'sticker', src: './assets/heart.png', rot: 0, size: 71, dx: -6, y: 337, alt: 'Heart sticker' },
-  { id: 'star', kind: 'sticker', src: './assets/star.png', rot: 0, size: 70, dx: 475, y: 442, alt: 'Star sticker' },
-  { id: 'elmo', kind: 'polaroid', src: './assets/elmo.gif', rot: 14.45, size: 120, dx: 567 - 60, y: 538, alt: 'Everything is fine' },
+  { id: 'avatar', kind: 'avatar', src: './assets/fbf7e.png', rot: 0, alt: 'Isabel Solis' },
+  { id: 'dog', kind: 'polaroid', src: './assets/65ea2.png', rot: -16.1, alt: 'Isabel’s dog' },
+  { id: 'heart', kind: 'sticker', src: './assets/heart.png', rot: 0, alt: 'Heart sticker' },
+  { id: 'star', kind: 'sticker', src: './assets/star.png', rot: 0, alt: 'Star sticker' },
+  { id: 'elmo', kind: 'polaroid', src: './assets/elmo.gif', rot: 14.45, alt: 'Everything is fine' },
 ]
 
 const STICKY_COLORS = ['#ffe58a', '#ffc9de', '#bfe7ff', '#c8f2c2', '#e3d3ff']
@@ -82,10 +78,8 @@ function CursorArrow({ color }: { color: string }) {
 /* ------------------------------ component ------------------------------ */
 export default function FigJamHero() {
   const board = useRef<HTMLElement>(null)
-  const [size, setSize] = useState({ w: 1440, h: 861 })
   const [tool, setTool] = useState<Tool>('select')
   const [positions, setPositions] = useState<Record<string, Pt>>({})
-  const moved = useRef<Set<string>>(new Set())
   const [dragId, setDragId] = useState<string | null>(null)
   const [tilt, setTilt] = useState(0)
   const [order, setOrder] = useState<string[]>(PIECES.map((p) => p.id))
@@ -100,42 +94,6 @@ export default function FigJamHero() {
   const [hint, setHint] = useState(true)
   const [drawing, setDrawing] = useState<number | null>(null)
   const [collab, setCollab] = useState<Record<string, Pt>>({})
-
-  /* board size + initial placement (pieces that were never moved follow the layout) */
-  useEffect(() => {
-    const el = board.current
-    if (!el) return
-    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }))
-    ro.observe(el)
-    setSize({ w: el.clientWidth, h: el.clientHeight })
-    return () => ro.disconnect()
-  }, [])
-
-  const layout = useMemo(() => {
-    const wide = size.w >= 1100
-    const scale = wide ? 1 : Math.max(0.55, size.w / 1100)
-    const out: Record<string, Pt> = {}
-    PIECES.forEach((p) => {
-      if (wide) out[p.id] = { x: size.w / 2 + p.dx, y: p.y }
-      else {
-        // compact layout: avatar on the left, stickers scattered in the free band to its right
-        const bx = 200
-        const band = Math.max(120, size.w - bx - 24)
-        const f: Record<string, Pt> = {
-          avatar: { x: 20, y: 190 },
-          dog: { x: bx + band * 0.04, y: 200 },
-          star: { x: bx + band * 0.72, y: 205 },
-          elmo: { x: bx + band * 0.18, y: 290 },
-          heart: { x: bx + band * 0.8, y: 325 },
-        }
-        out[p.id] = f[p.id]
-      }
-      void scale
-    })
-    return out
-  }, [size])
-
-  const pos = (id: string): Pt => (moved.current.has(id) && positions[id] ? positions[id] : layout[id])
 
   /* hint auto-hide */
   useEffect(() => {
@@ -159,14 +117,14 @@ export default function FigJamHero() {
         const e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2
         const a = c.path[i]
         const b = c.path[(i + 1) % n]
-        next[c.name] = { x: (a.x + (b.x - a.x) * e) * size.w, y: (a.y + (b.y - a.y) * e) * size.h }
+        next[c.name] = { x: (a.x + (b.x - a.x) * e), y: (a.y + (b.y - a.y) * e) }
       })
       setCollab(next)
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [size])
+  }, [])
 
   /* ---- helpers ---- */
   const toLocal = useCallback((e: { clientX: number; clientY: number }): Pt => {
@@ -216,7 +174,6 @@ export default function FigJamHero() {
     setStamps([])
     setStrokes([])
     setHistory([])
-    moved.current.clear()
     setPositions({})
     setOrder(PIECES.map((p) => p.id))
   }
@@ -280,9 +237,8 @@ export default function FigJamHero() {
     e.preventDefault()
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
     const p = toLocal(e)
-    const cur = pos(id)
+    const cur = positions[id] ?? { x: 0, y: 0 }
     drag.current = { id, ox: p.x - cur.x, oy: p.y - cur.y, lastX: p.x }
-    moved.current.add(id)
     setPositions((s) => ({ ...s, [id]: cur }))
     setDragId(id)
     setOrder((o) => [...o.filter((x) => x !== id), id])
@@ -317,7 +273,7 @@ export default function FigJamHero() {
       onPointerMove={onBoardMove}
       onPointerLeave={() => setPointer(null)}
       onDoubleClick={onDouble}
-      className="relative flex w-full flex-col items-center justify-center gap-6 md:gap-[60px] overflow-clip bg-white px-6 pt-8 pb-[100px] md:p-10 lg:px-[40px] lg:py-[80px]"
+      className="relative flex w-full flex-col items-center justify-center section-gap overflow-clip bg-white section-shell"
     >
       <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
 
@@ -326,11 +282,67 @@ export default function FigJamHero() {
       </div>
 
       {/* hero copy */}
-      <div className="relative z-[5] flex w-full max-w-[1000px] flex-col items-start gap-6 md:gap-[60px]">
-        <div className="h-[200px] w-[200px]" aria-hidden />
-        <div className="flex w-full flex-col items-start gap-6">
+      <div className="hero-frame relative flex flex-col items-start">
+        <div className="relative mb-6 flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-6 px-2 py-4 sm:mb-8" data-hero-artwork>
+          {/* draggable pieces */}
+          {PIECES.map((p) => {
+            const at = positions[p.id] ?? { x: 0, y: 0 }
+            const dragging = dragId === p.id
+            const z = 12 + order.indexOf(p.id)
+            const isPolaroid = p.kind === 'polaroid'
+            return (
+              <div key={p.id} className={p.kind === 'avatar' ? 'w-[clamp(84px,23vw,224px)]' : p.kind === 'polaroid' ? 'w-[clamp(54px,16vw,120px)]' : 'w-[clamp(28px,9vw,71px)]'}>
+                <div
+                  data-interactive
+                  onPointerDown={(e) => onPieceDown(e, p.id)}
+                  onPointerMove={onPieceMove}
+                  onPointerUp={onPieceUp}
+                  onPointerCancel={onPieceUp}
+                  className={`relative aspect-square w-full select-none ${tool === 'select' ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'pointer-events-none'}`}
+                  style={{
+                    left: at.x,
+                    top: at.y,
+                    zIndex: dragging ? 60 : z,
+                    transform: `rotate(${p.rot + (dragging ? tilt : 0)}deg) scale(${dragging ? 1.08 : 1})`,
+                    transition: dragging ? 'transform 0.08s linear' : 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1), left 0.45s cubic-bezier(0.22,1,0.36,1), top 0.45s cubic-bezier(0.22,1,0.36,1)',
+                    touchAction: 'none',
+                    filter: dragging ? 'drop-shadow(0 18px 22px rgba(0,0,0,0.25))' : undefined,
+                  }}
+                >
+                  {isPolaroid ? (
+                    <div className="size-full overflow-clip rounded-detail border-8 border-solid border-white bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.2),0_0_2px_0_rgba(0,0,0,0.08),0_2px_6px_0_rgba(0,0,0,0.1)]">
+                      <img alt={p.alt} src={p.src} draggable={false} className={`block size-full rounded-detail ${p.id === 'dog' ? 'object-bottom' : 'object-cover'}`} />
+                    </div>
+                  ) : (
+                    <img
+                      alt={p.alt}
+                      src={p.src}
+                      draggable={false}
+                      className={`block size-full ${p.kind === 'sticker' && !dragging ? 'animate-[float-bob_3.6s_ease-in-out_infinite]' : ''}`}
+                    />
+                  )}
+                </div>
+              </div>
+            )
+          })}
+
+          {/* collaborator cursors */}
+          {COLLABORATORS.map((c) => {
+            const at = collab[c.name]
+            if (!at) return null
+            return (
+              <div key={c.name} className="pointer-events-none absolute z-[40] hidden md:block" style={{ left: `${at.x * 100}%`, top: `${at.y * 100}%`, transform: 'translate(-2px,-2px)' }}>
+                <CursorArrow color={c.color} />
+                <span className="ml-3 -mt-1 inline-block rounded-detail rounded-tl-none px-2 py-[2px] font-['Hanken_Grotesk:SemiBold'] text-[12px] font-semibold text-white shadow-md" style={{ background: c.color }}>
+                  {c.name}
+                </span>
+              </div>
+            )
+          })}
+        </div>
+        <div className="relative z-[5] flex w-full flex-col items-start gap-6">
           <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[34px] leading-[normal] font-medium text-[#2a2a28] md:text-[44px] lg:text-[55px]">
-            I’m Isabel, a Senior Product Designer. I help make complex products easy for people to use.
+            I’m Isabel, a Product Design Leader. I help make complex products easy for people to use.
           </h1>
           <SocialButtons />
         </div>
@@ -355,52 +367,6 @@ export default function FigJamHero() {
         ))}
       </svg>
 
-      {/* draggable pieces */}
-      {PIECES.map((p) => {
-        const at = pos(p.id)
-        if (!at) return null
-        const dragging = dragId === p.id
-        const z = 12 + order.indexOf(p.id)
-        const isPolaroid = p.kind === 'polaroid'
-        const small = size.w < 1100
-        const sc = small ? (p.kind === 'avatar' ? 0.75 : 0.8) : 1
-        return (
-          <div
-            key={p.id}
-            data-interactive
-            onPointerDown={(e) => onPieceDown(e, p.id)}
-            onPointerMove={onPieceMove}
-            onPointerUp={onPieceUp}
-            onPointerCancel={onPieceUp}
-            className={`absolute select-none ${tool === 'select' ? (dragging ? 'cursor-grabbing' : 'cursor-grab') : 'pointer-events-none'}`}
-            style={{
-              left: at.x,
-              top: at.y,
-              zIndex: dragging ? 60 : z,
-              width: p.size * sc,
-              height: p.kind === 'avatar' ? p.size * sc : p.size * sc,
-              transform: `rotate(${p.rot + (dragging ? tilt : 0)}deg) scale(${dragging ? 1.08 : 1})`,
-              transition: dragging ? 'transform 0.08s linear' : 'transform 0.45s cubic-bezier(0.34,1.56,0.64,1), left 0.45s cubic-bezier(0.22,1,0.36,1), top 0.45s cubic-bezier(0.22,1,0.36,1)',
-              touchAction: 'none',
-              filter: dragging ? 'drop-shadow(0 18px 22px rgba(0,0,0,0.25))' : undefined,
-            }}
-          >
-            {isPolaroid ? (
-              <div className="size-full overflow-clip rounded-[4px] border-8 border-solid border-white bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.2),0_0_2px_0_rgba(0,0,0,0.08),0_2px_6px_0_rgba(0,0,0,0.1)]">
-                <img alt={p.alt} src={p.src} draggable={false} className={`block size-full rounded-[4px] ${p.id === 'dog' ? 'object-bottom' : 'object-cover'}`} />
-              </div>
-            ) : (
-              <img
-                alt={p.alt}
-                src={p.src}
-                draggable={false}
-                className={`block size-full ${p.kind === 'sticker' && !dragging ? 'animate-[float-bob_3.6s_ease-in-out_infinite]' : ''}`}
-              />
-            )}
-          </div>
-        )
-      })}
-
       {/* sticky notes */}
       {stickies.map((s) => (
         <StickyNote
@@ -421,23 +387,9 @@ export default function FigJamHero() {
         </span>
       ))}
 
-      {/* collaborator cursors */}
-      {COLLABORATORS.map((c) => {
-        const at = collab[c.name]
-        if (!at) return null
-        return (
-          <div key={c.name} className="pointer-events-none absolute z-[40] hidden md:block" style={{ left: at.x, top: at.y, transform: 'translate(-2px,-2px)' }}>
-            <CursorArrow color={c.color} />
-            <span className="ml-3 -mt-1 inline-block rounded-[6px] rounded-tl-none px-2 py-[2px] font-['Hanken_Grotesk:SemiBold'] text-[12px] font-semibold text-white shadow-md" style={{ background: c.color }}>
-              {c.name}
-            </span>
-          </div>
-        )
-      })}
-
       {/* chat bubbles */}
       {bubbles.map((b) => (
-        <div key={b.id} className="pointer-events-none absolute z-[50] max-w-[220px] rounded-[14px] rounded-tl-none bg-[#4a3aff] px-3 py-2 font-['Hanken_Grotesk:Medium'] text-[14px] leading-tight font-medium text-white shadow-lg" style={{ left: b.x + 14, top: b.y + 14, animation: 'bubble-out 4.2s ease both' }}>
+        <div key={b.id} className="pointer-events-none absolute z-[50] max-w-[220px] rounded-detail rounded-tl-none bg-[#4a3aff] px-3 py-2 font-['Hanken_Grotesk:Medium'] text-[14px] leading-tight font-medium text-white shadow-lg" style={{ left: b.x + 14, top: b.y + 14, animation: 'bubble-out 4.2s ease both' }}>
           {b.text}
         </div>
       ))}
@@ -445,7 +397,7 @@ export default function FigJamHero() {
       {/* own cursor ghost + cursor chat */}
       {pointer && (tool === 'stamp' || tool === 'sticky') && (
         <div className="pointer-events-none absolute z-[45]" style={{ left: pointer.x + 10, top: pointer.y + 10 }}>
-          {tool === 'stamp' ? <span className="text-[32px] opacity-80">{STAMPS[stampIdx % STAMPS.length]}</span> : <span className="block h-[34px] w-[34px] rotate-3 rounded-[3px] opacity-80 shadow-md" style={{ background: STICKY_COLORS[0] }} />}
+          {tool === 'stamp' ? <span className="text-[32px] opacity-80">{STAMPS[stampIdx % STAMPS.length]}</span> : <span className="block h-[34px] w-[34px] rotate-3 rounded-detail opacity-80 shadow-md" style={{ background: STICKY_COLORS[0] }} />}
         </div>
       )}
       {chat.open && pointer && (
@@ -460,18 +412,19 @@ export default function FigJamHero() {
         >
           <input
             autoFocus
+            aria-label="Say something"
             value={chat.text}
             maxLength={80}
             onChange={(e) => setChat({ open: true, text: e.target.value })}
             onBlur={() => setChat({ open: false, text: '' })}
             placeholder="Say something…"
-            className="w-[200px] rounded-[16px] rounded-tl-none border-2 border-solid border-white bg-[#4a3aff] px-3 py-2 font-['Hanken_Grotesk:Medium'] text-[14px] text-white shadow-lg outline-none placeholder:text-white/60"
+            className="site-field w-[200px] bg-white px-3 py-2 text-[16px] shadow-lg placeholder:text-[#757575]"
           />
         </form>
       )}
 
       {/* hint */}
-      <div className={`pointer-events-none absolute bottom-[72px] left-1/2 z-[30] -translate-x-1/2 rounded-full bg-[#1e1e1e] px-4 py-2 font-['Hanken_Grotesk:Medium'] text-[13px] whitespace-nowrap text-white shadow-lg transition-all duration-700 ${hint ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
+      <div className={`pointer-events-none absolute bottom-[126px] left-1/2 z-[30] hidden -translate-x-1/2 rounded-detail bg-[#1e1e1e] px-4 py-2 font-['Hanken_Grotesk:Medium'] text-[13px] whitespace-nowrap text-white shadow-lg transition-all duration-700 lg:block ${hint ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
         <span className="hidden md:inline">Drag things around · double-click for a sticky · press / to chat</span>
         <span className="md:hidden">Drag things around</span>
       </div>
@@ -491,7 +444,7 @@ function Toolbar({ tool, setTool, onUndo, canUndo, onReset }: { tool: Tool; setT
     { id: 'marker', label: 'Marker', key: 'P' },
   ]
   return (
-    <div data-interactive className="absolute bottom-4 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-1 rounded-[14px] bg-[#1e1e1e] p-[6px] shadow-[0_10px_30px_rgba(0,0,0,0.3)]" onDoubleClick={(e) => e.stopPropagation()}>
+    <div data-interactive role="group" aria-label="FigJam tools" className="relative z-[60] flex max-w-full flex-wrap items-center justify-center gap-1 rounded-detail bg-[#1e1e1e] p-[6px] shadow-[0_10px_30px_rgba(0,0,0,0.3)]" onDoubleClick={(e) => e.stopPropagation()}>
       {items.map((it) => (
         <ToolButton key={it.id} active={tool === it.id} label={`${it.label} (${it.key})`} onClick={() => setTool(it.id)}>
           {ToolIcon[it.id]}
@@ -523,12 +476,12 @@ function ToolButton({ children, label, active, disabled, onClick }: { children: 
       aria-pressed={active}
       disabled={disabled}
       onClick={onClick}
-      className={`group relative flex size-9 items-center justify-center rounded-[10px] transition-all duration-200 ${
+      className={`group relative flex size-9 items-center justify-center rounded-detail transition-all duration-200 ${
         active ? 'bg-[#0d99ff] text-white' : 'text-white/80 hover:bg-white/10 hover:text-white'
       } disabled:opacity-30 disabled:hover:bg-transparent active:scale-90`}
     >
       {children}
-      <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-md bg-black px-2 py-1 text-[11px] whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">{label}</span>
+      <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-detail bg-black px-2 py-1 text-[11px] whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">{label}</span>
     </button>
   )
 }
@@ -581,6 +534,7 @@ function StickyNote({
       </button>
       <textarea
         ref={ref}
+        aria-label="Sticky note text"
         value={note.text}
         maxLength={90}
         onChange={(e) => onChange({ text: e.target.value })}
@@ -588,7 +542,7 @@ function StickyNote({
           if (e.key === 'Escape') e.currentTarget.blur()
         }}
         placeholder="Type here…"
-        className="mt-4 h-[116px] w-full resize-none bg-transparent px-3 pb-3 font-['Hanken_Grotesk:Medium'] text-[16px] leading-[1.25] text-[#2a2a28] outline-none placeholder:text-black/35"
+        className="site-field mt-4 h-[116px] w-full resize-none bg-transparent p-3 font-['Hanken_Grotesk:Medium'] text-[16px] leading-[1.25] text-[#2a2a28] placeholder:text-black/60"
       />
     </div>
   )
