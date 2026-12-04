@@ -11,6 +11,8 @@ const Journal = lazy(() => import('./pages/gen/Journal'))
 const Contact = lazy(() => import('./pages/gen/Contact'))
 const Password = lazy(() => import('./pages/Password'))
 
+const requirePortfolioPassword = false
+
 const cases: Record<string, ComponentType> = {
   'sf-standard': lazy(() => import('./pages/gen/SfStandard')),
   'webmd-search': lazy(() => import('./pages/WebmdSearchPage')),
@@ -28,20 +30,22 @@ const cases: Record<string, ComponentType> = {
 function Routes() {
   const path = usePath()
   const unlocked = useUnlocked()
+  const isCaseStudy = path.startsWith('/case/')
+  const isPortfolio = path.startsWith('/portfolio') || path === '/password'
+  const needsPassword = requirePortfolioPassword && !unlocked && (isPortfolio || isCaseStudy)
   let Page: ComponentType = Home
   if (path === '/') Page = Home
-  else if (path.startsWith('/portfolio')) Page = Portfolio
+  else if (isPortfolio) Page = Portfolio
   else if (path === '/about') Page = About
   else if (path === '/ai') Page = AskAi
   else if (path === '/journal') Page = Journal
   else if (path === '/contact') Page = Contact
-  else if (path === '/password') Page = Password
-  else if (path.startsWith('/case/')) Page = cases[path.replace('/case/', '')] ?? Portfolio
+  else if (isCaseStudy) Page = cases[path.slice('/case/'.length)] ?? Portfolio
 
-  if (!unlocked && (path.startsWith('/portfolio') || path.startsWith('/case/'))) Page = Password
+  if (needsPassword) Page = Password
 
   const page = <Page />
-  const content = path.startsWith('/case/') && unlocked ? <CaseStudyMedia>{page}</CaseStudyMedia> : page
+  const content = isCaseStudy && !needsPassword ? <CaseStudyMedia>{page}</CaseStudyMedia> : page
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
