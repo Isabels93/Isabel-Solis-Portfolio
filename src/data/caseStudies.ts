@@ -157,7 +157,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'gin-house',
     title: 'Gin House Jazz Club',
     eyebrow: 'Logo + Brand Design',
-    blurb: 'Helping patients book appointments and connect with the right healthcare provider.',
+    blurb: "The Gin House Jazz Club is a revitalization of a century old landmark in Del Rio, Texas. It's all about music, culture and community.",
     thumb: './assets/thumbs/gin-house.jpg',
     video: './assets/video/gin-house.mp4',
     category: 'brand',
