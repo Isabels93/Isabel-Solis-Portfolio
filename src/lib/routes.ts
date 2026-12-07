@@ -11,6 +11,8 @@ export type PageMetadata = { path: string; title: string; description: string; i
 export const siteOrigin = 'https://isabelcsolis.com'
 export const basePath = new URL(import.meta.env.BASE_URL, siteOrigin).pathname.replace(/\/*$/, '/')
 export const aliases: Record<string, string> = {
+  '/archive/about': '/about',
+  '/archive/blog': '/journal',
   '/portfolio/ux': '/portfolio', '/password': '/portfolio',
   ...Object.fromEntries(approaches.map(item => [`/approach/${item.slug}`, `/about/${item.slug}`])),
   ...Object.fromEntries(toolkit.map(item => [`/toolkit/${item.slug}`, `/about/${item.slug}`])),

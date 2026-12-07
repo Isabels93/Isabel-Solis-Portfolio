@@ -268,11 +268,11 @@ test('canonical child URLs, visible breadcrumbs, schema, and selected parent nav
   }
 })
 
-test('every retired guide and case-study URL redirects to its canonical page and preserves deep links', async () => {
+test('every retired archive, guide, and case-study URL redirects to its canonical page and preserves deep links', async () => {
   const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
   const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
   const baseline = JSON.parse(await readFile('docs/baseline.json', 'utf8'))
-  const aliases = [...approaches.map(item => [`/approach/${item.slug}`, `/about/${item.slug}/`]), ...toolkit.map(item => [`/toolkit/${item.slug}`, `/about/${item.slug}/`]), ...baseline.routes.filter(route => route.startsWith('/case/')).map(route => [route, `${route.replace('/case/', '/portfolio/')}/`])]
+  const aliases = [['/archive/about', '/about/'], ['/archive/blog', '/journal/'], ...approaches.map(item => [`/approach/${item.slug}`, `/about/${item.slug}/`]), ...toolkit.map(item => [`/toolkit/${item.slug}`, `/about/${item.slug}/`]), ...baseline.routes.filter(route => route.startsWith('/case/')).map(route => [route, `${route.replace('/case/', '/portfolio/')}/`])]
   for (const [oldPath, destination] of aliases) {
     const html = await readFile(`dist${oldPath}/index.html`, 'utf8')
     assert.ok(html.includes(`location.replace(${JSON.stringify(destination)}+location.search+location.hash)`), oldPath)
