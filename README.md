@@ -103,6 +103,8 @@ Edit source content and components rather than generated files in `dist/`.
 
 Page alignment is controlled in `src/index.css`: `--site-content-width` caps content at the homepage's 1200px width across all pages. Use `.section-shell` for full-width sections with aligned content and `.hero-frame` for hero containers. Their shared width and responsive gutters also align the navigation and footer; avoid page-specific width overrides, separate horizontal navigation padding, or independent maximum widths on section shells. A stable scrollbar gutter prevents horizontal shifts between short and long pages.
 
+Entrance motion is shared by `PageEntrance`, `Reveal`, and `src/lib/entrance.ts`. Navigation fades in without moving; hero elements follow with a short stagger, and content groups reveal once on entering the viewport. Keep motion in `src/index.css` rather than adding page-specific effects. Content remains visible if JavaScript or observers are unavailable, and entrance effects are disabled for reduced motion and focused controls.
+
 ## Editing content
 
 | Content | Source |
