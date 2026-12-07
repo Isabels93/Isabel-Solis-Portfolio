@@ -607,6 +607,15 @@
   }
 }
 
+.journal-article-card,
+.journal-social-card {
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.journal-link-title {
+  text-underline-offset: 0.25rem;
+}
+
 .journal-article-arrow {
   transition:
     transform 300ms ease,
@@ -615,6 +624,17 @@
 }
 
 @media (hover: hover) {
+  .journal-article-card:hover,
+  .journal-social-card:hover {
+    border-color: #4a3aff;
+    box-shadow: var(--site-hover-shadow);
+  }
+
+  .journal-article-card:hover .journal-link-title,
+  .journal-social-card:hover .journal-link-title {
+    text-decoration-line: underline;
+  }
+
   .journal-article-card:hover .journal-article-arrow,
   .journal-article-arrow:hover {
     transform: rotate(45deg);
@@ -628,7 +648,8 @@
   }
 }
 
-.journal-article-card:focus-visible {
+.journal-article-card:focus-visible,
+.journal-social-card:focus-visible {
   outline: 3px solid rgba(74, 58, 255, 0.35);
   outline-offset: 3px;
 }
@@ -813,19 +834,20 @@
 
 /* Journal cards use one shared grid contract so every card in a row has the
    same image, body, and footer geometry as the desktop Figma component. */
-.journal-card-row > div {
+.journal-card-row > .journal-article-card {
   height: 100%;
+  justify-content: flex-start;
 }
 
-.journal-card-row > div > div:nth-child(2) {
+.journal-card-row > .journal-article-card > div:nth-child(2) {
   flex: 1 1 auto;
 }
 
-.journal-card-row > div > div:nth-child(2) > p:first-of-type {
+.journal-card-row > .journal-article-card > div:nth-child(2) > p:first-of-type {
   min-height: 4rem;
 }
 
-.journal-card-row > div > div:nth-child(2) > div:nth-of-type(2) {
+.journal-card-row > .journal-article-card > div:nth-child(2) > div:nth-of-type(2) {
   display: -webkit-box;
   min-height: 2.875rem;
   overflow: hidden;
@@ -833,7 +855,7 @@
   -webkit-line-clamp: 2;
 }
 
-.journal-card-row > div > div:nth-child(2) > div:nth-of-type(3) {
+.journal-card-row > .journal-article-card > div:nth-child(2) > div:nth-of-type(3) {
   margin-top: auto;
 }
 

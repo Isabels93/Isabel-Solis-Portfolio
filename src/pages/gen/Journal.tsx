@@ -127,7 +127,7 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
                 7 min read
               </p>
             </div>
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] relative shrink-0 text-[1.5rem] text-black w-full">
+            <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] relative shrink-0 text-[1.5rem] text-black w-full">
               The Hidden Cost of Skipping Discovery
             </p>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-full">
@@ -161,7 +161,7 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
             <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons} />
           </div>
           <div className="content-stretch flex flex-col gap-[1rem] items-start relative shrink-0 w-full">
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
+            <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
               LinkedIn
             </p>
           </div>
@@ -203,7 +203,7 @@ export default function Journal() {
                   4 min read
                 </p>
               </div>
-              <h1 className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] relative shrink-0 text-[1.5rem] text-black w-full">
+              <h1 className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] relative shrink-0 text-[1.5rem] text-black w-full">
                 Enhancing Design Thinking Workshops with ChatGPT: A New Era of Collaborative Problem-Solving
               </h1>
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-full [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
@@ -263,7 +263,7 @@ export default function Journal() {
                     </p>
                   </div>
                 </div>
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
+                <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
                   Teresa Torres’ Continuous Discovery Habits
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
@@ -318,7 +318,7 @@ export default function Journal() {
                     </p>
                   </div>
                 </div>
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
+                <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
                   Persuasive Technology: The Good, The Bad, and The Ugly
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
@@ -368,7 +368,7 @@ export default function Journal() {
                     </p>
                   </div>
                 </div>
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
+                <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
                   Lessons from The Culture Map by Erin Meyer
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
@@ -425,7 +425,7 @@ export default function Journal() {
                     </p>
                   </div>
                 </div>
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">{`How to Conduct a Virtual Workshop Crazy 8's Exercise`}</p>
+                <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">{`How to Conduct a Virtual Workshop Crazy 8's Exercise`}</p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
                   <p className="leading-[normal] mb-0">The Crazy 8s exercise is a powerful tool for generating a wide range of ideas in a short time. When conducted virtually, it can be just as effective with the right tools and setup. Here is a step-by-step guide on how to run a successful virtual Crazy 8s session.</p>
                   <p className="leading-[normal]">​</p>
@@ -478,7 +478,7 @@ export default function Journal() {
                     </p>
                   </div>
                 </div>
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
+                <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
                   Challenging Stereotypes of Neurodiversity in the Workplace
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
@@ -533,7 +533,7 @@ export default function Journal() {
                     </p>
                   </div>
                 </div>
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
+                <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">
                   Engaging User Experiences through Insightful Narratives
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
@@ -636,13 +636,13 @@ export default function Journal() {
             </p>
           </div>
           <div className="content-stretch flex gap-[1.5rem] items-start relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
-            <Cards className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail" type="Social" />
-            <a href={socialLinks.medium} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Medium" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
+            <Cards className="journal-social-card bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail" type="Social" />
+            <a href={socialLinks.medium} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Medium" className="journal-social-card bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
               <div className="relative shrink-0 size-[3.125rem]">
                 <img loading="lazy" decoding="async" alt="" className="absolute block inset-0 max-w-none size-full" src={imgSocialIcons1} />
               </div>
               <div className="content-stretch flex flex-col gap-[1rem] items-start relative shrink-0 w-full">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
+                <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
                   Medium
                 </p>
               </div>
@@ -653,12 +653,12 @@ export default function Journal() {
                 <LinkIconsProperty23 className="relative shrink-0 size-[1rem]" />
               </div>
             </a>
-            <a href={socialLinks.figma} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Figma Community" className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
+            <a href={socialLinks.figma} target="_blank" rel="noreferrer" aria-label="Visit Isabel Solis on Figma Community" className="journal-social-card bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
               <div className="bg-[#a259ff] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[3.125rem]">
                 <img loading="lazy" decoding="async" alt="" className="block h-[1.5rem] w-[0.961625rem] max-w-none" src={imgFigmaCommunity} />
               </div>
               <div className="content-stretch flex flex-col gap-[1rem] items-start relative shrink-0 w-full">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
+                <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
                   Figma Community
                 </p>
               </div>
