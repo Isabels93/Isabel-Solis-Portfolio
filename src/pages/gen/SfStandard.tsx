@@ -28,11 +28,7 @@ export default function SfStandard() {
             </div>
             <div className="hero-card hero-card--padded bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[1.5rem] items-start justify-center overflow-clip relative rounded-panel shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[1.5rem] items-start relative shrink-0 w-full">
-                <h1 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[2.625rem] relative shrink-0 text-[#2a2a28] text-[2rem] w-full whitespace-pre-wrap">
-                  Making Local News More Accessible
-                  <br aria-hidden />
-                  {` and Engaging`}
-                </h1>
+                <h1 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[2.625rem] relative shrink-0 text-[#2a2a28] text-[2rem] w-full">Making Local News More Accessible and Engaging</h1>
               </div>
               <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
                 <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[0.625rem] py-[0.25rem] relative rounded-detail shrink-0">

@@ -1,3 +1,5 @@
+import type { CompanyLogoKey } from './companyLogos'
+
 export type CaseCategory = 'ux' | 'product' | 'figma' | 'brand'
 
 export type CaseStudy = {
@@ -7,6 +9,7 @@ export type CaseStudy = {
   blurb: string
   thumb: string
   video: string
+  company?: CompanyLogoKey
   category: CaseCategory
   /** Route used by the "View Case Study" link; external entries open in a new tab. */
   to: string
@@ -34,6 +37,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'webmd-search',
+    company: 'webmd',
     title: 'WebMD Search',
     eyebrow: 'Health + B2C',
     blurb: 'Improving the way people find health information by providing clearer results, a more distinct content hierarchy, and better methods for navigation.',
@@ -45,6 +49,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'webmd-classroom',
+    company: 'webmd',
     title: 'WebMD Classroom',
     eyebrow: 'Health + Education + B2C',
     blurb: 'Making it easier to navigate and improving the way content progresses so that people can go through health education without losing their context.',
@@ -56,6 +61,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'webmd-pharma',
+    company: 'webmd',
     title: 'WebMD Pharmaceutical Database Platform',
     eyebrow: 'Health + Pharmaceuticals',
     blurb: 'Making WebMD medication information easier to find and understand, with clearer navigation, interaction checking, and layouts adapted to desktop and mobile.',
@@ -67,6 +73,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'homegenius',
+    company: 'homegenius',
     title: 'Homegenius Wizard',
     eyebrow: 'Real Estate + B2B + B2C',
     blurb: 'Helping homebuyers find local agents who offer personalized support throughout the home search process.',
@@ -78,6 +85,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'associa',
+    company: 'associa',
     title: 'The Associa Book',
     eyebrow: 'Real Estate + HOA + B2B + B2C',
     blurb: 'Turning The Associa Book into a digital resource that helps employees, sales associates, and community board members find information across devices.',
@@ -89,6 +97,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'webmd-care',
+    company: 'webmd',
     title: 'The WebMD Care (SaaS) Platform',
     eyebrow: 'Health + B2C+SaaS',
     blurb: 'Helping patients book appointments and connect with the right healthcare provider.',
@@ -100,6 +109,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'webmd-pharma-app',
+    company: 'webmd',
     title: 'WebMD Pharmaceutical Database App',
     eyebrow: 'Health + Pharmaceuticals',
     blurb: 'Users can get help with finding information about medications, how to use them, and their side effects at any time and from any place.',
