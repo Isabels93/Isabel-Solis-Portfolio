@@ -1,3 +1,4 @@
+import CaseStudyHeading from '../components/CaseStudyHeading'
 import CaseHeroFrame from '../components/CaseHeroFrame'
 import SearchFeatureTabs from '../components/SearchFeatureTabs'
 import SiteNav from '../components/SiteNav'
@@ -62,9 +63,7 @@ export default function WebMdSearch() {
             </div>
             <div className="hero-card hero-card--padded bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[1.5rem] items-start justify-center overflow-clip relative rounded-panel shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[1.5rem] items-start relative shrink-0 w-full">
-                <h1 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[2.625rem] relative shrink-0 text-[#2a2a28] text-[2rem] w-full">
-                  WebMD Search Experience
-                </h1>
+                <CaseStudyHeading slug="webmd-search" />
               </div>
               <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
                 <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[0.625rem] py-[0.25rem] relative rounded-detail shrink-0">
@@ -126,8 +125,8 @@ export default function WebMdSearch() {
           </div>
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
-          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`What does WebMD Search do? `}</h2>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">{`With WebMD Search, individuals can find information on a wide range of subjects, including symptoms, conditions, medications, treatments, and other health-related topics. For most users, search isn't really for browsing; it's for getting answers to questions they already have, so relevance, clarity, and trust matter most.`}</p>
+          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">WebMD’s search spans symptoms, conditions, medications, and treatments. I used research and testing to shape result hierarchy, filtering, and navigation around the way people look for answers.</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-[1rem]">

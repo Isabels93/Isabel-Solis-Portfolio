@@ -1,3 +1,4 @@
+import CaseStudyHeading from '../../components/CaseStudyHeading'
 import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
@@ -59,7 +60,7 @@ export default function WebMdPharmaceuticalDatabase() {
             </div>
             <div className="hero-card hero-card--padded bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[1.5rem] items-start justify-center overflow-clip relative rounded-panel shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[1.5rem] items-start relative shrink-0 w-full">
-                <h1 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[2.625rem] relative shrink-0 text-[#2a2a28] text-[2rem] w-full">{`WebMD Pharmaceutical Database `}</h1>
+                <CaseStudyHeading slug="webmd-pharma" />
               </div>
               <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
                 <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[0.625rem] py-[0.25rem] relative rounded-detail shrink-0">
@@ -124,13 +125,11 @@ export default function WebMdPharmaceuticalDatabase() {
           </div>
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
-          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
-            What is WebMD Pharmaceutical Database?
-          </h2>
+          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
           <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-            <p className="leading-[normal] mb-0">The Pharmaceutical Database from WebMD provides people with access to information on prescription drugs, over-the-counter medications, vitamins, and supplements via the web and through mobile devices.</p>
+            <p className="leading-[normal] mb-0">WebMD’s drug database brings prescription and over-the-counter medications, vitamins, and supplements into one reference. I worked across its web and mobile experiences, focusing on information hierarchy, navigation, and responsive layouts.</p>
             <p className="leading-[normal] mb-0">​</p>
-            <p className="leading-[normal]">Users are able to research drugs, understand the side effects and precautions, check for possible interactions, identify different pills, and look into other drug information all in one place.</p>
+            <p className="leading-[normal]">The design brings side effects, precautions, drug interactions, and pill identification into a structure people can explore according to the question they have.</p>
           </div>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">

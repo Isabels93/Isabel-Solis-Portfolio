@@ -1,3 +1,4 @@
+import CaseStudyHeading from '../../components/CaseStudyHeading'
 import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
@@ -61,9 +62,7 @@ export default function WebMdClassroom() {
             </div>
             <div className="hero-card hero-card--padded bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[1.5rem] items-start justify-center overflow-clip relative rounded-panel shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[1.5rem] items-start relative shrink-0 w-full">
-                <h1 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[2.625rem] relative shrink-0 text-[#2a2a28] text-[2rem] w-full">
-                  WebMD Classroom
-                </h1>
+                <CaseStudyHeading slug="webmd-classroom" />
               </div>
               <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
                 <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[0.625rem] py-[0.25rem] relative rounded-detail shrink-0">
@@ -88,7 +87,7 @@ export default function WebMdClassroom() {
             <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-col gap-[1rem] h-full items-start px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative shrink-0 text-black w-full lg:w-auto xl:w-[26.6666875rem]">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] w-full">{`Product `}</p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                WebMD Pharmaceutical Database
+                WebMD Classroom
               </p>
             </div>
           </div>
@@ -120,12 +119,8 @@ export default function WebMdClassroom() {
           </div>
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
-          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
-            What is WebMD Classroom?
-          </h2>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">
-            WebMD Classroom presents health education in the form of a structured learning experience by leading individuals through the lessons, videos, and other supporting material rather than asking them to navigate a great deal of information on their own.
-          </p>
+          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">WebMD Classroom organizes health education into lessons, videos, and supporting materials. I worked on navigation, lesson progression, and interactions that connect those formats into a structured learning experience.</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-[1rem]">
