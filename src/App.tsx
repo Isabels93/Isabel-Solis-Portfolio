@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType } from 'react'
 import { RouterProvider, usePath } from './lib/router'
 import { useUnlocked } from './lib/access'
 import CaseStudyMedia from './components/CaseStudyMedia'
+import PageEntrance from './components/PageEntrance'
 import { publicPages } from './lib/routes'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -55,9 +56,9 @@ function Routes() {
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <div key={path} className="page-enter">
+      <PageEntrance key={path}>
         {content}
-      </div>
+      </PageEntrance>
     </Suspense>
   )
 }
