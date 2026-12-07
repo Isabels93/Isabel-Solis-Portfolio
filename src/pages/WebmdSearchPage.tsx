@@ -9,9 +9,9 @@ import { CaseHeroVideo } from '../components/AutoplayVideo'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
-const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/de68d.png`;
-const imgImageEarlyFlowMappingAnnotatingEveryDecisionPointWhereUsersDroppedOff = `${assetPathPrefix}/b5588.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
+const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/optimized/de68d.webp`;
+const imgImageEarlyFlowMappingAnnotatingEveryDecisionPointWhereUsersDroppedOff = `${assetPathPrefix}/optimized/b5588.webp`;
 
 type IconsProps = {
   className?: string;
@@ -51,7 +51,7 @@ export default function WebMdSearch() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -79,7 +79,7 @@ export default function WebMdSearch() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/webmd-search.mp4" poster="./assets/hero/search.png" title="WebMD Search" />
+          <CaseHeroVideo src="./assets/video/webmd-search.mp4" poster="./assets/optimized/hero/search.webp" title="WebMD Search" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -242,7 +242,7 @@ export default function WebMdSearch() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10076.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/10076.webp" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start leading-[normal] relative shrink-0 w-full">
@@ -260,7 +260,7 @@ export default function WebMdSearch() {
             </figure>
             <figure className="case-study-image-card">
               <div className="case-study-image-card__media case-study-image-card__media--composite-crop">
-                <img loading="lazy" decoding="async" alt="Previous WebMD mobile search results experience" src="./assets/slots/10083.png" />
+                <img loading="lazy" decoding="async" alt="Previous WebMD mobile search results experience" src="./assets/optimized/slots/10083.webp" />
               </div>
               <figcaption>Previous WebMD search experience.</figcaption>
             </figure>

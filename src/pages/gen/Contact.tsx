@@ -5,7 +5,7 @@ import { SiteCopyright } from '../../components/SiteFooter'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 const img = `${assetPathPrefix}/7e284.png`;
 const imgSocialIcons = `${assetPathPrefix}/71f35.svg`;
 const imgSocialIcons1 = `${assetPathPrefix}/af402.svg`;
@@ -48,7 +48,7 @@ export default function Contact() {
       <div className="content-stretch flex flex-col items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
           <SiteNav variant="hero" />

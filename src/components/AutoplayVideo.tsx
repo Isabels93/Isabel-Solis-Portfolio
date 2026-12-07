@@ -22,10 +22,18 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
     if (!video) return
 
     let retryTimer: number | undefined
+    let releaseTimer: number | undefined
     let isIntersecting = !playWhenVisible
 
     const ensurePlayback = () => {
+      // Let the initial document and its visible images finish before loops
+      // compete for bandwidth. Posters remain available during this wait.
+      if (playWhenVisible && document.readyState !== 'complete') {
+        window.addEventListener('load', resumeWhenAllowed, { once: true })
+        return
+      }
       window.clearTimeout(retryTimer)
+      window.clearTimeout(releaseTimer)
       const source = video.querySelector('source')
       if (source && source.getAttribute('src') !== src) {
         source.src = src
@@ -42,6 +50,21 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
           if (document.visibilityState === 'visible' && (!playWhenVisible || isIntersecting)) void video.play().catch(() => undefined)
         }, 750)
       })
+    }
+
+    const releaseOffscreenBuffer = () => {
+      video.pause()
+      window.clearTimeout(retryTimer)
+      window.clearTimeout(releaseTimer)
+      // Pausing alone can leave a large download running while someone scrolls.
+      releaseTimer = window.setTimeout(() => {
+        if (isIntersecting && document.visibilityState === 'visible') return
+        const source = video.querySelector('source')
+        if (source?.hasAttribute('src')) {
+          source.removeAttribute('src')
+          video.load()
+        }
+      }, 1500)
     }
 
     const resumeWhenAllowed = () => {
@@ -62,7 +85,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
           ([entry]) => {
             isIntersecting = Boolean(entry?.isIntersecting)
             if (isIntersecting) ensurePlayback()
-            else if (playWhenVisible) video.pause()
+            else if (playWhenVisible) releaseOffscreenBuffer()
           },
           { threshold: 0.1 },
         )
@@ -77,6 +100,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
 
     const resumeVisibleVideo = () => {
       if (document.visibilityState === 'visible') resumeWhenAllowed()
+      else releaseOffscreenBuffer()
     }
     document.addEventListener('visibilitychange', resumeVisibleVideo)
     window.addEventListener('focus', resumeWhenAllowed)
@@ -84,12 +108,14 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
 
     return () => {
       window.clearTimeout(retryTimer)
+      window.clearTimeout(releaseTimer)
       video.removeEventListener('loadedmetadata', resumeWhenAllowed)
       video.removeEventListener('loadeddata', resumeWhenAllowed)
       video.removeEventListener('canplay', resumeWhenAllowed)
       video.removeEventListener('canplaythrough', resumeWhenAllowed)
       observer?.disconnect()
       document.removeEventListener('visibilitychange', resumeVisibleVideo)
+      window.removeEventListener('load', resumeWhenAllowed)
       window.removeEventListener('focus', resumeWhenAllowed)
       window.removeEventListener('pageshow', resumeWhenAllowed)
     }

@@ -5,7 +5,7 @@ import { Link } from '../lib/router'
 export function DotBackground({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
     <div className={`relative overflow-clip bg-white ${className}`}>
-      <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
+      <img alt="" src="./assets/optimized/8459f.webp" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
       {children}
     </div>
   )

@@ -8,9 +8,9 @@ import approaches from '../../data/approach-index.json'
 import toolkit from '../../data/toolkit-index.json'
 
 const assetPathPrefix = "./assets";
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 const imgPortrait = `${assetPathPrefix}/isabel-graduation-portrait.jpeg`;
-const imgRectangle548 = `${assetPathPrefix}/29abb.png`;
+const imgRectangle548 = `${assetPathPrefix}/optimized/29abb.webp`;
 
 export default function AboutMe() {
   return (
@@ -18,7 +18,7 @@ export default function AboutMe() {
       <div className="flex w-full flex-col items-center gap-6 overflow-clip section-shell relative md:gap-10 lg:gap-[3.75rem]">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full">
@@ -48,6 +48,8 @@ export default function AboutMe() {
                 <div className="about-hero-portrait w-full max-w-[14rem] shrink-0 overflow-hidden rounded-panel border-[0.625rem] border-solid border-white bg-white shadow-[0_0.375rem_0.875rem_rgba(0,0,0,0.14)] md:max-w-[18rem]" data-about-portrait>
                   <img
                     src={imgPortrait}
+                    srcSet="./assets/optimized/isabel-graduation-320.webp 320w, ./assets/optimized/isabel-graduation-640.webp 640w, ./assets/optimized/isabel-graduation-960.webp 960w, ./assets/optimized/isabel-graduation-1440.webp 1440w, ./assets/optimized/isabel-graduation-1877.webp 1877w"
+                    sizes="(min-width: 1440px) clamp(384px, calc(233.74px + 10.435vw), 768px), (min-width: 1024px) 384px, (min-width: 768px) 288px, 224px"
                     alt="Isabel Solis in her graduation cap and gown"
                     width="1877"
                     height="2736"
@@ -237,7 +239,7 @@ export default function AboutMe() {
                   <div className="border-[0.75em] border-solid border-white h-[14.4230625em] overflow-hidden relative rounded-panel w-[12.5em]">
                     <AutoplayVideo
                       src="./assets/video/about-ollie.mp4"
-                      poster="./assets/about-ollie-photo.png"
+                      poster="./assets/optimized/about-ollie-photo.webp"
                       label="Ollie outside of work"
                       className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-detail size-full"
                     />

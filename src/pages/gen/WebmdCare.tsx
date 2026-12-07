@@ -8,7 +8,7 @@ import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVide
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 
 type IconsProps = {
   className?: string;
@@ -48,7 +48,7 @@ export default function TheWebMdCareSaaSPlatform() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -81,7 +81,7 @@ export default function TheWebMdCareSaaSPlatform() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/webmd-care.mp4" poster="./assets/hero/care.png" title="WebMD Care" />
+          <CaseHeroVideo src="./assets/video/webmd-care.mp4" poster="./assets/optimized/hero/care.webp" title="WebMD Care" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -192,7 +192,7 @@ export default function TheWebMdCareSaaSPlatform() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14934.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14934.webp" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[0.875rem] items-start relative shrink-0 text-black w-full">
@@ -289,7 +289,7 @@ export default function TheWebMdCareSaaSPlatform() {
               The research made me look past the results list. A useful option still needed enough context for someone to decide whether to act on it.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14948.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14948.webp" className="shrink-0 w-full h-auto block rounded-detail" />
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-detail shrink-0 text-[1rem] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[3.75rem] items-start p-[1.5rem] relative shrink-0 w-full">
@@ -374,7 +374,7 @@ export default function TheWebMdCareSaaSPlatform() {
           </div>
           <CaseStudyLoopVideo
             src="./assets/video/webmd-care-figma.mp4"
-            poster="./assets/slots/14963.png"
+            poster="./assets/optimized/slots/14963.webp"
             label="WebMD Care design workflow walkthrough"
           />
         </div>
@@ -439,7 +439,7 @@ export default function TheWebMdCareSaaSPlatform() {
               </p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14988.png" className="h-[46.5625rem] shrink-0 w-full object-cover block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14988.webp" className="h-[46.5625rem] shrink-0 w-full object-cover block rounded-detail" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex section-gap items-center case-study-section relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[2rem] items-start min-w-px relative">
@@ -452,7 +452,7 @@ export default function TheWebMdCareSaaSPlatform() {
               <p className="leading-[normal]">I carried that question through the design into scheduling. The case reinforced why a healthcare journey needs to remain understandable at the point where information becomes a decision to act.</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14993.png" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14993.webp" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

@@ -17,7 +17,7 @@ const imgFigmaCommunity = `${assetPathPrefix}/figma-community.svg`;
 const imgImages1 = `${assetPathPrefix}/journal-discovery.webp`;
 const imgImages2 = `${assetPathPrefix}/journal-persuasive.webp`;
 const imgImages3 = `${assetPathPrefix}/journal-culture.webp`;
-const imgContainer = `${assetPathPrefix}/8459f.png`;
+const imgContainer = `${assetPathPrefix}/optimized/8459f.webp`;
 const imgSocialIcons1 = `${assetPathPrefix}/af402.svg`;
 
 const articleLinks = {

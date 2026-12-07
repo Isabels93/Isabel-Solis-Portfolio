@@ -8,9 +8,9 @@ import { CaseHeroVideo } from '../../components/AutoplayVideo'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 const imgImages1 = `${assetPathPrefix}/268b2.png`;
-const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/0782c.png`;
+const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/optimized/0782c.webp`;
 
 type IconsProps = {
   className?: string;
@@ -50,7 +50,7 @@ export default function Tmt() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -88,7 +88,7 @@ export default function Tmt() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/tmt-motion.gif" poster="./assets/hero/tmt.png" title="TMT" />
+          <CaseHeroVideo src="./assets/optimized/tmt-motion.mp4" poster="./assets/hero/tmt.png" title="TMT" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -190,7 +190,7 @@ export default function Tmt() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15034.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/15034.webp" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start leading-[normal] relative shrink-0 w-full">
@@ -204,13 +204,13 @@ export default function Tmt() {
           <div className="case-study-image-pair content-stretch flex section-gap items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <figure className="case-study-image-card">
               <div className="case-study-image-card__media">
-                <img loading="lazy" decoding="async" alt="Train My Tongue empathy map" src="./assets/00584.png" />
+                <img loading="lazy" decoding="async" alt="Train My Tongue empathy map" src="./assets/optimized/00584.webp" />
               </div>
               <figcaption>TMT Empathy Map</figcaption>
             </figure>
             <figure className="case-study-image-card">
               <div className="case-study-image-card__media">
-                <img loading="lazy" decoding="async" alt="Train My Tongue journey from provider enrollment to assigned practice" src="./assets/a6685.png" />
+                <img loading="lazy" decoding="async" alt="Train My Tongue journey from provider enrollment to assigned practice" src="./assets/optimized/a6685.webp" />
               </div>
               <figcaption>TMT User Journey</figcaption>
             </figure>
@@ -366,7 +366,7 @@ export default function Tmt() {
               <p className="leading-[normal]">The journey needed to make sense when someone came back to practice. That became the reference for reviewing whether the next activity was easy to find.</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15082.png" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/15082.webp" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

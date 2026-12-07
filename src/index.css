@@ -456,7 +456,7 @@
   font-display: swap;
   font-style: normal;
   font-weight: 600;
-  src: url('/fonts/BricolageGrotesque_opsz_wdth_wght__1.woff2') format('woff2');
+  src: url('/fonts/BricolageGrotesque-Semibold-14.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Hanken Grotesk:Bold';
@@ -512,7 +512,7 @@
   font-display: swap;
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/Montserrat_wght__2.woff2') format('woff2');
+  src: url('/fonts/Montserrat-Regular.woff2') format('woff2');
 }
 
 @layer base {

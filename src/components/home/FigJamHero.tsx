@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react'
 import SiteNav from '../SiteNav'
+import AutoplayVideo from '../AutoplayVideo'
+import CollaboratorCursors from './CollaboratorCursors'
 import { SocialButtons } from '../SiteFooter'
 import { PrimaryButton } from '../ui'
 import { Link } from '../../lib/router'
@@ -27,15 +29,12 @@ const PIECES: Piece[] = [
   { id: 'dog', kind: 'polaroid', src: './assets/hero-ollie.webp', rot: -16.1, alt: 'Isabel’s dog' },
   { id: 'heart', kind: 'sticker', src: './assets/heart.png', rot: 0, alt: 'Heart sticker' },
   { id: 'star', kind: 'sticker', src: './assets/star.png', rot: 0, alt: 'Star sticker' },
-  { id: 'elmo', kind: 'polaroid', src: './assets/elmo.gif', rot: 14.45, alt: 'Everything is fine' },
+  { id: 'elmo', kind: 'polaroid', src: './assets/optimized/elmo.mp4', rot: 14.45, alt: 'Everything is fine' },
 ]
 
 const STICKY_COLORS = ['#ffe58a', '#ffc9de', '#bfe7ff', '#c8f2c2', '#e3d3ff']
 const STAMPS = ['❤️', '⭐', '👍', '🎉', '✨', '🔥']
-const COLLABORATORS = [
-  { name: 'Isabel', color: '#f24e1e', path: [{ x: 0.14, y: 0.34 }, { x: 0.3, y: 0.22 }, { x: 0.46, y: 0.46 }, { x: 0.2, y: 0.62 }] },
-  { name: 'Ollie', color: '#0fa958', path: [{ x: 0.82, y: 0.3 }, { x: 0.66, y: 0.5 }, { x: 0.78, y: 0.72 }, { x: 0.9, y: 0.5 }] },
-]
+
 
 type Sticky = { id: number; x: number; y: number; color: string; rot: number; text: string; fresh: boolean }
 type Stamp = { id: number; x: number; y: number; emoji: string; rot: number }
@@ -70,14 +69,6 @@ const ToolIcon = {
   ),
 }
 
-function CursorArrow({ color }: { color: string }) {
-  return (
-    <svg width="1.125rem" height="1.375rem" viewBox="0 0 18 22" fill="none" className="drop-shadow-[0_0.125rem_0.1875rem_rgba(0,0,0,0.25)]">
-      <path d="M1.5 1.5l13 8.2-5.6 1.6-2.4 5.6L1.5 1.5z" fill={color} stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
-    </svg>
-  )
-}
-
 /* ------------------------------ component ------------------------------ */
 export default function FigJamHero() {
   const board = useRef<HTMLElement>(null)
@@ -96,37 +87,11 @@ export default function FigJamHero() {
   const [stampIdx, setStampIdx] = useState(0)
   const [hint, setHint] = useState(true)
   const [drawing, setDrawing] = useState<number | null>(null)
-  const [collab, setCollab] = useState<Record<string, Pt>>({})
 
   /* hint auto-hide */
   useEffect(() => {
     const t = window.setTimeout(() => setHint(false), 9000)
     return () => window.clearTimeout(t)
-  }, [])
-
-  /* ---- collaborators: eased wandering between waypoints ---- */
-  useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
-    let raf = 0
-    const start = performance.now()
-    const tick = (now: number) => {
-      const next: Record<string, Pt> = {}
-      COLLABORATORS.forEach((c, ci) => {
-        const t = Math.max(0, now - start) / (5200 + ci * 1300)
-        const n = c.path.length
-        const i = Math.floor(t) % n
-        const f = t - Math.floor(t)
-        const e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2
-        const a = c.path[i]
-        const b = c.path[(i + 1) % n]
-        next[c.name] = { x: (a.x + (b.x - a.x) * e), y: (a.y + (b.y - a.y) * e) }
-      })
-      setCollab(next)
-      raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
   }, [])
 
   /* ---- helpers ---- */
@@ -279,7 +244,7 @@ export default function FigJamHero() {
       onDoubleClick={onDouble}
       className="home-canvas-hero relative flex w-full flex-col items-center justify-center section-gap overflow-clip bg-white section-shell"
     >
-      <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
+      <img alt="" src="./assets/optimized/8459f.webp" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
 
       <div className="relative z-30 w-full">
         <SiteNav />
@@ -315,7 +280,11 @@ export default function FigJamHero() {
                 >
                   {isPolaroid ? (
                     <div className="size-full overflow-clip rounded-detail border-8 border-solid border-white bg-white shadow-[0_0_0_0.0625rem_rgba(0,0,0,0.2),0_0_0.125rem_0_rgba(0,0,0,0.08),0_0.125rem_0.375rem_0_rgba(0,0,0,0.1)]">
-                      <img alt={p.alt} src={p.src} draggable={false} className={`block size-full rounded-detail ${p.id === 'dog' ? 'object-bottom' : 'object-cover'}`} />
+                      {p.id === 'elmo' ? (
+                        <AutoplayVideo src={p.src} poster="./assets/optimized/elmo.webp" label={p.alt} className="block size-full rounded-detail object-cover" />
+                      ) : (
+                        <img alt={p.alt} src={p.src} draggable={false} className="block size-full rounded-detail object-bottom" />
+                      )}
                     </div>
                   ) : (
                     <img
@@ -331,19 +300,7 @@ export default function FigJamHero() {
             )
           })}
 
-          {/* collaborator cursors */}
-          {COLLABORATORS.map((c) => {
-            const at = collab[c.name]
-            if (!at) return null
-            return (
-              <div key={c.name} className="pointer-events-none absolute z-[40] hidden md:block" style={{ left: `${at.x * 100}%`, top: `${at.y * 100}%`, transform: 'translate(-2px,-2px)' }}>
-                <CursorArrow color={c.color} />
-                <span className="ml-3 -mt-1 inline-block rounded-detail rounded-tl-none px-2 py-[0.125rem] font-['Hanken_Grotesk:SemiBold'] text-[0.75rem] font-semibold text-white shadow-md" style={{ background: c.color }}>
-                  {c.name}
-                </span>
-              </div>
-            )
-          })}
+          <CollaboratorCursors />
         </div>
         <div className="home-hero-copy relative z-[5] flex w-full flex-col items-start gap-4 sm:gap-6">
           <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[1.875rem] leading-[1.2] sm:text-[2.125rem] sm:leading-[normal] font-medium text-[#2a2a28] md:text-[2.75rem] lg:text-[3.4375rem]">

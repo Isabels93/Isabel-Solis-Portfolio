@@ -8,7 +8,7 @@ import { CaseHeroVideo } from '../../components/AutoplayVideo'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 const imgImages = `${assetPathPrefix}/efd57.png`;
 
 type IconsProps = {
@@ -49,7 +49,7 @@ export default function Digi() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -82,7 +82,7 @@ export default function Digi() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/digi.mp4" poster="./assets/hero/digi.png" title="Digi" />
+          <CaseHeroVideo src="./assets/video/digi.mp4" poster="./assets/optimized/hero/digi.webp" title="Digi" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -335,7 +335,7 @@ export default function Digi() {
               <p className="leading-[normal]">Keeping the scope small gave me a clearer basis for deciding what belonged in the interface. Each addition had to justify the attention it would take from browsing the illustrations.</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15163.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/15163.webp" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />
