@@ -3,6 +3,7 @@ import { RouterProvider, usePath } from './lib/router'
 import { useUnlocked } from './lib/access'
 import CaseStudyMedia from './components/CaseStudyMedia'
 import PageEntrance from './components/PageEntrance'
+import BackToTop from './components/BackToTop'
 import { publicPages } from './lib/routes'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -67,6 +68,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
   return (
     <RouterProvider initialPath={initialPath}>
       <Routes />
+      <BackToTop />
     </RouterProvider>
   )
 }

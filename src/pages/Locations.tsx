@@ -57,7 +57,7 @@ export default function Locations() {
         <section className="max-w-4xl">
           <h2 className="mb-4 text-[26px] font-semibold md:text-[32px]">{city.focus}</h2>
           <p className="text-[17px] leading-[1.8] text-[#444]">{city.brief}</p>
-          <div className="mt-6 rounded-panel border border-[#e5e5e5] bg-[#f3f5fd] p-6">
+          <div className="mt-6 rounded-panel border border-[#e5e5e5] bg-white p-6">
             <h3 className="mb-3 text-[20px] font-semibold">A starting question for your team</h3>
             <p className="text-[17px] leading-[1.7] text-[#444]">{city.question}</p>
           </div>

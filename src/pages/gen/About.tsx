@@ -59,7 +59,7 @@ export default function AboutMe() {
           </p>
           <PrimaryButton to="/portfolio">View Work</PrimaryButton>
         </div>
-        <div className="[word-break:break-word] bg-[#f3f5fd] border border-[#e5e5e5] border-solid content-stretch flex flex-[213.664_0_0] flex-col gap-6 md:gap-[32px] items-start max-w-[500px] min-w-px px-6 py-8 md:p-8 lg:p-[40px] relative rounded-panel">
+        <div className="[word-break:break-word] bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-[213.664_0_0] flex-col gap-6 md:gap-[32px] items-start max-w-[500px] min-w-px px-6 py-8 md:p-8 lg:p-[40px] relative rounded-panel">
           <p className="font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] text-black w-full">
             Quick facts
           </p>
@@ -118,13 +118,13 @@ export default function AboutMe() {
           </div>
           <div className="content-stretch flex flex-col gap-6 md:gap-[40px] items-start relative shrink-0 w-full">
             <div className="content-stretch flex gap-6 md:gap-[40px] items-center justify-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch">
-              <div className="bg-[#f3f5fd] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
+              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                   Product strategy
                 </p>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">{`Linking in the user's needs, business objectives, and technical limitations.`}</p>
               </div>
-              <div className="bg-[#f3f5fd] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
+              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                   UX research
                 </p>
@@ -132,7 +132,7 @@ export default function AboutMe() {
                   Using research and testing to turn assumptions into solid evidence.
                 </p>
               </div>
-              <div className="bg-[#f3f5fd] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
+              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                   Interaction design
                 </p>
@@ -142,7 +142,7 @@ export default function AboutMe() {
               </div>
             </div>
             <div className="content-stretch flex gap-6 md:gap-[40px] items-center justify-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch">
-              <div className="bg-[#f3f5fd] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
+              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                   Systems thinking
                 </p>
@@ -150,7 +150,7 @@ export default function AboutMe() {
                   Creating design patterns that function well beyond a single screen or feature.
                 </p>
               </div>
-              <div className="bg-[#f3f5fd] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
+              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                   Collaboration
                 </p>
@@ -158,7 +158,7 @@ export default function AboutMe() {
                   I work closely with the product, engineering, and content teams, as well as other key stakeholders.
                 </p>
               </div>
-              <div className="bg-[#f3f5fd] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
+              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                   Prototyping + AI
                 </p>
