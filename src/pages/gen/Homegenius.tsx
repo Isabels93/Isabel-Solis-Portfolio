@@ -8,15 +8,15 @@ import { CaseHeroVideo } from '../../components/AutoplayVideo'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
-const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/bcc36.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
+const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/optimized/bcc36.webp`;
 const imgImages = `${assetPathPrefix}/f8b33.png`;
 const imgImages1 = `${assetPathPrefix}/fafd2.png`;
 const imgImages2 = `${assetPathPrefix}/69c7b.png`;
 const imgImages3 = `${assetPathPrefix}/77c39.png`;
 const imgImageWebMdSearchFinalExperience1 = `${assetPathPrefix}/e2cef.png`;
 const imgBudgetStep = `${assetPathPrefix}/6ca99.png`;
-const imgAutofillStep = `${assetPathPrefix}/02f62.png`;
+const imgAutofillStep = `${assetPathPrefix}/optimized/02f62.webp`;
 
 type IconsProps = {
   className?: string;
@@ -56,7 +56,7 @@ export default function Homegenius() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -89,7 +89,7 @@ export default function Homegenius() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/homegenius.mp4" poster="./assets/hero/homegenius.png" title="Homegenius Wizard" />
+          <CaseHeroVideo src="./assets/video/homegenius.mp4" poster="./assets/optimized/hero/homegenius.webp" title="Homegenius Wizard" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -325,13 +325,13 @@ export default function Homegenius() {
             </div>
           </div>
           <div className="content-stretch flex flex-col items-start relative rounded-panel shrink-0 w-full">
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10398.png" className="h-[25rem] shrink-0 w-full object-cover block rounded-detail" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/10398.webp" className="h-[25rem] shrink-0 w-full object-cover block rounded-detail" />
           </div>
           <div className="content-stretch flex flex-col items-start relative rounded-panel shrink-0 w-full">
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10400.png" className="h-[25rem] shrink-0 w-full object-cover block rounded-detail" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/10400.webp" className="h-[25rem] shrink-0 w-full object-cover block rounded-detail" />
           </div>
           <div className="content-stretch flex flex-col items-start relative rounded-panel shrink-0 w-full">
-            <img loading="lazy" decoding="async" alt="" src="./assets/slots/10402.png" className="h-[37.5rem] shrink-0 w-full object-cover block rounded-detail" />
+            <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/10402.webp" className="h-[37.5rem] shrink-0 w-full object-cover block rounded-detail" />
           </div>
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">

@@ -40,7 +40,7 @@ export default function Home() {
 
       <section className="flex w-full flex-col items-start bg-white section-shell">
         <Reveal className="relative flex w-full flex-col items-end justify-center overflow-clip rounded-panel px-6 py-8 md:p-10 lg:p-[3.75rem]">
-          <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full rounded-panel object-cover opacity-80" />
+          <img alt="" src="./assets/optimized/8459f.webp" className="pointer-events-none absolute inset-0 size-full rounded-panel object-cover opacity-80" />
           <div className="relative flex w-full flex-col items-start gap-4">
             <div className="flex items-center gap-2 rounded-detail border border-solid border-[#c4c4c4] bg-white px-3 py-[0.375rem]">
               <img alt="" src="./assets/9ef4c.svg" className="block size-[1rem]" />

@@ -169,7 +169,7 @@ export default function AskAi() {
           <Reveal className="flex min-w-px flex-1 flex-col items-start self-stretch rounded-detail bg-white drop-shadow-[0_0.25rem_0.3125rem_rgba(0,0,0,0.1)]">
             <div className="flex w-full items-center gap-3 rounded-t-[0.75rem] bg-[#16150f] px-6 py-[1.125rem]">
               <div className="relative size-[3.75rem] shrink-0 overflow-hidden rounded-full bg-black">
-                <img src="./assets/about-ollie-avatar.png" alt="Ollie" className="absolute top-[-23.49%] left-[4.88%] h-[119.57%] w-[89.82%] max-w-none" />
+                <img src="./assets/optimized/about-ollie-avatar.webp" alt="Ollie" className="absolute top-[-23.49%] left-[4.88%] h-[119.57%] w-[89.82%] max-w-none" />
               </div>
               <div className="flex min-w-px flex-1 flex-col items-start gap-[0.375rem]">
                 <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[normal] text-white">Ollie</p>

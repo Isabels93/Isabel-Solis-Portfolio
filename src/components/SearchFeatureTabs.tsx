@@ -8,7 +8,7 @@ const tabs = [
     label: 'WebMD Spotlight',
     heading: 'WebMD Spotlight',
     body: "The Spotlight module gives a condition or medication a clear starting point, with a definition and links for further reading.",
-    image: './assets/slots/10096.png',
+    image: './assets/optimized/slots/10096.webp',
     video: './assets/video/webmd-search-spotlight.mp4',
   },
   {

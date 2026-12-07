@@ -8,9 +8,9 @@ import { CaseHeroVideo } from '../../components/AutoplayVideo'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
-const imgImages = `${assetPathPrefix}/cde30.png`;
-const imgImages1 = `${assetPathPrefix}/2d443.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
+const imgImages = `${assetPathPrefix}/optimized/cde30.webp`;
+const imgImages1 = `${assetPathPrefix}/optimized/2d443.webp`;
 
 type IconsProps = {
   className?: string;
@@ -50,7 +50,7 @@ export default function Atomic() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -78,7 +78,7 @@ export default function Atomic() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/atomic.mp4" poster="./assets/hero/atomic.png" title="Atomic Design System" />
+          <CaseHeroVideo src="./assets/video/atomic.mp4" poster="./assets/optimized/hero/atomic.webp" title="Atomic Design System" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -392,7 +392,7 @@ export default function Atomic() {
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{"I released Atomic in the Figma Community after two weeks of iteration and testing. The work made me think more carefully about the designer who would open the file next. A reusable component is only part of the contribution; the resource also has to explain enough of the reasoning for someone else to build on it."}</p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/15245.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/15245.webp" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

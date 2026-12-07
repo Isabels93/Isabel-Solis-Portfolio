@@ -8,8 +8,8 @@ import { CaseHeroVideo } from '../../components/AutoplayVideo'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
-const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/e7da0.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
+const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/optimized/e7da0.webp`;
 const imgImageWebMdSearchFinalExperience1 = `${assetPathPrefix}/736f2.png`;
 
 type IconsProps = {
@@ -50,7 +50,7 @@ export default function WebMdClassroom() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -78,7 +78,7 @@ export default function WebMdClassroom() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/classroom.mp4" poster="./assets/hero/classroom.png" title="WebMD Classroom" />
+          <CaseHeroVideo src="./assets/video/classroom.mp4" poster="./assets/optimized/hero/classroom.webp" title="WebMD Classroom" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -276,7 +276,7 @@ export default function WebMdClassroom() {
               <p className="leading-[normal]">{"I used the findings to reconsider how a lesson made its place in the program apparent. That focus guided the navigation changes and the way the experience adapted to a phone."}</p>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10280.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/10280.webp" className="shrink-0 w-full h-auto block rounded-detail" />
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-detail shrink-0 text-[1rem] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[3.75rem] items-start p-[1.5rem] relative shrink-0 w-full">

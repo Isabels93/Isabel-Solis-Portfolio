@@ -8,7 +8,7 @@ import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVide
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 
 type IconsProps = {
   className?: string;
@@ -48,7 +48,7 @@ export default function WebMdPharmaceuticalDatabase() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -76,7 +76,7 @@ export default function WebMdPharmaceuticalDatabase() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/pharma.mp4" poster="./assets/hero/pharma.png" title="WebMD Pharmaceutical Database" />
+          <CaseHeroVideo src="./assets/video/pharma.mp4" poster="./assets/optimized/hero/pharma.webp" title="WebMD Pharmaceutical Database" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -186,7 +186,7 @@ export default function WebMdPharmaceuticalDatabase() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10170.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/10170.webp" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[0.875rem] items-start relative shrink-0 text-black w-full">
@@ -281,7 +281,7 @@ export default function WebMdPharmaceuticalDatabase() {
               The findings shifted my attention from rearranging the reference to helping someone enter it. I wanted a person with one question to find a useful starting point without first having to learn how the entire database was organized.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/10185.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/10185.webp" className="shrink-0 w-full h-auto block rounded-detail" />
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-detail shrink-0 text-[1rem] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[3.75rem] items-start p-[1.5rem] relative shrink-0 w-full">
@@ -346,7 +346,7 @@ export default function WebMdPharmaceuticalDatabase() {
           </div>
           <CaseStudyLoopVideo
             src="./assets/video/webmd-pharma-desktop.m4v"
-            poster="./assets/slots/10194.png"
+            poster="./assets/optimized/slots/10194.webp"
             label="WebMD pharmaceutical database live product walkthrough"
           />
         </div>

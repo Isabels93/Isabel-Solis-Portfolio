@@ -135,7 +135,7 @@ export const caseStudies: CaseStudy[] = [
     eyebrow: 'Speech Therapy + Education + B2C',
     blurb: "I designed the Train My Tongue mobile experience around the practice a provider assigns and how a patient returns to it between visits.",
     thumb: './assets/thumbs/tmt.jpg',
-    video: './assets/video/tmt-motion.gif',
+    video: './assets/optimized/tmt-motion.mp4',
     category: 'product',
     to: '/portfolio/tmt',
     cta: 'View Case Study',

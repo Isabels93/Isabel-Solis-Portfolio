@@ -452,3 +452,32 @@ test('initial rendering uses self-hosted fonts and defers offscreen video source
     assert.ok(!/\ssrc="/.test(children), 'Video downloads wait for visibility')
   }
 })
+
+test('lossless image replacements match the visually verified assets and reduce transfer size', async () => {
+  const images = JSON.parse(await readFile('docs/lossless-image-manifest.json', 'utf8'))
+  assert.ok(images.length > 0)
+  for (const image of images) {
+    const source = await readFile(`public/${image.source.replace(/^\.\//, '')}`)
+    const optimized = await readFile(`dist/${image.optimized.replace(/^\.\//, '')}`)
+    assert.equal(createHash('sha256').update(source).digest('hex'), image.sourceSha256, image.source)
+    assert.equal(createHash('sha256').update(optimized).digest('hex'), image.optimizedSha256, image.optimized)
+    assert.ok(optimized.length < source.length * 0.85, image.optimized)
+  }
+})
+
+test('all local image, responsive image, poster, and deferred video files resolve', async () => {
+  const files = new Set()
+  for (const { html } of await publicDocuments()) {
+    walkNodes(parse(html), node => {
+      if (!['img', 'video', 'source'].includes(node.tagName)) return
+      const attrs = Object.fromEntries((node.attrs ?? []).map(attr => [attr.name, attr.value]))
+      const sources = [attrs.src, attrs.poster, attrs['data-src'], ...(attrs.srcset?.split(',').map(part => part.trim().split(/\s+/)[0]) ?? [])].filter(Boolean)
+      for (const source of sources) {
+        const url = new URL(source, 'https://isabelcsolis.com/')
+        if (url.origin === 'https://isabelcsolis.com') files.add(`dist${decodeURIComponent(url.pathname)}`)
+      }
+    })
+  }
+  assert.ok(files.size > 0)
+  for (const file of files) await access(file)
+})

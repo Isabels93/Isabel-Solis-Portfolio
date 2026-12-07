@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-07",
+  "profile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "latencyMs": 100,
+    "downloadBytesPerSecond": 200000,
+    "uploadBytesPerSecond": 100000,
+    "cpuSlowdown": 4,
+    "cache": "disabled",
+    "observationSeconds": 12
+  },
+  "pages": [
+    {
+      "path": "/",
+      "before": {
+        "completedTransferBytes": 2024466,
+        "lcpMs": 2804,
+        "loadEventMs": 10413,
+        "cls": 0.02667,
+        "pendingRequests": []
+      },
+      "after": {
+        "completedTransferBytes": 1174568,
+        "lcpMs": 900,
+        "loadEventMs": 5042,
+        "cls": 0.02667,
+        "pendingRequests": []
+      }
+    },
+    {
+      "path": "/about/",
+      "before": {
+        "completedTransferBytes": 1895308,
+        "lcpMs": 4584,
+        "loadEventMs": 9712,
+        "cls": 0.06778,
+        "pendingRequests": []
+      },
+      "after": {
+        "completedTransferBytes": 683820,
+        "lcpMs": 880,
+        "loadEventMs": 3642,
+        "cls": 0.06778,
+        "pendingRequests": []
+      }
+    },
+    {
+      "path": "/portfolio/",
+      "before": {
+        "completedTransferBytes": 559373,
+        "lcpMs": 2484,
+        "loadEventMs": 2477,
+        "cls": 0.02685,
+        "pendingRequests": [
+          "/assets/video/sf-standard.mp4"
+        ]
+      },
+      "after": {
+        "completedTransferBytes": 392712,
+        "lcpMs": 824,
+        "loadEventMs": 2157,
+        "cls": 0.02685,
+        "pendingRequests": [
+          "/assets/video/sf-standard.mp4"
+        ]
+      }
+    },
+    {
+      "path": "/journal/",
+      "before": {
+        "completedTransferBytes": 2119031,
+        "lcpMs": 2624,
+        "loadEventMs": 6456,
+        "cls": 0.0141,
+        "pendingRequests": []
+      },
+      "after": {
+        "completedTransferBytes": 1936844,
+        "lcpMs": 840,
+        "loadEventMs": 4714,
+        "cls": 0.0141,
+        "pendingRequests": []
+      }
+    },
+    {
+      "path": "/portfolio/webmd-search/",
+      "before": {
+        "completedTransferBytes": 878960,
+        "lcpMs": 3940,
+        "loadEventMs": 5344,
+        "cls": 0.00467,
+        "pendingRequests": [
+          "/assets/video/webmd-search.mp4"
+        ]
+      },
+      "after": {
+        "completedTransferBytes": 571882,
+        "lcpMs": 820,
+        "loadEventMs": 3081,
+        "cls": 0.00467,
+        "pendingRequests": [
+          "/assets/video/webmd-search.mp4"
+        ]
+      }
+    },
+    {
+      "path": "/areas/plano/",
+      "before": null,
+      "after": {
+        "completedTransferBytes": 262047,
+        "lcpMs": 776,
+        "loadEventMs": 1422,
+        "cls": 0,
+        "pendingRequests": []
+      }
+    }
+  ],
+  "lighthouse": {
+    "version": "13.7.0",
+    "score": 97,
+    "metrics": {
+      "first-contentful-paint": 756.4384,
+      "largest-contentful-paint": 2636.2672000000002,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0,
+      "speed-index": 756.4384
+    }
+  }
+}

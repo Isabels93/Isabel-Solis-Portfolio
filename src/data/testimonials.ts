@@ -6,7 +6,7 @@ export const testimonials: Testimonial[] = [
       'During her time with my team, Isabel consistently transformed complex requirements into intuitive, visually appealing user experiences. Her keen eye for detail and strong grasp of user-centered design principles were evident in her high-quality work.',
     name: 'Tyrone Cook',
     role: 'Director, homegenius',
-    avatar: './assets/b8657.png',
+    avatar: './assets/optimized/b8657.webp',
   },
   {
     quote:

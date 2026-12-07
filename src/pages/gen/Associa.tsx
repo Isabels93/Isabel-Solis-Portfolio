@@ -8,7 +8,7 @@ import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVide
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/8459f.png`;
+const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 
 type IconsProps = {
   className?: string;
@@ -48,7 +48,7 @@ export default function AssociaBook() {
       <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
-          <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
+          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
@@ -81,7 +81,7 @@ export default function AssociaBook() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/associa-book.mp4" poster="./assets/hero/associa.png" title="The Associa Book" />
+          <CaseHeroVideo src="./assets/video/associa-book.mp4" poster="./assets/optimized/hero/associa.webp" title="The Associa Book" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -192,7 +192,7 @@ export default function AssociaBook() {
               </div>
             </div>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14834.png" className="shrink-0 w-full h-auto block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14834.webp" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[1.5rem] items-start relative shrink-0 w-full">
@@ -315,7 +315,7 @@ export default function AssociaBook() {
           </div>
           <CaseStudyLoopVideo
             src="./assets/video/associa-book-figma.mp4"
-            poster="./assets/slots/14863.png"
+            poster="./assets/optimized/slots/14863.webp"
             label="Associa Book design file walkthrough"
           />
         </div>
@@ -386,7 +386,7 @@ export default function AssociaBook() {
               The most consequential decision was to keep an organization readers already knew. Moving a publication online can create pressure to redesign everything, but familiarity had value here. I would revisit the PDF download in a further iteration. Because it remained important to readers, I would make that action available earlier instead of asking them to reach the bottom of the page.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/slots/14892.png" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />
+          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14892.webp" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />
         </div>
       </div>
       <SiteFooter withCopyright={false} />

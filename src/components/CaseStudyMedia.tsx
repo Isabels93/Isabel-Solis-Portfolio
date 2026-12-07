@@ -27,7 +27,7 @@ function imageLabel(image: HTMLImageElement) {
 function isCaseStudyImage(image: HTMLImageElement) {
   const source = image.currentSrc || image.src
   if (!source || /\.(?:svg|gif)(?:$|[?#])/i.test(source)) return false
-  if (source.includes('/hero/') || source.includes('/8459f.png')) return false
+  if (source.includes('/hero/') || /\/8459f\.(?:png|webp)(?:$|[?#])/.test(source)) return false
   if (image.closest('nav, footer, a, button, [aria-hidden="true"], [data-lightbox-exclude]')) return false
 
   const width = image.naturalWidth
