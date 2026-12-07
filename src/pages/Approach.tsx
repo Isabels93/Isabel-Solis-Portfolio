@@ -71,7 +71,7 @@ export default function Approach() {
 
       <section className="flex flex-col items-start gap-5 rounded-panel border border-[#e5e5e5] p-6 md:p-10">
         <h2 className="text-[1.625rem] font-semibold md:text-[2rem]">Let’s work through your design challenge</h2>
-        <p className="max-w-[68ch] text-[1.0625rem] leading-[1.7]">Tell me what your team is trying to improve, the people it serves, and where the uncertainty is. We can talk through a useful starting point.</p>
+        <p className="max-w-[68ch] text-[1.0625rem] leading-[1.7]">Tell me what your team is trying to improve and what makes it difficult. We can work out where to start.</p>
         <Link to="/contact" className="site-button">Contact Isabel</Link>
       </section>
       <a href={`${publicHref('/about')}#design-approach`} className="self-start underline underline-offset-4">← Back to What I Bring to the Table</a>

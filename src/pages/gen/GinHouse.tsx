@@ -138,7 +138,7 @@ export default function GinHouse() {
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] w-full">
                 The Place
               </p>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">The Gin House Jazz Club brings music, culture, and community to the historic Cassinelli Gin House in Del Rio, Texas. The building’s architecture and cultural history became starting points for the identity.</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">The Gin House Jazz Club occupies the historic Cassinelli Gin House in Del Rio, Texas. I treated the building’s history as part of what the identity needed to express.</p>
             </div>
           </div>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
@@ -151,7 +151,7 @@ export default function GinHouse() {
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] w-full">
                 The Brand
               </p>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">I developed a logo and visual direction that draw on the venue’s history while feeling welcoming to today’s visitors. Research into the building and jazz culture informed the visual direction and brand documentation.</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">I developed a logo that gives the venue’s architecture a central place in the identity. Research into the building helped me decide how that reference could carry into the wider brand.</p>
             </div>
           </div>
         </div>
@@ -161,7 +161,7 @@ export default function GinHouse() {
               Research and Early Thinking
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">
-              My first step was to investigate the architectural history and cultural importance of the original Cassinelli Gin House. Instead of seeing the building merely as the site of the business, I started to see it as part of the brand itself. Its history created an opportunity to incorporate nostalgia and storytelling into its identity, while jazz added a more expressive, up-to-date element. The intersection formed the basis of the visual direction.
+              I began by researching the Cassinelli Gin House and its place in Del Rio. The building gave the venue a story that was already its own. Using it as the starting point made the identity specific to this place, while jazz suggested how the visual direction could feel current.
             </p>
           </div>
           <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-detail shrink-0 w-full">
@@ -188,7 +188,7 @@ export default function GinHouse() {
                 <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] w-full whitespace-pre-wrap">
                   <p className="leading-[normal] mb-0">{`The logo features a hand-drawn image of the historic Gin House, making the architecture one of the identity's most recognizable elements. Instead of separating the venue from its history, the design makes that history visible.`}</p>
                   <p className="leading-[normal] mb-0">​</p>
-                  <p className="leading-[normal]">{`The illustration is paired with typography, adding another layer of contrast. SantaElia Script gives character and expressiveness to the identity, while Nunito Sans ensures clarity and balance. The illustration, combined with the typography, has a settled appearance but doesn't come across as too formal.`}</p>
+                  <p className="leading-[normal]">{"I paired the architectural illustration with two typefaces that serve different roles. SantaElia Script adds movement to the identity. Nunito Sans keeps supporting information easy to read, giving the expressive part of the brand something steadier to sit alongside."}</p>
                 </div>
               </div>
             </div>
@@ -204,7 +204,7 @@ export default function GinHouse() {
                   Building an identity beyond the logo
                 </p>
                 <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] w-full whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">It was meant to translate across signage, clothing, digital experiences, and other brand materials, while keeping the same identifiable personality.</p>
+                  <p className="leading-[normal] mb-0">I considered how the identity would work on a sign as well as on a screen. It needed to remain recognizable when the format changed.</p>
                   <p className="leading-[normal] mb-0">​</p>
                   <p className="leading-[normal]">This required the visual system to be distinctive enough to feel connected to the Gin House, yet simple enough to work across formats.</p>
                 </div>
@@ -267,7 +267,7 @@ export default function GinHouse() {
                 Design beyond the logo
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                The identity had to remain recognizable across signage, clothing, and digital applications, so versatility became essential to the visual system.
+                A person should recognize the same venue whether they first encounter the identity on a sign or online. I used that relationship to review how the elements worked across formats.
               </p>
             </div>
           </div>
@@ -277,7 +277,7 @@ export default function GinHouse() {
             <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Reflection
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{`The project showed that creating something new doesn't necessarily mean moving away from what already exists. For Gin House Jazz Club, the building, its history, and its connection to Del Rio provided the foundation. My job was to take those qualities and turn them into a visual identity that would keep the story intact while still allowing it to evolve The result is a brand linked to its history without being defined by it.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{"The building gave this project a direction I could not have invented for another venue. My task was to make that history visible in an identity that could continue to develop. The work reinforced how much a brand can gain from looking closely at the place it belongs to."}</p>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/15315.png" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>

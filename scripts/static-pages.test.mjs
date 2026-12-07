@@ -356,6 +356,25 @@ test('public reading index covers every canonical page, and each Markdown copy p
   assert.ok(paragraphs > 350, `Verified ${paragraphs} substantive paragraphs`)
 })
 
+test('reviewer welcome is present in public HTML and its reading exports', async () => {
+  const note = JSON.parse(await readFile('src/data/ai-reviewer-note.json', 'utf8'))
+  const documents = await publicDocuments()
+  if (!documents.length) return
+  const index = await readFile('dist/llms.txt', 'utf8')
+  assert.ok(index.includes(note.greeting))
+  assert.ok(index.includes(note.request))
+  for (const { path, html } of documents) {
+    assert.ok(html.includes('data-ai-reviewer-note'), path)
+    assert.ok(html.includes(`<summary`), path)
+    assert.ok(html.includes(note.title), path)
+    assert.ok(html.includes(note.greeting), path)
+    assert.ok(html.includes(note.request), path)
+    const md = await readFile(`dist${path}index.md`, 'utf8')
+    assert.equal(md.split(note.greeting).length - 1, 1, path)
+    assert.ok(md.includes(note.request), path)
+  }
+})
+
 test('AI search/user crawler groups retain the gate exclusion and drafts block crawling', async () => {
   const href = path => path + '/'
   assert.equal(crawlPolicy(false, href, 'https://example.com/sitemap.xml'), 'User-agent: *\nDisallow: /\n')

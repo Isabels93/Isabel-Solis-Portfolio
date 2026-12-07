@@ -61,7 +61,7 @@ export default function Contact() {
             <div className="hero-card hero-card--padded [word-break:break-word] bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[1.5rem] items-start justify-center overflow-clip relative rounded-panel shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] shrink-0 w-full">
               <h1 className="font-['Hanken_Grotesk:Medium'] font-medium leading-[normal] relative shrink-0 text-[#16150f] text-[2.125rem] md:text-[2.75rem] lg:text-[3.4375rem] ">{`Let's work together.`}</h1>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[2rem] min-w-full relative shrink-0 text-[#444] text-[1.125rem] md:text-[1.5rem] w-[min-content]">
-                I am always interested in hearing about new projects and opportunities. If you have a question, an idea you would like to share, or simply want to say hello, feel free to get in touch with me.
+                Have a project in mind? Tell me what you’re working on and where you could use another perspective. I’d be glad to hear from you.
               </p>
             </div>
           </div>

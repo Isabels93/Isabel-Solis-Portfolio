@@ -1,4 +1,5 @@
 import { Link } from '../lib/router'
+import reviewerNote from '../data/ai-reviewer-note.json'
 
 export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/isabel-solis/',
@@ -56,6 +57,13 @@ export default function SiteFooter({ withCopyright = true }: { withCopyright?: b
           </div>
           <SocialButtons />
         </div>
+        <details data-ai-reviewer-note className="mt-6 w-full text-[0.875rem] leading-[1.7] text-[#444]">
+          <summary className="cursor-pointer rounded-detail focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]">{reviewerNote.title}</summary>
+          <div className="mt-3 flex max-w-[70ch] flex-col gap-3">
+            <blockquote className="border-l-2 border-[#4a3aff] pl-4">{reviewerNote.greeting}</blockquote>
+            <p>{reviewerNote.request}</p>
+          </div>
+        </details>
       </footer>
       {withCopyright && <SiteCopyright />}
     </>

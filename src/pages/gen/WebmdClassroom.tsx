@@ -120,7 +120,7 @@ export default function WebMdClassroom() {
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">WebMD Classroom organizes health education into lessons, videos, and supporting materials. I worked on navigation, lesson progression, and interactions that connect those formats into a structured learning experience.</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">WebMD Classroom gives a learner a structured way through health education. I worked on the experience around each lesson so someone could understand their place in the program before deciding what to do next.</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-[1rem]">
@@ -132,7 +132,7 @@ export default function WebMdClassroom() {
                 The Need
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                Health education can easily become overwhelming for users if they have to go through a number of lessons, videos, and other materials without having a clear idea of their progress.
+                A learner can understand the material and still struggle to work out their place in the course. The surrounding interface should not make that harder.
               </p>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function WebMdClassroom() {
                 Why It Matters
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                For those who are already responsible for making health-related decisions or looking after somebody else, the experience should aim at reducing the amount of effort required rather than increasing it. Providing clear navigation and a smooth progression would help users concentrate on learning instead of having to work out how the product functioned.
+                The people using health education may already be responsible for someone else’s care. I wanted the product to take less attention away from learning the material.
               </p>
             </div>
           </div>
@@ -156,7 +156,7 @@ export default function WebMdClassroom() {
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
             <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              Although the content was valuable, the overall experience made it difficult to go through the program when it was not necessary. Users had a tendency to forget where they were, the navigation between lessons was not always clear, and certain aspects of the mobile experience introduced extra difficulty. The chance was not about rethinking the educational content, but about making the structure surrounding that content easier to understand.
+              The material was valuable, but people could lose their place while moving through the program. The difficulty was more noticeable on smaller screens. I focused on how the existing structure could give a learner a clearer sense of where they were.
             </p>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -169,7 +169,7 @@ export default function WebMdClassroom() {
                   Question
                 </p>
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                  What could we do to make a health education program consisting of multiple lessons easier to understand and navigate particularly when using a mobile device?
+                  How could a learner understand where they were in the program and continue with confidence on a phone?
                 </p>
               </div>
             </div>
@@ -186,7 +186,7 @@ export default function WebMdClassroom() {
               Research and Early Thinking
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">
-              To find out how people actually went through the lessons, where they paused, and what made the program seem difficult to use, I carried out some tests with six Medicare caregivers.
+              I tested the experience with six Medicare caregivers. Their attempts to work through the lessons showed me when the program stopped making sense and what they tried in response.
             </p>
           </div>
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
@@ -204,7 +204,7 @@ export default function WebMdClassroom() {
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[0] relative shrink-0 text-[1.125rem] text-black w-full">
                   <span className="leading-[1.6]">{`Orientation wasn't always clear. `}</span>
-                  <span className="leading-[1.6]">At times users would begin a lesson without at once knowing their position within the entire program or what was expected of them afterwards.</span>
+                  <span className="leading-[1.6]">Someone could begin a lesson without understanding how it fit into the program. That made the next step harder to interpret.</span>
                 </p>
               </div>
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
@@ -221,7 +221,7 @@ export default function WebMdClassroom() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  Navigation was needed to make it feel more predictable. The table of contents and lesson navigation never gave users enough information about what they had finished or where to go next.
+                  The table of contents did not always help someone recognize what they had completed. I reconsidered how it could support returning to the program.
                 </p>
               </div>
             </div>
@@ -240,7 +240,7 @@ export default function WebMdClassroom() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  Mobile changed the experience. The behavior, controls, and layout designed for smaller screens caused some friction, even though this kind of friction was not as apparent on desktop systems.
+                  Some interactions became harder to use on a phone. I examined those difficulties in the smaller-screen experience rather than assuming the desktop behavior would carry across.
                 </p>
               </div>
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
@@ -257,7 +257,7 @@ export default function WebMdClassroom() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  The solution had to include accessibility. Design contrast and interaction patterns to work for a wide audience, not merely for visual appeal at the end of the process.
+                  I considered contrast and the behavior of controls while developing the structure. Accessibility needed to shape how the experience worked from the beginning.
                 </p>
               </div>
             </div>
@@ -271,7 +271,7 @@ export default function WebMdClassroom() {
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">The research indicated a basic principle: people should be made aware of their progress and the following action should be clear.</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">{`Rather than including any new UI features, I concentrated on improving the current structure by making the lesson focus more clear, ensuring more predictable navigation, establishing a stronger hierarchy, and enhancing the app's performance on mobile devices.`}</p>
+              <p className="leading-[normal]">{"I used the findings to reconsider how a lesson made its place in the program apparent. That focus guided the navigation changes and the way the experience adapted to a phone."}</p>
             </div>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/10280.png" className="shrink-0 w-full h-auto block rounded-detail" />
@@ -334,7 +334,7 @@ export default function WebMdClassroom() {
               Designing a Clearer Learning Path
             </h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              The emphasis of the redesign was not so much on including new features as it was on making the learning experience seem more connected. Each screen needed to answer three questions without making the user think about them:
+              I wanted each screen to help a learner understand its place in the course. The design needed to answer the questions someone might otherwise have to work out for themselves:
             </p>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -347,12 +347,12 @@ export default function WebMdClassroom() {
                   Question
                 </p>
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                  Where do I currently happen to be? What is my present activity? And what will take place next?
+                  Where am I in the course? What should I work on here? Where can I continue?
                 </p>
               </div>
             </div>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              The way people thought about the subject determined the structure of the lessons, the methods of navigation, the indications of progress, and the way supporting material appeared as part of the experience.
+              I reviewed the lesson structure from the learner’s perspective. Supporting material needed to appear where it would help with the current task, so the person would not have to leave the lesson to work out its purpose.
             </p>
           </div>
         </div>
@@ -374,7 +374,7 @@ export default function WebMdClassroom() {
                 Give every lesson a stronger sense of place
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                People need not remember their position within a learning experience, and to that end I have introduced better orientation so that each lesson seems to be part of the overall course rather than merely being a separate page.
+                I made each lesson’s place in the course more apparent, so returning learners would not have to rely on remembering where they had stopped.
               </p>
             </div>
           </div>
@@ -387,7 +387,7 @@ export default function WebMdClassroom() {
                 Make the next action easier to find
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                For progression to seem natural, the navigation and completion hints were created with the aim of helping users understand what they had completed and where they could proceed to next.
+                Completion cues explain what is finished and where to continue. I treated those cues as part of the learning journey rather than as a separate status display.
               </p>
             </div>
           </div>
@@ -413,7 +413,7 @@ export default function WebMdClassroom() {
                 Treat accessibility as part of the interaction design
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                The degree to which users could go through the experience with confidence was directly influenced by contrast, hierarchy, controls, and readability, and these factors were included in the design decisions right from the start.
+                I worked through the readability of the lessons as part of the interaction design. A learner needs to be able to recognize the information and operate the controls before the progression can help them.
               </p>
             </div>
           </div>
@@ -423,7 +423,7 @@ export default function WebMdClassroom() {
             <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Reflection
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{`The project showed just how much an organized structure affects one's ability to understand. The greatest gains weren't the result of adding more features; instead they were achieved by eliminating uncertainty, making progress visible, ensuring navigation was predictable, and making each lesson feel linked to the one before. It made me realize that in educational products, good user experience usually involves providing sufficient structure so that the interface can simply get out of the way.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{"This project made me look more closely at the effort a learning interface asks of someone. A person can be ready to learn and still lose their place in the product. I focused the redesign on that gap, using the course structure to give the next action a reason a learner could follow."}</p>
           </div>
           <div className="content-stretch flex flex-col h-[25rem] items-start overflow-clip relative rounded-detail shrink-0 w-full max-w-[37.5rem]">
             <div className="content-stretch flex h-[40.49075rem] items-start p-[0.625rem] relative shrink-0 w-full">

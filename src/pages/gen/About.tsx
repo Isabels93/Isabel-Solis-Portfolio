@@ -35,8 +35,8 @@ export default function AboutMe() {
                   <span className="whitespace-nowrap">the solution.</span>
                 </h1>
                 <p className="w-full text-pretty font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal] md:text-[1rem]">
-                  I’m Isabel Solis, a Product Design Leader. I bring user needs, business goals, and technology into the same conversation to help teams turn complex challenges into thoughtful{' '}
-                  <span className="whitespace-nowrap">digital experiences.</span>
+                  I’m Isabel Solis, a Product Design Leader. My work starts with understanding where people get stuck. From there, I help teams turn a difficult product problem into a{' '}
+                  <span className="whitespace-nowrap">better experience.</span>
                 </p>
                 <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <Link to="/about#design-mindset" className="site-button site-button--secondary max-w-full sm:min-w-[9.375rem]">My design mindset</Link>
@@ -70,9 +70,9 @@ export default function AboutMe() {
               not just intuition.
             </p>
           </div>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">{`I'm a Product Design Leader with more than 10 years of experience turning complex systems into products people can understand and use. I do my best work where user needs, business goals, and technical constraints meet, especially when the way forward isn't clear yet.`}</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">{"After more than 10 years in product design, I’m comfortable starting with a problem that has no obvious answer. I work through what’s happening for the people using a product and help the team decide where a design change can make a difference."}</p>
           <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">
-            My experience includes work in the fields of health, real estate, membership, financial services, and various other complex digital products. I enjoy getting right to the heart of the problem, asking better questions, and combining research, product thinking, and design together before moving on to the interface.
+            Much of my work has been in healthcare, where the details matter and the person using a product may already be under pressure. Projects in real estate have also taught me to look beyond the screen, especially when an online task leads to a conversation or a consequential decision.
           </p>
           <PrimaryButton to="/portfolio">View Work</PrimaryButton>
         </div>
@@ -130,7 +130,7 @@ export default function AboutMe() {
               What I Bring to the Table
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">
-              Success comes from blending product thinking, research, design, and the curiosity to keep asking why.
+              Before I commit to a direction, I want to understand what would make it useful to the person on the other side of the screen.
             </p>
           </div>
           <div className="grid w-full grid-cols-1 items-stretch gap-6 md:grid-cols-3 md:gap-10">
@@ -166,7 +166,7 @@ export default function AboutMe() {
                 </p>
               </div>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[0.875rem] text-white w-full">
-                Before I start designing an interface, I try to understand what a user wants to achieve, what obstacles they face, and why finding a solution matters.
+                I start by asking what someone needs to accomplish. Understanding what’s stopping them helps me decide whether an interface change is the right place to begin.
               </p>
             </div>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[0.75rem] min-h-[9.375rem] items-start min-w-px relative rounded-panel">
@@ -179,7 +179,7 @@ export default function AboutMe() {
                 </p>
               </div>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[0.875rem] text-white w-full">
-                I look for patterns in the chaos and work to simplify, organize, and clarify things until they feel natural.
+                When an experience feels complicated, I look for the relationship people are struggling to see. Making that relationship clear can do more than adding another feature.
               </p>
             </div>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[0.75rem] min-h-[9.375rem] items-start min-w-px relative rounded-panel">
@@ -192,7 +192,7 @@ export default function AboutMe() {
                 </p>
               </div>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[0.875rem] text-white w-full">
-                The best results are achieved when shared context is taken into account; I involve people at an early stage so that they understand the decisions, not merely hand them the work over.
+                I bring the team into the work while the direction is still open. People can contribute more when they understand the reasoning behind a design and have a chance to question it.
               </p>
             </div>
           </div>
@@ -249,7 +249,7 @@ export default function AboutMe() {
               <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#16150f] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-[min-content]">
                 Outside of work
               </p>
-              <p className="[word-break:break-word] font-['Inter'] font-normal leading-[1.9125rem] min-w-full not-italic relative shrink-0 text-[#444] text-[1.125rem] w-[min-content]">{`When I'm not designing, you'll find me at a coffee shop with a good book, or taking long walks with my dog. I believe the best creative work comes from a full life filled with curiosity and rest, while continually challenging myself to think outside the box.`}</p>
+              <p className="[word-break:break-word] font-['Inter'] font-normal leading-[1.9125rem] min-w-full not-italic relative shrink-0 text-[#444] text-[1.125rem] w-[min-content]">{"When I’m not designing, I’m often reading over coffee or taking a long walk with my dog. Time away from work helps me return with a different perspective and keep challenging myself to think outside the box."}</p>
               <div className="content-stretch flex flex-col gap-[1.125rem] items-start relative shrink-0">
                 <div className="content-stretch flex gap-[1.125rem] items-center relative shrink-0 w-full flex-wrap">
                   <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">

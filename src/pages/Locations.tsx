@@ -20,13 +20,13 @@ function LinkedContext({ text, links }: { text: string; links: { text: string; h
 }
 
 const projectNotes: Record<string, string> = {
-  'webmd-search': 'Research with 15 participants informed how health results, content types, and supporting information could be easier to navigate.',
-  'webmd-pharma': 'Explore decisions about dense information, medication discovery, and hierarchy across desktop and mobile.',
-  'webmd-care': 'Review the relationship between provider information, comparison, and the path toward appointment booking.',
+  'webmd-search': "The WebMD Search study involved 15 participants. See how what I observed changed the way I thought about the results page.",
+  'webmd-pharma': "Read how I approached the point where a medication question meets a detailed reference page.",
+  'webmd-care': "Follow the patient’s choice of a provider into the decision to book an appointment.",
   'webmd-classroom': 'See how health-education content and its sequence can help people maintain context as they move through an experience.',
   homegenius: 'Follow a guided home-search experience that gathers buyer preferences before connecting someone with an agent.',
-  atomic: 'Explore a Figma design-system resource built around reusable foundations, relationships, and documentation.',
-  associa: 'Follow the transition from a printed resource into a digital microsite, including research, reviews, and Webflow implementation.',
+  atomic: "See how I organized Atomic so another designer could understand the foundation and build on it.",
+  associa: "Read how a familiar printed resource became a Webflow microsite while keeping a connection to the way people already used it.",
 }
 
 export default function Locations() {
@@ -44,7 +44,7 @@ export default function Locations() {
         <h1 className="hero-card hero-card--padded w-full rounded-panel border border-[#e5e5e5] bg-white font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-tight font-medium md:text-[2.75rem] lg:text-[3.4375rem]">{city ? `Product design and UX research in ${city.name}, Texas` : 'Product design and UX research across Dallas–Fort Worth'}</h1>
         <p className="max-w-3xl text-[1.125rem] leading-[1.7] text-[#444]">{city
           ? `I’m Isabel Solis, a Dallas–Fort Worth-based Product Design Leader. I offer design services for teams in ${city.name}, with remote collaboration and a willingness to commute for agreed on-site work.`
-          : 'I help teams turn complex digital products into experiences people can understand and use. Explore local business context, relevant design skills, and portfolio examples for 36 DFW cities and employment centers.'}</p>
+          : "I work with teams across Dallas–Fort Worth on product problems that need a closer look. Find your city to explore the local context and see which of my projects may be relevant to the work you have in mind."}</p>
       </div>
     </header>
     <main id="content" className="section-shell mx-auto flex w-full flex-col gap-12">
@@ -82,7 +82,7 @@ export default function Locations() {
         </section>
         <section className="max-w-4xl">
           <h2 className="mb-4 text-[1.625rem] font-semibold">Working together in {city.name}</h2>
-          <p className="leading-[1.8] text-[#444]">I’m willing to commute for on-site collaboration. We can discuss the workplace, meeting schedule, project needs, and the balance of remote and in-person work before agreeing an arrangement.</p>
+          <p className="leading-[1.8] text-[#444]">I’m willing to commute for agreed on-site work. We can talk through how often it would be useful to meet in person and decide on an arrangement that suits the project.</p>
           <p className="mt-4 leading-[1.8] text-[#444]">{city.name} is approximately {city.milesFromAirport.toFixed(1)} miles from DFW International Airport by straight-line measurement. This places it within the 50-mile coverage radius used for these pages; actual road distance and travel time vary.</p>
         </section>
         <section>
@@ -99,7 +99,7 @@ export default function Locations() {
         <section className="max-w-4xl">
           <h2 className="mb-4 text-[1.625rem] font-semibold">A local base, with flexibility to collaborate</h2>
           <p className="leading-[1.8] text-[#444]">I’m based in Dallas–Fort Worth and willing to commute for agreed on-site collaboration. This first collection focuses on corporate campuses and active business centers within 50 straight-line miles of DFW International Airport. Work location and schedule are discussed directly; the radius is not a travel-time estimate.</p>
-          <p className="mt-4 leading-[1.8] text-[#444]">Each location page includes local business references, a product-design discussion relevant to that setting, and links to my existing work. Irving’s page includes Las Colinas.</p>
+          <p className="mt-4 leading-[1.8] text-[#444]">Choose a location to see the business context and an example of the kind of design question we could work through together. The Irving page also covers Las Colinas.</p>
         </section>
         {regions.map(region => <section key={region}>
           <h2 className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">{region}</h2>
@@ -113,7 +113,7 @@ export default function Locations() {
       </>}
       <section className="flex flex-col items-start gap-4 rounded-panel bg-[#e9dbec] p-6 md:p-10">
         <h2 className="text-[1.625rem] font-semibold">Let’s discuss the work</h2>
-        <p className="max-w-3xl leading-[1.7] text-[#444]">Tell me about your product, the people it serves, and where your team works. We can talk about the design challenge and how collaboration could fit your location and schedule.</p>
+        <p className="max-w-3xl leading-[1.7] text-[#444]">Tell me what you’re working on and where your team is based. We can discuss the design question and how we might work together.</p>
         <Link to="/contact" className="site-button">Contact Isabel</Link>
       </section>
     </main>

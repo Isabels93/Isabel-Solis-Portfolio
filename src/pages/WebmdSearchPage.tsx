@@ -126,7 +126,7 @@ export default function WebMdSearch() {
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">WebMD’s search spans symptoms, conditions, medications, and treatments. I used research and testing to shape result hierarchy, filtering, and navigation around the way people look for answers.</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">I worked on how WebMD presents a search result before someone opens it. Research into the way people looked for health information helped me decide what the page needed to make more obvious.</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-[1rem]">
@@ -153,7 +153,7 @@ export default function WebMdSearch() {
                 Discovery
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                The results will take users further into the various conditions, medications, articles, slideshows, and other supporting material.
+                A result can lead to a detailed reference page or a different format, such as a slideshow. People need to recognize that distinction before opening it.
               </p>
             </div>
           </div>
@@ -164,7 +164,7 @@ export default function WebMdSearch() {
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">People often came to WebMD via external search engines rather than using the WebMD Search feature to begin with.</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">After getting in, research indicated that it was possible to make the results easier to scan, clarify the different types of content, improve relevance, and assist people in deciding where to go next.</p>
+              <p className="leading-[normal]">Once people reached the results page, the study showed where they struggled to decide what to open. I focused on how the page could help them recognize a useful answer.</p>
             </div>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -177,7 +177,7 @@ export default function WebMdSearch() {
                   Question
                 </p>
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                  What could we do to help people locate relevant health information more quickly at the same time as making WebMD Search simpler to understand and use?
+                  How could WebMD help someone recognize a useful answer without asking them to understand every kind of result first?
                 </p>
               </div>
             </div>
@@ -194,7 +194,7 @@ export default function WebMdSearch() {
               Research and Early Thinking
             </h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              My first step was to examine how people carried out searches, not just what they searched for. I carried out unmoderated usability testing involving 15 participants using both desktop and mobile devices. While searching for symptoms, conditions, medications, and treatments, the participants also provided feedback on the relevance, navigation, comprehension, and their overall search experience. The aim was to find out the decisions that people made as they went through the results.
+              I ran unmoderated usability tests with 15 participants across desktop and mobile. People attempted searches for health information, which gave me a way to examine how they chose a result. I reviewed the moments where the page did not give them enough context to decide what to open.
             </p>
             <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -220,7 +220,7 @@ export default function WebMdSearch() {
                   Content types blurred together
                 </p>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                  Users needed clearer indications in order to understand the difference between the various types of results they were seeing.
+                  People could not always tell what kind of content a result would open. That uncertainty added work to a choice the page should have helped them make.
                 </p>
               </div>
             </div>
@@ -247,7 +247,7 @@ export default function WebMdSearch() {
             <h2 id="turning-research-into-direction" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Turning Research Into Direction
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{`The issue wasn't that there wasn't enough content; it was that the right content wasn't standing out. WebMD already contained a great deal of useful health information,, and the opportunity was to give it a stronger structure. It therefore involved prioritizing hierarchy, relevance, filtering, consistency, and the difference between editorial information and advertising.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"WebMD already had the information people needed. The study gave me a reason to reconsider how that information appeared in search. I focused on making the type of result easier to recognize and giving people a useful way to narrow what they saw. The distinction between editorial content and advertising also needed to remain clear."}</p>
           </div>
           <div className="case-study-image-pair content-stretch flex section-gap items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <figure className="case-study-image-card">
@@ -325,7 +325,7 @@ export default function WebMdSearch() {
               Designing a Clearer Search Experience
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">
-              Aiming to get users to understand what they are seeing before asking them to investigate further, I looked into ways of improving discovery without introducing unnecessary complexity.
+              I explored what a result could explain before someone opened it. The design needed to support that first judgment without asking the person to scan every item on the page.
             </p>
           </div>
           <SearchFeatureTabs />
@@ -372,7 +372,7 @@ export default function WebMdSearch() {
                 Create consistency across results
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">
-                The use of conventional typography, a clear hierarchy, and standard content arrangements makes it easier to scan.
+                I used a consistent result structure so people could learn where to look and carry that understanding down the page.
               </p>
             </div>
           </div>
@@ -385,7 +385,7 @@ export default function WebMdSearch() {
                 Design for searches that fail too
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">
-                Misspelled words and blank result states belong to the search experience rather than being exceptions within it.
+                A misspelled query still represents a question someone wants answered. I considered how the search should help them recover when it found nothing.
               </p>
             </div>
           </div>
@@ -406,9 +406,9 @@ export default function WebMdSearch() {
                   Search design is in fact decision design.
                 </p>
                 <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] w-full whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">The project has shown that enhancing search is not merely a matter of the search box or the algorithm behind it. Each result requires the user to decide whether it is relevant, whether they can trust it, whether it is the information they were looking for, and where they should go from there. Research allowed us to spot the points at which those decisions became unnecessarily difficult and then led to a more structured method of carrying out content discovery.</p>
+                  <p className="leading-[normal] mb-0">The research changed where I put my attention. A result asks someone to decide whether opening it will be worth their time. When the page does not provide enough context for that judgment, useful content can remain unseen. I worked on the presentation around that decision so the search experience could do more of the explanatory work.</p>
                   <p className="leading-[normal] mb-0">​</p>
-                  <p className="leading-[normal]">It likewise highlighted the importance of working closely with Product, Engineering, and Editorial, since the experience is just as much a matter of content strategy as it is of on interface design.</p>
+                  <p className="leading-[normal]">The decisions also depended on close work with Editorial and Engineering. What the page communicates about a result has to match the content and behavior behind it.</p>
                 </div>
               </div>
             </div>

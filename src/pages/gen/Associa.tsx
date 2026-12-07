@@ -133,7 +133,7 @@ export default function AssociaBook() {
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
           <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-            <p className="leading-[normal] mb-0">The Associa Book supports employees, sales associates, and community board members with information about community management and the company’s services.</p>
+            <p className="leading-[normal] mb-0">The Associa Book is a reference people use in their work with community associations. Its readers already knew the printed version, which gave the digital project an established way of finding information to consider.</p>
             <p className="leading-[normal] mb-0">​</p>
             <p className="leading-[normal]">I translated the printed resource into a responsive microsite, preserving familiar organization while adding access across devices and a downloadable PDF.</p>
           </div>
@@ -148,7 +148,7 @@ export default function AssociaBook() {
                 Familiar content
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                Users were already familiar with printed books, and the digital version had to improve access while ensuring that familiar information was not difficult to find.
+                I wanted existing readers to recognize where to find familiar material when they opened the digital version.
               </p>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function AssociaBook() {
                 Access from anywhere
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                The microsite enabled people to refer to the resource when they were travelling, working from home, or when interacting with communities, rather than having to rely on a physical copy.
+                The microsite made the resource available when a reader was away from a physical copy, including during a conversation with a community.
               </p>
             </div>
           </div>
@@ -172,7 +172,7 @@ export default function AssociaBook() {
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
             <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              The Associa book functioned if someone had a copy nearby. It was much less useful in the situation where employees or members of the board needed information while traveling, while working from home, or when talking to a customer. The sharing of content was also a difficult task, and there was no central digital version which people could easily refer to. The chance was to improve access without giving up the structure that people were already familiar with.
+              The printed book was useful when someone had it nearby. Away from the office, that access was less reliable, and sharing a section required extra effort. I needed to make the resource available digitally while keeping the organization its existing readers understood.
             </p>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -185,7 +185,7 @@ export default function AssociaBook() {
                   Question
                 </p>
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                  What ways are there of bringing an established printed resource onto line yet at the same time retaining the familiarity which had made the original book useful?
+                  How could the book become easier to access online without making existing readers learn their way around it again?
                 </p>
               </div>
             </div>
@@ -198,7 +198,7 @@ export default function AssociaBook() {
               Research and Early Thinking
             </h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              To begin with, I talked to the individuals who are nearest to the current resource, such as the executives, the project managers, the members of the print design team, the sales associates, and other internal stakeholders. Two requirements surfaced repeatedly.
+              I began with the people who knew the book and how it was used, including the print team and sales associates. Their accounts gave me a clearer picture of what readers already relied on. Two requirements kept coming up.
             </p>
             <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -211,7 +211,7 @@ export default function AssociaBook() {
                   Keep the navigation that people were already familiar with.
                 </p>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                  The stakeholders were against the digital version reorganising a resource which existing users had already a full understanding of; the printed table of contents thus became an important reference for the new information architecture.
+                  Readers already understood the printed table of contents. I used it as a reference for the website’s information architecture so the change in format would not make familiar material harder to find.
                 </p>
               </div>
             </div>
@@ -226,7 +226,7 @@ export default function AssociaBook() {
                   Make sure the whole book remains available.
                 </p>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                  The microsite had to enhance digital access without preventing users from downloading the entire Associa Book as a PDF. I gained an understanding of the way people interacted with the project as it progressed by referring to the results of the survey, the existing user data, the stakeholder reviews, and email engagement.
+                  The complete PDF needed to remain available alongside the microsite. As the project developed, I checked that requirement against what we learned from the existing audience and the team’s reviews.
                 </p>
               </div>
             </div>
@@ -237,7 +237,7 @@ export default function AssociaBook() {
             <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Turning Research Into Direction
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{`The project's focus shifted from simply translating content from print to web to deciding which elements should stay familiar and which could be improved through digital means.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"The important decision became which parts of the reading experience should stay familiar as the content moved online."}</p>
           </div>
           <div className="case-study-image-pair content-stretch flex section-gap items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <figure className="case-study-image-card">
@@ -308,7 +308,7 @@ export default function AssociaBook() {
               From Printed Guide to Digital Resource
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">
-              My process began with developing personas and low-fidelity concepts before proceeding to creative, peer, and executive reviews. The navigation was based on the printed table of contents, ensuring that there was a continuous link between the two versions rather than requiring current users to get used to a totally new structure. After the direction had been approved, I created the microsite in Webflow and made the staging version available for testing.
+              I developed early concepts and took them through reviews before the Webflow build. The navigation kept a connection to the printed table of contents. Once we agreed on the direction, I built a staging site so people could try the resource in its new format.
             </p>
           </div>
           <CaseStudyLoopVideo
@@ -334,7 +334,7 @@ export default function AssociaBook() {
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[#0a0a0a] text-[1.125rem] w-full">
                 Preserve familiarity where it helped users
               </p>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{`The learned mental model was already reflected in the printed table of contents and so I based the website's navigation on it rather than rearranging the content just because the medium had changed.`}</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{"I based the navigation on the table of contents because it reflected how existing readers already found material in the book."}</p>
             </div>
           </div>
           <div className="content-stretch flex items-start relative shrink-0 w-full">
@@ -346,7 +346,7 @@ export default function AssociaBook() {
                 Let digital complement print
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                The aim was not to make the PDF obsolete since people could browse the content digitally if it was convenient for them and at the same time download the whole book when that format was more appropriate to their workflow.
+                People could browse the microsite when that suited the task and download the complete book when they needed the PDF.
               </p>
             </div>
           </div>
@@ -358,7 +358,7 @@ export default function AssociaBook() {
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[#0a0a0a] text-[1.125rem] w-full">
                 Test where people actually work
               </p>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{`The testing carried out in Associa's virtual environment revealed implementation problems which would not have shown up in an ideal browser configuration.`}</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{"Testing in Associa’s virtual environment exposed implementation problems that a browser-only review would have missed."}</p>
             </div>
           </div>
           <div className="content-stretch flex items-start relative shrink-0 w-full">
@@ -381,7 +381,7 @@ export default function AssociaBook() {
               Reflection
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">
-              The most interesting aspect of this project was deciding what not to change. There can be pressure to redesign everything when a publication moves from print to digital, but one advantage of the current Associa Book was that it was familiar. The more focused solution kept the aspects users already knew while using the web to improve accessibility, portability, and sharing. One opportunity I would revisit is the PDF download. Because downloading the book remained an important user need, I would give that action greater prominence earlier in the experience rather than requiring users to reach the bottom of the page.
+              The most consequential decision was to keep an organization readers already knew. Moving a publication online can create pressure to redesign everything, but familiarity had value here. I would revisit the PDF download in a further iteration. Because it remained important to readers, I would make that action available earlier instead of asking them to reach the bottom of the page.
             </p>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/14892.png" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />

@@ -19,7 +19,7 @@ export default function Home() {
         <Reveal className="flex w-full items-center justify-center gap-10 rounded-panel border border-solid border-[#c4c4c4] bg-white p-6 md:gap-[3.75rem] md:p-8 lg:p-[2.5rem] max-md:flex-col max-md:items-stretch">
           <div className="flex min-w-px flex-1 flex-col items-start gap-3 text-left [word-break:break-word]">
             <p className="w-full font-['Montserrat:Regular'] text-[0.75rem] leading-[1rem] tracking-[0.1rem] text-[#444] uppercase">Skills</p>
-            <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[normal] font-semibold text-black md:text-[2rem] lg:text-[2.25rem]">Designing across systems, services, and high-stakes moments.</p>
+            <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[normal] font-semibold text-black md:text-[2rem] lg:text-[2.25rem]">How I work through a product problem.</p>
           </div>
           <ul className="grid min-w-px flex-1 grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 md:gap-x-6 md:gap-y-6">
             {skills.map((s, i) => (

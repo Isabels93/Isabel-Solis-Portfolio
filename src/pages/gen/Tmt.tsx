@@ -136,7 +136,7 @@ export default function Tmt() {
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">Train My Tongue supports tongue-thrust therapy through exercises assigned by an orthodontic provider. I designed a mobile experience that connects access-code enrollment, guided lessons, assigned tasks, and progress tracking to an existing treatment plan.</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">Train My Tongue connects a provider’s assigned practice to a mobile learning path. I designed the experience so a patient could return to the program between appointments and understand what to work on next. Enrollment stays connected to the provider through an access code.</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-[1rem]">
@@ -170,9 +170,9 @@ export default function Tmt() {
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
             <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">Therapy only works when users can consistently follow it outside of an appointment. Train My Tongue therefore had to solve more than presenting educational content. Users needed to understand what they should practice, where they were in the program, and whether they were making progress.</p>
+              <p className="leading-[normal] mb-0">Patients needed a way to follow the assigned practice between appointments. Presenting a library of exercises would leave them to work out their place in the program. I focused on how the product could make the next activity apparent.</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">At the same time, the product needed to preserve the provider-issued access model that supported the business and treatment experience. The challenge became balancing structure, motivation, and secure access without turning therapy into a complicated process.</p>
+              <p className="leading-[normal]">The access code was part of the provider relationship and had to remain. I considered how to explain that step in a way that made sense to a patient beginning the program.</p>
             </div>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -208,7 +208,7 @@ export default function Tmt() {
             </figure>
             <figure className="case-study-image-card">
               <div className="case-study-image-card__media">
-                <img loading="lazy" decoding="async" alt="Train My Tongue user journey from consideration through negotiation" src="./assets/a6685.png" />
+                <img loading="lazy" decoding="async" alt="Train My Tongue journey from provider enrollment to assigned practice" src="./assets/a6685.png" />
               </div>
               <figcaption>TMT User Journey</figcaption>
             </figure>
@@ -286,7 +286,7 @@ export default function Tmt() {
                 </p>
               </div>
             </div>
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">{`Users could move from onboarding into their learning path without understanding the entire product upfront. Lessons and video exercises provided structure, while tasks and progress indicators helped users understand what they'd completed and what remained.`}</p>
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">{"The learning path gave someone a place to begin without requiring them to understand the whole product. Completed activities made it possible to return and see where to continue."}</p>
           </div>
           <div className="content-stretch flex flex-col items-start overflow-clip relative rounded-detail shrink-0 w-full">
             <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-detail size-full" src={imgImages1} />
@@ -312,7 +312,7 @@ export default function Tmt() {
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[#0a0a0a] text-[1.125rem] w-full">
                 Make access codes feel intentional
               </p>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{`The code requirement couldn't simply disappear, so the experience needed to explain why it existed and guide users through it without making onboarding feel administrative.`}</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{"I treated the access-code step as something to explain during onboarding, so patients could understand how their provider connected them to the program."}</p>
             </div>
           </div>
           <div className="content-stretch flex items-start relative shrink-0 w-full">
@@ -337,7 +337,7 @@ export default function Tmt() {
                 Make progress visible
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                Therapy improvement can happen gradually. Progress indicators and completed tasks helped users see that repeated practice contributed to a larger goal.
+                I used progress indicators to show the work already completed. Their role was to help a patient recognize their place in the assigned program.
               </p>
             </div>
           </div>
@@ -361,7 +361,7 @@ export default function Tmt() {
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">{`This project changed how I thought about engagement in healthcare products. Keeping someone engaged isn't always about adding more features. Sometimes it's about making the next action clear enough that continuing feels easy.`}</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">By connecting onboarding, lessons, exercises, tasks, and progress into a single journey, Train My Tongue became less about accessing therapy content and more about helping users build momentum around their treatment.</p>
+              <p className="leading-[normal]">The journey needed to make sense when someone came back to practice. That became the reference for reviewing whether the next activity was easy to find.</p>
             </div>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/15082.png" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />

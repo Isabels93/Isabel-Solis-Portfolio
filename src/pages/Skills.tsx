@@ -51,7 +51,7 @@ export default function Skills() {
       </article>)}</div>}
       <section className="flex flex-col items-start gap-4 rounded-panel bg-[#e9dbec] p-6 md:p-10">
         <h2 className="text-[1.625rem] font-semibold">Tell me what you’re working on</h2>
-        <p className="max-w-3xl leading-[1.7] text-[#444]">Tell me a little about the product, the people using it, and what you’d like to improve. We can figure out where I could help.</p>
+        <p className="max-w-3xl leading-[1.7] text-[#444]">Tell me what you’d like to improve and what your team has tried so far. We can work out whether I could help.</p>
         <Link to="/contact" className="site-button">Contact Isabel</Link>
       </section>
       <section><h2 className="mb-3 text-[1.625rem] font-semibold">Design services across Dallas–Fort Worth</h2><p className="leading-[1.7] text-[#444]">I’m based in Dallas–Fort Worth and can join teams across the area for agreed on-site work. Find your city to learn more about working together.</p><Link to="/areas" className="mt-3 inline-block underline underline-offset-4">Explore DFW service areas</Link></section>

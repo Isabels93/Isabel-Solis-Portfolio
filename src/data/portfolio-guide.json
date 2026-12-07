@@ -1,10 +1,10 @@
 {
   "summary": "Isabel Solis is a Dallas–Fort Worth-based Product Design Leader with more than 10 years of experience making complex digital products easier to understand and use.",
-  "positioning": "My work brings together user research, product strategy, interaction design, design systems, and prototyping. The portfolio spans healthcare, real estate, publishing, design tools, and brand identity, with explanations of the research, design decisions, and practical constraints behind the work.",
+  "positioning": "I’m interested in what happens when someone has an important task and a product makes it harder than it needs to be. These case studies follow how I investigated that difficulty and decided what to change. The subject matter varies, but the reasoning is there to examine in each project.",
   "readingPaths": [
     {
       "title": "Understand my background and approach",
-      "description": "Start with my experience and education, then explore how I connect user needs, business objectives, and technical constraints.",
+      "description": "Start with my background, then read how I decide which problem deserves attention before proposing a design.",
       "links": [
         {
           "path": "/about",
@@ -22,7 +22,7 @@
     },
     {
       "title": "Follow research into product decisions",
-      "description": "WebMD Search describes unmoderated testing with 15 participants. Its research and design-decision sections show how findings informed information hierarchy, filtering, and clearer search results.",
+      "description": "In WebMD Search, unmoderated testing with 15 participants gave me a way to question the results page. Follow what I observed into the design decisions it informed.",
       "links": [
         {
           "path": "/portfolio/webmd-search#research-and-early-thinking",
@@ -40,7 +40,7 @@
     },
     {
       "title": "Explore complex healthcare experiences",
-      "description": "Compare health-information search, structured education, medication information, and provider discovery. These case studies describe how I approach navigation, trust, and clear next steps in different healthcare contexts.",
+      "description": "A person looking up a medication needs something different from someone choosing a doctor. These cases show how I approached the decisions people face in different healthcare experiences.",
       "links": [
         {
           "path": "/portfolio/webmd-search",
@@ -83,7 +83,7 @@
       ]
     },
     {
-      "title": "Examine systems, tools, and implementation",
+      "title": "Follow the design into a working product",
       "description": "Atomic explains reusable components and Atomic Design. Digi explores an illustration workflow inside Figma. The toolkit guides connect software and AI-assisted design practices to specific sections of the portfolio.",
       "links": [
         {
@@ -110,7 +110,7 @@
     },
     {
       "title": "Explore brand identity and visual storytelling",
-      "description": "Gin House Jazz Club connects the history of a Del Rio landmark with a visual identity for music, culture, and community. The case study discusses research, typography, and applications across different formats.",
+      "description": "The Gin House identity draws on the history of a Del Rio landmark. Read how research into the place gave the brand a direction that belonged to the venue.",
       "links": [
         {
           "path": "/portfolio/gin-house",
@@ -141,5 +141,5 @@
       ]
     }
   ],
-  "context": "The case studies describe my design work, research, and decisions. Approach and toolkit guides connect those practices to relevant project examples. Service-area pages provide local business context and collaboration details; the companies mentioned there are geographic references. Project outcomes can be read alongside each study’s research and reflection."
+  "context": "The case studies explain the reasoning behind my design work. The approach and toolkit pages take a closer look at practices used in that work, with links back to the relevant sections. Service-area pages provide local business context for working together; a company’s inclusion there describes the area and does not imply a client relationship."
 }

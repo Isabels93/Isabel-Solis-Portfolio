@@ -133,7 +133,7 @@ export default function Digi() {
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
           <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-            <p className="leading-[normal] mb-0">Digi is a focused Figma plugin for browsing and placing illustration assets. I designed the plugin’s browsing and selection flow, then prototyped how those steps fit into an active design session.</p>
+            <p className="leading-[normal] mb-0">Digi brings illustration browsing into Figma. I designed the interaction from choosing an asset to placing it in the file, then used a prototype to examine how it would fit into an active design session.</p>
             <p className="leading-[normal] mb-0">​</p>
             <p className="leading-[normal]">The work concentrated on the small handoffs between choosing an asset and using it, rather than adding a broad set of unrelated features.</p>
           </div>
@@ -148,7 +148,7 @@ export default function Digi() {
                 The Goal
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                The aim was not to create another big illustration library. It was to get rid of the little glitches that occur between the point at which you realise you need an illustration and the point at which you actually use it.
+                I focused on the interruption between needing an illustration and getting one into the design. Reducing that interruption gave the plugin a specific purpose.
               </p>
             </div>
           </div>
@@ -158,7 +158,7 @@ export default function Digi() {
             <h2 id="understanding-the-workflow" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Understanding the Workflow
             </h2>
-            <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">{`The issue wasn't about finding the illustrations. The issue was just leaving the workflow to find them. Designers already have loads of places where they can go to find visual assets. The friction happens in everything around that search:`}</p>
+            <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">{"Designers already had places to find illustrations. The interruption came from leaving the file to use them. I followed that small task through its steps:"}</p>
           </div>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -168,7 +168,7 @@ export default function Digi() {
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[1.125rem] items-start min-w-px relative">
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-                Individually those are minor actions. Repeated throughout a project they create all sorts of context switching. That became the real problem Digi needed to solve.
+                Each step takes little effort on its own. Repeating the sequence throughout a project breaks attention, especially when the first illustration turns out not to fit.
               </p>
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
                 Leaving Figma. → Opening another resource. → Browsing through illustrations. → Downloading an asset. → Returning to the file. →<br aria-hidden />
@@ -182,7 +182,7 @@ export default function Digi() {
             <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Reduce the Distance Between Discovery and Use
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{`Keeping illustration discovery inside Figma reduces the steps between browsing an asset and using it in a design. I focused the plugin on a clear, familiar workflow so the interface supports the illustrations rather than competing with them.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"I kept illustration browsing inside Figma so the designer could judge an option in the context of the file they were working on. That decision also gave me a reason to keep the plugin’s scope narrow."}</p>
           </div>
           <div className="content-stretch flex gap-[1.5rem] items-center relative shrink-0 w-full flex-wrap">
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
@@ -198,7 +198,7 @@ export default function Digi() {
                   </p>
                 </div>
               </div>
-              <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">{`Illustrations should be easy to scan, you shouldn't have to wade through a complex interface to find them.`}</p>
+              <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">{"I gave the illustrations enough room to be scanned without making someone learn a complicated interface first."}</p>
             </div>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
               <div className="content-stretch flex gap-[1rem] items-center justify-center relative shrink-0 w-full flex-wrap">
@@ -231,7 +231,7 @@ export default function Digi() {
                 </div>
               </div>
               <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                The gap between finding an illustration and then adding it to the design should be as minimal as possible.
+                Choosing an illustration should lead directly into using it in the file.
               </p>
             </div>
           </div>
@@ -241,7 +241,7 @@ export default function Digi() {
             <h2 id="designing-the-experience" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Designing the Experience
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{`Giving the illustrations most of the interface. As Digi operates within such a small plugin window hierarchy became absolutely critical. Rather than clutter the interface up with controls, navigation and all sorts of other stuff, I just gave the illustrations the bulk of the visual space. The supporting UI remains secondary so the designer can just scan the options and make a decision without having to spend any time getting to grips with how the plugin works. The experience was intended to feel familiar in line with Figma's existing interaction patterns rather than be a completely new design language.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"The plugin window left little room for anything that competed with the illustrations. I gave the assets most of the space and made the supporting controls visually secondary. Familiar Figma conventions helped me avoid introducing another set of interactions for someone to learn before completing a small task."}</p>
           </div>
           <div className="case-study-image-pair case-study-image-pair--short content-stretch flex section-gap items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <figure className="case-study-image-card case-study-image-card--media-only">
@@ -271,7 +271,7 @@ export default function Digi() {
                 Keep discovery visual
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                Illustrations are visual assets so the interface is all about browsing rather than text based navigation. Designers should be able to know what they need before they even read about it.
+                I treated browsing as a visual decision. Someone should be able to judge an illustration by seeing it in context instead of working through text navigation to find it.
               </p>
             </div>
           </div>
@@ -283,7 +283,7 @@ export default function Digi() {
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[#0a0a0a] text-[1.125rem] w-full">
                 Keep the plugin intentionally small
               </p>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{`Digi isn't designed to replace Figma or to be a full creative platform within Figma. The plugin does one bit of the designer's job and then just gets out of the way.`}</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{"Digi has a narrow role inside Figma. Once an illustration is in the file, the designer should be able to return to the rest of their work."}</p>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex items-start relative shrink-0 w-full">
@@ -295,7 +295,7 @@ export default function Digi() {
                 Reduce context switching
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                Keeping discovery in Figma removes a number of steps from a workflow that would otherwise require you to move between a number of different tools.
+                Keeping discovery in the file removes the round trip through a separate resource when an illustration is needed.
               </p>
             </div>
           </div>
@@ -319,7 +319,7 @@ export default function Digi() {
                 Prioritize the asset, not the interface
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                The plugin UI is there to support the illustration library, not to compete with it. Keeping the controls visually secondary means the assets are much easier to browse and the experience stays focused.
+                I kept the controls visually secondary so the illustrations could remain the first thing someone noticed.
               </p>
             </div>
           </div>
@@ -330,9 +330,9 @@ export default function Digi() {
               Reflection
             </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">{`Sometimes the better product is the one that doesn't demand all that much of your attention. Digi have reinforced for me yet again the point that improvement doesn't always mean adding more. The most useful bit about the plugin wasn't the number of features it had. It was how little the designer actually had to think about the plugin.`}</p>
+              <p className="leading-[normal] mb-0">{"Digi made me pay attention to how little a useful tool should demand from someone. The measure I kept returning to was whether the plugin helped a designer complete the task and get back to work. Adding more options would not necessarily have improved that experience."}</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">By narrowing the scope, prioritizing visual discovery, and designing around the existing Figma workflow, Digi became less about creating another destination for designers and more about making something they were already doing feel easier.</p>
+              <p className="leading-[normal]">Keeping the scope small gave me a clearer basis for deciding what belonged in the interface. Each addition had to justify the attention it would take from browsing the illustrations.</p>
             </div>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/15163.png" className="shrink-0 w-full h-auto block rounded-detail" />

@@ -9,7 +9,7 @@ const jobs: Job[] = [
   {
     company: 'Good Sam',
     role: 'Sr. Product Designer',
-    blurb: 'Creating connected digital experiences and collaborating with members of the product, engineering, and business teams to turn complicated requirements into more clear customer journeys.',
+    blurb: "I work with product teams to turn complicated requirements into an experience a customer can follow. Getting engineers involved early helps us work through the difficult decisions while the direction is still open.",
     domain: 'Goodsam.com',
     url: 'https://www.goodsam.com',
     logo: companyLogos.goodSam.src,
@@ -17,7 +17,7 @@ const jobs: Job[] = [
   {
     company: 'Homegenius',
     role: 'Sr. Product Designer',
-    blurb: 'Designing the user experience strategy and product for real estate platforms so that people can more easily make complicated financial and property decisions using simple digital tools.',
+    blurb: "I designed real estate experiences that help people work through consequential property decisions. The work connected UX strategy to the details of the product.",
     domain: 'Homegenius.com',
     url: 'https://www.homegenius.com',
     logo: companyLogos.homegenius.src,
@@ -33,7 +33,7 @@ const jobs: Job[] = [
   {
     company: 'Associa',
     role: 'Product Design Leader',
-    blurb: 'I led UX research and strategy, developing product solutions that improved the user experience. I also mentored designers and helped build a collaborative work environment.',
+    blurb: "I led the research that shaped our product direction and stayed involved as the designs developed. Mentoring designers was also part of the role, with an emphasis on helping people explain and question their decisions.",
     domain: 'associaonline.com',
     url: 'https://www.associaonline.com',
     logo: companyLogos.associa.src,
@@ -106,7 +106,7 @@ export default function ExperienceStack() {
         <div className="flex w-full flex-col items-start gap-[0.875rem] text-left text-black [word-break:break-word]">
           <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[2.25rem] leading-[normal] font-semibold">Professional experience</p>
           <p className="w-full font-['Manrope:Regular'] text-[1.125rem] leading-[1.6] font-normal">
-            For the past 10 years I have been involved in the design of digital products in such fields as health, real estate, membership, financial services, and various other complex systems.
+            I’ve spent more than 10 years designing digital products, with much of that work in healthcare and real estate. I’m drawn to projects where the person using a product has an important decision to make.
           </p>
         </div>
         <PrimaryButton href="./assets/IsabelSolis-Resume.pdf" download="IsabelSolis-Resume.pdf">Download Resume</PrimaryButton>

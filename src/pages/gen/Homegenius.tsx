@@ -137,7 +137,7 @@ export default function Homegenius() {
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">The Homegenius Wizard gathers a buyer’s location, price range, and property preferences through a series of guided questions. I designed the sequence and interactions so the information collected could support a more relevant conversation with a local agent.</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">The Homegenius Wizard collects preferences before a buyer meets a local agent. I designed the question sequence around what would make that conversation useful, with enough guidance for someone who was still working out what they wanted.</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-[1rem]">
@@ -149,7 +149,7 @@ export default function Homegenius() {
                 Understanding the search
               </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                The process of buying a house usually starts with some general preferences which then become more specific as time goes on. The wizard provides users with a structured method of expressing those needs.
+                A buyer may begin with only a broad idea of what they want. I used the questions to help them make that idea more specific without asking them to decide everything at once.
               </p>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function Homegenius() {
               <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] w-full">
                 Connecting to expertise
               </h3>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">{`The experience isn't intended to take the place of an agent; instead, it enables buyers to contact an agent having already established some useful context, which in turn makes the following conversation more relevant.`}</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">{"The agent conversation gives the questions their purpose. The information collected should help the buyer continue with useful context already established."}</p>
             </div>
           </div>
         </div>
@@ -171,7 +171,7 @@ export default function Homegenius() {
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
             <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              Home searches can become complicated very quickly. When people are looking for a property in a new market they have to consider location, their budget, the type of property, the facilities on offer, and a number of other minor preferences. At the same time, requesting an excessive amount of information too early can cause a guided experience to come across as a form. The difficulty consisted in achieving a balance between gathering useful information and at the same time keeping the process going.
+              A buyer can have a location in mind without knowing which details they are ready to specify. Asking for everything too early risks making a guided search feel like a long form. I needed to decide what was useful to ask now and what could wait until the conversation had developed.
             </p>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -184,7 +184,7 @@ export default function Homegenius() {
                   Question
                 </p>
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                  What could we do to help buyers express what they want without making the start of their home search a lengthy and complicated one?
+                  How could a buyer begin explaining what they wanted without having to plan the whole property search first?
                 </p>
               </div>
             </div>
@@ -201,7 +201,7 @@ export default function Homegenius() {
               Research and Early Thinking
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-              To get an understanding of what users already expected from digital home-search products, I examined buyer behaviour and the wider real estate landscape. Secondary research showed just how digital the process of buying a home had become, since buyers would spend weeks researching properties on the internet before making a decision, which made the initial search experience a key part of the relationship. To get an idea of typical patterns and possibilities, I looked at a number of existing products.
+              I used secondary research to understand the place online research already had in a buyer’s search. Then I compared established property products to see which conventions people were likely to recognize. That gave me a basis for deciding where the guided experience should feel familiar.
             </p>
           </div>
           <div className="content-stretch flex section-gap items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
@@ -243,7 +243,7 @@ export default function Homegenius() {
                     Homes.com
                   </h3>
                   <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                    The fact that it stressed linking buyers with local professionals was in close agreement with the service-oriented opportunity available to Homegenius.
+                    The focus on connecting buyers with local professionals was relevant to the role Homegenius wanted to play after the online search.
                   </p>
                 </div>
               </div>
@@ -256,7 +256,7 @@ export default function Homegenius() {
                     Zillow
                   </h3>
                   <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                    The wide range of property data together with well-known search habits led to many of the expectations that buyers had already formed.
+                    Established search products had already shaped what buyers expected from a property search. I considered those expectations before proposing a different flow.
                   </p>
                 </div>
               </div>
@@ -268,7 +268,7 @@ export default function Homegenius() {
             <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Turning Research Into Direction
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{`You couldn't match a guided experience just by copying another property search engine. The better option was to simplify the way to personalization.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"The opportunity was to give buyers a more guided way to express their preferences. Repeating the structure of a property search engine would not have served that purpose."}</p>
           </div>
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-detail shrink-0 text-[1rem] text-black w-full">
@@ -293,7 +293,7 @@ export default function Homegenius() {
                   Location is central to the decision
                 </p>
                 <p className="flex-[1_0_0] min-w-px relative">
-                  Make location selection more visual and intuitive
+                  Let buyers describe a location on a map
                 </p>
               </div>
               <div className="bg-white border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Regular'] font-normal gap-4 md:gap-[3.75rem] items-start p-[1.5rem] relative shrink-0 w-full">
@@ -338,9 +338,9 @@ export default function Homegenius() {
               Designing a More Guided Search
             </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">{`The experience was centered on making one decision at a time. Rather than showing the buyer all the filters at once, the wizard gradually gathered the buyer's preferences while keeping a clear sense of progress.`}</p>
+              <p className="leading-[normal] mb-0">{"I gave each step a decision it needed to support. This let a buyer work through the questions gradually, with a sense of what had already been established."}</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">For returning users, existing information could be pre-filled to avoid unnecessary work, and location-aware interactions, along with map features, made it easier to communicate geographic preferences than relying solely on text fields.</p>
+              <p className="leading-[normal]">For a returning user, existing information could be pre-filled. I also explored map-based choices where a text field was a poor way to express a geographic preference.</p>
             </div>
           </div>
           <div className="case-study-image-pair content-stretch flex section-gap items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
@@ -376,7 +376,7 @@ export default function Homegenius() {
                 Ask one meaningful question at a time
               </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                Dividing the experience down into a series of focused decisions helped to reduce the amount of cognitive load involved in setting up a complete property search at one time.
+                I divided the setup into focused decisions so a buyer would not have to configure a complete search in one sitting.
               </p>
             </div>
           </div>
@@ -387,7 +387,7 @@ export default function Homegenius() {
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[0.75rem] items-start min-w-px relative">
               <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[#0a0a0a] text-[1.125rem] w-full">{`Don't ask users for information we already know`}</h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                For users who have been authenticated, the information could be filled in ahead of time and intelligent default settings could lessen the amount of repetitive data entry.
+                For an authenticated user, pre-filled information could remove questions the product already knew how to answer.
               </p>
             </div>
           </div>
@@ -399,7 +399,7 @@ export default function Homegenius() {
               <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[#0a0a0a] text-[1.125rem] w-full">
                 Make location visual
               </h3>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{`It isn't always easy to express your preferences regarding a neighbourhood and location just by using text, so users were given another option in the form of map-based concepts to indicate where they wanted to search.`}</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{"A map gave buyers another way to describe a location when words alone were not enough."}</p>
             </div>
           </div>
           <div className="content-stretch flex items-start relative shrink-0 w-full">
@@ -410,7 +410,7 @@ export default function Homegenius() {
               <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[#0a0a0a] text-[1.125rem] w-full">
                 Treat agent connection as part of the experience
               </h3>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{`Getting matched with an agent wasn't just the final call to action; the information gathered during the wizard process helped to make the shift from searching online to receiving human assistance more meaningful.`}</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">{"I treated the agent handoff as part of the journey. The questions before it needed to collect information that would help that next conversation."}</p>
             </div>
           </div>
         </div>
@@ -419,7 +419,7 @@ export default function Homegenius() {
             <h2 id="reflection" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Reflection
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{`The project showed that even a familiar pattern like a multi-step wizard calls for careful product thinking. Rather than adding steps, I focused on which decisions needed a step of their own. Reducing repeated input and building on familiar search habits helped make the experience feel more personal while gradually revealing what each buyer was looking for.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{"The familiar wizard pattern still needed a reason for each step. Working through that question helped me decide when to ask for more information and when to use what the product already knew. The later agent conversation kept those decisions tied to a purpose beyond completing the form."}</p>
           </div>
           <div className="content-stretch flex flex-col h-[25rem] items-start overflow-clip relative rounded-detail shrink-0 w-full max-w-[37.5rem]">
             <div className="content-stretch flex h-[40.49075rem] items-start p-[0.625rem] relative shrink-0 w-full">
