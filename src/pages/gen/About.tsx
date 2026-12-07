@@ -11,8 +11,8 @@ const imgRectangle548 = `${assetPathPrefix}/29abb.png`;
 
 export default function AboutMe() {
   return (
-    <div className="site-page--compact content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="flex w-full flex-col items-center gap-6 overflow-clip section-shell relative md:gap-10 lg:gap-[60px] max-md:py-6">
+    <div className="content-stretch flex flex-col items-center justify-center relative size-full">
+      <div className="flex w-full flex-col items-center gap-6 overflow-clip section-shell relative md:gap-10 lg:gap-[60px]">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />

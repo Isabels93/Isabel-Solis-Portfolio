@@ -101,7 +101,7 @@ docs/                     Implementation notes, content sources, and baselines
 
 Edit source content and components rather than generated files in `dist/`.
 
-Page alignment is controlled in `src/index.css`: `--site-content-width` caps the content at 1200px, and `.site-page--compact` preserves the 1000px About/Ollie hero width. Use `.section-shell` for full-width sections with aligned content and `.hero-frame` for hero containers. Their shared width and responsive gutters also align the navigation and footer; avoid adding separate horizontal padding to the navigation or independent maximum widths to section shells.
+Page alignment is controlled in `src/index.css`: `--site-content-width` caps content at the homepage's 1200px width across all pages. Use `.section-shell` for full-width sections with aligned content and `.hero-frame` for hero containers. Their shared width and responsive gutters also align the navigation and footer; avoid page-specific width overrides, separate horizontal navigation padding, or independent maximum widths on section shells. A stable scrollbar gutter prevents horizontal shifts between short and long pages.
 
 ## Editing content
 
