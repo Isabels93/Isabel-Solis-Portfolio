@@ -104,7 +104,7 @@ export default function ExperienceStack() {
     <section id="experience" className="relative flex w-full items-start bg-[#f3f5fd] section-shell section-gap max-md:flex-col">
       <div className="flex min-w-px flex-1 flex-col items-start gap-6 md:sticky" style={{ top: `${STICKY_TOP / 16}rem` }}>
         <div className="flex w-full flex-col items-start gap-[0.875rem] text-left text-black [word-break:break-word]">
-          <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[2.25rem] leading-[normal] font-semibold">Experience</p>
+          <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[2.25rem] leading-[normal] font-semibold">Professional experience</p>
           <p className="w-full font-['Manrope:Regular'] text-[1.125rem] leading-[1.6] font-normal">
             For the past 10 years I have been involved in the design of digital products in such fields as health, real estate, membership, financial services, and various other complex systems.
           </p>
