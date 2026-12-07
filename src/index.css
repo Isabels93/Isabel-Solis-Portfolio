@@ -162,6 +162,24 @@
   padding: 0;
 }
 
+.back-to-top {
+  position: fixed;
+  z-index: 30;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 52px;
+  height: 52px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  animation: entrance-fade 180ms ease-out;
+}
+
+@media (min-width: 768px) {
+  .back-to-top {
+    right: max(24px, env(safe-area-inset-right));
+    bottom: max(24px, env(safe-area-inset-bottom));
+  }
+}
+
 .design-in-practice-cta {
   width: min(100%, 300px);
   min-width: 0;
@@ -663,7 +681,7 @@
     scroll-behavior: auto;
   }
   .reveal, .content-entrance, .content-entrance.is-visible,
-  .page-enter .site-nav, .page-enter .hero-frame > * {
+  .page-enter .site-nav, .page-enter .hero-frame > *, .back-to-top {
     opacity: 1;
     transform: none;
     transition: none;
