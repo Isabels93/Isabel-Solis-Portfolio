@@ -9,7 +9,7 @@ import toolkit from '../../data/toolkit-index.json'
 
 const assetPathPrefix = "./assets";
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
-const imgImages = `${assetPathPrefix}/fbf7e.png`;
+const imgPortrait = `${assetPathPrefix}/isabel-graduation-portrait.jpeg`;
 const imgRectangle548 = `${assetPathPrefix}/29abb.png`;
 
 export default function AboutMe() {
@@ -22,26 +22,36 @@ export default function AboutMe() {
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full">
-          <div className="hero-frame flex w-full flex-col items-start gap-[0.875rem]">
+          <div className="hero-frame about-hero-frame flex w-full flex-col items-start gap-[0.875rem]">
             <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex items-center px-[0.75rem] py-[0.375rem] relative rounded-detail shrink-0">
               <p className="[word-break:break-word] capitalize font-['Hanken_Grotesk:Regular'] font-normal leading-[1rem] relative shrink-0 text-[1rem] text-black whitespace-nowrap">
                 👩🏻 About Me
               </p>
             </div>
-            <div className="hero-card hero-card--padded flex w-full flex-col items-start gap-[1.125rem] rounded-panel border border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] md:flex-row md:items-center md:gap-10 lg:gap-[3.75rem]">
-              <div className="relative shrink-0 size-[7.5rem] md:size-[9.375rem] lg:size-[12.5rem]">
-                <div className="absolute inset-[-6.67%_-10%_-13.33%_-10%] md:inset-[-4%_-6%_-8%_-6%]">
-                  <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" height="224" src={imgImages} width="224" />
-                </div>
-              </div>
-              <div className="flex w-full min-w-0 flex-col items-start gap-[1.125rem] md:flex-1 md:gap-6">
-                <h1 className="font-['Hanken_Grotesk:SemiBold'] text-[1.875rem] leading-[2.625rem] font-semibold lg:text-[3rem] lg:leading-normal">
-                  Isabel Solis
+            <div className="hero-card hero-card--padded about-hero-card grid w-full grid-cols-1 items-center gap-8 rounded-panel border border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
+              <div className="flex w-full min-w-0 flex-col items-start gap-[1.125rem] md:gap-6">
+                <h1 className="about-hero-title w-full text-balance font-['Hanken_Grotesk:SemiBold'] font-semibold">
+                  Good design questions the problem before shaping{' '}
+                  <span className="whitespace-nowrap">the solution.</span>
                 </h1>
-                <p className="font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal] md:text-[1rem]">
-                  Hi! I’m a Product Design Leader who combines human-centered design, business strategy, and technology to turn complex challenges into meaningful, scalable digital experiences.
+                <p className="w-full text-pretty font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal] md:text-[1rem]">
+                  I’m Isabel Solis, a Product Design Leader. I bring user needs, business goals, and technology into the same conversation to help teams turn complex challenges into thoughtful{' '}
+                  <span className="whitespace-nowrap">digital experiences.</span>
                 </p>
                 <SocialButtons />
+              </div>
+              <div className="flex w-full min-w-0 justify-center">
+                <div className="about-hero-portrait w-full max-w-[14rem] shrink-0 overflow-hidden rounded-panel border-[0.625rem] border-solid border-white bg-white shadow-[0_0.375rem_0.875rem_rgba(0,0,0,0.14)] md:max-w-[18rem]" data-about-portrait>
+                  <img
+                    src={imgPortrait}
+                    alt="Isabel Solis in her graduation cap and gown"
+                    width="1877"
+                    height="2736"
+                    fetchPriority="high"
+                    decoding="async"
+                    className="block h-auto w-full origin-[67%_60%] scale-[1.15]"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -56,7 +66,7 @@ export default function AboutMe() {
               not just intuition.
             </p>
           </div>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">{`I'm a Product Design Leader who has more than 10 years' experience in converting complex systems into products that people can understand and use. I perform best in the area where user needs, business objectives, and technical limitations meet—since the solution is generally not clear at first.`}</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">{`I'm a Product Design Leader with more than 10 years of experience turning complex systems into products people can understand and use. I do my best work where user needs, business goals, and technical constraints meet, especially when the way forward isn't clear yet.`}</p>
           <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">
             My experience includes work in the fields of health, real estate, membership, financial services, and various other complex digital products. I enjoy getting right to the heart of the problem, asking better questions, and combining research, product thinking, and design together before moving on to the interface.
           </p>
@@ -199,9 +209,9 @@ export default function AboutMe() {
               {toolkit.filter(tool => tool.row === row).map(tool => <Link
                 key={tool.slug}
                 to={`/about/${tool.slug}`}
-                className="group flex shrink-0 flex-col items-start rounded-detail border border-[#e6e6e6] bg-white px-4 py-2 transition-colors hover:border-[#4a3aff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]"
+                className="flex shrink-0 flex-col items-start rounded-detail border border-[#e6e6e6] bg-white px-4 py-2 transition-colors hover:border-[#4a3aff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]"
               >
-                <p className="whitespace-nowrap font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal] group-hover:underline underline-offset-4"><span aria-hidden="true">{tool.icon} </span>{tool.label}</p>
+                <p className="whitespace-nowrap font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal]"><span aria-hidden="true">{tool.icon} </span>{tool.label}</p>
               </Link>)}
             </div>)}
           </div>
@@ -235,7 +245,7 @@ export default function AboutMe() {
               <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#16150f] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-[min-content]">
                 Outside of work
               </p>
-              <p className="[word-break:break-word] font-['Inter'] font-normal leading-[1.9125rem] min-w-full not-italic relative shrink-0 text-[#444] text-[1.125rem] w-[min-content]">{`When I'm not designing, you'll find me at a coffee shop with a good book, or taking long walks with my dog. I believe the best creative work comes from a full life — one with curiosity, rest, and the occasional terrible reality TV show.`}</p>
+              <p className="[word-break:break-word] font-['Inter'] font-normal leading-[1.9125rem] min-w-full not-italic relative shrink-0 text-[#444] text-[1.125rem] w-[min-content]">{`When I'm not designing, you'll find me at a coffee shop with a good book, or taking long walks with my dog. I believe the best creative work comes from a full life filled with curiosity, rest, and the occasional terrible reality TV show.`}</p>
               <div className="content-stretch flex flex-col gap-[1.125rem] items-start relative shrink-0">
                 <div className="content-stretch flex gap-[1.125rem] items-center relative shrink-0 w-full flex-wrap">
                   <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">

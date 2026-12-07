@@ -131,7 +131,7 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
               The Hidden Cost of Skipping Discovery
             </p>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-full">
-              Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. Enter ChatGPT — a tool capable of enhancing collaboration, fostering creativity, and accelerating ideation in design thinking workshops.
+              Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. ChatGPT can help teams collaborate, explore ideas, and move through ideation more quickly in design thinking workshops.
             </p>
             <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
               <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
@@ -184,7 +184,7 @@ export default function Journal() {
         <SiteNav ollieMode="ask" />
         <div className="hero-frame relative flex flex-col items-start gap-[0.875rem]">
           <PageTag>📝 Journal</PageTag>
-          <div className="hero-card journal-article-card group bg-white content-stretch flex w-full gap-6 md:gap-[2.5rem] items-center justify-center min-w-px pr-0 md:pr-[2.5rem] relative rounded-panel border border-[#e5e5e5] shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] max-md:flex-col max-md:items-stretch md:items-stretch">
+          <a href={articleLinks.chatgpt} target="_blank" rel="noreferrer" aria-label="Read Enhancing Design Thinking Workshops with ChatGPT on Medium" className="hero-card journal-article-card group bg-white content-stretch flex w-full gap-6 md:gap-[2.5rem] items-center justify-center min-w-px pr-0 md:pr-[2.5rem] relative rounded-panel border border-[#e5e5e5] shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] max-md:flex-col max-md:items-stretch md:items-stretch">
             <div className="h-[13.75rem] w-full md:h-auto md:min-h-[18.75rem] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[0.75rem] md:rounded-tr-none md:rounded-bl-[0.75rem] md:rounded-tl-[0.75rem] overflow-hidden">
               <AutoplayVideo
                 src="./assets/journal/chatgpt.mp4"
@@ -207,7 +207,7 @@ export default function Journal() {
                 Enhancing Design Thinking Workshops with ChatGPT: A New Era of Collaborative Problem-Solving
               </h1>
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-full [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
-                Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. Enter ChatGPT — a tool capable of enhancing collaboration, fostering creativity, and accelerating ideation in design thinking workshops.
+                Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. ChatGPT can help teams collaborate, explore ideas, and move through ideation more quickly in design thinking workshops.
               </p>
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
@@ -222,15 +222,9 @@ export default function Journal() {
                     </p>
                   </div>
                 </div>
-                <a
-                  href={articleLinks.chatgpt}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Read Enhancing Design Thinking Workshops with ChatGPT on Medium"
-                  className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]"
-                >
+                <div aria-hidden="true" className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]">
                   <Icons className="relative shrink-0 size-[1rem]" icon="Arrow" />
-                </a>
+                </div>
               </div>
             </div>
             <div className="absolute bg-black content-stretch flex gap-[0.75rem] items-center justify-center left-[1.25rem] px-[0.75rem] py-[0.375rem] rounded-detail top-[1.25rem]">
@@ -243,7 +237,7 @@ export default function Journal() {
                 Medium
               </p>
             </div>
-          </div>
+          </a>
         </div>
       </DotBackground>
       <div className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -252,7 +246,7 @@ export default function Journal() {
             <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[2rem] md:grid-cols-3">
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
+            <a href={articleLinks.discovery} target="_blank" rel="noreferrer" aria-label="Read Teresa Torres’ Continuous Discovery Habits on Medium" className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[18.75rem] relative rounded-tl-[0.75rem] rounded-tr-[0.75rem] shrink-0 w-full">
                 <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[0.75rem] rounded-tr-[0.75rem] size-full" src={imgImages1} />
               </div>
@@ -286,15 +280,9 @@ export default function Journal() {
                       3 min read
                     </p>
                   </div>
-                  <a
-                    href={articleLinks.discovery}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Read Teresa Torres’ Continuous Discovery Habits on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]"
-                  >
+                  <div aria-hidden="true" className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]">
                     <Icons className="relative shrink-0 size-[1rem]" icon="Arrow" />
-                  </a>
+                  </div>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[0.75rem] items-center justify-center left-[1.21875rem] px-[0.75rem] py-[0.375rem] rounded-detail top-[1.21875rem]">
@@ -307,8 +295,8 @@ export default function Journal() {
                   Medium
                 </p>
               </div>
-            </div>
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
+            </a>
+            <a href={articleLinks.persuasive} target="_blank" rel="noreferrer" aria-label="Read Persuasive Technology: The Good, The Bad, and The Ugly on Medium" className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[18.75rem] relative overflow-hidden rounded-tl-[0.75rem] rounded-tr-[0.75rem] shrink-0 w-full">
                 <AutoplayVideo
                   src="./assets/journal/persuasive-technology.mp4"
@@ -347,15 +335,9 @@ export default function Journal() {
                       4 min read
                     </p>
                   </div>
-                  <a
-                    href={articleLinks.persuasive}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Read Persuasive Technology: The Good, The Bad, and The Ugly on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]"
-                  >
+                  <div aria-hidden="true" className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]">
                     <Icons className="relative shrink-0 size-[1rem]" icon="Arrow" />
-                  </a>
+                  </div>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[0.75rem] items-center justify-center left-[1.21875rem] px-[0.75rem] py-[0.375rem] rounded-detail top-[1.21875rem]">
@@ -368,8 +350,8 @@ export default function Journal() {
                   Medium
                 </p>
               </div>
-            </div>
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
+            </a>
+            <a href={articleLinks.culture} target="_blank" rel="noreferrer" aria-label="Read Lessons from The Culture Map by Erin Meyer on Medium" className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[18.75rem] relative rounded-tl-[0.75rem] rounded-tr-[0.75rem] shrink-0 w-full">
                 <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-tl-[0.75rem] rounded-tr-[0.75rem] size-full" src={imgImages3} />
               </div>
@@ -403,15 +385,9 @@ export default function Journal() {
                       3 min read
                     </p>
                   </div>
-                  <a
-                    href={articleLinks.culture}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Read Lessons from The Culture Map by Erin Meyer on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]"
-                  >
+                  <div aria-hidden="true" className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]">
                     <Icons className="relative shrink-0 size-[1rem]" icon="Arrow" />
-                  </a>
+                  </div>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[0.75rem] items-center justify-center left-[1.21875rem] px-[0.75rem] py-[0.375rem] rounded-detail top-[1.21875rem]">
@@ -424,10 +400,10 @@ export default function Journal() {
                   Medium
                 </p>
               </div>
-            </div>
+            </a>
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[2rem] md:grid-cols-3">
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
+            <a href={articleLinks.crazy8} target="_blank" rel="noreferrer" aria-label="Read How to Conduct a Virtual Workshop Crazy 8's Exercise on Medium" className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[18.75rem] relative rounded-tl-[0.75rem] rounded-tr-[0.75rem] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/video/crazy8.mp4"
@@ -464,15 +440,9 @@ export default function Journal() {
                       3 min read
                     </p>
                   </div>
-                  <a
-                    href={articleLinks.crazy8}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Read How to Conduct a Virtual Workshop Crazy 8's Exercise on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]"
-                  >
+                  <div aria-hidden="true" className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]">
                     <Icons className="relative shrink-0 size-[1rem]" icon="Arrow" />
-                  </a>
+                  </div>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[0.75rem] items-center justify-center left-[1.21875rem] px-[0.75rem] py-[0.375rem] rounded-detail top-[1.21875rem]">
@@ -485,8 +455,8 @@ export default function Journal() {
                   Medium
                 </p>
               </div>
-            </div>
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
+            </a>
+            <a href={articleLinks.neurodiversity} target="_blank" rel="noreferrer" aria-label="Read Challenging Stereotypes of Neurodiversity in the Workplace on Medium" className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[18.75rem] relative rounded-tl-[0.75rem] rounded-tr-[0.75rem] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/journal/neurodiversity.mp4"
@@ -525,15 +495,9 @@ export default function Journal() {
                       3 min read
                     </p>
                   </div>
-                  <a
-                    href={articleLinks.neurodiversity}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Read Challenging Stereotypes of Neurodiversity in the Workplace on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]"
-                  >
+                  <div aria-hidden="true" className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]">
                     <Icons className="relative shrink-0 size-[1rem]" icon="Arrow" />
-                  </a>
+                  </div>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[0.75rem] items-center justify-center left-[1.21875rem] px-[0.75rem] py-[0.375rem] rounded-detail top-[1.21875rem]">
@@ -546,8 +510,8 @@ export default function Journal() {
                   Medium
                 </p>
               </div>
-            </div>
-            <div className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
+            </a>
+            <a href={articleLinks.storytelling} target="_blank" rel="noreferrer" aria-label="Read Engaging User Experiences through Insightful Narratives on Medium" className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
               <div className="h-[18.75rem] relative rounded-tl-[0.75rem] rounded-tr-[0.75rem] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
                   src="./assets/journal/storytelling.mp4"
@@ -586,15 +550,9 @@ export default function Journal() {
                       4 min read
                     </p>
                   </div>
-                  <a
-                    href={articleLinks.storytelling}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label="Read Engaging User Experiences through Insightful Narratives on Medium"
-                    className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]"
-                  >
+                  <div aria-hidden="true" className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[0.8125rem] relative rounded-detail shrink-0 size-[2rem]">
                     <Icons className="relative shrink-0 size-[1rem]" icon="Arrow" />
-                  </a>
+                  </div>
                 </div>
               </div>
               <div className="absolute bg-black content-stretch flex gap-[0.75rem] items-center justify-center left-[1.21875rem] px-[0.75rem] py-[0.375rem] rounded-detail top-[1.21875rem]">
@@ -607,7 +565,7 @@ export default function Journal() {
                   Medium
                 </p>
               </div>
-            </div>
+            </a>
           </div>
         </div>
       </div>

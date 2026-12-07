@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
 import { basePath, normalizePath, pageMetadata, publicHref, structuredData } from './routes'
 
 const RouterContext = createContext<string>('/')
@@ -17,12 +17,20 @@ export function migrateLegacyHash(): boolean {
 
 export function RouterProvider({ children, initialPath = '/' }: { children: ReactNode; initialPath?: string }) {
   const [path, setPath] = useState(() => normalizePath(initialPath))
+  const pendingScroll = useRef<{ left: number; top: number } | null>(null)
+
+  useLayoutEffect(() => {
+    if (!pendingScroll.current) return
+    window.scrollTo({ ...pendingScroll.current, behavior: 'instant' })
+    pendingScroll.current = null
+  }, [path])
 
   useEffect(() => {
-    const onChange = () => {
+    const onChange = (event: Event) => {
       if (migrateLegacyHash()) return
+      pendingScroll.current = event instanceof PopStateEvent ? event.state?.preservedScroll ?? null : null
       setPath(browserPath())
-      if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+      if (!pendingScroll.current && !window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     }
     window.addEventListener('popstate', onChange)
     window.addEventListener('hashchange', onChange)
@@ -88,14 +96,16 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
 
 export function usePath() { return useContext(RouterContext) }
 
-export function navigate(to: string) {
+export function navigate(to: string, { preserveScroll = false }: { preserveScroll?: boolean } = {}) {
+  const preservedScroll = preserveScroll ? { left: window.scrollX, top: window.scrollY } : null
   window.history.pushState(null, '', publicHref(to))
-  window.dispatchEvent(new PopStateEvent('popstate'))
+  // This applies to the current navigation only, not future history traversal.
+  window.dispatchEvent(new PopStateEvent('popstate', { state: { preservedScroll } }))
 }
 
-type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: string }
+type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: string; preserveScroll?: boolean }
 
-export function Link({ to, children, onClick, ...rest }: LinkProps) {
+export function Link({ to, children, onClick, preserveScroll = false, ...rest }: LinkProps) {
   const external = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(to)
   return (
     <a href={external ? to : publicHref(to)} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} {...rest}
@@ -103,7 +113,7 @@ export function Link({ to, children, onClick, ...rest }: LinkProps) {
         onClick?.(event)
         if (external || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || rest.download || (rest.target && rest.target !== '_self')) return
         event.preventDefault()
-        navigate(to)
+        navigate(to, { preserveScroll })
       }}>
       {children}
     </a>

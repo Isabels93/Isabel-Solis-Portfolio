@@ -2,73 +2,73 @@
   {
     "slug": "product-design",
     "label": "Product Design",
-    "title": "Product design for complex digital experiences",
-    "description": "Explore how Isabel Solis approaches product design through research, interaction design, and case studies in healthcare and real estate.",
+    "title": "Product design that makes the next step clearer",
+    "description": "I work through complicated product decisions with research, sketches, and prototypes. Here’s how that approach shows up in WebMD Search and Homegenius.",
     "projectSlug": "webmd-search",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "ux-research",
     "label": "UX Research",
-    "title": "UX research that informs product decisions",
-    "description": "See Isabel Solis’s UX research approach, including usability testing, research synthesis, and evidence from WebMD Search and pharmaceutical experiences.",
+    "title": "UX research: finding out where people get stuck",
+    "description": "I watch how people work through a task, listen to what’s confusing, and bring those findings into the design. See examples from my WebMD research.",
     "projectSlug": "webmd-search",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "ai",
     "label": "AI",
-    "title": "AI-assisted design exploration and collaboration",
-    "description": "Explore Isabel Solis’s perspective on AI in design workshops and problem solving, with writing, design-tool work, and related portfolio examples.",
+    "title": "How I use AI in my design work",
+    "description": "I use AI to explore ideas, work through questions, and make early concepts easier to discuss. My design judgment and the user’s needs guide what comes next.",
     "projectSlug": "digi",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "design-ops",
     "label": "Design Ops",
-    "title": "Design operations through shared tools and clearer collaboration",
-    "description": "Explore Isabel Solis’s approach to design operations through reusable resources, documentation, reviews, and collaboration across product teams.",
+    "title": "Helping design teams work well together",
+    "description": "I help teams organize their design resources, share context, and make reviews more useful. Atomic and Associa show different parts of that work.",
     "projectSlug": "atomic",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "service-design",
     "label": "Service Design",
-    "title": "Service design across digital and human touchpoints",
-    "description": "See how Isabel Solis considers service journeys, transitions, and supporting information through healthcare and real-estate portfolio work.",
+    "title": "Service design that connects the whole journey",
+    "description": "I look at what happens around a digital task, including the people, information, and handoffs involved. Homegenius and WebMD Care show why those connections matter.",
     "projectSlug": "homegenius",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "html-css",
     "label": "HTML/CSS",
-    "title": "HTML and CSS knowledge that connects design with delivery",
-    "description": "Explore how Isabel Solis connects interface design and implementation through HTML/CSS knowledge, Webflow delivery, and SVG-based design-tool work.",
+    "title": "HTML and CSS help me design for the browser",
+    "description": "Knowing HTML and CSS helps me work through responsive layouts, content changes, and implementation details with engineers. Associa and Digi show that connection in practice.",
     "projectSlug": "associa",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "design-systems",
     "label": "Design Systems",
-    "title": "Design systems with a clear, reusable foundation",
-    "description": "Explore Isabel Solis’s design-system work through Atomic, a Figma resource built around reusable components, clear relationships, and documentation.",
+    "title": "Building a design system people want to use",
+    "description": "With Atomic, I worked on reusable components, a clear structure, and documentation that helps designers get started. Here’s how I think about making a system useful.",
     "projectSlug": "atomic",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "ui-design",
     "label": "UI Design",
-    "title": "UI design that makes information easier to understand",
-    "description": "Explore Isabel Solis’s UI design approach through information hierarchy, readable interfaces, responsive layouts, and portfolio case studies.",
+    "title": "UI design: helping people see what matters",
+    "description": "I use typography, spacing, layout, and interaction details to help people understand a screen. WebMD Search and SF Standard show the decisions behind that work.",
     "projectSlug": "webmd-search",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "custom-figma-plugins",
     "label": "Custom Figma Plugins",
-    "title": "Custom Figma tools that fit a designer’s workflow",
-    "description": "Explore Isabel Solis’s Figma tool work through Digi, an illustration plugin, and related reusable design resources.",
+    "title": "Custom Figma plugins for everyday design problems",
+    "description": "I built Digi to make finding and using illustrations inside Figma feel simpler. Here’s how I approach small tools that fit into a designer’s existing workflow.",
     "projectSlug": "digi",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   }
 ]

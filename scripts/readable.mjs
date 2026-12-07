@@ -52,7 +52,7 @@ export function readingIndex(pages, metadataFor, guide, siteBase) {
     ['Design skills', page => page.path.startsWith('/skills/')],
     ['Service areas', page => page.path.startsWith('/areas/')],
   ]
-  return '# Isabel Solis — Product Design Portfolio\n\n' +
+  return '# Isabel Solis: Product Design Portfolio\n\n' +
     `> ${guide.summary}\n\n${guide.positioning}\n\n` +
     `Base URL: ${siteBase}\n\n` +
     'The linked Markdown pages are generated from the same public HTML shown to visitors. Each includes its canonical web source for citation. The portfolio guide provides topic-based reading paths into specific case-study sections.\n\n' +
