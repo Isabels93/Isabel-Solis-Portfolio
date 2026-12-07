@@ -16,7 +16,7 @@ export default function Skills() {
         <p className="max-w-3xl text-[18px] leading-[1.7] text-[#444]">{skill?.intro ?? 'Explore the skills I bring to complex digital products. Each page connects my approach to specific portfolio examples so you can review the work behind the capability.'}</p>
       </div>
     </header>
-    <main id="content" className="section-shell mx-auto flex w-full max-w-[1440px] flex-col gap-12">
+    <main id="content" className="section-shell mx-auto flex w-full flex-col gap-12">
       {skill ? <>
         {skill.sections.map(section => <section key={section.title} className="max-w-4xl">
           <h2 className="mb-4 text-[26px] leading-tight font-semibold md:text-[32px]">{section.title}</h2>

@@ -6,6 +6,7 @@
   --site-title-text: #16150f;
   --site-hover-shadow: 0 6px 14px rgba(74, 58, 255, 0.2);
   --section-inline: 24px;
+  --site-content-width: 1200px;
   --section-block: 32px;
   --section-gap: 24px;
   --site-radius: 12px;
@@ -33,7 +34,17 @@
 }
 
 .section-shell {
-  padding: var(--section-block) var(--section-inline);
+  padding-block: var(--section-block);
+  padding-inline: max(var(--section-inline), calc((100% - var(--site-content-width)) / 2));
+}
+
+/* Match every section to the hero while letting its background span the viewport. */
+.site-page--compact {
+  --site-content-width: 1000px;
+}
+
+.site-nav--bar {
+  padding-inline: max(var(--section-inline), calc((100% - var(--site-content-width)) / 2));
 }
 
 .section-gap {
@@ -42,7 +53,7 @@
 
 .hero-frame {
   inline-size: 100%;
-  max-inline-size: 1200px;
+  max-inline-size: var(--site-content-width);
   margin-inline: auto;
 }
 

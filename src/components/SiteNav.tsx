@@ -73,7 +73,7 @@ export default function SiteNav({ variant = 'hero' }: SiteNavProps) {
   return (
     <nav
       aria-label="Primary"
-      className={`site-nav relative z-40 flex w-full items-center justify-between gap-4 ${variant === 'bar' ? 'border-b border-solid border-[rgba(196,196,196,0.4)] bg-white px-[var(--section-inline)] py-6' : 'min-[1080px]:p-6'}`}
+      className={`site-nav relative z-40 flex w-full items-center justify-between gap-4 ${variant === 'bar' ? 'site-nav--bar border-b border-solid border-[rgba(196,196,196,0.4)] bg-white py-6' : 'min-[1080px]:py-6'}`}
     >
       <Link
         to="/"

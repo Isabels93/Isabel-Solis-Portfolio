@@ -162,11 +162,11 @@ export default function AskAi() {
   }
 
   return (
-    <div className="flex w-full flex-col items-center justify-center">
+    <div className="site-page--compact flex w-full flex-col items-center justify-center">
       <DotBackground className="flex w-full flex-col items-center justify-center section-shell">
         <div className="relative flex w-full flex-col items-center justify-center section-gap">
           <SiteNav ollieMode="ask" />
-          <div className="flex w-full max-w-[1000px] flex-col items-start gap-[14px]">
+          <div className="hero-frame flex w-full flex-col items-start gap-[14px]">
             <PageTag>Ask Ollie</PageTag>
             <div className="hero-card hero-card--padded flex w-full items-start gap-6 rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] max-md:flex-col md:gap-10">
               <div className="relative size-[90px] shrink-0 overflow-hidden rounded-full bg-black md:size-[97px]">
