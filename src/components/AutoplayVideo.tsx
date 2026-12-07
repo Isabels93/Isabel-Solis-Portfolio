@@ -12,7 +12,7 @@ type AutoplayVideoProps = {
  * Muted inline playback is required by browsers for reliable autoplay.
  * Calling play again after mount also covers pages restored from the browser cache.
  */
-export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = false }: AutoplayVideoProps) {
+export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = true }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const isAnimatedImage = /\.gif(?:$|\?)/i.test(src)
   const videoType = /\.(?:mp4|m4v)(?:$|\?)/i.test(src) ? 'video/mp4' : /\.webm(?:$|\?)/i.test(src) ? 'video/webm' : undefined
@@ -26,6 +26,11 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
 
     const ensurePlayback = () => {
       window.clearTimeout(retryTimer)
+      const source = video.querySelector('source')
+      if (source && source.getAttribute('src') !== src) {
+        source.src = src
+        video.load()
+      }
       video.defaultMuted = true
       video.muted = true
       video.playsInline = true
@@ -34,7 +39,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
         // Retry once the media has buffered enough for browsers that reject
         // an early play() call while the route is still mounting.
         retryTimer = window.setTimeout(() => {
-          if (document.visibilityState === 'visible') void video.play().catch(() => undefined)
+          if (document.visibilityState === 'visible' && (!playWhenVisible || isIntersecting)) void video.play().catch(() => undefined)
         }, 750)
       })
     }
@@ -43,6 +48,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
       if (!playWhenVisible || isIntersecting) ensurePlayback()
     }
 
+    if (typeof IntersectionObserver === 'undefined') isIntersecting = true
     resumeWhenAllowed()
     video.addEventListener('loadedmetadata', resumeWhenAllowed)
     video.addEventListener('loadeddata', resumeWhenAllowed)
@@ -64,7 +70,9 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
       observer?.observe(video)
     } catch {
       observer?.disconnect()
-      // Keep the native media/poster available if visibility observation fails.
+      isIntersecting = true
+      ensurePlayback()
+      // Fall back to playback when visibility observation fails.
     }
 
     const resumeVisibleVideo = () => {
@@ -88,7 +96,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
   }, [playWhenVisible, src])
 
   if (isAnimatedImage) {
-    return <img src={src} alt={label} className={className} />
+    return <img loading="lazy" decoding="async" src={src} alt={label} className={className} />
   }
 
   return (
@@ -99,12 +107,12 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
       muted
       loop
       playsInline
-      preload={playWhenVisible ? 'metadata' : 'auto'}
+      preload={playWhenVisible ? 'none' : 'metadata'}
       disablePictureInPicture
       poster={poster}
       className={className}
     >
-      <source src={src} type={videoType} />
+      <source src={playWhenVisible ? undefined : src} data-src={playWhenVisible ? src : undefined} type={videoType} />
     </video>
   )
 }

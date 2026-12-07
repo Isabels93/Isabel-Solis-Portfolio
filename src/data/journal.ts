@@ -22,7 +22,7 @@ export const journalPosts: JournalPost[] = [
   {
     title: 'Teresa Torres’ Continuous Discovery Habits',
     tags: ['UX', 'Research'],
-    image: './assets/18307.png',
+    image: './assets/journal-discovery.webp',
     url: 'https://medium.com/design-bootcamp/using-teresa-torres-continuous-discovery-habits-in-my-ux-and-ui-design-process-9b19a5db0843',
     date: 'Jan 2025',
     read: '3 min read',
@@ -30,7 +30,7 @@ export const journalPosts: JournalPost[] = [
   {
     title: 'Persuasive Technology: The Good, The Bad, and The Ugly',
     tags: ['Psychology', 'UX'],
-    image: './assets/dae52.png',
+    image: './assets/journal-persuasive.webp',
     video: './assets/journal/persuasive-technology.mp4',
     url: 'https://medium.com/@isolis/persuasive-technology-the-good-the-bad-and-the-ugly-5402bb47c8f8',
     date: 'Jan 2025',
@@ -39,7 +39,7 @@ export const journalPosts: JournalPost[] = [
   {
     title: 'Lessons from The Culture Map by Erin Meyer',
     tags: ['UX', 'Research'],
-    image: './assets/347dc.png',
+    image: './assets/journal-culture.webp',
     url: 'https://medium.com/@isolis/bridging-global-divides-lessons-from-the-culture-map-by-erin-meyer-89eecab8ece7',
     date: 'Jan 2025',
     read: '3 min read',

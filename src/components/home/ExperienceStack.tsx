@@ -130,7 +130,7 @@ export default function ExperienceStack() {
             >
               <div className="flex w-full items-center gap-4" data-experience-heading>
                 <div className="relative size-[4.3125rem] shrink-0 overflow-hidden rounded-detail">
-                  <img alt={`${job.company} logo`} src={job.logo} className={`absolute inset-0 size-full rounded-detail ${job.contain ? 'object-contain' : 'object-cover'}`} />
+                  <img loading="lazy" decoding="async" alt={`${job.company} logo`} src={job.logo} className={`absolute inset-0 size-full rounded-detail ${job.contain ? 'object-contain' : 'object-cover'}`} />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col items-start gap-1 [word-break:break-word]">
                   <h3 className="w-full font-['Hanken_Grotesk:Bold'] text-[1.25rem] leading-[normal] font-bold text-[#2a2a28] md:text-[1.5rem]">{job.company}</h3>

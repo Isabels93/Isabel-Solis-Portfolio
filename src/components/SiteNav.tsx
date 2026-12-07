@@ -60,7 +60,7 @@ export default function SiteNav(_props: SiteNavProps) {
         <span className="relative block size-5 shrink-0 overflow-hidden rounded-full" aria-hidden>
           <img
             alt=""
-            src="./assets/about-ollie-avatar.png"
+            src="./assets/ollie-nav.webp"
             className="absolute top-[-44.91%] left-[-7.32%] h-[154.06%] w-[115.73%] max-w-none"
           />
         </span>

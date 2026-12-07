@@ -52,7 +52,7 @@ export default function JournalCarousel() {
                 {post.video ? (
                   <AutoplayVideo src={post.video} poster={post.image} label={`${post.title} article preview`} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 ) : (
-                  <img alt="" src={post.image} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <img loading="lazy" decoding="async" alt="" src={post.image} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 )}
                 <span className="absolute top-3 left-3 flex items-center gap-2 rounded-detail bg-black px-3 py-[0.375rem] font-['Hanken_Grotesk:SemiBold'] text-[0.875rem] leading-[normal] font-semibold text-white">
                   <img alt="" src="./assets/08e51.svg" className="block h-[0.75rem] w-[0.9426875rem] brightness-0 invert" />
