@@ -2,6 +2,7 @@ import { lazy, Suspense, type ComponentType } from 'react'
 import { RouterProvider, usePath } from './lib/router'
 import { useUnlocked } from './lib/access'
 import CaseStudyMedia from './components/CaseStudyMedia'
+import { publicPages } from './lib/routes'
 
 const Home = lazy(() => import('./pages/Home'))
 const Portfolio = lazy(() => import('./pages/Portfolio'))
@@ -10,6 +11,9 @@ const AskAi = lazy(() => import('./pages/AskAi'))
 const Journal = lazy(() => import('./pages/gen/Journal'))
 const Contact = lazy(() => import('./pages/gen/Contact'))
 const Password = lazy(() => import('./pages/Password'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const Skills = lazy(() => import('./pages/Skills'))
+const Locations = lazy(() => import('./pages/Locations'))
 
 const requirePortfolioPassword = false
 
@@ -33,14 +37,16 @@ function Routes() {
   const isCaseStudy = path.startsWith('/case/')
   const isPortfolio = path.startsWith('/portfolio') || path === '/password'
   const needsPassword = requirePortfolioPassword && !unlocked && (isPortfolio || isCaseStudy)
-  let Page: ComponentType = Home
+  let Page: ComponentType = NotFound
   if (path === '/') Page = Home
-  else if (isPortfolio) Page = Portfolio
+  else if (['/portfolio', '/portfolio/product', '/portfolio/figma', '/portfolio/brand'].includes(path)) Page = Portfolio
   else if (path === '/about') Page = About
   else if (path === '/ai') Page = AskAi
   else if (path === '/journal') Page = Journal
   else if (path === '/contact') Page = Contact
-  else if (isCaseStudy) Page = cases[path.slice('/case/'.length)] ?? Portfolio
+  else if (path.startsWith('/skills') && publicPages.some(page => page.path === path)) Page = Skills
+  else if (path.startsWith('/areas') && publicPages.some(page => page.path === path)) Page = Locations
+  else if (isCaseStudy) Page = cases[path.slice('/case/'.length)] ?? NotFound
 
   if (needsPassword) Page = Password
 
@@ -56,9 +62,9 @@ function Routes() {
   )
 }
 
-export default function App() {
+export default function App({ initialPath = '/' }: { initialPath?: string }) {
   return (
-    <RouterProvider>
+    <RouterProvider initialPath={initialPath}>
       <Routes />
     </RouterProvider>
   )

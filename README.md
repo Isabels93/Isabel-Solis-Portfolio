@@ -1,0 +1,163 @@
+# Isabel Solis Portfolio
+
+Isabel Solis’s product design portfolio, featuring case studies, professional experience, writing, design skills, and services across Dallas–Fort Worth.
+
+**Website:** [isabelcsolis.com](https://isabelcsolis.com/)
+
+The site uses React, TypeScript, Vite, and Tailwind CSS. Production builds generate readable HTML for each page, then hydrate it for interactive navigation, media, and the homepage board.
+
+## Features
+
+- Portfolio categories and 11 case studies, with images, video, and an image viewer.
+- About, Journal, Contact, and the existing Ollie password gate.
+- Nine skill pages connected to relevant portfolio examples.
+- A gallery linking to 36 DFW service-area pages, accessible through the footer’s **Service Areas** link.
+- Real page URLs, compatibility with legacy hash bookmarks, and a dedicated 404 page.
+- Page-specific metadata, canonical URLs, social previews, and structured data.
+- A grouped XML sitemap and explicit public/draft crawl settings.
+
+## Getting started
+
+Install **Node.js 22.12 or newer within the 22.x release line** and **pnpm 10**, matching the deployment environment.
+
+```sh
+git clone https://github.com/Isabels93/Isabel-Solis-Portfolio.git
+cd Isabel-Solis-Portfolio
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [localhost:8443](http://localhost:8443/). If you already have the repository locally, run the install and development commands from that folder.
+
+## Commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm dev` | Start the development server on port 8443. |
+| `pnpm build` | Generate a complete draft build in `dist/`. |
+| `PORTFOLIO_DISCOVERY=public pnpm build` | Generate the crawlable production release, including sitemaps. |
+| `pnpm check` | Run TypeScript and the static-output tests; build first. |
+| `pnpm preview` | Serve the current `dist/` output on port 8443. |
+| `pnpm format` | Format files with oxfmt; this command rewrites files. |
+
+For a local preview matching the public release:
+
+```sh
+PORTFOLIO_DISCOVERY=public pnpm build
+pnpm check
+pnpm preview
+```
+
+Development and preview use the same default port. Stop one before starting the other, or choose another port:
+
+```sh
+PORT=8444 pnpm preview
+```
+
+The development server supports interactive editing. Use the production preview to check generated HTML, direct paths, 404 responses, and reading with JavaScript disabled. `vite build` alone creates the client shell; use `pnpm build` to include prerendering.
+
+## Pages
+
+| Path | Content |
+| --- | --- |
+| `/` | Homepage and professional overview |
+| `/portfolio/` | User Experience portfolio |
+| `/portfolio/product/` | Product Design portfolio |
+| `/portfolio/figma/` | Figma Community resources |
+| `/portfolio/brand/` | Brand Identity portfolio |
+| `/case/:slug/` | Individual case study |
+| `/about/`, `/journal/`, `/contact/` | About, writing, and contact |
+| `/skills/`, `/skills/:slug/` | Skills gallery and individual skill pages |
+| `/areas/`, `/areas/:city/` | DFW service-area gallery and city pages |
+| `/ai/` | Ollie’s public password gate |
+
+Legacy bookmarks such as `/#/case/webmd-search` map to the corresponding real path. Existing `/portfolio/ux/` and `/password/` aliases resolve to the portfolio’s current public destination.
+
+The build currently produces 67 pages, two alias documents, and `404.html`. A temporary server bundle is generated outside `dist/` and deleted after rendering.
+
+## Project structure
+
+```text
+src/
+  App.tsx                 Route-to-page selection and lazy loading
+  main.tsx                Client startup, hydration, and legacy-link handling
+  entry-server.tsx        Build-time React rendering
+  components/             Shared navigation, footer, media, and interactions
+  data/                   Portfolio, journal, skill, and location content
+  lib/                    Routing, metadata, structured data, and access state
+  pages/                  Page components, including skills and service areas
+    gen/                  Existing generated portfolio page components
+  index.css               Shared styles and responsive rules
+scripts/
+  prerender.mjs           Generate static page documents and crawl files
+  html.mjs                HTML metadata and sitemap generation
+  static-pages.test.mjs   Static-output and preservation checks
+public/                   Images, video, fonts, and résumé
+  assets/
+docs/                     Implementation notes, content sources, and baselines
+.github/workflows/
+  pages.yml               GitHub Pages build, checks, and deployment
+```
+
+Edit source content and components rather than generated files in `dist/`.
+
+## Editing content
+
+| Content | Source |
+| --- | --- |
+| Portfolio cards, category membership, and project links | [src/data/caseStudies.ts](src/data/caseStudies.ts) |
+| Case narratives and page layouts | [src/pages](src/pages) |
+| Journal carousel data | [src/data/journal.ts](src/data/journal.ts) |
+| Homepage skill labels and skill metadata | [src/data/skill-index.json](src/data/skill-index.json) |
+| Skill descriptions, sections, and case connections | [src/data/skills.ts](src/data/skills.ts) |
+| City metadata and gallery inventory | [src/data/location-index.json](src/data/location-index.json) |
+| City copy, sources, and inline organization links | [src/data/locations.json](src/data/locations.json) |
+| Shared footer links | [src/components/SiteFooter.tsx](src/components/SiteFooter.tsx) |
+| Route inventory, metadata, and structured data | [src/lib/routes.ts](src/lib/routes.ts) |
+
+Keep overlapping city index/detail fields consistent. Each city’s `contextLinks` references an exact phrase in its context paragraph; update that phrase and its link record together. The renderer links the first mention and rejects missing or overlapping matches during prerendering.
+
+Use verified company/location references and evidence from the actual portfolio. Update `modifiedOn` when a page’s content materially changes. The location collection uses a 50-mile straight-line radius around DFW International Airport; it does not represent driving distance or travel time.
+
+## SEO and crawl settings
+
+Local builds default to **draft**. Development mode always stays blocked. The explicit build policy overrides the robots flag in the imported Figma site configuration.
+
+| Setting | Draft build | Public production build |
+| --- | --- | --- |
+| Public-page robots metadata | `noindex, nofollow` | `index, follow` |
+| Public crawling | Blocked | Allowed |
+| XML sitemaps | Omitted | Generated |
+| Ollie gate and 404 | Noindex | Noindex |
+
+A public build produces `/sitemap.xml` as an index of:
+
+| Child sitemap | Contents | URLs |
+| --- | --- | ---: |
+| `/sitemaps/pages.xml` | Existing canonical public pages | 19 |
+| `/sitemaps/skills.xml` | Skills hub and nine skills | 10 |
+| `/sitemaps/locations.xml` | Service-area gallery and 36 cities | 37 |
+| **Total** | **Canonical public URLs** | **66** |
+
+Aliases, restricted output, and error pages are excluded. Canonical URLs use `https://isabelcsolis.com` with trailing slashes. The sitemap uses known modification dates for new content and omits dates that have not been established.
+
+`PORTFOLIO_DISCOVERY` accepts `draft` or `public`. For hosting under a subdirectory, set `FIGMA_PUBLIC_URL` consistently during build and preview, for example `/portfolio-base`. `PORT` changes the local server port.
+
+## Deployment
+
+[The GitHub Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` and manual workflow dispatch. It installs locked dependencies, builds with `PORTFOLIO_DISCOVERY=public`, runs checks, and deploys the `dist/` artifact to GitHub Pages.
+
+Develop changes on a feature branch and review them before merging to `main`. A local build does not publish the site.
+
+After a deployment, verify the live homepage, representative nested pages, old bookmarks, missing-page responses, robots.txt, and all sitemap files. Submit the sitemap index in the verified Google Search Console property. Crawl eligibility and a sitemap do not guarantee indexing or rankings.
+
+## Validation and project notes
+
+`pnpm check` covers TypeScript, static route coverage, metadata escaping, public/restricted crawl policy, sitemap consistency, skill/city content integrity, and preservation of original public media and résumé bytes. The tests use Node’s built-in test runner.
+
+Browser checks and their limits are recorded in the project notes; they are separate from the CI tests.
+
+- [SEO release notes and content sources](docs/seo-release.md)
+- [Technical implementation record and remaining work](docs/technical-plan.md)
+- [Source/media preservation baseline](docs/baseline.json)
+- [DFW radius inventory and geographic method](docs/dfw-radius-inventory.json)

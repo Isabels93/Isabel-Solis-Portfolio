@@ -36,7 +36,12 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build portfolio
+        env:
+          PORTFOLIO_DISCOVERY: public
         run: pnpm build
+
+      - name: Check static pages and sitemap
+        run: pnpm check
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

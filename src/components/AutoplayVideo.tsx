@@ -49,15 +49,23 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
     video.addEventListener('canplay', resumeWhenAllowed)
     video.addEventListener('canplaythrough', resumeWhenAllowed)
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isIntersecting = Boolean(entry?.isIntersecting)
-        if (isIntersecting) ensurePlayback()
-        else if (playWhenVisible) video.pause()
-      },
-      { threshold: 0.1 },
-    )
-    observer.observe(video)
+    let observer: IntersectionObserver | undefined
+    try {
+      if (typeof IntersectionObserver !== 'undefined') {
+        observer = new IntersectionObserver(
+          ([entry]) => {
+            isIntersecting = Boolean(entry?.isIntersecting)
+            if (isIntersecting) ensurePlayback()
+            else if (playWhenVisible) video.pause()
+          },
+          { threshold: 0.1 },
+        )
+      }
+      observer?.observe(video)
+    } catch {
+      observer?.disconnect()
+      // Keep the native media/poster available if visibility observation fails.
+    }
 
     const resumeVisibleVideo = () => {
       if (document.visibilityState === 'visible') resumeWhenAllowed()
@@ -72,7 +80,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
       video.removeEventListener('loadeddata', resumeWhenAllowed)
       video.removeEventListener('canplay', resumeWhenAllowed)
       video.removeEventListener('canplaythrough', resumeWhenAllowed)
-      observer.disconnect()
+      observer?.disconnect()
       document.removeEventListener('visibilitychange', resumeVisibleVideo)
       window.removeEventListener('focus', resumeWhenAllowed)
       window.removeEventListener('pageshow', resumeWhenAllowed)

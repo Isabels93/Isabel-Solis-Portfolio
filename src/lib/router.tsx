@@ -1,44 +1,94 @@
-import { createContext, useContext, useEffect, useMemo, useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
-
-/** Minimal hash router so the site works from any static host without server rewrites. */
-function parseHash(): string {
-  const raw = window.location.hash.replace(/^#/, '')
-  const path = raw.split('?')[0] || '/'
-  return path.startsWith('/') ? path : `/${path}`
-}
+import { createContext, useContext, useEffect, useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
+import { basePath, normalizePath, pageMetadata, publicHref, structuredData } from './routes'
 
 const RouterContext = createContext<string>('/')
 
-export function RouterProvider({ children }: { children: ReactNode }) {
-  const [path, setPath] = useState(parseHash)
+export function browserPath(): string {
+  const pathname = window.location.pathname
+  return normalizePath(pathname.startsWith(basePath) ? pathname.slice(basePath.length) : pathname)
+}
+
+/** Map existing bookmarks before hydration so the correct static document loads. */
+export function migrateLegacyHash(): boolean {
+  if (!window.location.hash.startsWith('#/')) return false
+  window.location.replace(publicHref(window.location.hash.slice(1)) + window.location.search)
+  return true
+}
+
+export function RouterProvider({ children, initialPath = '/' }: { children: ReactNode; initialPath?: string }) {
+  const [path, setPath] = useState(() => normalizePath(initialPath))
 
   useEffect(() => {
     const onChange = () => {
-      setPath(parseHash())
+      if (migrateLegacyHash()) return
+      setPath(browserPath())
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     }
+    window.addEventListener('popstate', onChange)
     window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
+    return () => {
+      window.removeEventListener('popstate', onChange)
+      window.removeEventListener('hashchange', onChange)
+    }
   }, [])
+
+  useEffect(() => {
+    const metadata = pageMetadata(path)
+    document.title = metadata.title
+    const setMeta = (selector: string, value: string, attribute = 'content') => {
+      document.querySelector(selector)?.setAttribute(attribute, value)
+    }
+    setMeta('meta[name="description"]', metadata.description)
+    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (metadata.restricted) canonical?.remove()
+    else {
+      if (!canonical) {
+        canonical = document.createElement('link')
+        canonical.rel = 'canonical'
+        document.head.append(canonical)
+      }
+      canonical.href = metadata.canonical
+    }
+    for (const [key, value] of Object.entries({ title: metadata.title, description: metadata.description, url: metadata.canonical, image: metadata.image })) {
+      setMeta(`meta[property="og:${key}"]`, value)
+    }
+    setMeta('meta[name="twitter:image"]', metadata.image)
+    setMeta('meta[name="twitter:title"]', metadata.title)
+    setMeta('meta[name="twitter:description"]', metadata.description)
+    document.getElementById('page-schema')?.remove()
+    const schema = structuredData(path)
+    if (schema) {
+      const script = document.createElement('script')
+      script.id = 'page-schema'
+      script.type = 'application/ld+json'
+      script.textContent = JSON.stringify(schema)
+      document.head.append(script)
+    }
+    setMeta('meta[name="robots"]', metadata.restricted || document.documentElement.dataset.discovery !== 'public' ? 'noindex, nofollow' : 'index, follow')
+  }, [path])
 
   return <RouterContext.Provider value={path}>{children}</RouterContext.Provider>
 }
 
-export function usePath() {
-  return useContext(RouterContext)
-}
+export function usePath() { return useContext(RouterContext) }
 
 export function navigate(to: string) {
-  window.location.hash = to
+  window.history.pushState(null, '', publicHref(to))
+  window.dispatchEvent(new PopStateEvent('popstate'))
 }
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: string }
 
-export function Link({ to, children, ...rest }: LinkProps) {
-  const external = /^(https?:|mailto:)/.test(to)
-  const href = useMemo(() => (external ? to : `#${to}`), [to, external])
+export function Link({ to, children, onClick, ...rest }: LinkProps) {
+  const external = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(to)
   return (
-    <a href={href} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} {...rest}>
+    <a href={external ? to : publicHref(to)} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} {...rest}
+      onClick={event => {
+        onClick?.(event)
+        if (external || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || rest.download || (rest.target && rest.target !== '_self')) return
+        event.preventDefault()
+        navigate(to)
+      }}>
       {children}
     </a>
   )

@@ -27,11 +27,11 @@ export default function SfStandard() {
             </div>
             <div className="hero-card hero-card--padded bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[24px] items-start justify-center overflow-clip relative rounded-panel shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[42px] relative shrink-0 text-[#2a2a28] text-[32px] w-full whitespace-pre-wrap">
+                <h1 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[42px] relative shrink-0 text-[#2a2a28] text-[32px] w-full whitespace-pre-wrap">
                   Making Local News More Accessible
                   <br aria-hidden />
                   {` and Engaging`}
-                </p>
+                </h1>
               </div>
               <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
                 <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[10px] py-[4px] relative rounded-detail shrink-0">
@@ -94,9 +94,9 @@ export default function SfStandard() {
           </div>
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
             What is that SF Standard Experience?
-          </p>
+          </h2>
           <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[16px] text-black w-full whitespace-pre-wrap">
             <p className="leading-[normal] mb-0">The SF Standard provides readers with local coverage ranging from breaking news and politics to culture and city life. However, getting people to read an article is only one aspect of the experience; the greater difficulty lies in helping them find out what is important to them and giving them a reason to continue reading.</p>
             <p className="leading-[normal] mb-0">​</p>
@@ -109,9 +109,9 @@ export default function SfStandard() {
               </p>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px relative text-black">
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+              <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                 Local News
-              </p>
+              </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
                 People who wish to read the reporting that focuses on San Francisco need not have a paid subscription.
               </p>
@@ -124,9 +124,9 @@ export default function SfStandard() {
               </p>
             </div>
             <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px relative text-black">
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+              <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                 Article Experience
-              </p>
+              </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
                 Stories integrate written reporting, imagery, and multimedia to offer readers multiple ways to engage with local news.
               </p>
@@ -135,7 +135,7 @@ export default function SfStandard() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">{`The Challenge `}</p>
+            <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">{`The Challenge `}</h2>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[16px] w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">Getting people to visit is one matter; giving them a reason to come back is something else. The SF Standard was already well established because it offered free access and had a clear emphasis on local reporting; however, my research indicated problems relating to navigation, readability, and personalization.</p>
               <p className="leading-[normal] mb-0">​</p>
@@ -169,9 +169,9 @@ export default function SfStandard() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[24px] items-start relative shrink-0 w-full">
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Research and Early Thinking
-            </p>
+            </h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[16px] w-full">
               Before making any changes, I wanted to find out how people read news online. Rather than start with features, I focused on behavior. To find out what encouraged people to continue reading and what caused them to leave, I carried out surveys, prepared an empathy map, and conducted competitive analysis. A pattern began to appear: people wanted control over the amount of attention reading needed.
             </p>
@@ -182,9 +182,9 @@ export default function SfStandard() {
                 </p>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px relative text-black">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+                <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                   Readers scan before they commit
-                </p>
+                </h3>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
                   Headlines, the bold type and the visual hierarchy enable people to decide quickly whether or not an article is worth their time.
                 </p>
@@ -197,9 +197,9 @@ export default function SfStandard() {
                 </p>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px relative text-black">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+                <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                   Readability matters
-                </p>
+                </h3>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
                   The length of the stories can make them seem more demanding than they have to be because of large amounts of text and a limited number of display options.
                 </p>
@@ -212,9 +212,9 @@ export default function SfStandard() {
                 </p>
               </div>
               <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[18px] items-start min-w-px relative text-black">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
+                <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] w-full">
                   Relevance creates momentum
-                </p>
+                </h3>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] w-full">
                   People reacted positively to the notion of personalized recommendations that would enable them to find another useful story without having to start again.
                 </p>
@@ -224,18 +224,18 @@ export default function SfStandard() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Turning Research Into Direction
-            </p>
+            </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[16px] w-full">
               <p className="leading-[normal] mb-0">As a result of the research I moved away from the idea of just redesigning the interface and started to focus on improving the various moments that surround the content.</p>
               <p className="leading-[normal]">It meant concentrating on the way people find stories, on how smoothly they go through an article, and on what takes place after they have finished reading.</p>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+            <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
               What I heard
-            </p>
+            </h3>
             <div className="border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-detail shrink-0 text-[16px] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[60px] items-start p-[24px] relative shrink-0 w-full">
                 <p className="flex-[1_0_0] min-w-px relative">
@@ -282,9 +282,9 @@ export default function SfStandard() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Finding the Right Opportunities
-            </p>
+            </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[16px] w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">I applied the research to distinguish between useful ideas and those which merely sounded interesting. Not every engagement feature needed to be included; the survey showed readers valued multimedia more than polls or quizzes, and there was little interest in paid membership.</p>
               <p className="leading-[normal]">
@@ -357,9 +357,9 @@ export default function SfStandard() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Designing Around the Reading Experience
-            </p>
+            </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[18px] w-full">
               Giving readers more control without getting in the way of the story. After it was known what the direction was, I looked at various features that would allow for different ways of reading without making the experience too complicated.
             </p>
@@ -374,9 +374,9 @@ export default function SfStandard() {
                     </p>
                   </div>
                   <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+                    <h3 className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                       Listen
-                    </p>
+                    </h3>
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[18px] text-black w-full">
@@ -391,9 +391,9 @@ export default function SfStandard() {
                     </p>
                   </div>
                   <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+                    <h3 className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                       Definitions
-                    </p>
+                    </h3>
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[18px] text-black w-full">
@@ -410,9 +410,9 @@ export default function SfStandard() {
                     </p>
                   </div>
                   <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+                    <h3 className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                       Commets
-                    </p>
+                    </h3>
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[18px] text-black w-full">
@@ -427,9 +427,9 @@ export default function SfStandard() {
                     </p>
                   </div>
                   <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+                    <h3 className="[word-break:break-word] font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
                       Commets
-                    </p>
+                    </h3>
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[18px] text-black w-full">
@@ -446,9 +446,9 @@ export default function SfStandard() {
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[16px] items-start justify-center leading-[normal] relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">
+            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] text-black w-full">
               Key Design Decisions
-            </p>
+            </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[16px] w-full">
               The ultimate experience was influenced by four major decisions.
             </p>
@@ -458,9 +458,9 @@ export default function SfStandard() {
               01
             </p>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+              <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
                 Design for scanning before deep reading
-              </p>
+              </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                 A clear hierarchy together with content that is easy to understand enables readers to grasp the story before they decide to read the entire article.
               </p>
@@ -471,9 +471,9 @@ export default function SfStandard() {
               02
             </p>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+              <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
                 Give people more than one way to consume a story
-              </p>
+              </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                 The ability to listen provides readers with greater flexibility without altering the main content.
               </p>
@@ -484,9 +484,9 @@ export default function SfStandard() {
               03
             </p>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+              <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
                 Keep context close to the content
-              </p>
+              </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                 The need to stop and look something up elsewhere is reduced by the use of definitions.
               </p>
@@ -497,9 +497,9 @@ export default function SfStandard() {
               04
             </p>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
+              <h3 className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[#0a0a0a] text-[18px] w-full">
                 Make the experience feel connected
-              </p>
+              </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
                 The presence of consistent patterns in the product makes the navigation and other features seem purposeful rather than disjointed.
               </p>
@@ -508,9 +508,9 @@ export default function SfStandard() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex section-gap items-center case-study-section relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[32px] items-start min-w-px relative">
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[26px] md:text-[32px] lg:text-[36px] w-full">
               Reflection
-            </p>
+            </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[16px] text-black w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">{`The best chances arose from grasping the small moments which make readers leave. This project affected the way I regarded engagement; it doesn't have to involve adding more things for people to do in order to achieve retention, since at times it results from lowering the amount of effort needed to read, understand, and go on exploring. The last aspect was about making the content easier for people to deal with while at the same time giving readers more control over their experience.`}</p>
               <p className="leading-[normal] mb-0">​</p>
