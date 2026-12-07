@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { ArrowLink, PrimaryButton } from '../ui'
 import { layoutPixels } from '../../lib/layout'
+import { companyLogos } from '../../data/companyLogos'
 
 type Job = { company: string; role: string; blurb: string; domain: string; url: string; logo: string; contain?: boolean }
 
@@ -11,7 +12,7 @@ const jobs: Job[] = [
     blurb: 'Creating connected digital experiences and collaborating with members of the product, engineering, and business teams to turn complicated requirements into more clear customer journeys.',
     domain: 'Goodsam.com',
     url: 'https://www.goodsam.com',
-    logo: './assets/c2957.png',
+    logo: companyLogos.goodSam.src,
   },
   {
     company: 'Homegenius',
@@ -19,7 +20,7 @@ const jobs: Job[] = [
     blurb: 'Designing the user experience strategy and product for real estate platforms so that people can more easily make complicated financial and property decisions using simple digital tools.',
     domain: 'Homegenius.com',
     url: 'https://www.homegenius.com',
-    logo: './assets/c767a.png',
+    logo: companyLogos.homegenius.src,
   },
   {
     company: 'WebMD',
@@ -27,7 +28,7 @@ const jobs: Job[] = [
     blurb: 'Led research and product design for search and health education tools, making it easier for people to find and understand reliable health information.',
     domain: 'Webmd.com',
     url: 'https://www.webmd.com',
-    logo: './assets/35773.png',
+    logo: companyLogos.webmd.src,
   },
   {
     company: 'Associa',
@@ -35,7 +36,7 @@ const jobs: Job[] = [
     blurb: 'I led UX research and strategy, developing product solutions that improved the user experience. I also mentored designers and helped build a collaborative work environment.',
     domain: 'associaonline.com',
     url: 'https://www.associaonline.com',
-    logo: './assets/1b1f1.png',
+    logo: companyLogos.associa.src,
     contain: true,
   },
 ]
