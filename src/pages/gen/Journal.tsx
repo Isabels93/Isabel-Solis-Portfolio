@@ -1,4 +1,5 @@
 import SiteNav from '../../components/SiteNav'
+import { DotBackground, PageTag } from '../../components/ui'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import AutoplayVideo from '../../components/AutoplayVideo'
@@ -179,69 +180,72 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
 export default function Journal() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <SiteNav variant="bar" ollieMode="ask" />
-      <div className="bg-white content-stretch flex items-center justify-center section-shell relative shrink-0 w-full">
-        <div className="hero-frame hero-card journal-article-card group bg-white content-stretch flex gap-6 md:gap-[40px] items-center justify-center min-w-px pr-0 md:pr-[40px] relative rounded-detail max-md:flex-col max-md:items-stretch">
-          <div className="h-[220px] w-full md:h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
-            <AutoplayVideo
-              src="./assets/journal/chatgpt.mp4"
-              poster="./assets/journal/brain.jpg"
-              label="Enhancing Design Thinking Workshops with ChatGPT article preview"
-              className="absolute inset-0 size-full object-cover"
-            />
-          </div>
-          <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start min-w-px relative">
-            <div className="content-stretch flex gap-[10px] items-center relative shrink-0 w-full">
-              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
-                Sep 9, 2024
-              </p>
-              <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
-              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
-                4 min read
-              </p>
+      <DotBackground className="flex w-full flex-col items-center section-gap section-shell">
+        <SiteNav ollieMode="ask" />
+        <div className="hero-frame relative flex flex-col items-start gap-[14px]">
+          <PageTag>📝 Journal</PageTag>
+          <div className="hero-card journal-article-card group bg-white content-stretch flex w-full gap-6 md:gap-[40px] items-center justify-center min-w-px pr-0 md:pr-[40px] relative rounded-panel border border-[#e5e5e5] shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] max-md:flex-col max-md:items-stretch md:items-stretch">
+            <div className="h-[220px] w-full md:h-auto md:min-h-[300px] md:w-auto md:flex-[1_0_0] min-w-px relative rounded-t-[12px] md:rounded-tr-none md:rounded-bl-[12px] md:rounded-tl-[12px] overflow-hidden">
+              <AutoplayVideo
+                src="./assets/journal/chatgpt.mp4"
+                poster="./assets/journal/brain.jpg"
+                label="Enhancing Design Thinking Workshops with ChatGPT article preview"
+                className="absolute inset-0 size-full object-cover"
+              />
             </div>
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] text-black w-full">
-              Enhancing Design Thinking Workshops with ChatGPT: A New Era of Collaborative Problem-Solving
-            </p>
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-full [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
-              Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. Enter ChatGPT — a tool capable of enhancing collaboration, fostering creativity, and accelerating ideation in design thinking workshops.
-            </p>
-            <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
-              <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
-                <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
-                  <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
-                    AI
-                  </p>
-                </div>
-                <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
-                  <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
-                    UX Research
-                  </p>
-                </div>
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[16px] items-start justify-center min-w-px relative p-6 pt-0 md:px-0 md:py-8">
+              <div className="content-stretch flex gap-[10px] items-center relative shrink-0 w-full">
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                  Sep 9, 2024
+                </p>
+                <div className="bg-[#444] relative rounded-detail shrink-0 size-[3px]" />
+                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[#444] text-[10px] tracking-[2px] uppercase whitespace-nowrap">
+                  4 min read
+                </p>
               </div>
-              <a
-                href={articleLinks.chatgpt}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Read Enhancing Design Thinking Workshops with ChatGPT on Medium"
-                className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
-              >
-                <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
-              </a>
-            </div>
-          </div>
-          <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-detail top-[20px]">
-            <div className="h-[12px] relative shrink-0 w-[15.083px]">
-              <div className="absolute inset-[0_-6.08%_0_0]">
-                <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+              <h1 className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] text-black w-full">
+                Enhancing Design Thinking Workshops with ChatGPT: A New Era of Collaborative Problem-Solving
+              </h1>
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[16px] text-black text-ellipsis w-full [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
+                Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. Enter ChatGPT — a tool capable of enhancing collaboration, fostering creativity, and accelerating ideation in design thinking workshops.
+              </p>
+              <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
+                <div className="content-stretch flex gap-[16px] items-start relative shrink-0 flex-wrap">
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      AI
+                    </p>
+                  </div>
+                  <div className="border border-[#c4c4c4] border-solid content-stretch flex flex-col items-center justify-center px-[12px] py-[6px] relative rounded-detail shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-black w-full">
+                      UX Research
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href={articleLinks.chatgpt}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Read Enhancing Design Thinking Workshops with ChatGPT on Medium"
+                  className="journal-article-arrow bg-[#e9dbec] content-stretch flex items-center justify-center p-[13px] relative rounded-detail shrink-0 size-[32px]"
+                >
+                  <Icons className="relative shrink-0 size-[16px]" icon="Arrow" />
+                </a>
               </div>
             </div>
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
-              Medium
-            </p>
+            <div className="absolute bg-black content-stretch flex gap-[12px] items-center justify-center left-[20px] px-[12px] py-[6px] rounded-detail top-[20px]">
+              <div className="h-[12px] relative shrink-0 w-[15.083px]">
+                <div className="absolute inset-[0_-6.08%_0_0]">
+                  <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" src={imgIcons} />
+                </div>
+              </div>
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[16px] text-white whitespace-nowrap">
+                Medium
+              </p>
+            </div>
           </div>
         </div>
-      </div>
+      </DotBackground>
       <div className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 w-full">

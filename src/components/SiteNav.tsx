@@ -12,14 +12,13 @@ const pills = [
 /**
  * Top navigation shared by every page.
  * Wide desktop shows the five pills inline; narrower screens collapse them into a hamburger menu.
- * `bar` renders the flat white variant used on the Journal page.
  */
 type SiteNavProps = {
-  variant?: 'hero' | 'bar'
+  variant?: 'hero'
   ollieMode?: 'compact' | 'ask'
 }
 
-export default function SiteNav({ variant = 'hero' }: SiteNavProps) {
+export default function SiteNav(_props: SiteNavProps) {
   const path = usePath()
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
@@ -73,7 +72,7 @@ export default function SiteNav({ variant = 'hero' }: SiteNavProps) {
   return (
     <nav
       aria-label="Primary"
-      className={`site-nav relative z-40 flex w-full items-center justify-between gap-4 ${variant === 'bar' ? 'site-nav--bar border-b border-solid border-[rgba(196,196,196,0.4)] bg-white py-6' : 'min-[1080px]:py-6'}`}
+      className="site-nav relative z-40 flex w-full items-center justify-between gap-4 min-[1080px]:py-6"
     >
       <Link
         to="/"

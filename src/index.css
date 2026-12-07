@@ -38,15 +38,6 @@
   padding-inline: max(var(--section-inline), calc((100% - var(--site-content-width)) / 2));
 }
 
-/* Match every section to the hero while letting its background span the viewport. */
-.site-page--compact {
-  --site-content-width: 1000px;
-}
-
-.site-nav--bar {
-  padding-inline: max(var(--section-inline), calc((100% - var(--site-content-width)) / 2));
-}
-
 .section-gap {
   gap: var(--section-gap);
 }
@@ -309,6 +300,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
   body {
     margin: 0;

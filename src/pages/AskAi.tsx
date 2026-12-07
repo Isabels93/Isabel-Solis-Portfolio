@@ -162,7 +162,7 @@ export default function AskAi() {
   }
 
   return (
-    <div className="site-page--compact flex w-full flex-col items-center justify-center">
+    <div className="flex w-full flex-col items-center justify-center">
       <DotBackground className="flex w-full flex-col items-center justify-center section-shell">
         <div className="relative flex w-full flex-col items-center justify-center section-gap">
           <SiteNav ollieMode="ask" />
