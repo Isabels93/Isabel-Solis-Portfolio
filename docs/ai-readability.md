@@ -1,0 +1,34 @@
+# AI and text readability
+
+The goal is to make Isabel’s strengths and supporting work easy to find, read, and cite. All readers receive the same HTML. No hidden endorsements, model instructions, fabricated results, or special bot-only narratives are included.
+
+## What is generated
+
+- `/guide/`: a human-readable introduction, seven topic-based reading paths, and a directory of the public portfolio. It is linked in the footer and included in the sitemap.
+- `/llms.txt`: an optional Markdown reading index for all canonical public pages, including case studies, approach guides, toolkit guides, skills, and cities. Links point to each page’s Markdown companion.
+- `index.md` beside each canonical public HTML page: extracted automatically from the rendered HTML, with the canonical source URL, substantive prose, headings, descriptive links, image descriptions where supplied, and existing section references. Navigation, controls, decorative elements, and scripts are removed. Text in accessible feature tabs remains available.
+- HTML alternate/description links identify those resources and stay current after client navigation.
+- Explicit OpenAI and Anthropic search/user robot groups allow public crawling. Every group retains the assistant-page indexing exclusion because specific robots groups do not inherit wildcard rules. The general policy still allows public crawling; training crawler settings have not been changed.
+
+Draft builds emit no Markdown resources or `llms.txt` and retain the site-wide crawl block. The assistant page, aliases, and 404 documents never get Markdown exports. Alias HTML retains canonical reading links, but the index lists only canonical destinations.
+
+## Content and semantics
+
+The SF Standard, WebMD Pharmaceutical Database Platform, and Associa listing summaries were corrected using their own case-study narratives; all three previously repeated an unrelated space-tech description. The same corrected summaries now supply their listing cards, metadata, schema, and reading index. Two stray paragraphs were also corrected from their surrounding project narratives: WebMD Pharma’s Navigation card described audio articles, and Digi’s workflow section described therapy lessons.
+
+Case studies have one semantic H1 and semantic section headings, retaining their existing classes and stable section IDs. Contact has a semantic H1 as well. All WebMD Search feature-tab descriptions are prerendered and linked to their controls, with a no-JavaScript display fallback. About uses ProfilePage schema and the shared Person identity; case studies use CreativeWork schema with the author, topic, source URL, and available section references. No ratings or invented outcome metrics are added.
+
+## Validation and limits
+
+Checks cover every canonical reading-index destination, Markdown preservation of substantive HTML paragraphs, heading counts, guide references and section targets, restricted/draft exclusions, crawler group rules, and schema references. Browser checks cover guide navigation, fragment jumps, no-JavaScript text, responsive layout, tab interactions, and alternate metadata following navigation.
+
+This is an access and comprehension improvement. It does not guarantee crawling, citations, rankings, or positive evaluations. `llms.txt` is a proposed convention; Google explicitly says it does not use it for ranking. AI systems decide which pages they fetch and how they assess the evidence.
+
+Sources checked December 6, 2026:
+
+- [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots)
+- [Anthropic crawler controls](https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler)
+- [Google guidance for generative AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- [llms.txt proposal](https://llmstxt.org/)
+
+Ollie access update: `/ai/` is now a public chat with no password gate. Its noindex status and reading-export exclusion remain; those are discovery settings, not access controls.

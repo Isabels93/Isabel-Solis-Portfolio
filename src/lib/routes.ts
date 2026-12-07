@@ -2,11 +2,20 @@ import { caseStudies, categories } from '../data/caseStudies'
 import site from '../../.figma/make/site.json'
 import skills from '../data/skill-index.json'
 import locations from '../data/location-index.json'
+import approaches from '../data/approach-index.json'
+import toolkit from '../data/toolkit-index.json'
+import guide from '../data/portfolio-guide.json'
+import caseSections from '../data/case-sections.json'
 
-export type PageMetadata = { path: string; title: string; description: string; image: string; restricted?: boolean; group?: 'pages' | 'skills' | 'locations'; documentTitle?: string; modifiedOn?: string }
+export type PageMetadata = { path: string; title: string; description: string; image: string; restricted?: boolean; group?: 'pages' | 'skills' | 'locations' | 'approach' | 'toolkit'; documentTitle?: string; modifiedOn?: string }
 export const siteOrigin = 'https://isabelcsolis.com'
 export const basePath = new URL(import.meta.env.BASE_URL, siteOrigin).pathname.replace(/\/*$/, '/')
-export const aliases: Record<string, string> = { '/portfolio/ux': '/portfolio', '/password': '/portfolio' }
+export const aliases: Record<string, string> = {
+  '/portfolio/ux': '/portfolio', '/password': '/portfolio',
+  ...Object.fromEntries(approaches.map(item => [`/approach/${item.slug}`, `/about/${item.slug}`])),
+  ...Object.fromEntries(toolkit.map(item => [`/toolkit/${item.slug}`, `/about/${item.slug}`])),
+  ...Object.fromEntries(caseStudies.filter(item => item.to.startsWith('/portfolio/')).map(item => [`/case/${item.to.split('/').at(-1)}`, item.to])),
+}
 
 export function normalizePath(value: string): string {
   const path = '/' + value.split(/[?#]/)[0].replace(/^\/+|\/+$/g, '')
@@ -15,7 +24,8 @@ export function normalizePath(value: string): string {
 
 export function publicHref(path: string): string {
   const normalized = normalizePath(path)
-  return basePath + (normalized === '/' ? '' : normalized.slice(1) + '/')
+  const suffix = path.match(/[?#].*$/)?.[0] ?? ''
+  return basePath + (normalized === '/' ? '' : normalized.slice(1) + '/') + suffix
 }
 
 const portrait = './assets/fbf7e.png'
@@ -24,20 +34,23 @@ export const publicPages: PageMetadata[] = [
   { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Leader. I help make complex products easy for people to use.', image: portrait },
   ...categories.map(category => ({
     path: category.id === 'ux' ? '/portfolio' : `/portfolio/${category.id}`,
-    title: category.label,
+    title: category.id === 'ux' ? 'Portfolio' : category.label,
     description: portfolioDescription,
     image: caseStudies.find(project => project.category === category.id)!.thumb,
   })),
-  { path: '/about', title: 'About Me', description: 'Hi! I’m a Product Design Leader who combines human-centered design, business strategy, and technology to turn complex challenges into meaningful, scalable digital experiences.', image: portrait },
+  { path: '/guide', title: 'Portfolio Guide', description: 'Explore Isabel Solis’s design experience, research, decisions, and case studies through a guided reading path and complete portfolio directory.', image: portrait, modifiedOn: '2026-12-06' },
+  { path: '/about', title: 'About Me', description: 'Hi! I’m a Product Design Leader who combines human-centered design, business strategy, and technology to turn complex challenges into meaningful, scalable digital experiences.', image: portrait, modifiedOn: '2026-12-06' },
   { path: '/journal', title: 'Journal', description: 'Ideas, Experiments & Things Worth Sharing', image: './assets/journal/brain.jpg' },
   { path: '/contact', title: 'Contact', description: "Let's work together.", image: portrait },
-  { path: '/ai', title: 'Ask Ollie', description: 'Enter the password to continue', image: './assets/about-ollie-avatar.png', restricted: true },
+  { path: '/ai', title: 'Ask Ollie', description: 'Ask Ollie about Isabel’s projects, research, design approach, and collaboration with product and engineering.', image: './assets/about-ollie-avatar.png', restricted: true },
   { path: '/skills', title: 'Design Skills', documentTitle: 'Product Design Skills & Services | Isabel Solis', description: 'Explore Isabel Solis’s nine design skills, with practical approaches and links to portfolio case studies.', image: portrait, group: 'skills', modifiedOn: '2026-12-06' },
   ...skills.map(skill => ({ path: `/skills/${skill.slug}`, title: skill.title, documentTitle: `${skill.label} Services | Isabel Solis`, description: skill.description, image: caseStudies.find(project => project.slug === skill.projectSlug)!.thumb, group: 'skills' as const, modifiedOn: skill.modifiedOn })),
+  ...approaches.map(approach => ({ path: `/about/${approach.slug}`, title: approach.title, documentTitle: `${approach.label}: My Design Approach | Isabel Solis`, description: approach.description, image: caseStudies.find(project => project.slug === approach.projectSlug)!.thumb, group: 'approach' as const, modifiedOn: approach.modifiedOn })),
+  ...toolkit.map(tool => ({ path: `/about/${tool.slug}`, title: tool.title, documentTitle: `${tool.label}: My Design Toolkit | Isabel Solis`, description: tool.description, image: caseStudies.find(project => project.slug === tool.projectSlug)!.thumb, group: 'toolkit' as const, modifiedOn: tool.modifiedOn })),
   { path: '/areas', title: 'Dallas–Fort Worth Design Services', documentTitle: 'DFW Product Design & UX Services | Isabel Solis', description: 'Product design and UX research for 36 Dallas–Fort Worth business centers, with portfolio examples and willingness to commute for agreed on-site collaboration.', image: portrait, group: 'locations', modifiedOn: '2026-12-06' },
   ...locations.map(city => ({ path: `/areas/${city.slug}`, title: `Product design and UX research in ${city.name}, Texas`, documentTitle: `Product Designer in ${city.name}, TX | Isabel Solis`, description: city.description, image: portrait, group: 'locations' as const, modifiedOn: city.modifiedOn })),
-  ...caseStudies.filter((project, index, projects) => project.to.startsWith('/case/') && projects.findIndex(other => other.to === project.to) === index)
-    .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb })),
+  ...caseStudies.filter((project, index, projects) => project.to.startsWith('/portfolio/') && projects.findIndex(other => other.to === project.to) === index)
+    .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb, ...(['sf-standard', 'webmd-pharma', 'associa', 'digi'].includes(project.slug) ? { modifiedOn: '2026-12-06' } : {}) })),
 ]
 
 export const notFoundMetadata: PageMetadata = { path: '/404', title: 'Page not found', description: 'Page not found', image: portrait, restricted: true }
@@ -52,18 +65,36 @@ export function pageMetadata(path: string) {
   }
 }
 
+/** Visible and structured breadcrumbs share the canonical URL hierarchy. */
+export function pageBreadcrumbs(value: string): { path: string; title: string }[] {
+  const path = normalizePath(value)
+  const page = publicPages.find(item => item.path === path)
+  const skill = skills.find(item => path === `/skills/${item.slug}`)
+  const city = locations.find(item => path === `/areas/${item.slug}`)
+  const guide = [...approaches, ...toolkit].find(item => path === `/about/${item.slug}`)
+  const parent = path.startsWith('/about/') ? { path: '/about', title: 'About me' }
+    : path.startsWith('/portfolio/') ? { path: '/portfolio', title: 'Portfolio' }
+    : path.startsWith('/skills/') ? { path: '/skills', title: 'Skills' }
+    : path.startsWith('/areas/') ? { path: '/areas', title: 'DFW service areas' } : null
+  return [{ path: '/', title: 'Home' }, ...(parent ? [parent] : []),
+    ...(path === '/' ? [] : [{ path, title: skill?.label ?? city?.name ?? guide?.label ?? page?.title ?? 'Page not found' }])]
+}
+
 export function structuredData(path: string) {
   const metadata = pageMetadata(path)
   if (metadata.restricted) return null
-  const person = { '@type': 'Person', '@id': `${siteOrigin}/#isabel`, name: 'Isabel Solis', url: `${siteOrigin}${publicHref('/about')}`, sameAs: ['https://www.linkedin.com/in/isabel-solis/', 'https://medium.com/@isolis', 'https://www.figma.com/@isabelsolis'], knowsAbout: skills.map(skill => skill.label) }
+  const person = { '@type': 'Person', '@id': `${siteOrigin}/#isabel`, name: 'Isabel Solis', jobTitle: 'Product Design Leader', description: guide.summary, homeLocation: { '@type': 'Place', name: 'Dallas–Fort Worth, Texas' }, url: `${siteOrigin}${publicHref('/about')}`, sameAs: ['https://www.linkedin.com/in/isabel-solis/', 'https://medium.com/@isolis', 'https://www.figma.com/@isabelsolis'], knowsAbout: skills.map(skill => skill.label) }
+  path = normalizePath(path)
   const skill = skills.find(item => path === `/skills/${item.slug}`)
   const city = locations.find(item => path === `/areas/${item.slug}`)
-  const parent = path.startsWith('/skills/') ? { path: '/skills', title: 'Skills' } : path.startsWith('/areas/') ? { path: '/areas', title: 'DFW service areas' } : null
-  const crumbs = [{ path: '/', title: 'Home' }, ...(parent ? [parent] : []), ...(path === '/' ? [] : [{ path, title: skill?.label ?? city?.name ?? metadata.title.split(' | ')[0] }])]
+  const project = caseStudies.find(item => item.to === path)
+  const sections = caseSections[path.split('/').at(-1) as keyof typeof caseSections]
+  const crumbs = pageBreadcrumbs(path)
   return { '@context': 'https://schema.org', '@graph': [
     person,
-    { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'Isabel Solis', url: `${siteOrigin}${basePath}`, publisher: { '@id': person['@id'] } },
-    { '@type': path === '/areas' ? 'CollectionPage' : 'WebPage', '@id': metadata.canonical + '#webpage', url: metadata.canonical, name: metadata.title, description: metadata.description, ...(metadata.modifiedOn ? { dateModified: metadata.modifiedOn } : {}), isPartOf: { '@id': `${siteOrigin}/#website` }, about: { '@id': person['@id'] }, ...(path === '/areas' ? { mainEntity: { '@id': metadata.canonical + '#cities' } } : {}) },
+    { '@type': 'WebSite', '@id': `${siteOrigin}/#website`, name: 'Isabel Solis', description: guide.summary, url: `${siteOrigin}${basePath}`, publisher: { '@id': person['@id'] } },
+    { '@type': path === '/about' ? 'ProfilePage' : ['/areas', '/guide'].includes(path) ? 'CollectionPage' : 'WebPage', '@id': metadata.canonical + '#webpage', url: metadata.canonical, name: metadata.title, description: metadata.description, ...(metadata.modifiedOn ? { dateModified: metadata.modifiedOn } : {}), isPartOf: { '@id': `${siteOrigin}/#website` }, about: { '@id': person['@id'] }, inLanguage: 'en', ...(path === '/about' ? { mainEntity: { '@id': person['@id'] } } : project ? { mainEntity: { '@id': metadata.canonical + '#case-study' } } : {}), ...(path === '/areas' ? { mainEntity: { '@id': metadata.canonical + '#cities' } } : {}) },
+    ...(project ? [{ '@type': 'CreativeWork', '@id': metadata.canonical + '#case-study', name: project.title, description: project.blurb, url: metadata.canonical, genre: 'Design case study', inLanguage: 'en', author: { '@id': person['@id'] }, image: metadata.image, keywords: project.eyebrow, isPartOf: { '@id': metadata.canonical + '#webpage' }, ...(sections ? { hasPart: Object.entries(sections).map(([id, name]) => ({ '@type': 'CreativeWork', name, url: metadata.canonical + '#' + id })) } : {}) }] : []),
     ...(path === '/areas' ? [{ '@type': 'ItemList', '@id': metadata.canonical + '#cities', name: 'DFW design service areas', numberOfItems: locations.length, itemListElement: locations.map((location, index) => ({ '@type': 'ListItem', position: index + 1, name: location.name, url: new URL(publicHref(`/areas/${location.slug}`), siteOrigin).href })) }] : []),
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.title, item: new URL(publicHref(crumb.path), siteOrigin).href })) },
     ...(skill ? [{ '@type': 'Service', '@id': metadata.canonical + '#service', name: skill.label, serviceType: skill.title, description: skill.description, url: metadata.canonical, provider: { '@id': person['@id'] } }] : []),

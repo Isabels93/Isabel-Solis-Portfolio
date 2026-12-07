@@ -61,7 +61,7 @@ The first milestone above covered heading semantics only. The subsequent routing
 ### Result
 
 - `pnpm build` bundles the existing client and prerenders its React components, without a framework migration or new dependency. It writes 20 page documents, two alias documents, and `404.html`. The temporary server bundle stays outside `dist` and is deleted after rendering.
-- Real paths retain existing names: `/portfolio/`, `/portfolio/product/`, `/portfolio/figma/`, `/portfolio/brand/`, `/case/:slug/`, `/about/`, `/journal/`, `/contact/`, and `/ai/`. The root stays `/`. The handoff's `/work/` names were optional; retaining current names avoids unnecessary category or URL changes.
+- Initial routing rollout retained existing names (the About/Portfolio hierarchy migration below supersedes the case-study paths): `/portfolio/`, `/portfolio/product/`, `/portfolio/figma/`, `/portfolio/brand/`, `/case/:slug/`, `/about/`, `/journal/`, `/contact/`, and `/ai/`. The root stays `/`. The handoff's `/work/` names were optional; retaining current names avoids unnecessary category or URL changes.
 - `src/lib/routes.ts` supplies route inventory and metadata. Case metadata uses the existing card titles, summaries, and images verbatim. Shared summaries flagged in the editorial backlog are deliberately preserved. Other metadata comes from existing public labels and text; no professional claims were added.
 - Each document includes page-specific title/description, Open Graph and social-image metadata, and a canonical URL for public pages. Client navigation updates these values too. Canonicals use the existing `https://isabelcsolis.com` host and trailing slashes. Restricted/error output has no canonical link.
 - `src/lib/router.tsx` uses the History API with normal anchor hrefs; modified clicks and new tabs retain normal browser behavior. Hydration restores interactivity. Old `/#/...` bookmarks load their equivalent static documents through a small browser-side mapping. Existing UX and password aliases retain their current public-portfolio destination.
@@ -115,3 +115,13 @@ Keep proposed copy and project curation from the supplied handoff outside the te
 - Recheck the review's reported Classroom, TMT, Digi, Pharma, Care, and Journal copy mismatches and Homegenius/Associa captions with the owner. Preserve them until accurate corrections are supplied.
 - Owner decisions: credentials, positioning, homepage restructuring, project ordering, outcomes, recent Good Sam evidence, and approved publication scope.
 - Access still needed for later verification: Search Console, any existing analytics, and hosting settings not represented in the repository. Connected GitHub reports push access, but local authenticated Git push identity has not been verified because no push is requested.
+
+## Canonical page hierarchy
+
+About capability and toolkit guides now live at `/about/:slug/`, matching Home → About me → guide. Case studies live at `/portfolio/:slug/`, matching Home → Portfolio → case study. Portfolio category pages also include Portfolio as their breadcrumb parent. Visible breadcrumbs and schema use the same `pageBreadcrumbs()` inventory, while both desktop and mobile menus select the parent through its canonical path prefix. Skills and service-area pages retain their existing matching hierarchies.
+
+All links, canonical metadata, and sitemap URLs use the new paths. The 28 previous guide/case-study addresses and the two existing aliases retain prerendered fallback content and redirect to their canonical destination. Inline redirects preserve search parameters and fragments, with full prerendered content remaining available at the old address when JavaScript is disabled. A meta refresh is deliberately avoided because it discards fragments. GitHub Pages serves these as static HTML redirects, not HTTP 301 responses. Historical route and media baselines remain unchanged.
+
+## Ollie public access
+
+Ollie’s password form, unlock requirement, and lock control have been removed. `/ai/` prerenders the welcome message and chat controls for anonymous visitors. Suggested and typed questions use the existing local answer logic. The page remains noindex and excluded from sitemaps and Markdown exports. Earlier gate-validation notes above describe the prior implementation.

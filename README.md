@@ -9,7 +9,7 @@ The site uses React, TypeScript, Vite, and Tailwind CSS. Production builds gener
 ## Features
 
 - Portfolio categories and 11 case studies, with images, video, and an image viewer.
-- About, Journal, Contact, and the existing Ollie password gate.
+- About, Journal, Contact, and Ollie’s public portfolio assistant.
 - Nine skill pages connected to relevant portfolio examples.
 - A gallery linking to 36 DFW service-area pages, accessible through the footer’s **Service Areas** link.
 - Real page URLs, compatibility with legacy hash bookmarks, and a dedicated 404 page.
@@ -65,15 +65,19 @@ The development server supports interactive editing. Use the production preview 
 | `/portfolio/product/` | Product Design portfolio |
 | `/portfolio/figma/` | Figma Community resources |
 | `/portfolio/brand/` | Brand Identity portfolio |
-| `/case/:slug/` | Individual case study |
+| `/portfolio/:slug/` | Individual case study |
 | `/about/`, `/journal/`, `/contact/` | About, writing, and contact |
+| `/guide/` | Guided reading paths and complete portfolio directory |
 | `/skills/`, `/skills/:slug/` | Skills gallery and individual skill pages |
+| `/about/:slug/` | Six design-approach guides and eleven toolkit guides |
 | `/areas/`, `/areas/:city/` | DFW service-area gallery and city pages |
-| `/ai/` | Ollie’s public password gate |
+| `/ai/` | Ollie’s public portfolio assistant (no password) |
 
-Legacy bookmarks such as `/#/case/webmd-search` map to the corresponding real path. Existing `/portfolio/ux/` and `/password/` aliases resolve to the portfolio’s current public destination.
+Legacy bookmarks such as `/#/case/webmd-search` map to the corresponding real path. Previous `/approach/:slug/`, `/toolkit/:slug/`, and `/case/:slug/` URLs, plus `/portfolio/ux/` and `/password/` aliases redirect to their canonical pages. Redirect scripts preserve query strings and case-study fragments; the full prerendered fallback preserves native section links when JavaScript is disabled. These are static-document redirects on GitHub Pages, rather than HTTP 301 responses.
 
-The build currently produces 67 pages, two alias documents, and `404.html`. A temporary server bundle is generated outside `dist/` and deleted after rendering.
+Case-study section links use stable fragments, for example `/portfolio/webmd-search/#research-and-early-thinking`. These work on direct loads, through client navigation, and without JavaScript.
+
+The build currently produces 85 pages, 30 alias documents, and `404.html`. A temporary server bundle is generated outside `dist/` and deleted after rendering.
 
 ## Project structure
 
@@ -101,7 +105,19 @@ docs/                     Implementation notes, content sources, and baselines
 
 Edit source content and components rather than generated files in `dist/`.
 
-Page alignment is controlled in `src/index.css`: `--site-content-width` caps content at the homepage's 1200px width across all pages. Use `.section-shell` for full-width sections with aligned content and `.hero-frame` for hero containers. Their shared width and responsive gutters also align the navigation and footer; avoid page-specific width overrides, separate horizontal navigation padding, or independent maximum widths on section shells. A stable scrollbar gutter prevents horizontal shifts between short and long pages.
+Page alignment is controlled in `src/index.css`: `--site-content-width` caps content at 75rem across all pages (1200px at the standard 16px root size). Use `.section-shell` for full-width sections with aligned content and `.hero-frame` for hero containers. Their shared width and responsive gutters also align the navigation and footer; avoid page-specific width overrides, separate horizontal navigation padding, or independent maximum widths on section shells. A stable scrollbar gutter prevents horizontal shifts between short and long pages.
+
+Above a 1440px CSS viewport, the root size grows smoothly to twice the standard size at 5120px, then stays capped. Typography, cards, media, spacing, and controls use `rem` so they grow together. Keep responsive breakpoints in their existing units and use `rem` for new design dimensions; one design pixel equals `0.0625rem`. JavaScript that compares layout distances uses `src/lib/layout.ts` to match the CSS scale. Browser pixel density does not change the layout: a 2560px viewport at 2× density renders the same proportions as one at 1× density.
+
+| CSS viewport width | Content width | Base text size |
+| --- | --- | --- |
+| 1440px | 1200px | 16px |
+| 1920px | ~1357px | ~18.1px |
+| 2560px | ~1565px | ~20.9px |
+| 3840px | ~1983px | ~26.4px |
+| 5120px | 2400px | 32px |
+
+These examples assume the browser's default font size is 16px; user font preferences remain supported.
 
 Entrance motion is shared by `PageEntrance`, `Reveal`, and `src/lib/entrance.ts`. Navigation fades in without moving; hero elements follow with a short stagger, and content groups reveal once on entering the viewport. Keep motion in `src/index.css` rather than adding page-specific effects. Content remains visible if JavaScript or observers are unavailable, and entrance effects are disabled for reduced motion and focused controls.
 
@@ -114,6 +130,11 @@ Entrance motion is shared by `PageEntrance`, `Reveal`, and `src/lib/entrance.ts`
 | Journal carousel data | [src/data/journal.ts](src/data/journal.ts) |
 | Homepage skill labels and skill metadata | [src/data/skill-index.json](src/data/skill-index.json) |
 | Skill descriptions, sections, and case connections | [src/data/skills.ts](src/data/skills.ts) |
+| About capability cards and approach metadata | [src/data/approach-index.json](src/data/approach-index.json) |
+| Approach walkthroughs and linked case examples | [src/data/approaches.ts](src/data/approaches.ts) |
+| About Toolkit labels and page metadata | [src/data/toolkit-index.json](src/data/toolkit-index.json) |
+| Tool workflows and section-specific project examples | [src/data/toolkit.ts](src/data/toolkit.ts) |
+| Named destinations within case studies | [src/data/case-sections.json](src/data/case-sections.json) |
 | City metadata and gallery inventory | [src/data/location-index.json](src/data/location-index.json) |
 | City copy, sources, and inline organization links | [src/data/locations.json](src/data/locations.json) |
 | Shared footer links | [src/components/SiteFooter.tsx](src/components/SiteFooter.tsx) |
@@ -132,16 +153,18 @@ Local builds default to **draft**. Development mode always stays blocked. The ex
 | Public-page robots metadata | `noindex, nofollow` | `index, follow` |
 | Public crawling | Blocked | Allowed |
 | XML sitemaps | Omitted | Generated |
-| Ollie gate and 404 | Noindex | Noindex |
+| Ollie chat and 404 | Noindex | Noindex |
 
 A public build produces `/sitemap.xml` as an index of:
 
 | Child sitemap | Contents | URLs |
 | --- | --- | ---: |
-| `/sitemaps/pages.xml` | Existing canonical public pages | 19 |
+| `/sitemaps/pages.xml` | Public portfolio pages and reading guide | 20 |
 | `/sitemaps/skills.xml` | Skills hub and nine skills | 10 |
 | `/sitemaps/locations.xml` | Service-area gallery and 36 cities | 37 |
-| **Total** | **Canonical public URLs** | **66** |
+| `/sitemaps/approach.xml` | Six guides linked from the About capability cards | 6 |
+| `/sitemaps/toolkit.xml` | Eleven Toolkit guides | 11 |
+| **Total** | **Canonical public URLs** | **84** |
 
 Aliases, restricted output, and error pages are excluded. Canonical URLs use `https://isabelcsolis.com` with trailing slashes. The sitemap uses known modification dates for new content and omits dates that have not been established.
 
@@ -165,3 +188,13 @@ Browser checks and their limits are recorded in the project notes; they are sepa
 - [Technical implementation record and remaining work](docs/technical-plan.md)
 - [Source/media preservation baseline](docs/baseline.json)
 - [DFW radius inventory and geographic method](docs/dfw-radius-inventory.json)
+
+## AI and text readability
+
+Public builds generate `/llms.txt` and an `index.md` companion for every canonical public page (84 documents). The HTML advertises both through `rel="alternate"` and `rel="describedby"`; these links follow client navigation. The Markdown is parsed from the same prerendered HTML shown to visitors, preserving narrative text, descriptive links, and case-study section references while omitting navigation, controls, decorative elements, scripts, and footers. It is generated during the build using the development-only `parse5` dependency.
+
+The footer links to `/guide/`, which provides evidence-based reading paths and a full directory. Edit its summaries and reading paths in `src/data/portfolio-guide.json`. Correcting page content updates the corresponding Markdown at the next build. Restricted pages, aliases, 404s, and draft builds do not get Markdown copies or reading-index entries. Public robots rules explicitly allow OpenAI and Anthropic search/user agents, retaining the `/ai/` indexing exclusion in every group; the existing general crawler policy is unchanged.
+
+`llms.txt` is an optional reading convention, not a ranking or recommendation guarantee. The implementation emphasizes accurate summaries, readable HTML, semantic headings, a consistent person identity, and case-study schema linked to visible evidence. See [the implementation notes](docs/ai-readability.md).
+
+Ollie at `/ai/` is available without a password or session-storage unlock. Suggested questions and the text input use the existing local portfolio-answer logic; no external AI service or API credential is required. The chat page remains noindex and excluded from the sitemap and Markdown reading exports.

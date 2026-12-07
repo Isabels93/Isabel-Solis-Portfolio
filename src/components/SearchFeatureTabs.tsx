@@ -37,16 +37,18 @@ export default function SearchFeatureTabs() {
   const tab = tabs[active]
   return (
     <>
-      <div role="tablist" className="hide-scrollbar flex w-full items-start gap-6 overflow-x-auto font-['Hanken_Grotesk:SemiBold'] text-[16px] leading-[normal] font-semibold whitespace-nowrap">
+      <div role="tablist" className="hide-scrollbar flex w-full items-start gap-6 overflow-x-auto font-['Hanken_Grotesk:SemiBold'] text-[1rem] leading-[normal] font-semibold whitespace-nowrap">
         {tabs.map((t, i) => (
           <button
             key={t.id}
+            id={`search-feature-tab-${t.id}`}
             role="tab"
             aria-selected={i === active}
+            aria-controls={`search-feature-panel-${t.id}`}
             type="button"
             onClick={() => setActive(i)}
-            className={`flex shrink-0 items-center justify-center gap-3 rounded-detail px-3 py-[6px] transition-all duration-300 hover:-translate-y-0.5 ${
-              i === active ? 'bg-[#4a3aff] text-white shadow-[0_8px_18px_rgba(74,58,255,0.3)]' : 'bg-[#f5f5f5] text-black hover:bg-[#ebebeb]'
+            className={`flex shrink-0 items-center justify-center gap-3 rounded-detail px-3 py-[0.375rem] transition-all duration-300 hover:-translate-y-0.5 ${
+              i === active ? 'bg-[#4a3aff] text-white shadow-[0_0.5rem_1.125rem_rgba(74,58,255,0.3)]' : 'bg-[#f5f5f5] text-black hover:bg-[#ebebeb]'
             }`}
           >
             <span>{t.emoji}</span>
@@ -54,10 +56,12 @@ export default function SearchFeatureTabs() {
           </button>
         ))}
       </div>
-      <div key={tab.id} className="flex w-full flex-col items-start gap-4 [word-break:break-word]" style={{ animation: 'fade-up 0.5s cubic-bezier(0.22,1,0.36,1) both' }}>
-        <p className="w-full font-['Hanken_Grotesk:Medium'] text-[24px] leading-[32px] font-medium text-[#0a0a0a]">{tab.heading}</p>
-        <p className="w-full font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] font-normal text-black">{tab.body}</p>
-      </div>
+      {tabs.map((item, index) => <section key={item.id} id={`search-feature-panel-${item.id}`} role="tabpanel" className="w-full" aria-labelledby={`search-feature-tab-${item.id}`} data-readable-panel="" hidden={index !== active}>
+        <div className="flex w-full flex-col items-start gap-4 [word-break:break-word]" style={index === active ? { animation: 'fade-up 0.5s cubic-bezier(0.22,1,0.36,1) both' } : undefined}>
+          <h3 className="w-full font-['Hanken_Grotesk:Medium'] text-[1.5rem] leading-[2rem] font-medium text-[#0a0a0a]">{item.heading}</h3>
+          <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[normal] font-normal text-black">{item.body}</p>
+        </div>
+      </section>)}
       <CaseStudyLoopVideo
         key={tab.video}
         src={tab.video}
@@ -72,7 +76,7 @@ export default function SearchFeatureTabs() {
             type="button"
             aria-label={`Show ${t.label}`}
             onClick={() => setActive(i)}
-            className={`h-[8px] rounded-detail transition-all duration-300 ${i === active ? 'w-[32px] bg-[#4a3aff]' : 'w-[8px] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
+            className={`h-[0.5rem] rounded-detail transition-all duration-300 ${i === active ? 'w-[2rem] bg-[#4a3aff]' : 'w-[0.5rem] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
           />
         ))}
       </div>

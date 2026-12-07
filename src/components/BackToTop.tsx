@@ -22,7 +22,7 @@ export default function BackToTop() {
 
   return (
     <button type="button" className="site-button site-button--icon back-to-top" onClick={returnToTop} aria-label="Back to top" title="Back to top">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg aria-hidden="true" width="1.5rem" height="1.5rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="m6 12 6-6 6 6M12 6v12" />
       </svg>
     </button>

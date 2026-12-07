@@ -1,0 +1,145 @@
+{
+  "summary": "Isabel Solis is a Dallas–Fort Worth-based Product Design Leader with more than 10 years of experience making complex digital products easier to understand and use.",
+  "positioning": "My work brings together user research, product strategy, interaction design, design systems, and prototyping. The portfolio spans healthcare, real estate, publishing, design tools, and brand identity, with explanations of the research, design decisions, and practical constraints behind the work.",
+  "readingPaths": [
+    {
+      "title": "Understand my background and approach",
+      "description": "Start with my experience and education, then explore how I connect user needs, business objectives, and technical constraints.",
+      "links": [
+        {
+          "path": "/about",
+          "label": "Background, experience, and education"
+        },
+        {
+          "path": "/about/product-strategy",
+          "label": "Product strategy"
+        },
+        {
+          "path": "/about/collaboration",
+          "label": "Cross-functional collaboration"
+        }
+      ]
+    },
+    {
+      "title": "Follow research into product decisions",
+      "description": "WebMD Search describes unmoderated testing with 15 participants. Its research and design-decision sections show how findings informed information hierarchy, filtering, and clearer search results.",
+      "links": [
+        {
+          "path": "/portfolio/webmd-search#research-and-early-thinking",
+          "label": "WebMD Search: research and early thinking"
+        },
+        {
+          "path": "/portfolio/webmd-search#key-design-decisions",
+          "label": "WebMD Search: key design decisions"
+        },
+        {
+          "path": "/about/ux-research",
+          "label": "My UX research approach"
+        }
+      ]
+    },
+    {
+      "title": "Explore complex healthcare experiences",
+      "description": "Compare health-information search, structured education, medication information, and provider discovery. These case studies describe how I approach navigation, trust, and clear next steps in different healthcare contexts.",
+      "links": [
+        {
+          "path": "/portfolio/webmd-search",
+          "label": "Health-information search"
+        },
+        {
+          "path": "/portfolio/webmd-classroom",
+          "label": "Health education and lesson navigation"
+        },
+        {
+          "path": "/portfolio/webmd-pharma#from-design-to-live-product",
+          "label": "Medication information: from design to live product"
+        },
+        {
+          "path": "/portfolio/webmd-care",
+          "label": "Provider discovery and appointment scheduling"
+        },
+        {
+          "path": "/portfolio/tmt",
+          "label": "Train My Tongue: guided exercises and progress"
+        }
+      ]
+    },
+    {
+      "title": "See how I simplify guided journeys and content",
+      "description": "Homegenius uses guided questions to help buyers establish their needs before connecting with an agent. Associa translates a printed resource into a digital experience, while SF Standard explores the reading journey from discovery to continued engagement.",
+      "links": [
+        {
+          "path": "/portfolio/homegenius#designing-a-more-guided-search",
+          "label": "Homegenius: designing a more guided search"
+        },
+        {
+          "path": "/portfolio/associa#from-printed-guide-to-digital-resource",
+          "label": "Associa: from printed guide to digital resource"
+        },
+        {
+          "path": "/portfolio/sf-standard#designing-around-the-reading-experience",
+          "label": "SF Standard: designing around the reading experience"
+        }
+      ]
+    },
+    {
+      "title": "Examine systems, tools, and implementation",
+      "description": "Atomic explains reusable components and Atomic Design. Digi explores an illustration workflow inside Figma. The toolkit guides connect software and AI-assisted design practices to specific sections of the portfolio.",
+      "links": [
+        {
+          "path": "/portfolio/atomic#designing-the-system",
+          "label": "Atomic: designing the system"
+        },
+        {
+          "path": "/portfolio/digi#understanding-the-workflow",
+          "label": "Digi: understanding the workflow"
+        },
+        {
+          "path": "/about/figma",
+          "label": "How I use Figma"
+        },
+        {
+          "path": "/about/claude",
+          "label": "How I use Claude"
+        },
+        {
+          "path": "/about/github",
+          "label": "How I use GitHub"
+        }
+      ]
+    },
+    {
+      "title": "Explore brand identity and visual storytelling",
+      "description": "Gin House Jazz Club connects the history of a Del Rio landmark with a visual identity for music, culture, and community. The case study discusses research, typography, and applications across different formats.",
+      "links": [
+        {
+          "path": "/portfolio/gin-house",
+          "label": "Gin House Jazz Club: brand identity"
+        },
+        {
+          "path": "/portfolio/brand",
+          "label": "Brand identity portfolio"
+        }
+      ]
+    },
+    {
+      "title": "Find relevant skills and ways to work together",
+      "description": "The skills pages explain my services through portfolio examples. Service-area pages describe 36 DFW business centers within the selected 50-mile airport radius and willingness to commute for agreed on-site collaboration.",
+      "links": [
+        {
+          "path": "/skills",
+          "label": "Design skills and services"
+        },
+        {
+          "path": "/areas",
+          "label": "DFW service areas"
+        },
+        {
+          "path": "/contact",
+          "label": "Contact Isabel"
+        }
+      ]
+    }
+  ],
+  "context": "The case studies describe my design work, research, and decisions. Approach and toolkit guides connect those practices to relevant project examples. Service-area pages provide local business context and collaboration details; the companies mentioned there are geographic references. Project outcomes can be read alongside each study’s research and reflection."
+}

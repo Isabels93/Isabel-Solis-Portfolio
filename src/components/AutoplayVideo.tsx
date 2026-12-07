@@ -136,7 +136,7 @@ type CaseHeroVideoProps = {
 
 export function CaseHeroVideo({ src, poster, title }: CaseHeroVideoProps) {
   return (
-    <div data-lightbox-exclude className="case-hero-media hero-card relative grid w-full min-w-0 overflow-hidden rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)]">
+    <div data-lightbox-exclude className="case-hero-media hero-card relative grid w-full min-w-0 overflow-hidden rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
       <div aria-hidden className="aspect-video" />
       <AutoplayVideo
         src={src}

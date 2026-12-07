@@ -129,7 +129,7 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
       </button>
 
       <div
-        className="relative flex h-[calc(100dvh-112px)] w-full items-center justify-center overflow-hidden rounded-detail"
+        className="relative flex h-[calc(100dvh-7rem)] w-full items-center justify-center overflow-hidden rounded-detail"
         onWheel={(event) => {
           event.preventDefault()
           changeZoom(zoom + (event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP))
@@ -167,7 +167,7 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
           type="button"
           aria-label="Reset zoom"
           onClick={() => changeZoom(1)}
-          className="site-button site-button--compact h-11 min-w-[72px]"
+          className="site-button site-button--compact h-11 min-w-[4.5rem]"
         >
           {Math.round(zoom * 100)}%
         </button>

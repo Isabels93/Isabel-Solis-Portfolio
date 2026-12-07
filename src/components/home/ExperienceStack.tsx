@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ArrowLink, PrimaryButton } from '../ui'
+import { layoutPixels } from '../../lib/layout'
 
 type Job = { company: string; role: string; blurb: string; domain: string; url: string; logo: string; contain?: boolean }
 
@@ -55,6 +56,7 @@ export default function ExperienceStack() {
     let raf = 0
     const update = () => {
       raf = 0
+      const unit = layoutPixels(1)
       const n = jobs.length
       for (let i = 0; i < n; i++) {
         const card = cardRefs.current[i]
@@ -64,8 +66,8 @@ export default function ExperienceStack() {
         // How far the following card has travelled over this one (0 = not touching, 1 = fully stacked).
         if (next) {
           const top = next.getBoundingClientRect().top
-          const stuckAt = STICKY_TOP + (i + 1) * STEP
-          const approach = 520
+          const stuckAt = (STICKY_TOP + (i + 1) * STEP) * unit
+          const approach = 520 * unit
           depth = Math.min(1, Math.max(0, (stuckAt + approach - top) / approach))
         }
         // Cards further back keep receding while later cards pile on.
@@ -74,14 +76,14 @@ export default function ExperienceStack() {
           const w = wrapRefs.current[j]
           if (!w) continue
           const top = w.getBoundingClientRect().top
-          const stuckAt = STICKY_TOP + j * STEP
-          behind += Math.min(1, Math.max(0, (stuckAt + 520 - top) / 520))
+          const stuckAt = (STICKY_TOP + j * STEP) * unit
+          behind += Math.min(1, Math.max(0, (stuckAt + 520 * unit - top) / (520 * unit)))
         }
         const p = reduce ? 0 : Math.min(behind, 3)
         const scale = 1 - p * 0.035
         card.style.transform = `scale(${scale.toFixed(4)})`
         card.style.filter = `brightness(${(1 - Math.min(depth, 1) * 0.04 - p * 0.015).toFixed(3)})`
-        card.style.boxShadow = `0 ${6 + depth * 10}px ${18 + depth * 22}px rgba(30, 20, 120, ${0.05 + depth * 0.09})`
+        card.style.boxShadow = `0 ${(6 + depth * 10) * unit}px ${(18 + depth * 22) * unit}px rgba(30, 20, 120, ${0.05 + depth * 0.09})`
       }
     }
     const onScroll = () => {
@@ -99,10 +101,10 @@ export default function ExperienceStack() {
 
   return (
     <section id="experience" className="relative flex w-full items-start bg-[#f3f5fd] section-shell section-gap max-md:flex-col">
-      <div className="flex min-w-px flex-1 flex-col items-start gap-6 md:sticky" style={{ top: STICKY_TOP }}>
-        <div className="flex w-full flex-col items-start gap-[14px] text-left text-black [word-break:break-word]">
-          <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[36px] leading-[normal] font-semibold">Experience</p>
-          <p className="w-full font-['Manrope:Regular'] text-[18px] leading-[1.6] font-normal">
+      <div className="flex min-w-px flex-1 flex-col items-start gap-6 md:sticky" style={{ top: `${STICKY_TOP / 16}rem` }}>
+        <div className="flex w-full flex-col items-start gap-[0.875rem] text-left text-black [word-break:break-word]">
+          <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[2.25rem] leading-[normal] font-semibold">Experience</p>
+          <p className="w-full font-['Manrope:Regular'] text-[1.125rem] leading-[1.6] font-normal">
             For the past 10 years I have been involved in the design of digital products in such fields as health, real estate, membership, financial services, and various other complex systems.
           </p>
         </div>
@@ -117,7 +119,7 @@ export default function ExperienceStack() {
               wrapRefs.current[i] = el
             }}
             className="sticky w-full pb-6 md:pb-8"
-            style={{ top: STICKY_TOP + i * STEP, zIndex: i + 1 }}
+            style={{ top: `${(STICKY_TOP + i * STEP) / 16}rem`, zIndex: i + 1 }}
           >
             <div
               ref={(el) => {
@@ -125,14 +127,17 @@ export default function ExperienceStack() {
               }}
               className="flex w-full origin-top flex-col items-start justify-center gap-4 overflow-clip rounded-detail border border-solid border-[#f5f5f5] bg-white p-6 will-change-transform md:p-8"
             >
-              <div className="relative size-[60px] shrink-0 overflow-hidden rounded-detail">
-                <img alt={`${job.company} logo`} src={job.logo} className={`absolute inset-0 size-full rounded-detail ${job.contain ? 'object-contain' : 'object-cover'}`} />
+              <div className="flex w-full items-center gap-4" data-experience-heading>
+                <div className="relative size-[4.3125rem] shrink-0 overflow-hidden rounded-detail">
+                  <img alt={`${job.company} logo`} src={job.logo} className={`absolute inset-0 size-full rounded-detail ${job.contain ? 'object-contain' : 'object-cover'}`} />
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col items-start gap-1 [word-break:break-word]">
+                  <h3 className="w-full font-['Hanken_Grotesk:Bold'] text-[1.25rem] leading-[normal] font-bold text-[#2a2a28] md:text-[1.5rem]">{job.company}</h3>
+                  <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1.125rem] leading-[normal] font-normal text-[#444] md:text-[1.5rem]">{job.role}</p>
+                </div>
               </div>
-              <p className="w-full font-['Hanken_Grotesk:Bold'] text-[24px] leading-[normal] font-bold text-[#2a2a28] [word-break:break-word]">
-                {job.company} | <span className="font-['Hanken_Grotesk:Regular'] font-normal">{job.role}</span>
-              </p>
-              <div className="flex w-full flex-col items-start gap-[18px]">
-                <p className="w-full font-['Manrope:Regular'] text-[18px] leading-[1.6] font-normal text-[#444] [word-break:break-word]">{job.blurb}</p>
+              <div className="flex w-full flex-col items-start gap-[1.125rem]">
+                <p className="w-full font-['Manrope:Regular'] text-[1.125rem] leading-[1.6] font-normal text-[#444] [word-break:break-word]">{job.blurb}</p>
                 <ArrowLink to={job.url}>{job.domain}</ArrowLink>
               </div>
             </div>

@@ -22,7 +22,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     const onChange = () => {
       if (migrateLegacyHash()) return
       setPath(browserPath())
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+      if (!window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
     }
     window.addEventListener('popstate', onChange)
     window.addEventListener('hashchange', onChange)
@@ -55,6 +55,22 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     setMeta('meta[name="twitter:image"]', metadata.image)
     setMeta('meta[name="twitter:title"]', metadata.title)
     setMeta('meta[name="twitter:description"]', metadata.description)
+    for (const [rel, type, href] of [
+      ['alternate', 'text/markdown', new URL('index.md', metadata.canonical).href],
+      ['describedby', 'text/plain', new URL('llms.txt', new URL(basePath, metadata.canonical)).href],
+    ]) {
+      let link = document.querySelector<HTMLLinkElement>(`link[rel="${rel}"][type="${type}"]`)
+      if (metadata.restricted || document.documentElement.dataset.discovery !== 'public') link?.remove()
+      else {
+        if (!link) {
+          link = document.createElement('link')
+          link.rel = rel
+          link.type = type
+          document.head.append(link)
+        }
+        link.href = href
+      }
+    }
     document.getElementById('page-schema')?.remove()
     const schema = structuredData(path)
     if (schema) {

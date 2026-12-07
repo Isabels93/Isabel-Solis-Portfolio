@@ -50,7 +50,7 @@ export default function SiteNav(_props: SiteNavProps) {
     }
   }, [open])
 
-  const pillBase = "flex items-center justify-center rounded-detail border-4 border-solid border-white p-3 text-center font-['Hanken_Grotesk:Regular'] text-[16px] leading-[16px] whitespace-nowrap capitalize transition-all duration-300"
+  const pillBase = "flex items-center justify-center rounded-detail border-4 border-solid border-white p-3 text-center font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[1rem] whitespace-nowrap capitalize transition-all duration-300"
 
   const pillLabel = (to: string, label: string) => {
     if (to !== '/ai') return label
@@ -77,13 +77,13 @@ export default function SiteNav(_props: SiteNavProps) {
       <Link
         to="/"
         aria-label="Home"
-        className="group flex h-[51px] w-[53px] shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] p-3 transition-transform duration-300 hover:rotate-[-6deg] hover:scale-105"
+        className="group flex h-[3.1875rem] w-[3.3125rem] shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] p-3 transition-transform duration-300 hover:rotate-[-6deg] hover:scale-105"
       >
-        <img alt="" src="./assets/c4a6c.svg" className="block h-[24.546px] w-[24px] transition-transform duration-500 group-hover:rotate-[360deg]" />
+        <img alt="" src="./assets/c4a6c.svg" className="block h-[1.534125rem] w-[1.5rem] transition-transform duration-500 group-hover:rotate-[360deg]" />
       </Link>
 
       {/* Desktop pills */}
-      <div className="site-nav-links hidden w-[796px] shrink-0 items-center gap-6 min-[1080px]:flex">
+      <div className="site-nav-links hidden w-[49.75rem] shrink-0 items-center gap-6 min-[1080px]:flex">
         {pills.map((p) => {
           const active = path === p.match || path.startsWith(`${p.match}/`)
           return (
@@ -91,7 +91,7 @@ export default function SiteNav(_props: SiteNavProps) {
               key={p.to}
               to={p.to}
               aria-current={active ? 'page' : undefined}
-              className={`${pillBase} w-[140px] max-w-[140px] hover:-translate-y-[3px] hover:scale-[1.04] hover:shadow-[0_8px_18px_rgba(0,0,0,0.12)] active:scale-95 ${p.cls}`}
+              className={`${pillBase} w-[8.75rem] max-w-[8.75rem] hover:-translate-y-[0.1875rem] hover:scale-[1.04] hover:shadow-[0_0.5rem_1.125rem_rgba(0,0,0,0.12)] active:scale-95 ${p.cls}`}
             >
               {pillLabel(p.to, p.label)}
             </Link>
@@ -110,23 +110,23 @@ export default function SiteNav(_props: SiteNavProps) {
         className="site-nav-toggle relative flex size-12 shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] transition-transform duration-300 active:scale-90 min-[1080px]:hidden"
       >
         <span className="sr-only">Menu</span>
-        <span aria-hidden className="relative block h-[14px] w-[20px]">
-          <span className={`absolute left-0 h-[2px] w-full rounded bg-black transition-all duration-300 ${open ? 'top-[6px] rotate-45' : 'top-0'}`} />
-          <span className={`absolute top-[6px] left-0 h-[2px] w-full rounded bg-black transition-all duration-200 ${open ? 'scale-x-0 opacity-0' : ''}`} />
-          <span className={`absolute left-0 h-[2px] w-full rounded bg-black transition-all duration-300 ${open ? 'top-[6px] -rotate-45' : 'top-[12px]'}`} />
+        <span aria-hidden className="relative block h-[0.875rem] w-[1.25rem]">
+          <span className={`absolute left-0 h-[0.125rem] w-full rounded bg-black transition-all duration-300 ${open ? 'top-[0.375rem] rotate-45' : 'top-0'}`} />
+          <span className={`absolute top-[0.375rem] left-0 h-[0.125rem] w-full rounded bg-black transition-all duration-200 ${open ? 'scale-x-0 opacity-0' : ''}`} />
+          <span className={`absolute left-0 h-[0.125rem] w-full rounded bg-black transition-all duration-300 ${open ? 'top-[0.375rem] -rotate-45' : 'top-[0.75rem]'}`} />
         </span>
       </button>
 
       {/* Mobile / tablet panel */}
       <div
-        className={`fixed inset-0 top-0 z-[-1] bg-black/30 backdrop-blur-[2px] transition-opacity duration-300 min-[1080px]:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+        className={`fixed inset-0 top-0 z-[-1] bg-black/30 backdrop-blur-[0.125rem] transition-opacity duration-300 min-[1080px]:hidden ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         onClick={() => setOpen(false)}
         aria-hidden
       />
       <div
         id="mobile-menu"
         ref={panelRef}
-        className={`absolute inset-x-3 top-[calc(100%-4px)] origin-top rounded-panel border border-solid border-[#e5e5e5] bg-white p-3 shadow-[0_24px_48px_rgba(0,0,0,0.18)] transition-all duration-300 md:inset-x-6 min-[1080px]:hidden ${
+        className={`absolute inset-x-3 top-[calc(100%-0.25rem)] origin-top rounded-panel border border-solid border-[#e5e5e5] bg-white p-3 shadow-[0_1.5rem_3rem_rgba(0,0,0,0.18)] transition-all duration-300 md:inset-x-6 min-[1080px]:hidden ${
           open ? 'visible translate-y-0 scale-100 opacity-100' : 'invisible -translate-y-2 scale-[0.98] opacity-0'
         }`}
       >
@@ -140,7 +140,7 @@ export default function SiteNav(_props: SiteNavProps) {
             const active = path === p.match || path.startsWith(`${p.match}/`)
             return (
               <li key={p.to} style={{ transitionDelay: open ? `${60 + i * 40}ms` : '0ms' }} className={`transition-all duration-300 ${open ? 'translate-y-0 opacity-100' : '-translate-y-1 opacity-0'}`}>
-                <Link to={p.to} aria-current={active ? 'page' : undefined} className={`${pillBase} w-full ${p.cls} ${active ? 'shadow-[0_0_0_2px_rgba(74,58,255,0.45)]' : ''}`}>
+                <Link to={p.to} aria-current={active ? 'page' : undefined} className={`${pillBase} w-full ${p.cls} ${active ? 'shadow-[0_0_0_0.125rem_rgba(74,58,255,0.45)]' : ''}`}>
                   {pillLabel(p.to, p.label)}
                 </Link>
               </li>

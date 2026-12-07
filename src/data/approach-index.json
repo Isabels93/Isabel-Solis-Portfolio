@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "product-strategy",
+    "label": "Product strategy",
+    "cardText": "Linking in the user's needs, business objectives, and technical limitations.",
+    "title": "Product strategy that starts with the right problem",
+    "description": "How Isabel Solis connects user needs, business priorities, and product constraints, with examples from Homegenius, WebMD Search, and SF Standard.",
+    "projectSlug": "homegenius",
+    "modifiedOn": "2026-12-06"
+  },
+  {
+    "slug": "ux-research",
+    "label": "UX research",
+    "cardText": "Using research and testing to turn assumptions into solid evidence.",
+    "title": "UX research that turns observations into design decisions",
+    "description": "Walk through Isabel Solis’s approach to research questions, usability tasks, synthesis, and design priorities through her WebMD and Homegenius case studies.",
+    "projectSlug": "webmd-search",
+    "modifiedOn": "2026-12-06"
+  },
+  {
+    "slug": "interaction-design",
+    "label": "Interaction design",
+    "cardText": "Analyze user interactions to identify problems and roadblocks.",
+    "title": "Interaction design that makes the next step clear",
+    "description": "Explore how Isabel Solis designs task flows, progressive decisions, feedback, and recovery, with examples from Homegenius, WebMD Search, and Digi.",
+    "projectSlug": "homegenius",
+    "modifiedOn": "2026-12-06"
+  },
+  {
+    "slug": "systems-thinking",
+    "label": "Systems thinking",
+    "cardText": "Creating design patterns that function well beyond a single screen or feature.",
+    "title": "Systems thinking across components, content, and journeys",
+    "description": "See how Isabel Solis considers relationships across design systems and product journeys, with examples from Atomic, WebMD, Associa, and Homegenius.",
+    "projectSlug": "atomic",
+    "modifiedOn": "2026-12-06"
+  },
+  {
+    "slug": "collaboration",
+    "label": "Collaboration",
+    "cardText": "I work closely with the product, engineering, and content teams, as well as other key stakeholders.",
+    "title": "Design collaboration built around shared decisions",
+    "description": "Follow Isabel Solis’s approach to stakeholder alignment, design reviews, implementation feedback, and documentation through Associa, WebMD Search, and Atomic.",
+    "projectSlug": "associa",
+    "modifiedOn": "2026-12-06"
+  },
+  {
+    "slug": "prototyping-ai",
+    "label": "Prototyping + AI",
+    "cardText": "Making ideas concrete from the beginning so that teams can learn before actually building them.",
+    "title": "Prototyping and AI exploration with a clear purpose",
+    "description": "How Isabel Solis frames prototype questions, chooses fidelity, evaluates ideas, and approaches AI assistance, with examples from Homegenius, Digi, Atomic, and WebMD.",
+    "projectSlug": "digi",
+    "modifiedOn": "2026-12-06"
+  }
+]
