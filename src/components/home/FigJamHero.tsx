@@ -23,8 +23,8 @@ type Piece = {
 }
 
 const PIECES: Piece[] = [
-  { id: 'avatar', kind: 'avatar', src: './assets/fbf7e.png', rot: 0, alt: 'Isabel Solis' },
-  { id: 'dog', kind: 'polaroid', src: './assets/65ea2.png', rot: -16.1, alt: 'Isabel’s dog' },
+  { id: 'avatar', kind: 'avatar', src: './assets/isabel-headshot.webp', rot: 0, alt: 'Isabel Solis' },
+  { id: 'dog', kind: 'polaroid', src: './assets/hero-ollie.webp', rot: -16.1, alt: 'Isabel’s dog' },
   { id: 'heart', kind: 'sticker', src: './assets/heart.png', rot: 0, alt: 'Heart sticker' },
   { id: 'star', kind: 'sticker', src: './assets/star.png', rot: 0, alt: 'Star sticker' },
   { id: 'elmo', kind: 'polaroid', src: './assets/elmo.gif', rot: 14.45, alt: 'Everything is fine' },
@@ -277,7 +277,7 @@ export default function FigJamHero() {
       onPointerMove={onBoardMove}
       onPointerLeave={() => setPointer(null)}
       onDoubleClick={onDouble}
-      className="relative flex w-full flex-col items-center justify-center section-gap overflow-clip bg-white section-shell"
+      className="home-canvas-hero relative flex w-full flex-col items-center justify-center section-gap overflow-clip bg-white section-shell"
     >
       <img alt="" src="./assets/8459f.png" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
 
@@ -287,7 +287,7 @@ export default function FigJamHero() {
 
       {/* hero copy */}
       <div className="hero-frame relative flex flex-col items-start">
-        <div className="relative mb-6 flex w-full flex-wrap items-center justify-between gap-x-4 gap-y-6 px-2 py-4 sm:mb-8" data-hero-artwork>
+        <div className="home-hero-artwork relative mb-3 grid w-full items-center justify-items-center gap-x-4 px-2 py-1 sm:mb-8 sm:py-4 sm:flex sm:flex-wrap sm:justify-between sm:gap-y-6" data-hero-artwork>
           {/* draggable pieces */}
           {PIECES.map((p) => {
             const at = positions[p.id] ?? { x: 0, y: 0 }
@@ -295,7 +295,7 @@ export default function FigJamHero() {
             const z = 12 + order.indexOf(p.id)
             const isPolaroid = p.kind === 'polaroid'
             return (
-              <div key={p.id} className={p.kind === 'avatar' ? 'w-[clamp(5.25rem,23vw,14rem)]' : p.kind === 'polaroid' ? 'w-[clamp(3.375rem,16vw,7.5rem)]' : 'w-[clamp(1.75rem,9vw,4.4375rem)]'}>
+              <div key={p.id} data-hero-piece={p.id} className={p.kind === 'avatar' ? 'sm:w-[clamp(5.25rem,23vw,14rem)]' : p.kind === 'polaroid' ? 'sm:w-[clamp(3.375rem,16vw,7.5rem)]' : 'sm:w-[clamp(1.75rem,9vw,4.4375rem)]'}>
                 <div
                   data-interactive
                   onPointerDown={(e) => onPieceDown(e, p.id)}
@@ -321,6 +321,7 @@ export default function FigJamHero() {
                     <img
                       alt={p.alt}
                       src={p.src}
+                      fetchPriority={p.kind === 'avatar' ? 'high' : 'auto'}
                       draggable={false}
                       className={`block size-full ${p.kind === 'sticker' && !dragging ? 'animate-[float-bob_3.6s_ease-in-out_infinite]' : ''}`}
                     />
@@ -344,11 +345,11 @@ export default function FigJamHero() {
             )
           })}
         </div>
-        <div className="relative z-[5] flex w-full flex-col items-start gap-6">
-          <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-[normal] font-medium text-[#2a2a28] md:text-[2.75rem] lg:text-[3.4375rem]">
-            I’m Isabel, a Product Design Leader. I help make complex products easy for people to use.
+        <div className="home-hero-copy relative z-[5] flex w-full flex-col items-start gap-4 sm:gap-6">
+          <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[1.875rem] leading-[1.2] sm:text-[2.125rem] sm:leading-[normal] font-medium text-[#2a2a28] md:text-[2.75rem] lg:text-[3.4375rem]">
+            I’m Isabel, a Product Design Leader. I see possibilities where others see the way things work.
           </h1>
-          <div data-interactive className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div data-interactive className="home-hero-actions flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link to="/about" className="site-button site-button--secondary max-w-full sm:min-w-[9.375rem]">
               Learn more about me
             </Link>

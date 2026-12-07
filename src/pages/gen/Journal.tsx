@@ -14,9 +14,9 @@ const imgArrow = `${assetPathPrefix}/7056f.svg`;
 const imgIcons = `${assetPathPrefix}/b3d13.svg`;
 const imgSocialIcons = `${assetPathPrefix}/71f35.svg`;
 const imgFigmaCommunity = `${assetPathPrefix}/figma-community.svg`;
-const imgImages1 = `${assetPathPrefix}/18307.png`;
-const imgImages2 = `${assetPathPrefix}/dae52.png`;
-const imgImages3 = `${assetPathPrefix}/347dc.png`;
+const imgImages1 = `${assetPathPrefix}/journal-discovery.webp`;
+const imgImages2 = `${assetPathPrefix}/journal-persuasive.webp`;
+const imgImages3 = `${assetPathPrefix}/journal-culture.webp`;
 const imgContainer = `${assetPathPrefix}/8459f.png`;
 const imgSocialIcons1 = `${assetPathPrefix}/af402.svg`;
 

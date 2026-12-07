@@ -424,3 +424,31 @@ test('portfolio guide routes readers to real case-study evidence and remains in 
   const search = await readFile('dist/portfolio/webmd-search/index.html', 'utf8')
   for (const name of ['spotlight', 'filters', 'slideshows']) assert.ok(search.includes(`id="search-feature-panel-${name}"`), name)
 })
+
+test('initial rendering uses self-hosted fonts and defers offscreen video sources', async () => {
+  const html = await readFile('dist/index.html', 'utf8')
+  const stylesheets = [...html.matchAll(/<link\b[^>]*href="([^"]+\.css)"[^>]*>/g)].map(match => match[1])
+  assert.ok(stylesheets.length > 0)
+  for (const href of stylesheets) {
+    assert.ok(href.startsWith('/assets/'), 'Stylesheets are served by the site')
+    const css = await readFile(`dist${href}`, 'utf8')
+    assert.ok(!/@import[^;]*https?:/i.test(css), 'No blocking external stylesheet imports')
+    assert.ok(!/https:\/\/(?:fonts\.(?:googleapis|gstatic)\.com|static\.figma\.com\/font)/i.test(css), 'No remote font dependencies')
+    const fonts = [...css.matchAll(/url\(["']?(\/fonts\/[^"')]+)["']?\)/g)].map(match => match[1])
+    assert.ok(fonts.length > 0)
+    for (const font of new Set(fonts)) {
+      assert.ok(font.endsWith('.woff2'))
+      const bytes = await readFile(`dist${font}`)
+      assert.equal(bytes.subarray(0, 4).toString(), 'wOF2', font)
+    }
+  }
+  assert.ok(/<link\b[^>]*rel="preload"[^>]*HankenGrotesk[^>]*as="font"/.test(html))
+  const videos = [...html.matchAll(/<video\b([^>]*)>([\s\S]*?)<\/video>/g)]
+  assert.ok(videos.length > 0)
+  for (const [, attributes, children] of videos) {
+    assert.ok(attributes.includes('preload="none"'))
+    assert.ok(!/\sautoplay(?:\s|=)/.test(attributes))
+    assert.ok(children.includes('data-src="'))
+    assert.ok(!/\ssrc="/.test(children), 'Video downloads wait for visibility')
+  }
+})

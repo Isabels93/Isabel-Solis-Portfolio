@@ -42,7 +42,7 @@ export default function Testimonials() {
           </div>
           <div className="flex w-full items-center gap-[1.125rem]">
             <div className="relative size-[3.75rem] shrink-0">
-              <img alt={t.name} src={t.avatar} className="absolute -top-3 -left-3 block size-[5.25rem] max-w-none" />
+              <img loading="lazy" decoding="async" alt={t.name} src={t.avatar} className="absolute -top-3 -left-3 block size-[5.25rem] max-w-none" />
             </div>
             <div className="flex min-w-px flex-1 flex-col items-start gap-[0.375rem] [word-break:break-word]">
               <p className="w-full font-['Hanken_Grotesk:Medium'] text-[1.5rem] leading-[2rem] font-medium text-[#16130f]">{t.name}</p>
