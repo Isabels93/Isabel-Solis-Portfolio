@@ -94,9 +94,9 @@ export default function SfStandard() {
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
           <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-            <p className="leading-[normal] mb-0">For The San Francisco Standard, I examined the reading journey across story discovery, article pages, and recommendations. My role covered research, UX strategy, interface design, and prototyping.</p>
+            <p className="leading-[normal] mb-0">For The San Francisco Standard concept, I looked beyond the article page to the decisions around reading it. Research helped me examine what would bring someone into a story and what might make them continue afterward.</p>
             <p className="leading-[normal] mb-0">​</p>
-            <p className="leading-[normal]">I looked at how hierarchy, imagery, and links to related reporting could work together, so each part of the experience supported the next.</p>
+            <p className="leading-[normal]">I used those moments to question the supporting interface. A recommendation, for example, should give someone a reason to keep reading without making them start their search again.</p>
           </div>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -109,7 +109,7 @@ export default function SfStandard() {
                 Local News
               </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                People who wish to read the reporting that focuses on San Francisco need not have a paid subscription.
+                The publication offers local San Francisco reporting without requiring a paid subscription.
               </p>
             </div>
           </div>
@@ -124,7 +124,7 @@ export default function SfStandard() {
                 Article Experience
               </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                Stories integrate written reporting, imagery, and multimedia to offer readers multiple ways to engage with local news.
+                An article can include video alongside its written reporting. I considered how those formats could support the story without making the page harder to follow.
               </p>
             </div>
           </div>
@@ -133,9 +133,9 @@ export default function SfStandard() {
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
             <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">Getting people to visit is one matter; giving them a reason to come back is something else. The SF Standard was already well established because it offered free access and had a clear emphasis on local reporting; however, my research indicated problems relating to navigation, readability, and personalization.</p>
+              <p className="leading-[normal] mb-0">The publication already had a clear local focus and free access to its reporting. I wanted to understand what happened after someone arrived. Research suggested that the experience around the story could make it harder to find a reason to stay.</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">Initially readers do not find relevant stories quickly, since long blocks of text make articles more difficult to scan and the experience gives them little assistance in deciding which story to read next.</p>
+              <p className="leading-[normal]">Readers had difficulty finding a relevant story and then working through long blocks of text. The page also offered little guidance when they were ready to choose something else.</p>
             </div>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -169,7 +169,7 @@ export default function SfStandard() {
               Research and Early Thinking
             </h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              Before making any changes, I wanted to find out how people read news online. Rather than start with features, I focused on behavior. To find out what encouraged people to continue reading and what caused them to leave, I carried out surveys, prepared an empathy map, and conducted competitive analysis. A pattern began to appear: people wanted control over the amount of attention reading needed.
+              I began by asking how people decide to give a story their attention. Surveys helped me understand what they valued, while competitive analysis gave me other reading experiences to compare. An empathy map brought those observations together. I used that work to examine what encouraged someone to continue and what made them leave.
             </p>
             <div className="bg-[#fefefe] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffeaea] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -182,7 +182,7 @@ export default function SfStandard() {
                   Readers scan before they commit
                 </h3>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                  Headlines, the bold type and the visual hierarchy enable people to decide quickly whether or not an article is worth their time.
+                  A headline needs enough support from the hierarchy for someone to judge whether the story is worth opening.
                 </p>
               </div>
             </div>
@@ -197,7 +197,7 @@ export default function SfStandard() {
                   Readability matters
                 </h3>
                 <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                  The length of the stories can make them seem more demanding than they have to be because of large amounts of text and a limited number of display options.
+                  A long article can seem more demanding when the page offers little help with scanning it.
                 </p>
               </div>
             </div>
@@ -224,8 +224,8 @@ export default function SfStandard() {
               Turning Research Into Direction
             </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full">
-              <p className="leading-[normal] mb-0">As a result of the research I moved away from the idea of just redesigning the interface and started to focus on improving the various moments that surround the content.</p>
-              <p className="leading-[normal]">It meant concentrating on the way people find stories, on how smoothly they go through an article, and on what takes place after they have finished reading.</p>
+              <p className="leading-[normal] mb-0">The research led me to consider the reader’s decisions around the article, not just the appearance of the page.</p>
+              <p className="leading-[normal]">I followed what happens when someone first encounters a story through to the point where they are ready to read something else.</p>
             </div>
           </div>
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
@@ -243,7 +243,7 @@ export default function SfStandard() {
               </div>
               <div className="bg-white border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Regular'] font-normal gap-4 md:gap-[3.75rem] items-start px-[1.25rem] py-[0.875rem] relative shrink-0 w-full">
                 <p className="flex-[1_0_0] min-w-px relative">
-                  People reacted positively to the improved navigation and the content that was tailored to them.
+                  Readers responded positively to the idea of finding relevant content with less effort. That informed the navigation concepts.
                 </p>
                 <p className="flex-[1_0_0] min-w-px relative">
                   Many respondents visited only occasionally.
@@ -285,7 +285,7 @@ export default function SfStandard() {
               <p className="leading-[normal] mb-0">I applied the research to distinguish between useful ideas and those which merely sounded interesting. Not every engagement feature needed to be included; the survey showed readers valued multimedia more than polls or quizzes, and there was little interest in paid membership.</p>
               <p className="leading-[normal]">
                 <br aria-hidden />
-                This narrowed the design to several promising areas: making articles easier to read, improving discovery, and providing more natural ways to continue reading.
+                I narrowed the direction around giving readers more control over the attention a story required. That gave the feature exploration a more specific purpose.
               </p>
             </div>
           </div>
@@ -357,7 +357,7 @@ export default function SfStandard() {
               Designing Around the Reading Experience
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">
-              Giving readers more control without getting in the way of the story. After it was known what the direction was, I looked at various features that would allow for different ways of reading without making the experience too complicated.
+              I explored alternatives for someone who wanted the story but found the current reading experience difficult. Each option needed to support the reporting without overwhelming it.
             </p>
           </div>
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
@@ -376,7 +376,7 @@ export default function SfStandard() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  Audio articles are a great way to stay informed whilst on the move, whilst doing other things, or just taking a break from the screen.
+                  An audio option would let someone follow a story when they could not give the screen their full attention.
                 </p>
               </div>
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
@@ -429,7 +429,7 @@ export default function SfStandard() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  A small design system helped establish more consistent patterns across navigation, content, and supporting components.
+                  I used a small shared system to keep the supporting interactions recognizable as someone moved through the reading experience.
                 </p>
               </div>
             </div>
@@ -458,7 +458,7 @@ export default function SfStandard() {
                 Design for scanning before deep reading
               </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">
-                A clear hierarchy together with content that is easy to understand enables readers to grasp the story before they decide to read the entire article.
+                I gave the hierarchy a clear job: help someone judge the story before committing to read the whole article.
               </p>
             </div>
           </div>
@@ -497,7 +497,7 @@ export default function SfStandard() {
                 Make the experience feel connected
               </h3>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">
-                The presence of consistent patterns in the product makes the navigation and other features seem purposeful rather than disjointed.
+                A recognizable pattern lets someone use a supporting feature without having to learn another interaction.
               </p>
             </div>
           </div>
@@ -508,9 +508,9 @@ export default function SfStandard() {
               Reflection
             </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">{`The best chances arose from grasping the small moments which make readers leave. This project affected the way I regarded engagement; it doesn't have to involve adding more things for people to do in order to achieve retention, since at times it results from lowering the amount of effort needed to read, understand, and go on exploring. The last aspect was about making the content easier for people to deal with while at the same time giving readers more control over their experience.`}</p>
+              <p className="leading-[normal] mb-0">{"This concept changed where I looked for opportunities to improve engagement. I became more interested in the moment a reader decides the experience is asking too much of them. The proposed features respond to that question. They still need to be tested with readers to establish whether they make continuing easier in practice."}</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">If I carried on with the work, I would carry out tests with a wider group of readers and find out which of the changes have the greatest effect on people continuing to read and on the number of return visits.</p>
+              <p className="leading-[normal]">In a further iteration, I would test with a wider group of readers and examine which changes, if any, affected continued reading and return visits.</p>
             </div>
           </div>
           <div className="content-stretch flex flex-col h-[25rem] items-start overflow-clip relative rounded-detail shrink-0 w-full max-w-[37.5rem]">

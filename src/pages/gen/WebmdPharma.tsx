@@ -127,9 +127,9 @@ export default function WebMdPharmaceuticalDatabase() {
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
           <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-            <p className="leading-[normal] mb-0">WebMD’s drug database brings prescription and over-the-counter medications, vitamins, and supplements into one reference. I worked across its web and mobile experiences, focusing on information hierarchy, navigation, and responsive layouts.</p>
+            <p className="leading-[normal] mb-0">WebMD’s drug database contains more detail than someone is likely to need in a single visit. I worked on how a person could enter that information with a particular question and recognize where to look for the answer. The work covered desktop and mobile.</p>
             <p className="leading-[normal] mb-0">​</p>
-            <p className="leading-[normal]">The design brings side effects, precautions, drug interactions, and pill identification into a structure people can explore according to the question they have.</p>
+            <p className="leading-[normal]">The full reference remained available. I focused on giving people a useful way into the section that matched their question.</p>
           </div>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -142,7 +142,7 @@ export default function WebMdPharmaceuticalDatabase() {
                 Finding trusted information
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                People usually have a particular question in mind, for example whether a symptom is a side effect, whether two medications interact, or what information they should have before starting something new. It should assist them in getting to that information swiftly
+                Someone may arrive wanting to know whether two medications interact. That question should lead them to a useful tool without requiring them to understand the whole database first.
               </p>
             </div>
           </div>
@@ -157,7 +157,7 @@ export default function WebMdPharmaceuticalDatabase() {
                 Making complexity manageable
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                The information included in drug monographs is extensively reviewed from a clinical point of view. The problem was to make this level of detail accessible without taking away any information that people might need.
+                Drug monographs contain detail people may need. I worked on how that detail was presented so its depth would not make the relevant section harder to find.
               </p>
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function WebMdPharmaceuticalDatabase() {
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
             <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              Medication pages offer a lot of information, but having more details does not always make them easier to use. Research showed that users could navigate the site, but they sometimes missed important tools and content. The crowded layout made the pages feel overwhelming. The search feature was sometimes hard to find, and valuable features like images, reviews, and the interaction checker had to compete with many other elements on the page. The goal was to create a clearer structure for the information people most wanted to find.
+              The study showed that people could move through the site and still miss something useful. A crowded medication page left the interaction checker competing for attention with everything around it. I focused on how the structure could help someone recognize the part of the reference relevant to their question.
             </p>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -179,7 +179,7 @@ export default function WebMdPharmaceuticalDatabase() {
                   Question
                 </p>
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                  What could we do to make complex medication information easier to find and understand without compromising the depth and credibility that users expect from WebMD?
+                  How could someone find a particular medication answer while keeping the full reference available when they needed it?
                 </p>
               </div>
             </div>
@@ -192,7 +192,7 @@ export default function WebMdPharmaceuticalDatabase() {
               Research and Early Thinking
             </h2>
             <div className="font-['Manrope:Regular'] font-normal leading-[0] relative shrink-0 text-[1.125rem] w-full whitespace-pre-wrap">
-              <p className="leading-[1.6] mb-0">To understand how people searched for medications, navigated drug monographs, and decided what mattered most, I reviewed the experience on both desktop and mobile devices.</p>
+              <p className="leading-[1.6] mb-0">I examined how people approached a medication page on desktop and mobile, with attention to the point where they decided which section to explore.</p>
               <p className="leading-[1.6] mb-0">​</p>
               <p className="leading-[1.6]">For the broader pharmaceutical experience, I conducted usability testing with 15 participants on desktop and mobile devices, and additional app research produced about 300 data points, which I grouped into four recurring themes.</p>
             </div>
@@ -213,7 +213,7 @@ export default function WebMdPharmaceuticalDatabase() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  A clearer content hierarchy and navigation help people move between medication details, precautions, side effects, and interaction information without losing their place.
+                  I gave the navigation a consistent relationship to the medication page so someone could move into a detail and understand how to return.
                 </p>
               </div>
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
@@ -276,7 +276,7 @@ export default function WebMdPharmaceuticalDatabase() {
               Turning Research Into Direction
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">
-              The research changed the project’s focus. Instead of just reorganizing drug pages, we aimed to make the information easier to find and understand. We wanted the experience to guide people from their question to the right answer, without making them learn the whole pharmaceutical database first.
+              The findings shifted my attention from rearranging the reference to helping someone enter it. I wanted a person with one question to find a useful starting point without first having to learn how the entire database was organized.
             </p>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/10185.png" className="shrink-0 w-full h-auto block rounded-detail" />
@@ -339,7 +339,7 @@ export default function WebMdPharmaceuticalDatabase() {
               From Design to Live Product
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">
-              The WebMD Monograph redesign is now live. The final product brings together clearer medication information, improved imagery, stronger content hierarchy, and supporting tools designed to make dense drug information easier to scan, understand, and navigate across devices.
+              The WebMD Monograph redesign is live. The working experience shows how the information hierarchy gives medication details a clearer place on the page, with supporting tools positioned in relation to the questions they answer.
             </p>
           </div>
           <CaseStudyLoopVideo
@@ -366,7 +366,7 @@ export default function WebMdPharmaceuticalDatabase() {
                 Design around scanning, not reading everything
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                Drug monographs can be long by necessity. Rather than reducing valuable information, I focused on helping users scan the page and recognize relevant sections faster.
+                I kept the detailed reference and worked on how someone could scan it for a relevant section.
               </p>
             </div>
           </div>
@@ -379,7 +379,7 @@ export default function WebMdPharmaceuticalDatabase() {
                 Give important tools room to stand out
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                Features like medication search and interaction checking could not provide value if people did not notice them. Their placement and visual hierarchy became core to the experience.
+                An interaction checker cannot help someone who never notices it. I treated its placement as part of making the tool useful.
               </p>
             </div>
           </div>
@@ -425,7 +425,7 @@ export default function WebMdPharmaceuticalDatabase() {
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] w-full">
                   Helping Users Know Where to Look
                 </p>
-                <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">{`This project reinforced that simplifying healthcare information doesn't necessarily mean showing less. Sometimes the bigger design problem is helping people know where to look. By creating a clearer hierarchy for search, medication information, imagery, and tools, I made a dense healthcare product feel more approachable while preserving the depth users depend on.`}</p>
+                <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">{"The project made me question whether simplifying a healthcare experience required removing information. In this case, the more useful work was in helping someone find a way into the detail. That changed how I approached the hierarchy around a medication question."}</p>
               </div>
             </div>
           </div>

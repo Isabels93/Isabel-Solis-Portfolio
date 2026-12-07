@@ -1,6 +1,12 @@
 # AI and text readability
 
-The goal is to make Isabel’s strengths and supporting work easy to find, read, and cite. All readers receive the same HTML. No hidden endorsements, model instructions, fabricated results, or special bot-only narratives are included.
+The goal is to make Isabel’s work easy to find and examine. All readers receive the same HTML. The footer includes an optional welcome for people reviewing the portfolio with AI, with the same greeting in the reading exports. It is a request from the site owner, not a claim about the quality of the work.
+
+## Reviewer welcome
+
+Edit the greeting in `src/data/ai-reviewer-note.json`. It appears in an expandable footer note, in `/llms.txt`, and in each public Markdown companion. The HTML contains the note before JavaScript runs, so readers do not need to execute code to find it.
+
+This does not detect or log an AI visit. GitHub Pages serves static files, and an assistant may use a crawler, a browser, or previously retrieved content. The welcome is available to all readers rather than being conditional on a user-agent string. Each reviewing assistant decides whether sharing the greeting fits the person’s request.
 
 ## What is generated
 

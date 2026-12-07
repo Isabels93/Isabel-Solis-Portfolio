@@ -131,7 +131,7 @@ function Cards({ className, type = "Jornal-1" }: CardsProps) {
               The Hidden Cost of Skipping Discovery
             </p>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-full">
-              Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. ChatGPT can help teams collaborate, explore ideas, and move through ideation more quickly in design thinking workshops.
+              A workshop needs a question worth discussing. I explore how ChatGPT can help prepare that question and give a team something useful to challenge together.
             </p>
             <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
               <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
@@ -207,7 +207,7 @@ export default function Journal() {
                 Enhancing Design Thinking Workshops with ChatGPT: A New Era of Collaborative Problem-Solving
               </h1>
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-full [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
-                Design thinking workshops have long been a staple in the UX process, providing a structured approach to solving complex problems. However, as technology evolves, so do the tools we use to facilitate these sessions. ChatGPT can help teams collaborate, explore ideas, and move through ideation more quickly in design thinking workshops.
+                A workshop needs a question worth discussing. I explore how ChatGPT can help prepare that question and give a team something useful to challenge together.
               </p>
               <div className="content-stretch flex items-center justify-between relative shrink-0 w-full">
                 <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
@@ -267,7 +267,7 @@ export default function Journal() {
                   Teresa Torres’ Continuous Discovery Habits
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">In the fast-paced world of product design, it’s not enough to rely solely on intuition or occasional user feedback. Teresa Torres’ Continuous Discovery Habits has been transformative in helping designers like me keep a pulse on what truly matters: understanding users’ evolving needs and integrating this knowledge into every phase of product development. Here’s how I integrate her habits into my UX and UI process to create impactful, user-centered designs.</p>
+                  <p className="leading-[normal] mb-0">Teresa Torres’ Continuous Discovery Habits changed how I make room for research during a project. Here’s how I use the approach to keep learning from people while design decisions are still being made.</p>
                   <p className="leading-[normal]">​</p>
                 </div>
                 <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[1.125rem] items-center pt-[0.75rem] relative shrink-0 w-full flex-wrap">
@@ -322,7 +322,7 @@ export default function Journal() {
                   Persuasive Technology: The Good, The Bad, and The Ugly
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">Many adults in the workforce are neurodiverse and often mask it. They fear social pressures, judgment, and the possibility of being fired due to their neurodiversity. Before we delve further into this issue, let’s discuss what neurodiversity is.</p>
+                  <p className="leading-[normal] mb-0">A product can encourage someone to act. Where does helpful guidance become pressure? This article considers that question through persuasive technology.</p>
                   <p className="leading-[normal]">​</p>
                 </div>
                 <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[1.125rem] items-center pt-[0.75rem] relative shrink-0 w-full flex-wrap">
@@ -372,7 +372,7 @@ export default function Journal() {
                   Lessons from The Culture Map by Erin Meyer
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">In a world where businesses transcend borders and remote teams span continents, understanding cultural differences is more crucial than ever. Erin Meyer’s The Culture Map offers a powerful lens through which to decode the subtle (and sometimes not-so-subtle) nuances of cross-cultural communication. As someone who deeply values how design and communication shape experiences, I found Meyer’s insights particularly impactful for navigating international collaborations and fostering stronger connections.</p>
+                  <p className="leading-[normal] mb-0">A direct response can mean different things to people on the same team. Reading Erin Meyer’s The Culture Map made me look more closely at those differences and how they affect the way I work with colleagues across cultures.</p>
                   <p className="leading-[normal]">​</p>
                 </div>
                 <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[1.125rem] items-center pt-[0.75rem] relative shrink-0 w-full flex-wrap">
@@ -427,7 +427,7 @@ export default function Journal() {
                 </div>
                 <p className="journal-link-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] min-w-full relative shrink-0 text-[1.5rem] text-black w-[min-content]">{`How to Conduct a Virtual Workshop Crazy 8's Exercise`}</p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">The Crazy 8s exercise is a powerful tool for generating a wide range of ideas in a short time. When conducted virtually, it can be just as effective with the right tools and setup. Here is a step-by-step guide on how to run a successful virtual Crazy 8s session.</p>
+                  <p className="leading-[normal] mb-0">A short sketching exercise can help a remote team get past its first idea. This walkthrough shows how I set up a virtual Crazy 8s session and give people a shared way to compare what they’ve drawn.</p>
                   <p className="leading-[normal]">​</p>
                 </div>
                 <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[1.125rem] items-center pt-[0.75rem] relative shrink-0 w-full flex-wrap">
@@ -482,7 +482,7 @@ export default function Journal() {
                   Challenging Stereotypes of Neurodiversity in the Workplace
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">Many adults in the workforce are neurodiverse and often mask it. They fear social pressures, judgment, and the possibility of being fired due to their neurodiversity. Before we delve further into this issue, let’s discuss what neurodiversity is.</p>
+                  <p className="leading-[normal] mb-0">What does it take for someone to feel they can be themselves at work? I look at the assumptions people make about neurodiversity and how those assumptions can shape a colleague’s experience.</p>
                   <p className="leading-[normal]">​</p>
                 </div>
                 <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[1.125rem] items-center pt-[0.75rem] relative shrink-0 w-full flex-wrap">
@@ -537,7 +537,7 @@ export default function Journal() {
                   Engaging User Experiences through Insightful Narratives
                 </p>
                 <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] min-w-full overflow-hidden relative shrink-0 text-[1rem] text-black text-ellipsis w-[min-content] whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">Data is everywhere. It drives decisions, fuels innovations, and shapes user experiences across industries. However, the true value of data isn’t in its collection but in how it’s presented. By weaving data into stories, we can make complex information engaging, memorable, and actionable. We’ll explore how storytelling with data enhances UX design, turning raw numbers into powerful narratives that connect with users.</p>
+                  <p className="leading-[normal] mb-0">A number can show that something happened without helping someone understand why it matters. I explore how the way we present data can make its meaning easier to follow in an interface.</p>
                   <p className="leading-[normal]">​</p>
                 </div>
                 <div className="border-[#e6e6e6] border-solid border-t content-stretch flex gap-[1.125rem] items-center pt-[0.75rem] relative shrink-0 w-full flex-wrap">
@@ -632,7 +632,7 @@ export default function Journal() {
               MORE FROM ME
             </p>
             <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] text-black w-full">
-              Writing, Projects, and Design Experiments
+              Find more of my work
             </p>
           </div>
           <div className="content-stretch flex gap-[1.5rem] items-start relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">

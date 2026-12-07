@@ -2,55 +2,55 @@
   {
     "slug": "product-strategy",
     "label": "Product strategy",
-    "cardText": "Linking in the user's needs, business objectives, and technical limitations.",
+    "cardText": "Deciding which problem is worth the team’s attention before choosing what to build.",
     "title": "Product strategy that starts with the right problem",
-    "description": "How Isabel Solis connects user needs, business priorities, and product constraints, with examples from Homegenius, WebMD Search, and SF Standard.",
+    "description": "See how Isabel Solis sets a design direction, with Homegenius as a look at the decisions behind a guided buyer experience.",
     "projectSlug": "homegenius",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "ux-research",
     "label": "UX research",
     "cardText": "Using research and testing to turn assumptions into solid evidence.",
     "title": "UX research that turns observations into design decisions",
-    "description": "Walk through Isabel Solis’s approach to research questions, usability tasks, synthesis, and design priorities through her WebMD and Homegenius case studies.",
+    "description": "How Isabel Solis chooses a research question and carries what she learns into a design decision. Includes examples from WebMD.",
     "projectSlug": "webmd-search",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "interaction-design",
     "label": "Interaction design",
-    "cardText": "Analyze user interactions to identify problems and roadblocks.",
+    "cardText": "Working through what happens when someone takes the next step.",
     "title": "Interaction design that makes the next step clear",
-    "description": "Explore how Isabel Solis designs task flows, progressive decisions, feedback, and recovery, with examples from Homegenius, WebMD Search, and Digi.",
+    "description": "Follow a task from the first action to the point where someone needs help, with examples of Isabel Solis’s interaction design work.",
     "projectSlug": "homegenius",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "systems-thinking",
     "label": "Systems thinking",
-    "cardText": "Creating design patterns that function well beyond a single screen or feature.",
-    "title": "Systems thinking across components, content, and journeys",
-    "description": "See how Isabel Solis considers relationships across design systems and product journeys, with examples from Atomic, WebMD, Associa, and Homegenius.",
+    "cardText": "Checking how a design decision affects the experience beyond the screen in front of me.",
+    "title": "Systems thinking beyond the screen in front of me",
+    "description": "How Isabel Solis works through the connections between parts of a product, with Atomic and Associa as practical examples.",
     "projectSlug": "atomic",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "collaboration",
     "label": "Collaboration",
-    "cardText": "I work closely with the product, engineering, and content teams, as well as other key stakeholders.",
+    "cardText": "Getting the right people involved while there is still room to question the direction.",
     "title": "Design collaboration built around shared decisions",
-    "description": "Follow Isabel Solis’s approach to stakeholder alignment, design reviews, implementation feedback, and documentation through Associa, WebMD Search, and Atomic.",
+    "description": "See how Isabel Solis makes design reviews useful and works through implementation with the team. Includes the Associa project.",
     "projectSlug": "associa",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   },
   {
     "slug": "prototyping-ai",
     "label": "Prototyping + AI",
-    "cardText": "Making ideas concrete from the beginning so that teams can learn before actually building them.",
+    "cardText": "Building enough of an idea to find out whether it deserves to go further.",
     "title": "Prototyping and AI exploration with a clear purpose",
-    "description": "How Isabel Solis frames prototype questions, chooses fidelity, evaluates ideas, and approaches AI assistance, with examples from Homegenius, Digi, Atomic, and WebMD.",
+    "description": "How Isabel Solis chooses what a prototype needs to show, and where AI assistance helps her explore a question before testing it.",
     "projectSlug": "digi",
-    "modifiedOn": "2026-12-06"
+    "modifiedOn": "2026-12-07"
   }
 ]

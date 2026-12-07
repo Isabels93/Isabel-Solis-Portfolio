@@ -29,9 +29,9 @@ export function publicHref(path: string): string {
 }
 
 const portrait = './assets/fbf7e.png'
-export const portfolioDescription = 'I look beyond familiar solutions to create experiences that address real user needs in intuitive, inventive ways.'
+export const portfolioDescription = "I question the familiar way of doing things when it gets in someone’s way. These projects show how I work from that question toward a design people can use."
 export const publicPages: PageMetadata[] = [
-  { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Leader. I help make complex products easy for people to use.', image: portrait },
+  { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Leader. I help make complex products easy for people to use.', image: portrait, modifiedOn: '2026-12-07' },
   ...categories.map(category => ({
     path: category.id === 'ux' ? '/portfolio' : `/portfolio/${category.id}`,
     title: category.id === 'ux' ? 'Portfolio' : category.label,
@@ -39,16 +39,16 @@ export const publicPages: PageMetadata[] = [
     modifiedOn: '2026-12-07',
     image: caseStudies.find(project => project.category === category.id)!.thumb,
   })),
-  { path: '/guide', title: 'Portfolio Guide', description: 'Explore Isabel Solis’s design experience, research, decisions, and case studies through a guided reading path and complete portfolio directory.', image: portrait, modifiedOn: '2026-12-06' },
-  { path: '/about', title: 'About Me', description: 'Hi! I’m a Product Design Leader who combines human-centered design, business strategy, and technology to turn complex challenges into meaningful, scalable digital experiences.', image: './assets/isabel-graduation-portrait.jpeg', modifiedOn: '2026-12-07' },
-  { path: '/journal', title: 'Journal', description: 'Ideas, Experiments & Things Worth Sharing', image: './assets/journal/brain.jpg' },
-  { path: '/contact', title: 'Contact', description: "Let's work together.", image: portrait },
-  { path: '/ai', title: 'Ask Ollie', description: 'Ask Ollie about Isabel’s projects, research, design approach, and collaboration with product and engineering.', image: './assets/about-ollie-avatar.png', restricted: true },
-  { path: '/skills', title: 'Design Skills', documentTitle: 'Product Design Skills & Services | Isabel Solis', description: 'A closer look at how I approach product design, UX research, interfaces, and design tools, with examples from my own projects.', image: portrait, group: 'skills', modifiedOn: '2026-12-07' },
+  { path: '/guide', title: 'Portfolio Guide', description: "Find a starting point in Isabel Solis’s portfolio, then follow the reasoning behind the work into the full case studies.", image: portrait, modifiedOn: '2026-12-07' },
+  { path: '/about', title: 'About Me', description: "Meet Isabel Solis, a Product Design Leader who helps teams understand where people get stuck and work out which design changes are worth making.", image: './assets/isabel-graduation-portrait.jpeg', modifiedOn: '2026-12-07' },
+  { path: '/journal', title: 'Journal', description: 'Ideas, Experiments & Things Worth Sharing', image: './assets/journal/brain.jpg', modifiedOn: '2026-12-07' },
+  { path: '/contact', title: 'Contact', description: "Let's work together.", image: portrait, modifiedOn: '2026-12-07' },
+  { path: '/ai', title: 'Ask Ollie', description: 'Ask Ollie which of Isabel’s projects would be a useful place to start and how she approached the work.', image: './assets/about-ollie-avatar.png', restricted: true },
+  { path: '/skills', title: 'Design Skills', documentTitle: 'Product Design Skills & Services | Isabel Solis', description: "See how I think through a design problem, with examples that follow the work into my own projects.", image: portrait, group: 'skills', modifiedOn: '2026-12-07' },
   ...skills.map(skill => ({ path: `/skills/${skill.slug}`, title: skill.title, documentTitle: `${skill.label} Services | Isabel Solis`, description: skill.description, image: caseStudies.find(project => project.slug === skill.projectSlug)!.thumb, group: 'skills' as const, modifiedOn: skill.modifiedOn })),
   ...approaches.map(approach => ({ path: `/about/${approach.slug}`, title: approach.title, documentTitle: `${approach.label}: My Design Approach | Isabel Solis`, description: approach.description, image: caseStudies.find(project => project.slug === approach.projectSlug)!.thumb, group: 'approach' as const, modifiedOn: approach.modifiedOn })),
   ...toolkit.map(tool => ({ path: `/about/${tool.slug}`, title: tool.title, documentTitle: `${tool.label}: My Design Toolkit | Isabel Solis`, description: tool.description, image: caseStudies.find(project => project.slug === tool.projectSlug)!.thumb, group: 'toolkit' as const, modifiedOn: tool.modifiedOn })),
-  { path: '/areas', title: 'Dallas–Fort Worth Design Services', documentTitle: 'DFW Product Design & UX Services | Isabel Solis', description: 'Product design and UX research for 36 Dallas–Fort Worth business centers, with portfolio examples and willingness to commute for agreed on-site collaboration.', image: portrait, group: 'locations', modifiedOn: '2026-12-06' },
+  { path: '/areas', title: 'Dallas–Fort Worth Design Services', documentTitle: 'DFW Product Design & UX Services | Isabel Solis', description: 'Product design and UX research for 36 Dallas–Fort Worth business centers, with portfolio examples and willingness to commute for agreed on-site collaboration.', image: portrait, group: 'locations', modifiedOn: '2026-12-07' },
   ...locations.map(city => ({ path: `/areas/${city.slug}`, title: `Product design and UX research in ${city.name}, Texas`, documentTitle: `Product Designer in ${city.name}, TX | Isabel Solis`, description: city.description, image: portrait, group: 'locations' as const, modifiedOn: city.modifiedOn })),
   ...caseStudies.filter((project, index, projects) => project.to.startsWith('/portfolio/') && projects.findIndex(other => other.to === project.to) === index)
     .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb, modifiedOn: '2026-12-07' })),

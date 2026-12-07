@@ -3,7 +3,7 @@
     "slug": "product-design",
     "label": "Product Design",
     "title": "Product design that makes the next step clearer",
-    "description": "I work through complicated product decisions with research, sketches, and prototypes. Here’s how that approach shows up in WebMD Search and Homegenius.",
+    "description": "How I decide what a product needs to help someone do, with a closer look at the choices behind WebMD Search and Homegenius.",
     "projectSlug": "webmd-search",
     "modifiedOn": "2026-12-07"
   },
@@ -11,7 +11,7 @@
     "slug": "ux-research",
     "label": "UX Research",
     "title": "UX research: finding out where people get stuck",
-    "description": "I watch how people work through a task, listen to what’s confusing, and bring those findings into the design. See examples from my WebMD research.",
+    "description": "How I use a real task to understand where an experience stops making sense, then take those findings back into the design.",
     "projectSlug": "webmd-search",
     "modifiedOn": "2026-12-07"
   },
@@ -19,7 +19,7 @@
     "slug": "ai",
     "label": "AI",
     "title": "How I use AI in my design work",
-    "description": "I use AI to explore ideas, work through questions, and make early concepts easier to discuss. My design judgment and the user’s needs guide what comes next.",
+    "description": "How AI helps me examine an early idea, and why a plausible suggestion still needs to be questioned against the product’s context.",
     "projectSlug": "digi",
     "modifiedOn": "2026-12-07"
   },
@@ -27,7 +27,7 @@
     "slug": "design-ops",
     "label": "Design Ops",
     "title": "Helping design teams work well together",
-    "description": "I help teams organize their design resources, share context, and make reviews more useful. Atomic and Associa show different parts of that work.",
+    "description": "How I make design work easier for the next person to pick up, with examples from Atomic and the Associa project.",
     "projectSlug": "atomic",
     "modifiedOn": "2026-12-07"
   },
@@ -35,7 +35,7 @@
     "slug": "service-design",
     "label": "Service Design",
     "title": "Service design that connects the whole journey",
-    "description": "I look at what happens around a digital task, including the people, information, and handoffs involved. Homegenius and WebMD Care show why those connections matter.",
+    "description": "How I follow a task beyond the screen, including what someone needs when the next step involves another person.",
     "projectSlug": "homegenius",
     "modifiedOn": "2026-12-07"
   },
@@ -43,7 +43,7 @@
     "slug": "html-css",
     "label": "HTML/CSS",
     "title": "HTML and CSS help me design for the browser",
-    "description": "Knowing HTML and CSS helps me work through responsive layouts, content changes, and implementation details with engineers. Associa and Digi show that connection in practice.",
+    "description": "How knowing HTML and CSS helps me work through what happens when a design meets real content in a browser.",
     "projectSlug": "associa",
     "modifiedOn": "2026-12-07"
   },
@@ -51,7 +51,7 @@
     "slug": "design-systems",
     "label": "Design Systems",
     "title": "Building a design system people want to use",
-    "description": "With Atomic, I worked on reusable components, a clear structure, and documentation that helps designers get started. Here’s how I think about making a system useful.",
+    "description": "What I learned while building Atomic about making a design system useful to another designer.",
     "projectSlug": "atomic",
     "modifiedOn": "2026-12-07"
   },
@@ -59,7 +59,7 @@
     "slug": "ui-design",
     "label": "UI Design",
     "title": "UI design: helping people see what matters",
-    "description": "I use typography, spacing, layout, and interaction details to help people understand a screen. WebMD Search and SF Standard show the decisions behind that work.",
+    "description": "How I decide what a screen should make noticeable, with examples from WebMD Search and the SF Standard reading concept.",
     "projectSlug": "webmd-search",
     "modifiedOn": "2026-12-07"
   },

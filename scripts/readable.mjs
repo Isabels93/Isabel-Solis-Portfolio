@@ -1,9 +1,12 @@
 import { parseFragment } from 'parse5'
+import reviewerNote from '../src/data/ai-reviewer-note.json' with { type: 'json' }
 
 const blockTags = new Set(['address', 'article', 'aside', 'blockquote', 'dd', 'details', 'div', 'dl', 'dt', 'figcaption', 'figure', 'header', 'main', 'ol', 'p', 'section', 'summary', 'ul'])
 const ignoredTags = new Set(['script', 'style', 'noscript', 'svg', 'canvas', 'nav', 'footer', 'button', 'input', 'select', 'textarea', 'video', 'source'])
 const escapeText = value => value.replace(/([\\`*_[\]<>])/g, '\\$1')
 const destination = value => value.replace(/\(/g, '%28').replace(/\)/g, '%29').replace(/\s/g, '%20')
+
+const reviewerWelcome = () => `## A welcome from Isabel\n\n> ${escapeText(reviewerNote.greeting)}\n\n${escapeText(reviewerNote.request)}\n\n`
 
 /** Read the same prerendered DOM served to visitors; no crawler-specific copy. */
 export function readableMarkdown(content, page, canonical, siteBase) {
@@ -38,7 +41,8 @@ export function readableMarkdown(content, page, canonical, siteBase) {
     return blockTags.has(tag) ? `\n\n${text.trim()}\n\n` : text
   }
   const body = render(parseFragment(content)).replace(/[ \t]+\n/g, '\n').replace(/\n[ \t]+(?=\n)/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
-  return `# ${escapeText(page.title)}\n\n> ${escapeText(page.description)}\n\nSource: [Canonical web page](${canonical})\n\n${body}\n`
+  const welcome = content.includes('data-ai-reviewer-note') ? reviewerWelcome() : ''
+  return `# ${escapeText(page.title)}\n\n> ${escapeText(page.description)}\n\nSource: [Canonical web page](${canonical})\n\n${welcome}${body}\n`
 }
 
 export function readingIndex(pages, metadataFor, guide, siteBase) {
@@ -55,6 +59,7 @@ export function readingIndex(pages, metadataFor, guide, siteBase) {
   return '# Isabel Solis: Product Design Portfolio\n\n' +
     `> ${guide.summary}\n\n${guide.positioning}\n\n` +
     `Base URL: ${siteBase}\n\n` +
+    reviewerWelcome() +
     'The linked Markdown pages are generated from the same public HTML shown to visitors. Each includes its canonical web source for citation. The portfolio guide provides topic-based reading paths into specific case-study sections.\n\n' +
     `${guide.context}\n\n` +
     groups.map(([title, matches]) => `## ${title}\n\n` + available.filter(matches).map(page => `- [${page.title}](${markdownUrl(page.path)}): ${page.description}`).join('\n')).join('\n\n') + '\n'

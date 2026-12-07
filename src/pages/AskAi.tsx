@@ -8,55 +8,55 @@ const questions = ['What kind of problems does Isabel work on?', 'Show me a proj
 
 const answers: Record<string, string> = {
   [questions[0]]:
-    'Isabel designs complex digital products where people have to make high-stakes decisions: finding trustworthy health information, choosing a real estate agent, or understanding how a community association works. Her work blends research, systems thinking and UI design.',
+    "Isabel works on products people turn to when they have a difficult decision to make. In WebMD Search, that meant finding an answer to a health question. In Homegenius, it meant explaining what they wanted before speaking with an agent. Her case studies follow the reasoning behind those experiences.",
   [questions[1]]:
-    'WebMD Search is a good one. Isabel ran unmoderated usability tests with 15 participants on desktop and mobile, mapped the journey, and turned what she heard into content-type filters, a WebMD Spotlight module and a clearer hierarchy. It lives under Portfolio → User Experience.',
+    "Try WebMD Search. Isabel tested the experience with 15 participants on desktop and mobile. What she observed led her to reconsider how results were organized and how people could narrow a search. The case study connects those findings to the interface decisions.",
   [questions[2]]:
-    'Closely and early. She brings engineers into discovery, shares context before handing off designs, and builds design-system patterns that are easy to implement. She also writes HTML/CSS and custom Figma plugins, which keeps conversations concrete.',
+    "She brings engineers into the conversation while the design is still taking shape. That makes it easier to work through a constraint together instead of discovering it at handoff. Her experience with HTML and CSS helps make those discussions specific.",
   [questions[3]]:
-    'Start with SF Standard if you like reading-experience design, or WebMD Search if you want to see research turning into product decisions. Both walk through the problem, research, opportunities and key decisions.',
+    "Start with WebMD Search to see how research informed the design. SF Standard is a useful second stop if you’re interested in how she thinks about the experience around an article.",
 }
 
 const projectKnowledge = [
   {
     terms: ['sf standard', 'san francisco standard', 'news', 'reading experience'],
     answer:
-      'In the SF Standard case study, Isabel focused on helping readers navigate local reporting, read comfortably and find a reason to keep exploring. Research moved the work beyond a visual refresh toward navigation, readability, personalization and a small supporting design system.',
+      "For the SF Standard concept, Isabel followed the reader’s journey beyond opening an article. She explored what would help someone stay with a story and find something worth reading next. That question shaped the supporting interactions and the navigation.",
   },
   {
     terms: ['webmd search', 'health search', 'search results'],
     answer:
-      'WebMD Search shows Isabel turning research into product direction. She tested with 15 participants across desktop and mobile, then improved scanability, content-type clarity, relevance and the path from a health question to a trustworthy answer.',
+      "In WebMD Search, Isabel tested how 15 people used the experience on desktop and mobile. She looked closely at the moment someone decided which result to open, then used those observations to rethink how the results were presented.",
   },
   {
     terms: ['webmd classroom', 'classroom', 'health education'],
     answer:
-      'WebMD Classroom is a structured health-learning experience. Isabel clarified progress, lesson navigation and the next action so people could move through videos and supporting material without losing context.',
+      "WebMD Classroom helps people work through health education. Isabel focused on helping learners understand where they were in a lesson and what to do next, so navigating the product would take less attention away from learning.",
   },
   {
     terms: ['webmd pharmaceutical', 'pharmaceutical', 'pharma', 'drug database', 'medication'],
     answer:
-      'The WebMD Pharmaceutical work made dense medication information easier to find and understand. Isabel used usability testing on desktop and mobile to clarify search, hierarchy, side effects, precautions, interactions, images and reviews.',
+      "WebMD’s drug database contains detailed information that can be hard to take in at once. Isabel used usability testing to understand how people looked for a particular answer. The design work gave them more useful ways into the content without removing the detail they might need.",
   },
   {
     terms: ['homegenius', 'home buyer', 'homebuyer', 'real estate agent'],
     answer:
-      'Homegenius Wizard guides homebuyers through location, price and property preferences before matching them with a local agent. Isabel designed it to add useful context and make the transition from online research to human help more meaningful.',
+      "Homegenius gathers a buyer’s preferences before connecting them with a local agent. Isabel designed the questions around what would make that next conversation useful, rather than treating the wizard as a form to complete.",
   },
   {
     terms: ['associa', 'hoa', 'community management'],
     answer:
-      'The Associa Book project transformed a familiar printed guide into a portable, searchable digital resource. Isabel preserved the structure people already knew while improving access, sharing and use in real working environments.',
+      "Isabel turned The Associa Book into a digital resource people could use away from the office. She kept a connection to the printed book’s organization so existing readers could find their way without starting over.",
   },
   {
     terms: ['webmd care', 'healthcare provider', 'find a doctor', 'appointment booking'],
     answer:
-      'WebMD Care helps people compare healthcare providers and move from discovery to scheduling. Isabel brought filters, profiles, reviews, insurance context, availability and booking into a clearer decision-making journey.',
+      "WebMD Care brings finding a provider and booking an appointment into the same journey. Isabel worked through what a patient needed to know before choosing, then considered how the experience should carry that choice into scheduling.",
   },
   {
     terms: ['train my tongue', 'tmt', 'tongue thrust', 'speech therapy'],
     answer:
-      'Train My Tongue is a digital therapy platform for structured speech exercises between appointments. Isabel focused on making assigned practice, program position and progress clear for patients while supporting the provider-led access model.',
+      "Train My Tongue supports speech therapy between appointments. Isabel designed the mobile experience around the exercises a provider assigns and the patient’s place in the program. Access remains connected to the provider through an enrollment code.",
   },
   {
     terms: ['digi', 'illustration plugin', 'figma plugin'],
@@ -82,7 +82,7 @@ function answerQuestion(question: string) {
   if (project) return project.answer
 
   if (q.includes('webmd')) {
-    return 'Isabel’s WebMD work spans Search, Classroom, Pharmaceutical information and WebMD Care. Across those projects she used research and systems thinking to make health information, learning, provider selection and appointment booking easier to understand.'
+    return "Isabel’s WebMD projects cover different moments in a person’s healthcare journey. Search starts with a question; Care follows the decision into finding a provider. The case studies show how she adjusted her approach to the task at hand."
   }
   if (q.includes('where') || q.includes('based') || q.includes('location') || q.includes('dallas')) {
     return 'Isabel is based in the Dallas–Fort Worth area in Texas.'
@@ -91,10 +91,10 @@ function answerQuestion(question: string) {
     return 'Isabel has a BFA in Graphic Design and a master’s degree in UX Experience Design.'
   }
   if (q.includes('experience') || q.includes('background') || q.includes('career') || q.includes('about isabel')) {
-    return 'Isabel is a Senior Product Designer with more than 10 years of experience across health, real estate, membership, financial services and other complex digital products. She works where user needs, business goals and technical constraints meet.'
+    return "Isabel has more than 10 years of experience in product design. Much of her work has been in healthcare and real estate, where a confusing interface can get in the way of an important decision. She uses research to understand that difficulty before choosing a design direction."
   }
   if (q.includes('skill') || q.includes('tool') || q.includes('figma') || q.includes('html') || q.includes('ai')) {
-    return 'Her toolkit includes product strategy, UX research, interaction and UI design, systems thinking, service design, prototyping, design systems, AI, Figma, HTML/CSS and custom Figma plugins.'
+    return "Figma is central to Isabel’s design work. She also works with code and AI tools when a project calls for a working prototype or a closer look at implementation. Her Toolkit pages explain how those tools support particular design decisions."
   }
   if (q.includes('engineer') || q.includes('collaborat') || q.includes('team')) {
     return answers[questions[2]]
@@ -109,13 +109,13 @@ function answerQuestion(question: string) {
     return answers[questions[0]]
   }
 
-  return 'I can answer questions about Isabel’s background, skills, design approach, or a specific case study such as SF Standard, WebMD Search, Homegenius, Associa, Digi or Atomic. Ask me about the project or topic you’re interested in.'
+  return "Ask me about a project you’re curious about, or tell me what kind of work you want to explore. I can point you to a relevant case study and explain why it might be a useful place to start."
 }
 
 type Msg = { from: 'user' | 'ai'; text: string }
 
 export default function AskAi() {
-  const [msgs, setMsgs] = useState<Msg[]>([{ from: 'ai', text: "Hi, I'm Ollie. Ask me about Isabel's projects, research, or how she works with product and engineering." }])
+  const [msgs, setMsgs] = useState<Msg[]>([{ from: 'ai', text: "Hi, I'm Ollie. Tell me what you’d like to know about Isabel’s work, and I’ll help you find a place to start." }])
   const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
   const logRef = useRef<HTMLDivElement>(null)
@@ -156,7 +156,7 @@ export default function AskAi() {
               <div className="flex min-w-px flex-1 flex-col items-start gap-4 text-[#2a2a28] [word-break:break-word]">
                 <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-[1.15] font-medium md:text-[2.75rem] lg:text-[3.4375rem]">Ask Ollie</h1>
                 <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1.125rem] leading-[1.625rem] font-normal">
-                  If you'd like to know about my projects, my research, or the way I work with product and engineering, Ollie can help you get a quick overview of my experience and case studies.
+                  Not sure where to start? Tell Ollie what interests you. He can point you toward a project and give you a little context before you read the case study.
                 </p>
               </div>
             </div>

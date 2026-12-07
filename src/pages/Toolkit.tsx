@@ -73,7 +73,7 @@ export default function Toolkit() {
 
       <section className="flex flex-col items-start gap-5 rounded-panel border border-[#e5e5e5] p-6 md:p-10">
         <h2 className="text-[1.625rem] font-semibold md:text-[2rem]">Bring the right tools to the design problem</h2>
-        <p className="max-w-[68ch] text-[1.0625rem] leading-[1.7]">Tell me about the experience your team is building and the decisions you need to work through. We can discuss a workflow that fits the project.</p>
+        <p className="max-w-[68ch] text-[1.0625rem] leading-[1.7]">Tell me what your team is building and what you’re trying to work out. We can discuss where I could help.</p>
         <Link to="/contact" className="site-button">Contact Isabel</Link>
       </section>
       <a href={`${publicHref('/about')}#toolkit`} className="self-start underline underline-offset-4">← Back to the Toolkit</a>

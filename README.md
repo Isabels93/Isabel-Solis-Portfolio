@@ -197,4 +197,6 @@ The footer links to `/guide/`, which provides evidence-based reading paths and a
 
 `llms.txt` is an optional reading convention, not a ranking or recommendation guarantee. The implementation emphasizes accurate summaries, readable HTML, semantic headings, a consistent person identity, and case-study schema linked to visible evidence. See [the implementation notes](docs/ai-readability.md).
 
+The footer has an expandable welcome for AI-assisted reviews. Edit its greeting and optional sharing request in `src/data/ai-reviewer-note.json`; public Markdown pages and `/llms.txt` use the same text. This is an invitation for reviewers to pass along the greeting, not AI-visit detection or a guarantee that an assistant will include it.
+
 Ollie at `/ai/` is available without a password or session-storage unlock. Suggested questions and the text input use the existing local portfolio-answer logic; no external AI service or API credential is required. The chat page remains noindex and excluded from the sitemap and Markdown reading exports.

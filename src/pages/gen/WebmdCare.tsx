@@ -134,7 +134,7 @@ export default function TheWebMdCareSaaSPlatform() {
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">For WebMD Care, I worked on the mobile journey across provider profiles, patient reviews, specialty and location filters, and appointment availability. The design connects those pieces so people can compare their options and act on their choice within the same experience.</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">I worked on the point where comparing providers becomes a decision to book. The WebMD Care design needed to carry what someone had learned about a provider into the scheduling step, with enough context for that choice to make sense.</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-[1rem]">
@@ -146,7 +146,7 @@ export default function TheWebMdCareSaaSPlatform() {
                 Finding the right provider
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                Users have the option of narrowing down their search according to specialty and location when they are comparing information about providers.
+                Specialty and location filters give someone a starting point for narrowing the provider search.
               </p>
             </div>
           </div>
@@ -161,7 +161,7 @@ export default function TheWebMdCareSaaSPlatform() {
                 Moving from research to action
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                When users have found a provider who meets their requirements, the experience then makes it easier to schedule an appointment.
+                Once someone chooses a provider, the experience carries that choice into scheduling.
               </p>
             </div>
           </div>
@@ -170,9 +170,9 @@ export default function TheWebMdCareSaaSPlatform() {
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
             <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">Getting a healthcare provider is not just a matter of looking for a name or a specialty. People would like to know whether the provider will accept their insurance, what other patients have experienced, if appointments are available, and whether they feel at ease in trusting that provider with their care.</p>
+              <p className="leading-[normal] mb-0">A nearby provider is not necessarily the right provider. Someone may need to check insurance before they can consider an appointment. I wanted to understand which information people needed to rule an option in or out, and when it needed to appear.</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">The information available there was such that some of it was hard to compare. Search interfaces tended to be overwhelming, provider profiles did not include the necessary context, and the scattered information added extra work for users who were already attempting to make a healthcare decision.</p>
+              <p className="leading-[normal]">Useful provider information was scattered across the experience. That made comparison harder and left people doing extra work before they could decide whom to contact.</p>
             </div>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -185,7 +185,7 @@ export default function TheWebMdCareSaaSPlatform() {
                   Question
                 </p>
                 <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                  What could we do to make the process of finding and selecting a healthcare provider more transparent, manageable, and trustworthy?
+                  How could someone find enough context to choose a provider and continue into booking without starting over?
                 </p>
               </div>
             </div>
@@ -198,7 +198,7 @@ export default function TheWebMdCareSaaSPlatform() {
               Research and Early Thinking
             </h2>
             <div className="font-['Manrope:Regular'] font-normal leading-[0] relative shrink-0 text-[1.125rem] w-full whitespace-pre-wrap">
-              <p className="leading-[1.6] mb-0">I carried out moderated usability testing with 10 participants, their ages ranging from 19 to 60. While discussing how they assessed the results and what information affected their decisions, the participants looked for care based on the condition, specialty, and location.</p>
+              <p className="leading-[1.6] mb-0">I ran moderated usability testing with 10 participants aged 19 to 60. As they searched for care, I asked about the information they used to judge a provider. Their explanations helped me understand what needed to be available before someone could make a choice.</p>
               <p className="leading-[1.6] mb-0">​</p>
               <p className="leading-[1.6]">The research showed that merely providing the relevant options was not sufficient; users also needed some context in order to feel confident about making their choice.</p>
             </div>
@@ -219,7 +219,7 @@ export default function TheWebMdCareSaaSPlatform() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  The process by which patients search for healthcare providers was analyzed to identify opportunities for improving filtering, search relevance, and information hierarchy. Initial design concepts aimed to enable users to find providers who matched their healthcare needs with reduced effort.
+                  I examined how patients narrowed the provider search. The early concepts gave the most useful criteria a clearer place in that decision, so someone would not have to work through every option at once.
                 </p>
               </div>
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
@@ -236,7 +236,7 @@ export default function TheWebMdCareSaaSPlatform() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  The evaluation methods patients use to assess providers, including credentials, specialties, reviews, and availability, were examined. Early explorations prioritized organizing essential information to support informed decision-making and foster trust prior to appointment scheduling.
+                  I looked at what patients needed to learn from a profile before considering an appointment. That helped me decide which information belonged near the first comparison and which details could be explored later.
                 </p>
               </div>
             </div>
@@ -255,7 +255,7 @@ export default function TheWebMdCareSaaSPlatform() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  The patient journey was mapped from initial provider discovery through appointment scheduling to identify friction points and disconnected interactions. Insights from this analysis informed the development of a more intuitive experience that supports patients throughout the decision-making process.
+                  I mapped the journey through to scheduling. A choice made during discovery should not be lost when someone is ready to book, so I looked for the points where the connection between those steps broke down.
                 </p>
               </div>
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
@@ -272,7 +272,7 @@ export default function TheWebMdCareSaaSPlatform() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  Opportunities to reduce complexity within the appointment booking experience were investigated. Initial design concepts addressed clearer availability, simplified interactions, and more transparent scheduling steps to enable patients to book appointments with greater confidence.
+                  I explored what the booking flow needed to communicate before asking someone to continue. Appointment availability was part of that question. The sequence should explain enough of the process for the next action to make sense.
                 </p>
               </div>
             </div>
@@ -284,7 +284,7 @@ export default function TheWebMdCareSaaSPlatform() {
               Turning Research Into Direction
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">
-              The focus of the research changed from just improving the search results to helping with the broader process of making decisions about care.
+              The research made me look past the results list. A useful option still needed enough context for someone to decide whether to act on it.
             </p>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/14948.png" className="shrink-0 w-full h-auto block rounded-detail" />
@@ -347,7 +347,7 @@ export default function TheWebMdCareSaaSPlatform() {
               Designing Around the Healthcare Decision
             </h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
-              Since most users of the WebMD app accessed it on Apple devices, I focused first on creating the interface for iPhone and iPad before making any adjustments for Android. To investigate the hierarchy of the drug pages I first used low-fidelity prototypes before proceeding with deeper visual design.
+              I used low-fidelity prototypes to explore how a patient would move from comparing providers to booking. That let me question the sequence before refining the screens.
             </p>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
               <div className="bg-[#ffd1a3] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -365,9 +365,9 @@ export default function TheWebMdCareSaaSPlatform() {
               </div>
             </div>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">Instead of approaching provider discovery in the way of a directory, I based the process on the questions that users naturally asked when assessing care.</p>
+              <p className="leading-[normal] mb-0">I organized the experience around the questions a patient brings to choosing care, so the directory structure would support the decision they were trying to make.</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">The use of filters decreased the search space, the provider profiles gave more meaningful context, the reviews introduced an extra level of transparency, and the information on appointment availability helped transform research into action.</p>
+              <p className="leading-[normal]">Narrowing the search was only one part of the task. A provider profile needed to help someone judge the option, and the availability information needed to make the next step possible.</p>
             </div>
           </div>
           <CaseStudyLoopVideo
@@ -394,7 +394,7 @@ export default function TheWebMdCareSaaSPlatform() {
                 Make filters useful without making them overwhelming
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                Instead of showing the user all possible search options, we grouped the filters around the information that is most useful for narrowing down the results of the providers.
+                I grouped filters around criteria that would help someone rule out an unsuitable provider early.
               </p>
             </div>
           </div>
@@ -407,7 +407,7 @@ export default function TheWebMdCareSaaSPlatform() {
                 Put trust-building information closer to the decision
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                The credentials, specialties, and reviews were just as important as the other information in helping users decide if a provider was the right one for them.
+                A provider profile needed enough context for a patient to judge the option. I considered the profile as part of that comparison rather than as a page of credentials on its own.
               </p>
             </div>
           </div>
@@ -420,7 +420,7 @@ export default function TheWebMdCareSaaSPlatform() {
                 Keep booking inside the journey
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                After users had chosen a provider, they should not then have to go through a separate process in order to book an appointment. In fact, the scheduling process became incorporated into the experience of discovering the provider.
+                I kept scheduling connected to the provider someone had chosen, so booking did not feel like beginning a separate task.
               </p>
             </div>
           </div>
@@ -433,7 +433,7 @@ export default function TheWebMdCareSaaSPlatform() {
                 Balance user and business needs
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                The placement of the featured provider helped achieve the business objectives, but it was still necessary for it to fit in a natural way within the experience and not make the search results seem less trustworthy.
+                Featured placement needed to support the business without making the results harder to trust. I considered how it would be understood alongside the other providers.
               </p>
             </div>
           </div>
@@ -445,9 +445,9 @@ export default function TheWebMdCareSaaSPlatform() {
               Reflection
             </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">{`The project has shown that healthcare search is not merely an information-retrieval problem. People are not just asking 'Who is near me?' They are attempting to work out 'Who can I trust with my care?'`}</p>
+              <p className="leading-[normal] mb-0">{"The work changed how I thought about provider search. Finding a name is only a starting point; someone still needs a reason to trust the choice they are making."}</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">I created an experience which allowed people to find a suitable option and at the same time feel confident enough to take action by enhancing the search structure, the provider information, the reviews, and the scheduling process.</p>
+              <p className="leading-[normal]">I carried that question through the design into scheduling. The case reinforced why a healthcare journey needs to remain understandable at the point where information becomes a decision to act.</p>
             </div>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/14993.png" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />

@@ -126,7 +126,7 @@ export default function Atomic() {
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">I created Atomic as a Figma resource built around reusable components and Atomic Design. The work brings together component structure, documentation, and flexible patterns that designers can adapt across products.</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">I created Atomic around Atomic Design, with examples that follow a basic element into a complete page. The documentation is part of the resource: it helps another designer understand the structure well enough to adapt it.</p>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-[1rem]">
@@ -138,7 +138,7 @@ export default function Atomic() {
                 The System
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                The structure follows Atomic Design principles and progresses from basic elements, such as atoms, through molecules, organisms, templates, and finally to complete pages. Rather than treating each screen as completely new, designers can build experiences using a common collection of flexible components
+                Atomic follows the Atomic Design hierarchy from atoms through complete pages. The progression shows how a small component contributes to a larger pattern, giving designers a foundation they can build on in another screen.
               </p>
             </div>
           </div>
@@ -153,7 +153,7 @@ export default function Atomic() {
                 Why It Matters
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
-                A design system is at its most useful when it achieves consistency without interfering. Atomic was created so that designers could understand it, reuse it, and adapt it in different product environments.
+                I wanted a designer to understand why a pattern existed and feel able to adapt it when their product needed something different.
               </p>
             </div>
           </div>
@@ -162,9 +162,9 @@ export default function Atomic() {
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
             <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
-              <p className="leading-[normal] mb-0">Design systems can easily become either too rigid or too loose.cxToo much structure makes it very difficult for the designer to deal with a new problem. Too little structure leads to duplication of work, inconsistent interfaces and components that are much harder to maintain.</p>
+              <p className="leading-[normal] mb-0">A design system can become difficult to question once it looks complete. If it prescribes too much, the next designer has to work around it. If it explains too little, they are left making the same decisions again without a useful reference.</p>
               <p className="leading-[normal] mb-0">​</p>
-              <p className="leading-[normal]">The problem with Atomic was finding the space between the two: creating a system robust enough to deliver consistency, yet flexible enough to grow.</p>
+              <p className="leading-[normal]">Atomic needed to offer a dependable starting point while leaving room for a product to have its own needs.</p>
             </div>
           </div>
         </div>
@@ -174,7 +174,7 @@ export default function Atomic() {
               Turning Early Thinking Into Direction
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">
-              Make the system understandable before making it extensive. The direction was less about building up a huge component library and more about establishing a clear system as to how the components relate to each other. Each layer needed to build naturally on the one before it:
+              I concentrated on making the system understandable before expanding the library. A designer needed to see how one layer contributed to the next:
             </p>
           </div>
           <div className="content-stretch flex flex-col section-gap items-start relative shrink-0 w-full">
@@ -278,7 +278,7 @@ export default function Atomic() {
                   </div>
                 </div>
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
-                  The gap between finding an illustration and then adding it to the design should be as minimal as possible.
+                  A designer should be able to follow a basic element into a complete page and understand what each layer contributes.
                 </p>
               </div>
             </div>
@@ -298,9 +298,9 @@ export default function Atomic() {
                   Designing the System
                 </p>
                 <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] w-full whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">Instead of beginning with the finished screens and working backward, I organized Atomic from its most basic elements onward. The aim was to make the relationships between components obvious so designers would not only know which ones to use but also understand how the parts of the system fit together.</p>
+                  <p className="leading-[normal] mb-0">I organized Atomic from its basic elements upward. Following the structure into a full page helps explain why the components relate as they do, so a designer can make an informed choice about using them elsewhere.</p>
                   <p className="leading-[normal] mb-0">​</p>
-                  <p className="leading-[normal]">The documentation showed how the structure worked by making the resource easier to navigate and helping designers see how the various elements could be combined in different interfaces.</p>
+                  <p className="leading-[normal]">I kept the documentation close to the components so someone could understand a pattern while deciding whether it fit their work.</p>
                 </div>
               </div>
             </div>
@@ -313,9 +313,9 @@ export default function Atomic() {
                   The System at a Glance
                 </p>
                 <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] w-full whitespace-pre-wrap">
-                  <p className="leading-[normal] mb-0">{`Atomic was developed as a Figma resource so designers could incorporate it into their work and adapt it to different product requirements. The structure establishes a common basis, even though each interface doesn't have to look identical.`}</p>
+                  <p className="leading-[normal] mb-0">{"I released Atomic as a Figma resource that designers could bring into their own projects. The shared structure provides a starting point without deciding the appearance of every product that uses it."}</p>
                   <p className="leading-[normal] mb-0">​</p>
-                  <p className="leading-[normal]">{`The balance between repeatability and flexibility became the system's fundamental principle.`}</p>
+                  <p className="leading-[normal]">{"I used each example to examine how much guidance a designer needed before it started to get in their way."}</p>
                 </div>
               </div>
             </div>
@@ -378,7 +378,7 @@ export default function Atomic() {
                 Make the resource approachable
               </p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] max-w-[62.5rem] relative shrink-0 text-[1rem] text-black w-full">
-                The system was designed for designers of all experience levels, which meant that its structure had to be easy to understand whether the person concerned was new to design systems or already at ease with them.
+                Someone new to design systems needed a way into the file without a separate explanation from its author. I made that first encounter part of the design task.
               </p>
             </div>
           </div>
@@ -388,7 +388,7 @@ export default function Atomic() {
             <h2 id="reflection" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Reflection
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{`I released Atomic into the Figma Community after carrying out two weeks' worth of iteration and testing. The project showed me that designing a system isn't simply about producing reusable components; the bigger challenge is establishing a common language designers can understand, trust, and build on. It led me to think beyond individual interfaces and focus on the systems that make consistent product design possible.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{"I released Atomic in the Figma Community after two weeks of iteration and testing. The work made me think more carefully about the designer who would open the file next. A reusable component is only part of the contribution; the resource also has to explain enough of the reasoning for someone else to build on it."}</p>
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/slots/15245.png" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
