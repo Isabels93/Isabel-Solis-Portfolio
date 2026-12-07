@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 export default function SectionNavigation() {
   useEffect(() => {
     let frame = 0
-    const scrollToSection = () => {
+    const scrollToSection = (event?: Event) => {
       window.cancelAnimationFrame(frame)
       frame = window.requestAnimationFrame(() => {
         const fragment = window.location.hash.slice(1)
@@ -13,7 +13,8 @@ export default function SectionNavigation() {
         try { id = decodeURIComponent(fragment) } catch { return }
         const target = document.getElementById(id)
         if (!target) return
-        target.scrollIntoView({ block: 'start', behavior: 'instant' })
+        const animate = Boolean(event) && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        target.scrollIntoView({ block: 'start', behavior: animate ? 'smooth' : 'instant' })
         target.focus({ preventScroll: true })
       })
     }

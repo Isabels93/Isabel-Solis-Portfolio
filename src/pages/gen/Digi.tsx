@@ -1,3 +1,4 @@
+import CaseStudyHeading from '../../components/CaseStudyHeading'
 import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
@@ -60,9 +61,7 @@ export default function Digi() {
             </div>
             <div className="hero-card hero-card--padded bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[1.5rem] items-start justify-center overflow-clip relative rounded-panel shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] shrink-0 w-full">
               <div className="content-stretch flex flex-col gap-[1.5rem] items-start relative shrink-0 w-full">
-                <h1 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[2.625rem] relative shrink-0 text-[#2a2a28] text-[2rem] w-full">
-                  Digi
-                </h1>
+                <CaseStudyHeading slug="digi" />
               </div>
               <div className="content-stretch flex gap-[1rem] items-start relative shrink-0 flex-wrap">
                 <div className="border border-[#757575] border-solid content-stretch flex flex-col items-start px-[0.625rem] py-[0.25rem] relative rounded-detail shrink-0">
@@ -132,13 +131,11 @@ export default function Digi() {
           </div>
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
-          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
-            What Is Digi?
-          </h2>
+          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
           <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
-            <p className="leading-[normal] mb-0">Illustrations can go a long way to add character and clarity to a product, but the hunt for them and the process of getting them into the design often means you end up abandoning the tool completely. Digi started with a very simple question really: what if finding the right illustration was just as natural a part of designing in Figma as anything else?</p>
+            <p className="leading-[normal] mb-0">Digi is a focused Figma plugin for browsing and placing illustration assets. I designed the plugin’s browsing and selection flow, then prototyped how those steps fit into an active design session.</p>
             <p className="leading-[normal] mb-0">​</p>
-            <p className="leading-[normal]">I built Digi as a focused Figma plugin to allow designers to browse and use illustration assets without having to keep switching back and forth between tools.</p>
+            <p className="leading-[normal]">The work concentrated on the small handoffs between choosing an asset and using it, rather than adding a broad set of unrelated features.</p>
           </div>
           <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
             <div className="bg-[#ffecbd] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">

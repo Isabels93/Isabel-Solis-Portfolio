@@ -38,6 +38,10 @@ export default function AboutMe() {
                   I’m Isabel Solis, a Product Design Leader. I bring user needs, business goals, and technology into the same conversation to help teams turn complex challenges into thoughtful{' '}
                   <span className="whitespace-nowrap">digital experiences.</span>
                 </p>
+                <div className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Link to="/about#design-mindset" className="site-button site-button--secondary max-w-full sm:min-w-[9.375rem]">My design mindset</Link>
+                  <PrimaryButton to="/about#toolkit" className="max-sm:w-full">My toolkit</PrimaryButton>
+                </div>
                 <SocialButtons />
               </div>
               <div className="flex w-full min-w-0 justify-center">
@@ -57,7 +61,7 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex section-gap items-center section-shell relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+      <div id="design-mindset" tabIndex={-1} className="bg-white content-stretch flex section-gap items-center section-shell relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
         <div className="content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[2rem] items-start min-w-px relative">
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[normal] relative shrink-0 text-[2rem] text-black w-full whitespace-pre-wrap">
@@ -119,7 +123,7 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div id="design-approach" className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+      <div id="design-approach" tabIndex={-1} className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="[word-break:break-word] content-stretch flex flex-col section-gap items-start relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[0.875rem] items-start relative shrink-0 text-black w-full">
             <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
@@ -194,7 +198,7 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div id="toolkit" className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+      <div id="toolkit" tabIndex={-1} className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[0.75rem] items-start relative shrink-0 text-black w-full">
             <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[0.75rem] tracking-[0.1rem] uppercase w-full">
@@ -245,7 +249,7 @@ export default function AboutMe() {
               <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#16150f] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-[min-content]">
                 Outside of work
               </p>
-              <p className="[word-break:break-word] font-['Inter'] font-normal leading-[1.9125rem] min-w-full not-italic relative shrink-0 text-[#444] text-[1.125rem] w-[min-content]">{`When I'm not designing, you'll find me at a coffee shop with a good book, or taking long walks with my dog. I believe the best creative work comes from a full life filled with curiosity, rest, and the occasional terrible reality TV show.`}</p>
+              <p className="[word-break:break-word] font-['Inter'] font-normal leading-[1.9125rem] min-w-full not-italic relative shrink-0 text-[#444] text-[1.125rem] w-[min-content]">{`When I'm not designing, you'll find me at a coffee shop with a good book, or taking long walks with my dog. I believe the best creative work comes from a full life filled with curiosity and rest, while continually challenging myself to think outside the box.`}</p>
               <div className="content-stretch flex flex-col gap-[1.125rem] items-start relative shrink-0">
                 <div className="content-stretch flex gap-[1.125rem] items-center relative shrink-0 w-full flex-wrap">
                   <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">

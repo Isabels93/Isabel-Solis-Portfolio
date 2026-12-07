@@ -51,7 +51,7 @@ export const publicPages: PageMetadata[] = [
   { path: '/areas', title: 'Dallas–Fort Worth Design Services', documentTitle: 'DFW Product Design & UX Services | Isabel Solis', description: 'Product design and UX research for 36 Dallas–Fort Worth business centers, with portfolio examples and willingness to commute for agreed on-site collaboration.', image: portrait, group: 'locations', modifiedOn: '2026-12-06' },
   ...locations.map(city => ({ path: `/areas/${city.slug}`, title: `Product design and UX research in ${city.name}, Texas`, documentTitle: `Product Designer in ${city.name}, TX | Isabel Solis`, description: city.description, image: portrait, group: 'locations' as const, modifiedOn: city.modifiedOn })),
   ...caseStudies.filter((project, index, projects) => project.to.startsWith('/portfolio/') && projects.findIndex(other => other.to === project.to) === index)
-    .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb, ...(['sf-standard', 'webmd-pharma', 'associa', 'digi'].includes(project.slug) ? { modifiedOn: '2026-12-06' } : {}) })),
+    .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb, modifiedOn: '2026-12-07' })),
 ]
 
 export const notFoundMetadata: PageMetadata = { path: '/404', title: 'Page not found', description: 'Page not found', image: portrait, restricted: true }

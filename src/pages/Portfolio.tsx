@@ -48,8 +48,11 @@ export default function Portfolio() {
             <p className="font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[normal] whitespace-nowrap text-black">Portfolio</p>
           </div>
           <div className="hero-card hero-card--padded flex w-full flex-col items-start justify-center gap-6 overflow-clip rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0_0.0625rem_0.1875rem_0_rgba(0,0,0,0.1),0_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
-            <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-[normal] font-medium text-[#16150f] md:text-[2.75rem] lg:text-[3.4375rem]">Simplifying complex experiences</h1>
-            <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1.125rem] leading-[1.6] text-[#444]">{portfolioDescription}</p>
+            <h1 className="w-full text-balance font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-[1.2] font-medium text-[#16150f] md:text-[2.75rem] lg:text-[3.4375rem]">
+              Finding the right problem. Making the next{' '}
+              <span className="whitespace-nowrap">move clear.</span>
+            </h1>
+            <p className="w-full text-pretty font-['Hanken_Grotesk:Regular'] text-[1.125rem] leading-[1.6] text-[#444]">{portfolioDescription.replace(/ (?=\S+$)/, '\u00a0')}</p>
           </div>
         </div>
 
@@ -93,7 +96,7 @@ export default function Portfolio() {
                 <div className="flex min-w-0 flex-col items-start justify-center gap-8">
                   <div className="flex w-full flex-col items-start gap-4 [word-break:break-word]">
                     <div className="flex w-full flex-col items-start gap-[0.375rem]">
-                      <p className="w-full font-['Hanken_Grotesk:Regular'] text-[0.75rem] leading-[1rem] font-normal text-[#444]">{c.eyebrow}</p>
+                      <p className="w-full font-['Hanken_Grotesk:Regular'] text-[0.75rem] leading-[1rem] font-normal text-[#444]">{c.title} · {c.eyebrow}</p>
                       <div className="flex w-full min-w-0 items-center gap-4">
                         {c.company && <img
                           src={companyLogos[c.company].src}
@@ -104,7 +107,7 @@ export default function Portfolio() {
                           decoding="async"
                           className="size-12 shrink-0 rounded-detail object-contain md:size-14"
                         />}
-                        <h2 className="min-w-0 flex-1 font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[2.125rem] font-semibold text-black md:text-[2rem] md:leading-[2.625rem]">{c.title}</h2>
+                        <h2 className="min-w-0 flex-1 text-balance font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[2.125rem] font-semibold text-black md:text-[2rem] md:leading-[2.625rem]">{c.headline.replace(/ (?=\S+$)/, '\u00a0')}</h2>
                       </div>
                     </div>
                     <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[normal] font-normal text-[#444]">{c.blurb}</p>
