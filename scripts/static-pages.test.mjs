@@ -3,8 +3,10 @@ import assert from 'node:assert/strict'
 import { readFile, access } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { pageDocument, sitemap, sitemapFiles } from './html.mjs'
+import { readableMarkdown, crawlPolicy } from './readable.mjs'
+import { parse } from 'parse5'
 
-const metadata = { title: 'Existing title & identity', description: 'Existing "summary" <verbatim>', canonical: 'https://isabelcsolis.com/case/example/', image: 'https://isabelcsolis.com/assets/example.jpg' }
+const metadata = { title: 'Existing title & identity', description: 'Existing "summary" <verbatim>', canonical: 'https://isabelcsolis.com/portfolio/example/', image: 'https://isabelcsolis.com/assets/example.jpg' }
 const shell = '<html><head><title>Old</title><meta name="robots" content="noindex"><meta property="og:title" content="Old"></head><body><div id="root"></div></body></html>'
 
 test('initial document escapes metadata, replaces old values once, and preserves narrative verbatim', () => {
@@ -22,7 +24,7 @@ test('drafts and restricted pages remain noindex, sitemap excludes restricted co
   const restricted = pageDocument(shell, '', { ...metadata, restricted: true }, true)
   assert.ok(restricted.includes('content="noindex, nofollow"'))
   assert.ok(!restricted.includes('rel="canonical"'))
-  const xml = sitemap([{ path: '/case/example' }, { path: '/ai', restricted: true }], () => metadata)
+  const xml = sitemap([{ path: '/portfolio/example' }, { path: '/ai', restricted: true }], () => metadata)
   assert.equal((xml.match(/<loc>/g) ?? []).length, 1)
   assert.ok(!xml.includes('/ai'))
 })
@@ -38,9 +40,11 @@ test('production output includes real documents for every baseline route and a s
   }
   assert.ok((await readFile('dist/404.html', 'utf8')).includes('Page not found'))
   const gate = await readFile('dist/ai/index.html', 'utf8')
-  assert.ok(gate.includes('type="password"'))
+  assert.ok(!gate.includes('type="password"'))
+  assert.ok(gate.includes('aria-label="Ask about a project"'))
+  assert.ok(!gate.includes('Password protected'))
   assert.ok(gate.includes('content="noindex, nofollow"'))
-  assert.ok(!gate.includes('Hi, I&#x27;m Ollie.'))
+  assert.ok(gate.includes('Hi, I&#x27;m Ollie.'))
   await assert.rejects(access('dist/.prerender/entry-server.js'))
 })
 
@@ -70,6 +74,7 @@ test('robots and sitemap agree with the explicit build policy', async () => {
       for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
         assert.ok(!url.includes('/password/'))
         assert.ok(!url.includes('/portfolio/ux/'))
+        assert.ok(!/\/(?:approach|toolkit|case)\//.test(new URL(url).pathname), url)
         const canonical = new URL(url)
         const root = new URL(html.match(/rel="canonical" href="([^"]+)"/)[1])
         assert.ok(canonical.pathname.startsWith(root.pathname))
@@ -78,12 +83,15 @@ test('robots and sitemap agree with the explicit build policy', async () => {
         const document = await readFile(`dist/${route}index.html`, 'utf8')
         assert.ok(document.includes(`rel="canonical" href="${url}"`), url)
         assert.ok(document.includes('content="index, follow"'), url)
+        assert.ok(!/href="[^"#]*\/(?:approach|toolkit|case)\//.test(document), `${url}: retired internal link`)
         urls.push(url)
       }
     }
     const locations = JSON.parse(await readFile('src/data/location-index.json', 'utf8'))
     const skills = JSON.parse(await readFile('src/data/skill-index.json', 'utf8'))
-    assert.equal(urls.length, 19 + skills.length + 1 + locations.length + 1)
+    const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
+    const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
+    assert.equal(urls.length, 20 + skills.length + 1 + locations.length + 1 + approaches.length + toolkit.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -112,7 +120,7 @@ test('each homepage skill has an evidence page, unique metadata, and service/bre
     assert.equal((html.match(/<h1\b/g) ?? []).length, 1, skill.slug)
     assert.ok(html.includes('Read the case study'), skill.slug)
     assert.ok(html.includes('Related skills'), skill.slug)
-    assert.ok(html.includes(`/case/${skill.projectSlug}/`), skill.slug)
+    assert.ok(html.includes(`/portfolio/${skill.projectSlug}/`), skill.slug)
     const title = html.match(/<title>([^<]+)<\/title>/)[1]
     assert.ok(!titles.has(title)); titles.add(title)
     const schema = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])
@@ -126,6 +134,80 @@ test('structured data cannot terminate its JSON script element', () => {
   const json = html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1]
   assert.equal(JSON.parse(json).name, '</script><script>bad()</script>')
   assert.ok(!json.includes('<'))
+})
+
+test('all six About cards open crawlable process guides with working case-study references', async () => {
+  const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
+  assert.deepEqual(approaches.map(item => item.slug), ['product-strategy', 'ux-research', 'interaction-design', 'systems-thinking', 'collaboration', 'prototyping-ai'])
+  const about = await readFile('dist/about/index.html', 'utf8')
+  const titles = new Set()
+  for (const approach of approaches) {
+    assert.ok(about.includes(`/about/${approach.slug}/`), approach.slug)
+    const html = await readFile(`dist/about/${approach.slug}/index.html`, 'utf8')
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1, approach.slug)
+    assert.equal((html.match(/<aside\b/g) ?? []).length, 4, approach.slug)
+    assert.ok(html.includes('What this approach produces'), approach.slug)
+    assert.ok(html.includes('Back to What I Bring to the Table'), approach.slug)
+    const title = html.match(/<title>([^<]+)<\/title>/)[1]
+    assert.ok(!titles.has(title)); titles.add(title)
+    const references = [...html.matchAll(/href="[^"]*\/portfolio\/([^/]+)\/"/g)].map(match => match[1])
+    assert.ok(new Set(references).size >= 2, approach.slug)
+    assert.ok(references.includes(approach.projectSlug), approach.slug)
+    for (const slug of references) await access(`dist/portfolio/${slug}/index.html`)
+    const schema = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])
+    const breadcrumbs = schema['@graph'].find(item => item['@type'] === 'BreadcrumbList')
+    assert.ok(breadcrumbs.itemListElement[1].item.endsWith('/about/'), approach.slug)
+    assert.equal(breadcrumbs.itemListElement.at(-1).name, approach.label)
+  }
+  const root = await readFile('dist/index.html', 'utf8')
+  if (root.includes('data-discovery="public"')) {
+    const sitemap = await readFile('dist/sitemaps/approach.xml', 'utf8')
+    assert.equal((sitemap.match(/<url>/g) ?? []).length, 6)
+    for (const approach of approaches) assert.ok(sitemap.includes(`/about/${approach.slug}/`))
+  }
+})
+
+test('every Toolkit item has a guide with links to real, stable case-study section targets', async () => {
+  const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
+  const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))
+  assert.equal(toolkit.length, 11)
+  const about = await readFile('dist/about/index.html', 'utf8')
+  assert.ok(about.includes('id="toolkit"'))
+  const titles = new Set(), descriptions = new Set(), targets = new Set()
+  for (const tool of toolkit) {
+    assert.ok(about.includes(`/about/${tool.slug}/`), tool.slug)
+    const html = await readFile(`dist/about/${tool.slug}/index.html`, 'utf8')
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1, tool.slug)
+    assert.equal((html.match(/<aside\b/g) ?? []).length, 3, tool.slug)
+    assert.ok(html.includes('Where it fits in my workflow'), tool.slug)
+    const title = html.match(/<title>([^<]+)<\/title>/)[1]
+    assert.ok(!titles.has(title)); titles.add(title)
+    assert.ok(!descriptions.has(tool.description)); descriptions.add(tool.description)
+    const references = [...html.matchAll(/href="[^"]*\/portfolio\/([^/]+)\/#([^"]+)"/g)]
+    assert.equal(references.length, 6, tool.slug)
+    for (const [, slug, fragment] of references) {
+      assert.ok(sections[slug]?.[fragment], `${tool.slug}: ${slug}#${fragment}`)
+      const document = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
+      assert.equal(document.split(`id="${fragment}"`).length - 1, 1, `${slug}#${fragment}`)
+      targets.add(`${slug}#${fragment}`)
+    }
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)[1]
+    assert.ok(!canonical.includes('#'), tool.slug)
+    const schema = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])
+    const crumbs = schema['@graph'].find(item => item['@type'] === 'BreadcrumbList').itemListElement
+    assert.ok(crumbs[1].item.endsWith('/about/'))
+    assert.equal(crumbs.at(-1).name, tool.label)
+  }
+  assert.ok(targets.size >= 15)
+  for (const [slug, anchors] of Object.entries(sections)) {
+    const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
+    for (const fragment of Object.keys(anchors)) assert.equal(html.split(`id="${fragment}"`).length - 1, 1)
+  }
+  const root = await readFile('dist/index.html', 'utf8')
+  if (root.includes('data-discovery="public"')) {
+    const xml = await readFile('dist/sitemaps/toolkit.xml', 'utf8')
+    assert.equal((xml.match(/<url>/g) ?? []).length, 11)
+  }
 })
 
 test('city coverage stays within the requested airport radius and curated release limit', async () => {
@@ -157,9 +239,169 @@ test('city coverage stays within the requested airport radius and curated releas
     assert.ok(schema['@graph'].some(item => item['@type'] === 'Service' && item.areaServed?.name === city.name), city.slug)
     assert.ok(!schema['@graph'].some(item => item['@type'] === 'LocalBusiness'), city.slug)
     for (const slug of city.skills) assert.ok(html.includes(`/skills/${slug}/`), city.slug)
-    for (const slug of city.projects) assert.ok(html.includes(`/case/${slug}/`), city.slug)
+    for (const slug of city.projects) assert.ok(html.includes(`/portfolio/${slug}/`), city.slug)
   }
   for (const slug of ['westlake', 'addison', 'plano', 'irving', 'coppell']) assert.ok(cities.some(city => city.slug === slug), slug)
   const homepage = await readFile('dist/index.html', 'utf8')
   for (const skill of JSON.parse(await readFile('src/data/skill-index.json', 'utf8'))) assert.ok(homepage.includes(`/skills/${skill.slug}/`))
+})
+
+test('canonical child URLs, visible breadcrumbs, schema, and selected parent navigation agree', async () => {
+  const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
+  const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
+  const baseline = JSON.parse(await readFile('docs/baseline.json', 'utf8'))
+  const cases = baseline.routes.filter(route => route.startsWith('/case/')).map(route => route.replace('/case/', '/portfolio/'))
+  const routes = [...approaches.map(item => `/about/${item.slug}`), ...toolkit.map(item => `/about/${item.slug}`), ...cases, '/portfolio/product', '/portfolio/figma', '/portfolio/brand']
+  for (const route of routes) {
+    const html = await readFile(`dist${route}/index.html`, 'utf8')
+    const parent = route.startsWith('/about/') ? '/about/' : '/portfolio/'
+    const primary = html.match(/<nav aria-label="Primary"[\s\S]*?<\/nav>/)[0]
+    const current = [...primary.matchAll(/<a\b[^>]*aria-current="page"[^>]*>/g)]
+    assert.equal(current.length, 2, `${route}: desktop and mobile`)
+    for (const [tag] of current) assert.ok(tag.includes(`href="${parent}"`), route)
+    const schema = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])
+    const crumbs = schema['@graph'].find(item => item['@type'] === 'BreadcrumbList').itemListElement
+    assert.equal(crumbs.length, 3, route)
+    assert.equal(new URL(crumbs[1].item).pathname, parent, route)
+    assert.equal(new URL(crumbs[2].item).pathname, `${route}/`, route)
+    assert.ok(html.match(/<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/)?.[0].includes(`href="${parent}"`), route)
+  }
+})
+
+test('every retired guide and case-study URL redirects to its canonical page and preserves deep links', async () => {
+  const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
+  const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
+  const baseline = JSON.parse(await readFile('docs/baseline.json', 'utf8'))
+  const aliases = [...approaches.map(item => [`/approach/${item.slug}`, `/about/${item.slug}/`]), ...toolkit.map(item => [`/toolkit/${item.slug}`, `/about/${item.slug}/`]), ...baseline.routes.filter(route => route.startsWith('/case/')).map(route => [route, `${route.replace('/case/', '/portfolio/')}/`])]
+  for (const [oldPath, destination] of aliases) {
+    const html = await readFile(`dist${oldPath}/index.html`, 'utf8')
+    assert.ok(html.includes(`location.replace(${JSON.stringify(destination)}+location.search+location.hash)`), oldPath)
+    assert.ok(html.includes('<nav'), `${oldPath}: readable no-JavaScript fallback`)
+    assert.ok(!html.includes('http-equiv="refresh"'), `${oldPath}: retain native fragment navigation`)
+    assert.ok(html.includes(`rel="canonical" href="https://isabelcsolis.com${destination}"`), oldPath)
+    await access(`dist${destination}index.html`)
+  }
+})
+
+function walkNodes(node, visit) {
+  visit(node)
+  for (const child of node.childNodes ?? []) walkNodes(child, visit)
+}
+function nodeText(node) {
+  if (node.nodeName === '#text') return node.value
+  if (node.tagName === 'br') return ' '
+  return (node.childNodes ?? []).map(nodeText).join('')
+}
+const normalizeText = value => value.replace(/\u200b/g, '').replace(/\s+/g, ' ').trim()
+async function publicDocuments() {
+  const root = await readFile('dist/index.html', 'utf8')
+  if (!root.includes('data-discovery="public"')) return []
+  const index = await readFile('dist/sitemap.xml', 'utf8')
+  const result = []
+  for (const [, file] of index.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const xml = await readFile('dist' + new URL(file).pathname, 'utf8')
+    for (const [, url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      const path = new URL(url).pathname
+      result.push({ url, path, html: await readFile(`dist${path}index.html`, 'utf8') })
+    }
+  }
+  return result
+}
+
+test('Markdown export preserves prose, links and section targets while removing controls and scripts', () => {
+  const html = '<nav>Menu chrome</nav><h1>Example</h1><p>Research &amp; decisions with <a href="/portfolio/example/#evidence">project evidence</a>.</p><h2 id="evidence">Evidence</h2><section hidden data-readable-panel=""><p>Second tab is available to readers.</p></section><div aria-hidden="true">Decorative text</div><button>Drag control</button><script>privateJS()</script><footer>Footer chrome</footer>'
+  const md = readableMarkdown(html, { title: 'Example', description: 'A real description' }, 'https://example.com/portfolio/example/', 'https://example.com/')
+  assert.ok(md.includes('Research & decisions with [project evidence](https://example.com/portfolio/example/#evidence).'))
+  assert.ok(md.includes('## Evidence'))
+  assert.ok(md.includes('[Link to this section](https://example.com/portfolio/example/#evidence)'))
+  assert.ok(md.includes('Second tab is available to readers.'))
+  for (const omitted of ['Menu chrome', 'Footer chrome', 'privateJS', 'Drag control', 'Decorative text']) assert.ok(!md.includes(omitted), omitted)
+})
+
+test('public reading index covers every canonical page, and each Markdown copy preserves visible prose', async () => {
+  const documents = await publicDocuments()
+  await assert.rejects(access('dist/ai/index.md'))
+  await assert.rejects(access('dist/case/webmd-search/index.md'))
+  if (!documents.length) {
+    await assert.rejects(access('dist/llms.txt'))
+    await assert.rejects(access('dist/index.md'))
+    return
+  }
+  const index = await readFile('dist/llms.txt', 'utf8')
+  const references = [...index.matchAll(/\]\((https:\/\/[^)]+\/index\.md)\)/g)].map(match => match[1])
+  assert.equal(references.length, documents.length)
+  assert.equal(new Set(references).size, documents.length)
+  let paragraphs = 0
+  for (const { url, path, html } of documents) {
+    const markdownURL = new URL('index.md', url).href
+    assert.ok(references.includes(markdownURL), url)
+    assert.ok(html.includes(`rel="alternate" type="text/markdown" href="${markdownURL}"`), url)
+    assert.ok(html.includes('rel="describedby" href="https://isabelcsolis.com/llms.txt"'), url)
+    const md = await readFile(`dist${path}index.md`, 'utf8')
+    assert.ok(md.includes(`[Canonical web page](${url})`), url)
+    assert.ok(!/<(?:script|style|svg|button)\b/.test(md), url)
+    const readable = normalizeText(md.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\\([\\`*_[\]<>])/g, '$1'))
+    function check(node) {
+      const attrs = Object.fromEntries((node.attrs ?? []).map(attr => [attr.name, attr.value]))
+      if (['script', 'style', 'nav', 'footer', 'button', 'svg', 'noscript'].includes(node.tagName) || attrs['aria-hidden'] === 'true' || (attrs.class ?? '').split(' ').includes('sr-only')) return
+      if (node.tagName === 'p') {
+        const text = normalizeText(nodeText(node))
+        if (text.length >= 140) { assert.ok(readable.includes(text), `${url}: missing ${text.slice(0, 100)}`); paragraphs++ }
+      }
+      for (const child of node.childNodes ?? []) check(child)
+    }
+    check(parse(html))
+    assert.ok(!/\]\(https:\/\/isabelcsolis\.com\/(?:approach|toolkit|case)\//.test(md), url)
+  }
+  assert.ok(paragraphs > 350, `Verified ${paragraphs} substantive paragraphs`)
+})
+
+test('AI search/user crawler groups retain the gate exclusion and drafts block crawling', async () => {
+  const href = path => path + '/'
+  assert.equal(crawlPolicy(false, href, 'https://example.com/sitemap.xml'), 'User-agent: *\nDisallow: /\n')
+  const policy = crawlPolicy(true, href, 'https://example.com/sitemap.xml')
+  for (const agent of ['*', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User']) {
+    assert.ok(policy.includes(`User-agent: ${agent}\nAllow: /\nDisallow: /ai/`), agent)
+  }
+  const root = await readFile('dist/index.html', 'utf8')
+  const robots = await readFile('dist/robots.txt', 'utf8')
+  if (root.includes('data-discovery="public"')) assert.equal(robots, policy.replaceAll('https://example.com/', 'https://isabelcsolis.com/'))
+  const gate = await readFile('dist/ai/index.html', 'utf8')
+  assert.ok(!gate.includes('type="text/markdown"'))
+  assert.ok(!gate.includes('rel="describedby"'))
+})
+
+test('all public pages have one semantic main heading and case-study schema identifies the authored work', async () => {
+  for (const { url, path, html } of await publicDocuments()) {
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1, url)
+    const graph = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph']
+    const person = graph.find(item => item['@type'] === 'Person')
+    assert.equal(person.jobTitle, 'Product Design Leader', url)
+    if (path === '/about/') assert.ok(graph.some(item => item['@type'] === 'ProfilePage' && item.mainEntity['@id'] === person['@id']))
+    const caseStudy = graph.find(item => item['@type'] === 'CreativeWork')
+    if (caseStudy) {
+      assert.equal(caseStudy.author['@id'], person['@id'])
+      assert.equal(caseStudy.url, url)
+      for (const section of caseStudy.hasPart ?? []) assert.ok(html.includes(`id="${new URL(section.url).hash.slice(1)}"`), section.url)
+    }
+  }
+})
+
+test('portfolio guide routes readers to real case-study evidence and remains in the public sitemap', async () => {
+  const data = JSON.parse(await readFile('src/data/portfolio-guide.json', 'utf8'))
+  const html = await readFile('dist/guide/index.html', 'utf8')
+  assert.ok(html.includes('A guide to my portfolio'))
+  for (const reading of data.readingPaths) for (const link of reading.links) {
+    const [path, id] = link.path.split('#')
+    const destination = await readFile(`dist${path}/index.html`, 'utf8')
+    assert.ok(html.includes(`href="${path}/${id ? '#' + id : ''}"`), link.path)
+    if (id) assert.ok(destination.includes(`id="${id}"`), link.path)
+  }
+  const root = await readFile('dist/index.html', 'utf8')
+  assert.ok(root.includes('href="/guide/"'))
+  if (root.includes('data-discovery="public"')) assert.ok((await readFile('dist/sitemaps/pages.xml', 'utf8')).includes('https://isabelcsolis.com/guide/'))
+  const portfolio = await readFile('dist/portfolio/index.html', 'utf8')
+  assert.ok(!portfolio.includes('space-tech startup'))
+  const search = await readFile('dist/portfolio/webmd-search/index.html', 'utf8')
+  for (const name of ['spotlight', 'filters', 'slideshows']) assert.ok(search.includes(`id="search-feature-panel-${name}"`), name)
 })

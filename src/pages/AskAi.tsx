@@ -1,9 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import Reveal from '../components/Reveal'
-import { DotBackground, PageTag, PrimaryButton } from '../components/ui'
-import { lock, tryUnlock, useUnlocked } from '../lib/access'
+import { DotBackground, PageTag } from '../components/ui'
 
 const questions = ['What kind of problems does Isabel work on?', 'Show me a project that involved research.', 'How does Isabel work with engineers?', 'What case study should I start with?']
 
@@ -116,9 +115,6 @@ function answerQuestion(question: string) {
 type Msg = { from: 'user' | 'ai'; text: string }
 
 export default function AskAi() {
-  const unlocked = useUnlocked()
-  const [pw, setPw] = useState('')
-  const [error, setError] = useState(false)
   const [msgs, setMsgs] = useState<Msg[]>([{ from: 'ai', text: "Hi, I'm Ollie. Ask me about Isabel's projects, research, or how she works with product and engineering." }])
   const [draft, setDraft] = useState('')
   const [typing, setTyping] = useState(false)
@@ -128,22 +124,7 @@ export default function AskAi() {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' })
   }, [msgs, typing])
 
-  const unlock = (e: FormEvent) => {
-    e.preventDefault()
-    if (tryUnlock(pw)) {
-      setError(false)
-      setPw('')
-    } else {
-      setError(true)
-    }
-  }
-
   const ask = (q: string) => {
-    if (!unlocked) {
-      setError(true)
-      document.getElementById('ai-password')?.focus()
-      return
-    }
     const text = q.trim()
     if (!text) return
     setMsgs((m) => [...m, { from: 'user', text }])
@@ -166,15 +147,15 @@ export default function AskAi() {
       <DotBackground className="flex w-full flex-col items-center justify-center section-shell">
         <div className="relative flex w-full flex-col items-center justify-center section-gap">
           <SiteNav ollieMode="ask" />
-          <div className="hero-frame flex w-full flex-col items-start gap-[14px]">
+          <div className="hero-frame flex w-full flex-col items-start gap-[0.875rem]">
             <PageTag>Ask Ollie</PageTag>
-            <div className="hero-card hero-card--padded flex w-full items-start gap-6 rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0_1px_3px_0_rgba(0,0,0,0.1),0_1px_2px_-1px_rgba(0,0,0,0.1)] max-md:flex-col md:gap-10">
-              <div className="relative size-[90px] shrink-0 overflow-hidden rounded-full bg-black md:size-[97px]">
+            <div className="hero-card hero-card--padded flex w-full items-start gap-6 rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0_0.0625rem_0.1875rem_0_rgba(0,0,0,0.1),0_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] max-md:flex-col md:gap-10">
+              <div className="relative size-[5.625rem] shrink-0 overflow-hidden rounded-full bg-black md:size-[6.0625rem]">
                 <img src="./assets/ollie-ai-avatar.gif" alt="Ollie" className="absolute top-[12.95%] left-[13.31%] size-[74.7%] max-w-none" />
               </div>
               <div className="flex min-w-px flex-1 flex-col items-start gap-4 text-[#2a2a28] [word-break:break-word]">
-                <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[34px] leading-[1.15] font-medium md:text-[44px] lg:text-[55px]">Ask Ollie</h1>
-                <p className="w-full font-['Hanken_Grotesk:Regular'] text-[18px] leading-[26px] font-normal">
+                <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-[1.15] font-medium md:text-[2.75rem] lg:text-[3.4375rem]">Ask Ollie</h1>
+                <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1.125rem] leading-[1.625rem] font-normal">
                   If you'd like to know about my projects, my research, or the way I work with product and engineering, Ollie can help you get a quick overview of my experience and case studies.
                 </p>
               </div>
@@ -185,95 +166,65 @@ export default function AskAi() {
 
       <section className="flex w-full flex-col items-start bg-white section-shell">
         <div className="flex w-full items-start section-gap max-md:flex-col max-md:items-stretch">
-          <Reveal className="flex min-w-px flex-1 flex-col items-start self-stretch rounded-detail bg-white drop-shadow-[0_4px_5px_rgba(0,0,0,0.1)]">
-            <div className="flex w-full items-center gap-3 rounded-t-[12px] bg-[#16150f] px-6 py-[18px]">
-              <div className="relative size-[60px] shrink-0 overflow-hidden rounded-full bg-black">
+          <Reveal className="flex min-w-px flex-1 flex-col items-start self-stretch rounded-detail bg-white drop-shadow-[0_0.25rem_0.3125rem_rgba(0,0,0,0.1)]">
+            <div className="flex w-full items-center gap-3 rounded-t-[0.75rem] bg-[#16150f] px-6 py-[1.125rem]">
+              <div className="relative size-[3.75rem] shrink-0 overflow-hidden rounded-full bg-black">
                 <img src="./assets/about-ollie-avatar.png" alt="Ollie" className="absolute top-[-23.49%] left-[4.88%] h-[119.57%] w-[89.82%] max-w-none" />
               </div>
-              <div className="flex min-w-px flex-1 flex-col items-start gap-[6px]">
-                <p className="w-full font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] text-white">Ollie</p>
+              <div className="flex min-w-px flex-1 flex-col items-start gap-[0.375rem]">
+                <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[normal] text-white">Ollie</p>
                 <div className="flex w-full items-center gap-2">
-                  <span className="relative size-[6px] shrink-0 rounded-detail bg-[#4ade80]">
+                  <span className="relative size-[0.375rem] shrink-0 rounded-detail bg-[#4ade80]">
                     <span className="absolute inset-0 rounded-full bg-[#4ade80]" style={{ animation: 'ping-ring 1.8s ease-out infinite' }} />
                   </span>
-                  <p className="min-w-px flex-1 font-['Hanken_Grotesk:Regular'] text-[14px] leading-[normal] text-white">{unlocked ? 'Unlocked · Available 24/7' : 'Password protected · Available 24/7'}</p>
-                  {unlocked && (
-                    <button type="button" onClick={lock} className="site-button site-button--compact">
-                      Lock
-                    </button>
-                  )}
+                  <p className="min-w-px flex-1 font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal] text-white">Available 24/7</p>
                 </div>
               </div>
             </div>
 
-            {unlocked ? (
-              <div className="flex min-h-[320px] w-full flex-1 flex-col rounded-b-[12px] border-x border-b border-solid border-[#e6e6e6] bg-white">
-                <div ref={logRef} className="flex max-h-[340px] flex-1 flex-col gap-3 overflow-y-auto p-5">
-                  {msgs.map((m, i) => (
-                    <div
-                      key={i}
-                      className={`max-w-[85%] rounded-detail px-4 py-3 font-['Hanken_Grotesk:Regular'] text-[15px] leading-[1.45] ${m.from === 'user' ? 'self-end bg-[#4a3aff] text-white' : 'self-start bg-[#f3f5fd] text-[#16150f]'}`}
-                      style={{ animation: 'fade-up 0.4s cubic-bezier(0.22,1,0.36,1) both' }}
-                    >
-                      {m.text}
-                    </div>
-                  ))}
-                  {typing && (
-                    <div className="flex w-fit gap-1 rounded-detail bg-[#f3f5fd] px-4 py-3">
-                      {[0, 1, 2].map((d) => (
-                        <span key={d} className="size-[6px] rounded-full bg-[#4a3aff]" style={{ animation: `float-bob 0.9s ease-in-out ${d * 0.15}s infinite` }} />
-                      ))}
-                    </div>
-                  )}
-                </div>
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    ask(draft)
-                  }}
-                  className="flex gap-2 border-t border-solid border-[#e6e6e6] p-3"
-                >
-                  <input
-                    aria-label="Ask about a project"
-                    value={draft}
-                    onChange={(e) => setDraft(e.target.value)}
-                    placeholder="Ask about a project…"
-                    className="site-field flex-1 px-[14px] py-[10px] text-[16px]"
-                  />
-                  <button type="submit" className="site-button">
-                    Send
-                  </button>
-                </form>
+            <div className="flex min-h-[20rem] w-full flex-1 flex-col rounded-b-[0.75rem] border-x border-b border-solid border-[#e6e6e6] bg-white">
+              <div ref={logRef} className="flex max-h-[21.25rem] flex-1 flex-col gap-3 overflow-y-auto p-5">
+                {msgs.map((m, i) => (
+                  <div
+                    key={i}
+                    className={`max-w-[85%] rounded-detail px-4 py-3 font-['Hanken_Grotesk:Regular'] text-[0.9375rem] leading-[1.45] ${m.from === 'user' ? 'self-end bg-[#4a3aff] text-white' : 'self-start bg-[#f3f5fd] text-[#16150f]'}`}
+                    style={{ animation: 'fade-up 0.4s cubic-bezier(0.22,1,0.36,1) both' }}
+                  >
+                    {m.text}
+                  </div>
+                ))}
+                {typing && (
+                  <div className="flex w-fit gap-1 rounded-detail bg-[#f3f5fd] px-4 py-3">
+                    {[0, 1, 2].map((d) => (
+                      <span key={d} className="size-[0.375rem] rounded-full bg-[#4a3aff]" style={{ animation: `float-bob 0.9s ease-in-out ${d * 0.15}s infinite` }} />
+                    ))}
+                  </div>
+                )}
               </div>
-            ) : (
-              <form onSubmit={unlock} className="flex w-full flex-1 flex-col items-center justify-center gap-5 rounded-b-[12px] border-x border-b border-solid border-[#e6e6e6] px-6 py-10">
-                <div className="flex w-full flex-col items-center justify-center gap-[14px] text-center [word-break:break-word]">
-                  <p className="font-['Hanken_Grotesk:Regular'] text-[14px] leading-[normal] whitespace-nowrap text-[#888]">Enter the password to continue</p>
-                </div>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  ask(draft)
+                }}
+                className="flex gap-2 border-t border-solid border-[#e6e6e6] p-3"
+              >
                 <input
-                  id="ai-password"
-                  aria-label="Password"
-                  type="password"
-                  value={pw}
-                  onChange={(e) => {
-                    setPw(e.target.value)
-                    setError(false)
-                  }}
-                  placeholder="Password"
-                  aria-invalid={error}
-                  className="site-field h-[43px] w-full max-w-[375px] px-[14px] py-[10px] text-[16px] placeholder:text-[#757575]"
-                  style={error ? { animation: 'shake 0.4s' } : undefined}
+                  aria-label="Ask about a project"
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  placeholder="Ask about a project…"
+                  className="site-field min-w-0 flex-1 px-[0.875rem] py-[0.625rem] text-[1rem]"
                 />
-                {error && <p className="-mt-2 font-['Hanken_Grotesk:Regular'] text-[13px] text-red-500">That password isn't right. Try again, or request access from the contact page.</p>}
-                <PrimaryButton type="submit" className="max-w-[250px] w-full">
-                  Unlock
-                </PrimaryButton>
+                <button type="submit" className="site-button">
+                  Send
+                </button>
               </form>
-            )}
+            </div>
+
           </Reveal>
 
           <Reveal delay={120} className="flex min-w-px flex-1 flex-col items-start gap-6">
-            <p className="w-full font-['Hanken_Grotesk:Medium'] text-[24px] leading-[32px] font-medium text-[#16150f]">Things you can ask</p>
+            <p className="w-full font-['Hanken_Grotesk:Medium'] text-[1.5rem] leading-[2rem] font-medium text-[#16150f]">Things you can ask</p>
             <div className="flex w-full flex-col items-start gap-4">
               {questions.map((q) => (
                 <button
@@ -287,8 +238,8 @@ export default function AskAi() {
               ))}
             </div>
             <div className="flex w-full flex-col items-start gap-4 rounded-panel bg-[#16150f] p-6 text-white [word-break:break-word]">
-              <p className="font-['Hanken_Grotesk:Bold'] text-[18px] leading-[26px] font-bold text-white">About Ollie</p>
-              <p className="w-full font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] font-normal">Ollie answers from my portfolio content. He can summarize my work, but the case studies are the source of truth.</p>
+              <p className="font-['Hanken_Grotesk:Bold'] text-[1.125rem] leading-[1.625rem] font-bold text-white">About Ollie</p>
+              <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[normal] font-normal">Ollie answers from my portfolio content. He can summarize my work, but the case studies are the source of truth.</p>
             </div>
           </Reveal>
         </div>

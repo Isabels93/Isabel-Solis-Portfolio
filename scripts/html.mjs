@@ -1,12 +1,25 @@
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character])
 
+/** Static-host redirects retain readable fallback content and the canonical destination. */
+export function aliasDocument(document, destination) {
+  const target = JSON.stringify(destination).replace(/</g, '\\u003c')
+  // A meta refresh drops URL fragments in browsers without JavaScript. Their
+  // prerendered fallback must stay in place so existing section links still work.
+  return document.replace('<head>', () => `<head>\n<script>location.replace(${target}+location.search+location.hash)</script>`)
+}
+
 export function pageDocument(shell, content, metadata, indexable, schema = null) {
   const robots = indexable && !metadata.restricted ? 'index, follow' : 'noindex, nofollow'
+  const siteBase = new URL(shell.match(/<base[^>]*href="([^"]+)"/)?.[1] ?? '/', metadata.canonical)
   const tags = [
     `<title>${escapeHtml(metadata.title)}</title>`,
     `<meta name="description" content="${escapeHtml(metadata.description)}">`,
     `<meta name="robots" content="${robots}">`,
     ...(metadata.restricted ? [] : [`<link rel="canonical" href="${escapeHtml(metadata.canonical)}">`]),
+    ...(indexable && !metadata.restricted ? [
+      `<link rel="alternate" type="text/markdown" href="${escapeHtml(new URL('index.md', metadata.canonical).href)}" title="Markdown version">`,
+      `<link rel="describedby" href="${escapeHtml(new URL('llms.txt', siteBase).href)}" type="text/plain">`,
+    ] : []),
     ...Object.entries({ title: metadata.title, description: metadata.description, url: metadata.canonical, type: 'website', image: metadata.image })
       .map(([name, value]) => `<meta property="og:${name}" content="${escapeHtml(value)}">`),
     '<meta name="twitter:card" content="summary_large_image">',
@@ -32,7 +45,7 @@ export function sitemap(pages, metadataFor) {
 
 export function sitemapFiles(pages, metadataFor) {
   const files = {}
-  for (const group of ['pages', 'skills', 'locations']) {
+  for (const group of ['pages', 'skills', 'locations', 'approach', 'toolkit']) {
     const members = pages.filter(page => !page.restricted && (page.group ?? 'pages') === group)
     if (members.length) files[`sitemaps/${group}.xml`] = sitemap(members, metadataFor)
   }

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react'
 import SiteNav from '../SiteNav'
 import { SocialButtons } from '../SiteFooter'
+import { layoutPixels } from '../../lib/layout'
 
 /* ------------------------------------------------------------------ */
 /* A small FigJam-style whiteboard that lives behind the hero copy.    */
@@ -44,23 +45,23 @@ let uid = 1
 /* ------------------------------ icons ------------------------------ */
 const ToolIcon = {
   select: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+    <svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
       <path d="M5 3l14 7-6 2-2 6L5 3z" />
     </svg>
   ),
   sticky: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+    <svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
       <path d="M4 4h16v10l-6 6H4V4z" />
       <path d="M14 20v-6h6" />
     </svg>
   ),
   stamp: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+    <svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
       <path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" />
     </svg>
   ),
   marker: (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+    <svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
       <path d="M4 20l1-4L16 5l3 3L8 19l-4 1z" />
       <path d="M14 7l3 3" />
     </svg>
@@ -69,7 +70,7 @@ const ToolIcon = {
 
 function CursorArrow({ color }: { color: string }) {
   return (
-    <svg width="18" height="22" viewBox="0 0 18 22" fill="none" className="drop-shadow-[0_2px_3px_rgba(0,0,0,0.25)]">
+    <svg width="1.125rem" height="1.375rem" viewBox="0 0 18 22" fill="none" className="drop-shadow-[0_0.125rem_0.1875rem_rgba(0,0,0,0.25)]">
       <path d="M1.5 1.5l13 8.2-5.6 1.6-2.4 5.6L1.5 1.5z" fill={color} stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
     </svg>
   )
@@ -136,7 +137,8 @@ export default function FigJamHero() {
 
   const addSticky = useCallback((p: Pt) => {
     const id = uid++
-    setStickies((s) => [...s, { id, x: p.x - 70, y: p.y - 70, color: STICKY_COLORS[id % STICKY_COLORS.length], rot: (Math.random() - 0.5) * 8, text: '', fresh: true }])
+    const halfSize = layoutPixels(70)
+    setStickies((s) => [...s, { id, x: p.x - halfSize, y: p.y - halfSize, color: STICKY_COLORS[id % STICKY_COLORS.length], rot: (Math.random() - 0.5) * 8, text: '', fresh: true }])
     pushHistory('sticky', id)
     setHint(false)
   }, [])
@@ -291,7 +293,7 @@ export default function FigJamHero() {
             const z = 12 + order.indexOf(p.id)
             const isPolaroid = p.kind === 'polaroid'
             return (
-              <div key={p.id} className={p.kind === 'avatar' ? 'w-[clamp(84px,23vw,224px)]' : p.kind === 'polaroid' ? 'w-[clamp(54px,16vw,120px)]' : 'w-[clamp(28px,9vw,71px)]'}>
+              <div key={p.id} className={p.kind === 'avatar' ? 'w-[clamp(5.25rem,23vw,14rem)]' : p.kind === 'polaroid' ? 'w-[clamp(3.375rem,16vw,7.5rem)]' : 'w-[clamp(1.75rem,9vw,4.4375rem)]'}>
                 <div
                   data-interactive
                   onPointerDown={(e) => onPieceDown(e, p.id)}
@@ -310,7 +312,7 @@ export default function FigJamHero() {
                   }}
                 >
                   {isPolaroid ? (
-                    <div className="size-full overflow-clip rounded-detail border-8 border-solid border-white bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.2),0_0_2px_0_rgba(0,0,0,0.08),0_2px_6px_0_rgba(0,0,0,0.1)]">
+                    <div className="size-full overflow-clip rounded-detail border-8 border-solid border-white bg-white shadow-[0_0_0_0.0625rem_rgba(0,0,0,0.2),0_0_0.125rem_0_rgba(0,0,0,0.08),0_0.125rem_0.375rem_0_rgba(0,0,0,0.1)]">
                       <img alt={p.alt} src={p.src} draggable={false} className={`block size-full rounded-detail ${p.id === 'dog' ? 'object-bottom' : 'object-cover'}`} />
                     </div>
                   ) : (
@@ -333,7 +335,7 @@ export default function FigJamHero() {
             return (
               <div key={c.name} className="pointer-events-none absolute z-[40] hidden md:block" style={{ left: `${at.x * 100}%`, top: `${at.y * 100}%`, transform: 'translate(-2px,-2px)' }}>
                 <CursorArrow color={c.color} />
-                <span className="ml-3 -mt-1 inline-block rounded-detail rounded-tl-none px-2 py-[2px] font-['Hanken_Grotesk:SemiBold'] text-[12px] font-semibold text-white shadow-md" style={{ background: c.color }}>
+                <span className="ml-3 -mt-1 inline-block rounded-detail rounded-tl-none px-2 py-[0.125rem] font-['Hanken_Grotesk:SemiBold'] text-[0.75rem] font-semibold text-white shadow-md" style={{ background: c.color }}>
                   {c.name}
                 </span>
               </div>
@@ -341,7 +343,7 @@ export default function FigJamHero() {
           })}
         </div>
         <div className="relative z-[5] flex w-full flex-col items-start gap-6">
-          <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[34px] leading-[normal] font-medium text-[#2a2a28] md:text-[44px] lg:text-[55px]">
+          <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-[normal] font-medium text-[#2a2a28] md:text-[2.75rem] lg:text-[3.4375rem]">
             I’m Isabel, a Product Design Leader. I help make complex products easy for people to use.
           </h1>
           <SocialButtons />
@@ -381,7 +383,7 @@ export default function FigJamHero() {
 
       {/* stamps */}
       {stamps.map((s) => (
-        <span key={s.id} className="pointer-events-none absolute z-[14] text-[44px] leading-none select-none" style={{ left: s.x - 22, top: s.y - 22, ['--r' as string]: `${s.rot}deg`, animation: 'pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1) both' }}>
+        <span key={s.id} className="pointer-events-none absolute z-[14] text-[2.75rem] leading-none select-none" style={{ left: s.x - 22, top: s.y - 22, ['--r' as string]: `${s.rot}deg`, animation: 'pop-in 0.5s cubic-bezier(0.34,1.56,0.64,1) both' }}>
           {s.emoji}
           <span className="absolute inset-0 rounded-full border-2 border-[#4a3aff]/40" style={{ animation: 'ping-ring 0.7s ease-out both' }} />
         </span>
@@ -389,7 +391,7 @@ export default function FigJamHero() {
 
       {/* chat bubbles */}
       {bubbles.map((b) => (
-        <div key={b.id} className="pointer-events-none absolute z-[50] max-w-[220px] rounded-detail rounded-tl-none bg-[#4a3aff] px-3 py-2 font-['Hanken_Grotesk:Medium'] text-[14px] leading-tight font-medium text-white shadow-lg" style={{ left: b.x + 14, top: b.y + 14, animation: 'bubble-out 4.2s ease both' }}>
+        <div key={b.id} className="pointer-events-none absolute z-[50] max-w-[13.75rem] rounded-detail rounded-tl-none bg-[#4a3aff] px-3 py-2 font-['Hanken_Grotesk:Medium'] text-[0.875rem] leading-tight font-medium text-white shadow-lg" style={{ left: b.x + 14, top: b.y + 14, animation: 'bubble-out 4.2s ease both' }}>
           {b.text}
         </div>
       ))}
@@ -397,7 +399,7 @@ export default function FigJamHero() {
       {/* own cursor ghost + cursor chat */}
       {pointer && (tool === 'stamp' || tool === 'sticky') && (
         <div className="pointer-events-none absolute z-[45]" style={{ left: pointer.x + 10, top: pointer.y + 10 }}>
-          {tool === 'stamp' ? <span className="text-[32px] opacity-80">{STAMPS[stampIdx % STAMPS.length]}</span> : <span className="block h-[34px] w-[34px] rotate-3 rounded-detail opacity-80 shadow-md" style={{ background: STICKY_COLORS[0] }} />}
+          {tool === 'stamp' ? <span className="text-[2rem] opacity-80">{STAMPS[stampIdx % STAMPS.length]}</span> : <span className="block h-[2.125rem] w-[2.125rem] rotate-3 rounded-detail opacity-80 shadow-md" style={{ background: STICKY_COLORS[0] }} />}
         </div>
       )}
       {chat.open && pointer && (
@@ -418,19 +420,18 @@ export default function FigJamHero() {
             onChange={(e) => setChat({ open: true, text: e.target.value })}
             onBlur={() => setChat({ open: false, text: '' })}
             placeholder="Say something…"
-            className="site-field w-[200px] bg-white px-3 py-2 text-[16px] shadow-lg placeholder:text-[#757575]"
+            className="site-field w-[12.5rem] bg-white px-3 py-2 text-[1rem] shadow-lg placeholder:text-[#757575]"
           />
         </form>
       )}
 
-      {/* hint */}
-      <div className={`pointer-events-none absolute bottom-[126px] left-1/2 z-[30] hidden -translate-x-1/2 rounded-detail bg-[#1e1e1e] px-4 py-2 font-['Hanken_Grotesk:Medium'] text-[13px] whitespace-nowrap text-white shadow-lg transition-all duration-700 lg:block ${hint ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
-        <span className="hidden md:inline">Drag things around · double-click for a sticky · press / to chat</span>
-        <span className="md:hidden">Drag things around</span>
+      <div className="relative z-[60] flex max-w-full flex-col items-center gap-12" data-hero-controls>
+        {/* Reserve space for both the hint and the toolbar's hover labels. */}
+        <div data-hero-hint className={`pointer-events-none hidden max-w-full rounded-detail bg-[#1e1e1e] px-4 py-2 text-center font-['Hanken_Grotesk:Medium'] text-[0.8125rem] text-white shadow-lg transition-opacity duration-700 lg:block ${hint ? 'opacity-100' : 'opacity-0'}`}>
+          Drag things around · double-click for a sticky · press / to chat
+        </div>
+        <Toolbar tool={tool} setTool={setTool} onUndo={undo} canUndo={history.length > 0} onReset={clearAll} />
       </div>
-
-      {/* FigJam-style toolbar */}
-      <Toolbar tool={tool} setTool={setTool} onUndo={undo} canUndo={history.length > 0} onReset={clearAll} />
     </section>
   )
 }
@@ -444,7 +445,7 @@ function Toolbar({ tool, setTool, onUndo, canUndo, onReset }: { tool: Tool; setT
     { id: 'marker', label: 'Marker', key: 'P' },
   ]
   return (
-    <div data-interactive role="group" aria-label="FigJam tools" className="relative z-[60] flex max-w-full flex-wrap items-center justify-center gap-1 rounded-detail bg-[#1e1e1e] p-[6px] shadow-[0_10px_30px_rgba(0,0,0,0.3)]" onDoubleClick={(e) => e.stopPropagation()}>
+    <div data-interactive role="group" aria-label="FigJam tools" className="relative z-[60] flex max-w-full flex-wrap items-center justify-center gap-1 rounded-detail bg-[#1e1e1e] p-[0.375rem] shadow-[0_0.625rem_1.875rem_rgba(0,0,0,0.3)]" onDoubleClick={(e) => e.stopPropagation()}>
       {items.map((it) => (
         <ToolButton key={it.id} active={tool === it.id} label={`${it.label} (${it.key})`} onClick={() => setTool(it.id)}>
           {ToolIcon[it.id]}
@@ -452,13 +453,13 @@ function Toolbar({ tool, setTool, onUndo, canUndo, onReset }: { tool: Tool; setT
       ))}
       <span className="mx-1 h-5 w-px bg-white/20" />
       <ToolButton label="Undo (⌘Z)" disabled={!canUndo} onClick={onUndo}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M9 14L4 9l5-5" />
           <path d="M4 9h10a6 6 0 010 12h-3" />
         </svg>
       </ToolButton>
       <ToolButton label="Reset board" onClick={onReset}>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <svg width="1.125rem" height="1.125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
           <path d="M3 12a9 9 0 109-9 9.7 9.7 0 00-6.7 2.7L3 8" />
           <path d="M3 3v5h5" />
         </svg>
@@ -481,7 +482,7 @@ function ToolButton({ children, label, active, disabled, onClick }: { children: 
       } disabled:opacity-30 disabled:hover:bg-transparent active:scale-90`}
     >
       {children}
-      <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-detail bg-black px-2 py-1 text-[11px] whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">{label}</span>
+      <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 rounded-detail bg-black px-2 py-1 text-[0.6875rem] whitespace-nowrap text-white opacity-0 transition-opacity group-hover:opacity-100">{label}</span>
     </button>
   )
 }
@@ -512,7 +513,7 @@ function StickyNote({
   return (
     <div
       data-interactive
-      className="group absolute z-[16] h-[140px] w-[140px] shadow-[0_6px_14px_rgba(0,0,0,0.18)]"
+      className="group absolute z-[16] h-[8.75rem] w-[8.75rem] shadow-[0_0.375rem_0.875rem_rgba(0,0,0,0.18)]"
       style={{ left: note.x, top: note.y, background: note.color, transform: `rotate(${note.rot}deg)`, animation: 'pop-in 0.45s cubic-bezier(0.34,1.56,0.64,1) both', ['--r' as string]: `${note.rot}deg`, pointerEvents: interactive ? 'auto' : 'none' }}
     >
       <div
@@ -529,7 +530,7 @@ function StickyNote({
         }}
         onPointerUp={() => (drag.current = null)}
       />
-      <button type="button" aria-label="Delete sticky note" onClick={onRemove} className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-black text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+      <button type="button" aria-label="Delete sticky note" onClick={onRemove} className="absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full bg-black text-[0.6875rem] text-white opacity-0 transition-opacity group-hover:opacity-100">
         ×
       </button>
       <textarea
@@ -542,7 +543,7 @@ function StickyNote({
           if (e.key === 'Escape') e.currentTarget.blur()
         }}
         placeholder="Type here…"
-        className="site-field mt-4 h-[116px] w-full resize-none bg-transparent p-3 font-['Hanken_Grotesk:Medium'] text-[16px] leading-[1.25] text-[#2a2a28] placeholder:text-black/60"
+        className="site-field mt-4 h-[7.25rem] w-full resize-none bg-transparent p-3 font-['Hanken_Grotesk:Medium'] text-[1rem] leading-[1.25] text-[#2a2a28] placeholder:text-black/60"
       />
     </div>
   )

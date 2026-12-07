@@ -3,6 +3,9 @@ import SiteFooter, { SocialButtons } from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import AutoplayVideo from '../../components/AutoplayVideo'
 import { PrimaryButton } from '../../components/ui'
+import { Link } from '../../lib/router'
+import approaches from '../../data/approach-index.json'
+import toolkit from '../../data/toolkit-index.json'
 
 const assetPathPrefix = "./assets";
 const imgHeroSection = `${assetPathPrefix}/8459f.png`;
@@ -12,30 +15,30 @@ const imgRectangle548 = `${assetPathPrefix}/29abb.png`;
 export default function AboutMe() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="flex w-full flex-col items-center gap-6 overflow-clip section-shell relative md:gap-10 lg:gap-[60px]">
+      <div className="flex w-full flex-col items-center gap-6 overflow-clip section-shell relative md:gap-10 lg:gap-[3.75rem]">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
           <img loading="lazy" decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full">
-          <div className="hero-frame flex w-full flex-col items-start gap-[14px]">
-            <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex items-center px-[12px] py-[6px] relative rounded-detail shrink-0">
-              <p className="[word-break:break-word] capitalize font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[16px] text-black whitespace-nowrap">
+          <div className="hero-frame flex w-full flex-col items-start gap-[0.875rem]">
+            <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex items-center px-[0.75rem] py-[0.375rem] relative rounded-detail shrink-0">
+              <p className="[word-break:break-word] capitalize font-['Hanken_Grotesk:Regular'] font-normal leading-[1rem] relative shrink-0 text-[1rem] text-black whitespace-nowrap">
                 👩🏻 About Me
               </p>
             </div>
-            <div className="hero-card hero-card--padded flex w-full flex-col items-start gap-[18px] rounded-panel border border-[#e5e5e5] bg-white shadow-[0px_1px_3px_0px_rgba(0,0,0,0.1),0px_1px_2px_-1px_rgba(0,0,0,0.1)] md:flex-row md:items-center md:gap-10 lg:gap-[60px]">
-              <div className="relative shrink-0 size-[120px] md:size-[150px] lg:size-[200px]">
+            <div className="hero-card hero-card--padded flex w-full flex-col items-start gap-[1.125rem] rounded-panel border border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] md:flex-row md:items-center md:gap-10 lg:gap-[3.75rem]">
+              <div className="relative shrink-0 size-[7.5rem] md:size-[9.375rem] lg:size-[12.5rem]">
                 <div className="absolute inset-[-6.67%_-10%_-13.33%_-10%] md:inset-[-4%_-6%_-8%_-6%]">
                   <img loading="lazy" decoding="async" alt="" className="block max-w-none size-full" height="224" src={imgImages} width="224" />
                 </div>
               </div>
-              <div className="flex w-full min-w-0 flex-col items-start gap-[18px] md:flex-1 md:gap-6">
-                <h1 className="font-['Hanken_Grotesk:SemiBold'] text-[30px] leading-[42px] font-semibold lg:text-[48px] lg:leading-normal">
+              <div className="flex w-full min-w-0 flex-col items-start gap-[1.125rem] md:flex-1 md:gap-6">
+                <h1 className="font-['Hanken_Grotesk:SemiBold'] text-[1.875rem] leading-[2.625rem] font-semibold lg:text-[3rem] lg:leading-normal">
                   Isabel Solis
                 </h1>
-                <p className="font-['Hanken_Grotesk:Regular'] text-[14px] leading-[normal] md:text-[16px]">
+                <p className="font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal] md:text-[1rem]">
                   Hi! I’m a Product Design Leader who combines human-centered design, business strategy, and technology to turn complex challenges into meaningful, scalable digital experiences.
                 </p>
                 <SocialButtons />
@@ -45,267 +48,179 @@ export default function AboutMe() {
         </div>
       </div>
       <div className="bg-white content-stretch flex section-gap items-center section-shell relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
-        <div className="content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[32px] items-start min-w-px relative">
+        <div className="content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[2rem] items-start min-w-px relative">
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[normal] relative shrink-0 text-[32px] text-black w-full whitespace-pre-wrap">
+            <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[normal] relative shrink-0 text-[2rem] text-black w-full whitespace-pre-wrap">
               {`Designing with intention, `}
               <br aria-hidden />
               not just intuition.
             </p>
           </div>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[16px] w-[min-content]">{`I'm a Product Design Leader who has more than 10 years' experience in converting complex systems into products that people can understand and use. I perform best in the area where user needs, business objectives, and technical limitations meet—since the solution is generally not clear at first.`}</p>
-          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[16px] w-[min-content]">
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">{`I'm a Product Design Leader who has more than 10 years' experience in converting complex systems into products that people can understand and use. I perform best in the area where user needs, business objectives, and technical limitations meet—since the solution is generally not clear at first.`}</p>
+          <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">
             My experience includes work in the fields of health, real estate, membership, financial services, and various other complex digital products. I enjoy getting right to the heart of the problem, asking better questions, and combining research, product thinking, and design together before moving on to the interface.
           </p>
           <PrimaryButton to="/portfolio">View Work</PrimaryButton>
         </div>
-        <div className="[word-break:break-word] bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-[213.664_0_0] flex-col gap-6 md:gap-[32px] items-start max-w-[500px] min-w-px px-6 py-8 md:p-8 lg:p-[40px] relative rounded-panel">
-          <p className="font-['Hanken_Grotesk:Medium'] font-medium leading-[32px] relative shrink-0 text-[24px] text-black w-full">
+        <div className="[word-break:break-word] bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-[213.664_0_0] flex-col gap-6 md:gap-[2rem] items-start max-w-[31.25rem] min-w-px px-6 py-8 md:p-8 lg:p-[2.5rem] relative rounded-panel">
+          <p className="font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] relative shrink-0 text-[1.5rem] text-black w-full">
             Quick facts
           </p>
-          <div className="content-stretch flex gap-[12px] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black whitespace-nowrap">
+          <div className="content-stretch flex gap-[0.75rem] items-start relative shrink-0 w-full">
+            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black whitespace-nowrap">
               📍
             </p>
             <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[14px] w-[min-content]">
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[0.875rem] w-[min-content]">
                 Based in
               </p>
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black whitespace-nowrap">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black">
                 Dallas-Fort Worth, TX
               </p>
             </div>
           </div>
-          <div className="content-stretch flex gap-[12px] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black whitespace-nowrap">
+          <div className="content-stretch flex gap-[0.75rem] items-start relative shrink-0 w-full">
+            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black whitespace-nowrap">
               🎓
             </p>
             <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[0.875rem] w-full">
                 Education
               </p>
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
                 BFA Graphic Design
                 <br aria-hidden />
                 Masters UX Experience Design
               </p>
             </div>
           </div>
-          <div className="content-stretch flex gap-[12px] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black whitespace-nowrap">
+          <div className="content-stretch flex gap-[0.75rem] items-start relative shrink-0 w-full">
+            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black whitespace-nowrap">
               ⏱️
             </p>
             <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[0.875rem] w-full">
                 Experience
               </p>
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
                 10+ years
               </p>
             </div>
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+      <div id="design-approach" className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="[word-break:break-word] content-stretch flex flex-col section-gap items-start relative shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[14px] items-start relative shrink-0 text-black w-full">
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
+          <div className="content-stretch flex flex-col gap-[0.875rem] items-start relative shrink-0 text-black w-full">
+            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               What I Bring to the Table
-            </p>
-            <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[18px] w-full">
+            </h2>
+            <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">
               Success comes from blending product thinking, research, design, and the curiosity to keep asking why.
             </p>
           </div>
-          <div className="content-stretch flex flex-col gap-6 md:gap-[40px] items-start relative shrink-0 w-full">
-            <div className="content-stretch flex gap-6 md:gap-[40px] items-center justify-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch">
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
-                  Product strategy
-                </p>
-                <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">{`Linking in the user's needs, business objectives, and technical limitations.`}</p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
-                  UX research
-                </p>
-                <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">
-                  Using research and testing to turn assumptions into solid evidence.
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
-                  Interaction design
-                </p>
-                <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">
-                  Analyze user interactions to identify problems and roadblocks.
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex gap-6 md:gap-[40px] items-center justify-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch">
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
-                  Systems thinking
-                </p>
-                <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">
-                  Creating design patterns that function well beyond a single screen or feature.
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
-                  Collaboration
-                </p>
-                <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">
-                  I work closely with the product, engineering, and content teams, as well as other key stakeholders.
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[12px] items-start min-w-px p-[28px] relative rounded-panel">
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-black w-full">
-                  Prototyping + AI
-                </p>
-                <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[14px] w-full">
-                  Making ideas concrete from the beginning so that teams can learn before actually building them.
-                </p>
-              </div>
-            </div>
+          <div className="grid w-full grid-cols-1 items-stretch gap-6 md:grid-cols-3 md:gap-10">
+            {approaches.map(approach => <Link
+              key={approach.slug}
+              to={`/about/${approach.slug}`}
+              className="group flex min-w-0 flex-col items-start gap-[0.75rem] rounded-panel border border-[#e6e6e6] bg-white p-[1.75rem] transition-[border-color,box-shadow] duration-200 hover:border-[#4a3aff] hover:shadow-[var(--site-hover-shadow)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]"
+            >
+              <h3 className="w-full font-['Hanken_Grotesk:Bold'] text-[1.125rem] leading-[1.625rem] font-bold group-hover:underline underline-offset-4">{approach.label}</h3>
+              <p className="w-full font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal]">{approach.cardText}</p>
+            </Link>)}
           </div>
         </div>
       </div>
       <div className="bg-black content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="[word-break:break-word] content-stretch flex flex-col section-gap items-start relative shrink-0 w-full">
-          <div className="content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-white w-full">
-            <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
+          <div className="content-stretch flex flex-col gap-[0.75rem] items-start relative shrink-0 text-white w-full">
+            <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[0.75rem] tracking-[0.1rem] uppercase w-full">
               Design Philosophy
             </p>
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] text-white md:text-[32px] lg:text-[36px] w-full">
+            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] text-white md:text-[2rem] lg:text-[2.25rem] w-full">
               How I think about design
             </p>
           </div>
-          <div className="content-stretch flex gap-6 md:gap-[32px] items-start relative shrink-0 w-full flex-wrap max-md:flex-col max-md:items-stretch">
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] min-h-[150px] items-start min-w-px relative rounded-panel">
-              <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0 w-full">
-                <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#c4c4c4] text-[12px] tracking-[1.6px] uppercase w-full">
+          <div className="content-stretch flex gap-6 md:gap-[2rem] items-start relative shrink-0 w-full flex-wrap max-md:flex-col max-md:items-stretch">
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[0.75rem] min-h-[9.375rem] items-start min-w-px relative rounded-panel">
+              <div className="content-stretch flex flex-col gap-[0.375rem] items-start relative shrink-0 w-full">
+                <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[#c4c4c4] text-[0.75rem] tracking-[0.1rem] uppercase w-full">
                   01
                 </p>
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-white w-full">
+                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-white w-full">
                   Start with the problem, not the screen.
                 </p>
               </div>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-white w-full">
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[0.875rem] text-white w-full">
                 Before I start designing an interface, I try to understand what a user wants to achieve, what obstacles they face, and why finding a solution matters.
               </p>
             </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] min-h-[150px] items-start min-w-px relative rounded-panel">
-              <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0 w-full">
-                <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#c4c4c4] text-[12px] tracking-[1.6px] uppercase w-full">
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[0.75rem] min-h-[9.375rem] items-start min-w-px relative rounded-panel">
+              <div className="content-stretch flex flex-col gap-[0.375rem] items-start relative shrink-0 w-full">
+                <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[#c4c4c4] text-[0.75rem] tracking-[0.1rem] uppercase w-full">
                   02
                 </p>
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-white w-full">
+                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-white w-full">
                   Make the complex feel obvious.
                 </p>
               </div>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-white w-full">
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[0.875rem] text-white w-full">
                 I look for patterns in the chaos and work to simplify, organize, and clarify things until they feel natural.
               </p>
             </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[12px] min-h-[150px] items-start min-w-px relative rounded-panel">
-              <div className="content-stretch flex flex-col gap-[6px] items-start relative shrink-0 w-full">
-                <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[#c4c4c4] text-[12px] tracking-[1.6px] uppercase w-full">
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[0.75rem] min-h-[9.375rem] items-start min-w-px relative rounded-panel">
+              <div className="content-stretch flex flex-col gap-[0.375rem] items-start relative shrink-0 w-full">
+                <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[#c4c4c4] text-[0.75rem] tracking-[0.1rem] uppercase w-full">
                   03
                 </p>
-                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[26px] relative shrink-0 text-[18px] text-white w-full">
+                <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-white w-full">
                   Design is a team sport.
                 </p>
               </div>
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-white w-full">
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[0.875rem] text-white w-full">
                 The best results are achieved when shared context is taken into account; I involve people at an early stage so that they understand the decisions, not merely hand them the work over.
               </p>
             </div>
           </div>
         </div>
       </div>
-      <div className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+      <div id="toolkit" className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
-          <div className="[word-break:break-word] content-stretch flex flex-col gap-[12px] items-start relative shrink-0 text-black w-full">
-            <p className="font-['Montserrat:Regular'] font-normal leading-[16px] relative shrink-0 text-[12px] tracking-[1.6px] uppercase w-full">
+          <div className="[word-break:break-word] content-stretch flex flex-col gap-[0.75rem] items-start relative shrink-0 text-black w-full">
+            <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[0.75rem] tracking-[0.1rem] uppercase w-full">
               Toolkit
             </p>
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[26px] md:text-[32px] lg:text-[36px] w-full">
+            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Tools change. The way I solve problems doesn’t.
-            </p>
+            </h2>
           </div>
-          <div className="content-stretch flex flex-col gap-6 md:gap-[32px] items-start relative shrink-0 w-full">
-            <div className="content-stretch flex gap-[24px] items-center relative shrink-0 w-full flex-wrap">
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  ✴️ Claude
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  ✏️ Figma
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  📋 Miro
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  👾 Github
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  📝 User Testing
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">{`</> HTML/CSS`}</p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  💻 Prototyping
-                </p>
-              </div>
-            </div>
-            <div className="content-stretch flex gap-[24px] items-center relative shrink-0 w-full flex-wrap">
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  🎨 Design Systems
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  🖥️ Webflow
-                </p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">{`</> Java Script`}</p>
-              </div>
-              <div className="bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[14px] text-black whitespace-nowrap">
-                  🤖 ChatGPT
-                </p>
-              </div>
-            </div>
+          <div className="flex w-full flex-col items-start gap-6 md:gap-8">
+            {[0, 1].map(row => <div key={row} className="flex w-full flex-wrap items-center gap-6">
+              {toolkit.filter(tool => tool.row === row).map(tool => <Link
+                key={tool.slug}
+                to={`/about/${tool.slug}`}
+                className="group flex shrink-0 flex-col items-start rounded-detail border border-[#e6e6e6] bg-white px-4 py-2 transition-colors hover:border-[#4a3aff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]"
+              >
+                <p className="whitespace-nowrap font-['Hanken_Grotesk:Regular'] text-[0.875rem] leading-[normal] group-hover:underline underline-offset-4"><span aria-hidden="true">{tool.icon} </span>{tool.label}</p>
+              </Link>)}
+            </div>)}
           </div>
         </div>
       </div>
       <div className="bg-[#f3f5fd] content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
-        <div className="content-stretch flex flex-col min-h-[399px] lg:h-[399px] items-center justify-center p-6 md:p-10 lg:p-[60px] relative rounded-panel shrink-0 w-full">
+        <div className="content-stretch flex flex-col min-h-[24.9375rem] lg:h-[24.9375rem] items-center justify-center p-6 md:p-10 lg:p-[3.75rem] relative rounded-panel shrink-0 w-full">
           <div className="content-stretch flex section-gap items-center justify-center relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
             <div className="about-polaroids content-stretch flex items-center justify-center relative shrink-0 max-md:origin-top max-md:-mb-12 max-md:self-center">
-              <div className="flex h-[272.428px] items-center justify-center mr-[-64px] relative shrink-0 w-[250.051px]">
+              <div className="flex h-[17.02675em] items-center justify-center mr-[-4em] relative shrink-0 w-[15.6281875em]">
                 <div className="flex-none rotate-[-14.05deg]">
-                  <div className="border-12 border-solid border-white h-[230.769px] relative rounded-panel w-[200px]">
+                  <div className="border-[0.75em] border-solid border-white h-[14.4230625em] relative rounded-panel w-[12.5em]">
                     <img loading="lazy" decoding="async" alt="" className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-panel size-full" src={imgRectangle548} />
                   </div>
                 </div>
               </div>
-              <div className="flex h-[269.413px] items-center justify-center relative shrink-0 w-[246.243px]">
+              <div className="flex h-[16.8383125em] items-center justify-center relative shrink-0 w-[15.3901875em]">
                 <div className="flex-none rotate-[12.83deg]">
-                  <div className="border-12 border-solid border-white h-[230.769px] overflow-hidden relative rounded-panel w-[200px]">
+                  <div className="border-[0.75em] border-solid border-white h-[14.4230625em] overflow-hidden relative rounded-panel w-[12.5em]">
                     <AutoplayVideo
                       src="./assets/video/about-ollie.mp4"
                       poster="./assets/about-ollie-photo.png"
@@ -316,42 +231,42 @@ export default function AboutMe() {
                 </div>
               </div>
             </div>
-            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[24px] items-start min-w-px relative">
-              <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#16150f] text-[26px] md:text-[32px] lg:text-[36px] w-[min-content]">
+            <div className="content-stretch flex flex-[1_0_0] flex-col gap-[1.5rem] items-start min-w-px relative">
+              <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#16150f] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-[min-content]">
                 Outside of work
               </p>
-              <p className="[word-break:break-word] font-['Inter'] font-normal leading-[30.6px] min-w-full not-italic relative shrink-0 text-[#444] text-[18px] w-[min-content]">{`When I'm not designing, you'll find me at a coffee shop with a good book, or taking long walks with my dog. I believe the best creative work comes from a full life — one with curiosity, rest, and the occasional terrible reality TV show.`}</p>
-              <div className="content-stretch flex flex-col gap-[18px] items-start relative shrink-0">
-                <div className="content-stretch flex gap-[18px] items-center relative shrink-0 w-full flex-wrap">
-                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+              <p className="[word-break:break-word] font-['Inter'] font-normal leading-[1.9125rem] min-w-full not-italic relative shrink-0 text-[#444] text-[1.125rem] w-[min-content]">{`When I'm not designing, you'll find me at a coffee shop with a good book, or taking long walks with my dog. I believe the best creative work comes from a full life — one with curiosity, rest, and the occasional terrible reality TV show.`}</p>
+              <div className="content-stretch flex flex-col gap-[1.125rem] items-start relative shrink-0">
+                <div className="content-stretch flex gap-[1.125rem] items-center relative shrink-0 w-full flex-wrap">
+                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[0.875rem] whitespace-nowrap">
                       🐕 Dogs
                     </p>
                   </div>
-                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[0.875rem] whitespace-nowrap">
                       ☕️ Coffee
                     </p>
                   </div>
-                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[0.875rem] whitespace-nowrap">
                       🎨 Painting
                     </p>
                   </div>
                 </div>
-                <div className="content-stretch flex gap-[18px] items-center relative shrink-0 w-full flex-wrap">
-                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                <div className="content-stretch flex gap-[1.125rem] items-center relative shrink-0 w-full flex-wrap">
+                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[0.875rem] whitespace-nowrap">
                       🥾 Hiking
                     </p>
                   </div>
-                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[0.875rem] whitespace-nowrap">
                       🌮 Foodie
                     </p>
                   </div>
-                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[16px] py-[8px] relative rounded-detail shrink-0">
-                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[14px] whitespace-nowrap">
+                  <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col items-start px-[1rem] py-[0.5rem] relative rounded-detail shrink-0">
+                    <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#16150f] text-[0.875rem] whitespace-nowrap">
                       ✍🏽 Illustrations
                     </p>
                   </div>

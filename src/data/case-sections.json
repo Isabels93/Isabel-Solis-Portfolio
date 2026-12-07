@@ -1,0 +1,39 @@
+{
+  "webmd-search": {
+    "research-and-early-thinking": "Research and Early Thinking",
+    "turning-research-into-direction": "Turning Research Into Direction",
+    "designing-a-clearer-search-experience": "Designing a Clearer Search Experience",
+    "key-design-decisions": "Key Design Decisions",
+    "reflection": "Reflection"
+  },
+  "homegenius": {
+    "research-and-early-thinking": "Research and Early Thinking",
+    "designing-a-more-guided-search": "Designing a More Guided Search",
+    "reflection": "Reflection"
+  },
+  "sf-standard": {
+    "research-and-early-thinking": "Research and Early Thinking",
+    "designing-around-the-reading-experience": "Designing Around the Reading Experience",
+    "key-design-decisions": "Key Design Decisions"
+  },
+  "webmd-pharma": {
+    "research-and-early-thinking": "Research and Early Thinking",
+    "from-design-to-live-product": "From Design to Live Product",
+    "reflection": "Reflection"
+  },
+  "associa": {
+    "research-and-early-thinking": "Research and Early Thinking",
+    "from-printed-guide-to-digital-resource": "From Printed Guide to Digital Resource",
+    "reflection": "Reflection"
+  },
+  "atomic": {
+    "turning-early-thinking-into-direction": "Turning Early Thinking Into Direction",
+    "designing-the-system": "Designing the System",
+    "reflection": "Reflection"
+  },
+  "digi": {
+    "understanding-the-workflow": "Understanding the Workflow",
+    "designing-the-experience": "Designing the Experience",
+    "key-design-decisions": "Key Design Decisions"
+  }
+}

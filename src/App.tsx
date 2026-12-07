@@ -4,6 +4,7 @@ import { useUnlocked } from './lib/access'
 import CaseStudyMedia from './components/CaseStudyMedia'
 import PageEntrance from './components/PageEntrance'
 import BackToTop from './components/BackToTop'
+import SectionNavigation from './components/SectionNavigation'
 import { publicPages } from './lib/routes'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -14,8 +15,11 @@ const Journal = lazy(() => import('./pages/gen/Journal'))
 const Contact = lazy(() => import('./pages/gen/Contact'))
 const Password = lazy(() => import('./pages/Password'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+const Guide = lazy(() => import('./pages/Guide'))
 const Skills = lazy(() => import('./pages/Skills'))
 const Locations = lazy(() => import('./pages/Locations'))
+const Approach = lazy(() => import('./pages/Approach'))
+const Toolkit = lazy(() => import('./pages/Toolkit'))
 
 const requirePortfolioPassword = false
 
@@ -36,19 +40,22 @@ const cases: Record<string, ComponentType> = {
 function Routes() {
   const path = usePath()
   const unlocked = useUnlocked()
-  const isCaseStudy = path.startsWith('/case/')
+  const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
   const isPortfolio = path.startsWith('/portfolio') || path === '/password'
   const needsPassword = requirePortfolioPassword && !unlocked && (isPortfolio || isCaseStudy)
   let Page: ComponentType = NotFound
   if (path === '/') Page = Home
   else if (['/portfolio', '/portfolio/product', '/portfolio/figma', '/portfolio/brand'].includes(path)) Page = Portfolio
+  else if (path === '/guide') Page = Guide
   else if (path === '/about') Page = About
   else if (path === '/ai') Page = AskAi
   else if (path === '/journal') Page = Journal
   else if (path === '/contact') Page = Contact
   else if (path.startsWith('/skills') && publicPages.some(page => page.path === path)) Page = Skills
   else if (path.startsWith('/areas') && publicPages.some(page => page.path === path)) Page = Locations
-  else if (isCaseStudy) Page = cases[path.slice('/case/'.length)] ?? NotFound
+  else if (publicPages.some(page => page.path === path && page.group === 'approach')) Page = Approach
+  else if (publicPages.some(page => page.path === path && page.group === 'toolkit')) Page = Toolkit
+  else if (isCaseStudy) Page = cases[path.slice('/portfolio/'.length)] ?? NotFound
 
   if (needsPassword) Page = Password
 
@@ -59,6 +66,7 @@ function Routes() {
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
       <PageEntrance key={path}>
         {content}
+        <SectionNavigation />
       </PageEntrance>
     </Suspense>
   )

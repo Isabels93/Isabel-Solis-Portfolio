@@ -6,7 +6,7 @@ export default function NotFound() {
   return <main className="flex w-full flex-col bg-white">
     <div className="section-shell"><SiteNav /></div>
     <div className="section-shell">
-      <h1 className="text-[32px] font-semibold">Page not found</h1>
+      <h1 className="text-[2rem] font-semibold">Page not found</h1>
       <Link to="/portfolio" className="underline">Portfolio</Link>
     </div>
     <SiteFooter />
