@@ -5,8 +5,8 @@ import JournalCarousel from '../components/home/JournalCarousel'
 import Reveal from '../components/Reveal'
 import SiteFooter from '../components/SiteFooter'
 import { PrimaryButton } from '../components/ui'
-
-const skills = ['Product Design', 'UX Research', 'AI', 'Design Ops', 'Service Design', 'HTML/CSS', 'Design Systems', 'UI Design', 'Custom Figma Plugins']
+import { Link } from '../lib/router'
+import skills from '../data/skill-index.json'
 
 export default function Home() {
   return (
@@ -23,9 +23,9 @@ export default function Home() {
           </div>
           <ul className="grid min-w-px flex-1 grid-cols-2 gap-x-4 gap-y-4 md:grid-cols-3 md:gap-x-6 md:gap-y-6">
             {skills.map((s, i) => (
-              <Reveal as="li" key={s} delay={i * 70} className="group flex items-center gap-[6px] font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] text-black">
+              <Reveal as="li" key={s.slug} delay={i * 70} className="group flex items-center gap-[6px] font-['Hanken_Grotesk:Regular'] text-[16px] leading-[normal] text-black">
                 <img alt="" src="./assets/7f5f2.svg" className="block size-[12px] transition-transform duration-300 group-hover:scale-150" />
-                {s}
+                <Link to={`/skills/${s.slug}`} className="hover:underline underline-offset-4">{s.label}</Link>
               </Reveal>
             ))}
           </ul>

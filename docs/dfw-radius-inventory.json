@@ -1,0 +1,1551 @@
+{
+  "origin": {
+    "name": "Dallas Fort Worth International Airport",
+    "postalCode": "75261",
+    "latitude": 32.89723305555555,
+    "longitude": -97.03769472222223,
+    "source": "https://www.faa.gov/air_traffic/publications/atpubs/aip_html/part3_ad_2.0_texas.html"
+  },
+  "radiusMiles": 50,
+  "method": "Great-circle distance from the FAA airport reference point to Census incorporated-place internal points; not road distance or municipal-boundary intersection.",
+  "placesSource": "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_gaz_place_48.txt",
+  "vintage": 2025,
+  "places": [
+    {
+      "name": "Addison",
+      "slug": "addison",
+      "geoid": "4801240",
+      "latitude": 32.963744,
+      "longitude": -96.833805,
+      "milesFromAirport": 12.69
+    },
+    {
+      "name": "Aledo",
+      "slug": "aledo",
+      "geoid": "4801744",
+      "latitude": 32.698282,
+      "longitude": -97.608341,
+      "milesFromAirport": 35.88
+    },
+    {
+      "name": "Allen",
+      "slug": "allen",
+      "geoid": "4801924",
+      "latitude": 33.107224,
+      "longitude": -96.674676,
+      "milesFromAirport": 25.55
+    },
+    {
+      "name": "Alvarado",
+      "slug": "alvarado",
+      "geoid": "4802260",
+      "latitude": 32.409379,
+      "longitude": -97.210786,
+      "milesFromAirport": 35.18
+    },
+    {
+      "name": "Alvord",
+      "slug": "alvord",
+      "geoid": "4802284",
+      "latitude": 33.357052,
+      "longitude": -97.696224,
+      "milesFromAirport": 49.61
+    },
+    {
+      "name": "Anna",
+      "slug": "anna",
+      "geoid": "4803300",
+      "latitude": 33.348167,
+      "longitude": -96.553452,
+      "milesFromAirport": 41.9
+    },
+    {
+      "name": "Annetta",
+      "slug": "annetta",
+      "geoid": "4803336",
+      "latitude": 32.701294,
+      "longitude": -97.66937,
+      "milesFromAirport": 39.1
+    },
+    {
+      "name": "Annetta North",
+      "slug": "annetta-north",
+      "geoid": "4803340",
+      "latitude": 32.712846,
+      "longitude": -97.642379,
+      "milesFromAirport": 37.36
+    },
+    {
+      "name": "Annetta South",
+      "slug": "annetta-south",
+      "geoid": "4803342",
+      "latitude": 32.672743,
+      "longitude": -97.616648,
+      "milesFromAirport": 37.03
+    },
+    {
+      "name": "Argyle",
+      "slug": "argyle",
+      "geoid": "4803768",
+      "latitude": 33.105493,
+      "longitude": -97.17752,
+      "milesFromAirport": 16.51
+    },
+    {
+      "name": "Arlington",
+      "slug": "arlington",
+      "geoid": "4804000",
+      "latitude": 32.700708,
+      "longitude": -97.124691,
+      "milesFromAirport": 14.49
+    },
+    {
+      "name": "Aubrey",
+      "slug": "aubrey",
+      "geoid": "4804600",
+      "latitude": 33.30855,
+      "longitude": -96.979088,
+      "milesFromAirport": 28.62
+    },
+    {
+      "name": "Aurora",
+      "slug": "aurora",
+      "geoid": "4804672",
+      "latitude": 33.055942,
+      "longitude": -97.509615,
+      "milesFromAirport": 29.47
+    },
+    {
+      "name": "Azle",
+      "slug": "azle",
+      "geoid": "4805168",
+      "latitude": 32.895547,
+      "longitude": -97.53923,
+      "milesFromAirport": 29.1
+    },
+    {
+      "name": "Balch Springs",
+      "slug": "balch-springs",
+      "geoid": "4805372",
+      "latitude": 32.713904,
+      "longitude": -96.618062,
+      "milesFromAirport": 27.47
+    },
+    {
+      "name": "Bardwell",
+      "slug": "bardwell",
+      "geoid": "4805612",
+      "latitude": 32.267076,
+      "longitude": -96.695539,
+      "milesFromAirport": 47.88
+    },
+    {
+      "name": "Bartonville",
+      "slug": "bartonville",
+      "geoid": "4805768",
+      "latitude": 33.084683,
+      "longitude": -97.149176,
+      "milesFromAirport": 14.47
+    },
+    {
+      "name": "Bedford",
+      "slug": "bedford",
+      "geoid": "4807132",
+      "latitude": 32.845838,
+      "longitude": -97.135076,
+      "milesFromAirport": 6.67
+    },
+    {
+      "name": "Benbrook",
+      "slug": "benbrook",
+      "geoid": "4807552",
+      "latitude": 32.678284,
+      "longitude": -97.463601,
+      "milesFromAirport": 29.0
+    },
+    {
+      "name": "Blue Mound",
+      "slug": "blue-mound",
+      "geoid": "4808860",
+      "latitude": 32.854257,
+      "longitude": -97.338369,
+      "milesFromAirport": 17.7
+    },
+    {
+      "name": "Blue Ridge",
+      "slug": "blue-ridge",
+      "geoid": "4808872",
+      "latitude": 33.298359,
+      "longitude": -96.3988,
+      "milesFromAirport": 46.21
+    },
+    {
+      "name": "Boyd",
+      "slug": "boyd",
+      "geoid": "4809748",
+      "latitude": 33.084347,
+      "longitude": -97.563208,
+      "milesFromAirport": 33.09
+    },
+    {
+      "name": "Briaroaks",
+      "slug": "briaroaks",
+      "geoid": "4810216",
+      "latitude": 32.495376,
+      "longitude": -97.30335,
+      "milesFromAirport": 31.77
+    },
+    {
+      "name": "Bridgeport",
+      "slug": "bridgeport",
+      "geoid": "4810264",
+      "latitude": 33.210449,
+      "longitude": -97.772466,
+      "milesFromAirport": 47.74
+    },
+    {
+      "name": "Burleson",
+      "slug": "burleson",
+      "geoid": "4811428",
+      "latitude": 32.514445,
+      "longitude": -97.323293,
+      "milesFromAirport": 31.23
+    },
+    {
+      "name": "Caddo Mills",
+      "slug": "caddo-mills",
+      "geoid": "4811716",
+      "latitude": 33.074543,
+      "longitude": -96.226924,
+      "milesFromAirport": 48.56
+    },
+    {
+      "name": "Carrollton",
+      "slug": "carrollton",
+      "geoid": "4813024",
+      "latitude": 32.989386,
+      "longitude": -96.89994,
+      "milesFromAirport": 10.21
+    },
+    {
+      "name": "Cedar Hill",
+      "slug": "cedar-hill",
+      "geoid": "4813492",
+      "latitude": 32.584326,
+      "longitude": -96.958898,
+      "milesFromAirport": 22.1
+    },
+    {
+      "name": "Celina",
+      "slug": "celina",
+      "geoid": "4813684",
+      "latitude": 33.323284,
+      "longitude": -96.794821,
+      "milesFromAirport": 32.62
+    },
+    {
+      "name": "Cleburne",
+      "slug": "cleburne",
+      "geoid": "4815364",
+      "latitude": 32.354993,
+      "longitude": -97.411558,
+      "milesFromAirport": 43.32
+    },
+    {
+      "name": "Cockrell Hill",
+      "slug": "cockrell-hill",
+      "geoid": "4815796",
+      "latitude": 32.738177,
+      "longitude": -96.88858,
+      "milesFromAirport": 13.99
+    },
+    {
+      "name": "Colleyville",
+      "slug": "colleyville",
+      "geoid": "4815988",
+      "latitude": 32.891478,
+      "longitude": -97.149747,
+      "milesFromAirport": 6.51
+    },
+    {
+      "name": "Collinsville",
+      "slug": "collinsville",
+      "geoid": "4816036",
+      "latitude": 33.559363,
+      "longitude": -96.907163,
+      "milesFromAirport": 46.37
+    },
+    {
+      "name": "Combine",
+      "slug": "combine",
+      "geoid": "4816216",
+      "latitude": 32.590079,
+      "longitude": -96.51716,
+      "milesFromAirport": 36.95
+    },
+    {
+      "name": "Coppell",
+      "slug": "coppell",
+      "geoid": "4816612",
+      "latitude": 32.963306,
+      "longitude": -96.990556,
+      "milesFromAirport": 5.32
+    },
+    {
+      "name": "Copper Canyon",
+      "slug": "copper-canyon",
+      "geoid": "4816636",
+      "latitude": 33.096676,
+      "longitude": -97.097127,
+      "milesFromAirport": 14.2
+    },
+    {
+      "name": "Corinth",
+      "slug": "corinth",
+      "geoid": "4816696",
+      "latitude": 33.144717,
+      "longitude": -97.070762,
+      "milesFromAirport": 17.21
+    },
+    {
+      "name": "Corral City",
+      "slug": "corral-city",
+      "geoid": "4817021",
+      "latitude": 33.098512,
+      "longitude": -97.230394,
+      "milesFromAirport": 17.84
+    },
+    {
+      "name": "Cottonwood",
+      "slug": "cottonwood",
+      "geoid": "4817200",
+      "latitude": 32.451381,
+      "longitude": -96.400415,
+      "milesFromAirport": 48.19
+    },
+    {
+      "name": "Coyote Flats",
+      "slug": "coyote-flats",
+      "geoid": "4817429",
+      "latitude": 32.355885,
+      "longitude": -97.292352,
+      "milesFromAirport": 40.23
+    },
+    {
+      "name": "Crandall",
+      "slug": "crandall",
+      "geoid": "4817504",
+      "latitude": 32.634506,
+      "longitude": -96.432064,
+      "milesFromAirport": 39.59
+    },
+    {
+      "name": "Cresson",
+      "slug": "cresson",
+      "geoid": "4817648",
+      "latitude": 32.529861,
+      "longitude": -97.615349,
+      "milesFromAirport": 42.1
+    },
+    {
+      "name": "Cross Roads",
+      "slug": "cross-roads",
+      "geoid": "4817852",
+      "latitude": 33.220449,
+      "longitude": -96.995808,
+      "milesFromAirport": 22.46
+    },
+    {
+      "name": "Cross Timber",
+      "slug": "cross-timber",
+      "geoid": "4817917",
+      "latitude": 32.482756,
+      "longitude": -97.326943,
+      "milesFromAirport": 33.21
+    },
+    {
+      "name": "Crowley",
+      "slug": "crowley",
+      "geoid": "4817960",
+      "latitude": 32.576468,
+      "longitude": -97.359308,
+      "milesFromAirport": 28.99
+    },
+    {
+      "name": "Dallas",
+      "slug": "dallas",
+      "geoid": "4819000",
+      "latitude": 32.793333,
+      "longitude": -96.766513,
+      "milesFromAirport": 17.3
+    },
+    {
+      "name": "Dalworthington Gardens",
+      "slug": "dalworthington-gardens",
+      "geoid": "4819084",
+      "latitude": 32.686262,
+      "longitude": -97.155115,
+      "milesFromAirport": 16.09
+    },
+    {
+      "name": "Decatur",
+      "slug": "decatur",
+      "geoid": "4819528",
+      "latitude": 33.225912,
+      "longitude": -97.58698,
+      "milesFromAirport": 39.08
+    },
+    {
+      "name": "DeCordova",
+      "slug": "decordova",
+      "geoid": "4819570",
+      "latitude": 32.429104,
+      "longitude": -97.693084,
+      "milesFromAirport": 49.99
+    },
+    {
+      "name": "Denton",
+      "slug": "denton",
+      "geoid": "4819972",
+      "latitude": 33.217449,
+      "longitude": -97.141346,
+      "milesFromAirport": 22.92
+    },
+    {
+      "name": "DeSoto",
+      "slug": "desoto",
+      "geoid": "4820092",
+      "latitude": 32.599349,
+      "longitude": -96.862941,
+      "milesFromAirport": 22.95
+    },
+    {
+      "name": "DISH",
+      "slug": "dish",
+      "geoid": "4820540",
+      "latitude": 33.128665,
+      "longitude": -97.307872,
+      "milesFromAirport": 22.38
+    },
+    {
+      "name": "Dorchester",
+      "slug": "dorchester",
+      "geoid": "4820932",
+      "latitude": 33.531277,
+      "longitude": -96.689098,
+      "milesFromAirport": 48.22
+    },
+    {
+      "name": "Double Oak",
+      "slug": "double-oak",
+      "geoid": "4821028",
+      "latitude": 33.06249,
+      "longitude": -97.107358,
+      "milesFromAirport": 12.11
+    },
+    {
+      "name": "Duncanville",
+      "slug": "duncanville",
+      "geoid": "4821628",
+      "latitude": 32.64595,
+      "longitude": -96.91387,
+      "milesFromAirport": 18.79
+    },
+    {
+      "name": "Edgecliff Village",
+      "slug": "edgecliff-village",
+      "geoid": "4822588",
+      "latitude": 32.656088,
+      "longitude": -97.340612,
+      "milesFromAirport": 24.23
+    },
+    {
+      "name": "Ennis",
+      "slug": "ennis",
+      "geoid": "4824348",
+      "latitude": 32.325067,
+      "longitude": -96.633799,
+      "milesFromAirport": 45.99
+    },
+    {
+      "name": "Euless",
+      "slug": "euless",
+      "geoid": "4824768",
+      "latitude": 32.849366,
+      "longitude": -97.078592,
+      "milesFromAirport": 4.07
+    },
+    {
+      "name": "Everman",
+      "slug": "everman",
+      "geoid": "4824912",
+      "latitude": 32.628827,
+      "longitude": -97.284246,
+      "milesFromAirport": 23.43
+    },
+    {
+      "name": "Fairview",
+      "slug": "fairview",
+      "geoid": "4825224",
+      "latitude": 33.140513,
+      "longitude": -96.613031,
+      "milesFromAirport": 29.8
+    },
+    {
+      "name": "Farmers Branch",
+      "slug": "farmers-branch",
+      "geoid": "4825452",
+      "latitude": 32.927789,
+      "longitude": -96.878539,
+      "milesFromAirport": 9.47
+    },
+    {
+      "name": "Farmersville",
+      "slug": "farmersville",
+      "geoid": "4825488",
+      "latitude": 33.160912,
+      "longitude": -96.360657,
+      "milesFromAirport": 43.24
+    },
+    {
+      "name": "Fate",
+      "slug": "fate",
+      "geoid": "4825572",
+      "latitude": 32.949274,
+      "longitude": -96.383211,
+      "milesFromAirport": 38.13
+    },
+    {
+      "name": "Ferris",
+      "slug": "ferris",
+      "geoid": "4825752",
+      "latitude": 32.536723,
+      "longitude": -96.675537,
+      "milesFromAirport": 32.61
+    },
+    {
+      "name": "Flower Mound",
+      "slug": "flower-mound",
+      "geoid": "4826232",
+      "latitude": 33.03792,
+      "longitude": -97.113319,
+      "milesFromAirport": 10.66
+    },
+    {
+      "name": "Forest Hill",
+      "slug": "forest-hill",
+      "geoid": "4826544",
+      "latitude": 32.661936,
+      "longitude": -97.266235,
+      "milesFromAirport": 20.99
+    },
+    {
+      "name": "Forney",
+      "slug": "forney",
+      "geoid": "4826604",
+      "latitude": 32.742601,
+      "longitude": -96.452883,
+      "milesFromAirport": 35.6
+    },
+    {
+      "name": "Fort Worth",
+      "slug": "fort-worth",
+      "geoid": "4827000",
+      "latitude": 32.781954,
+      "longitude": -97.348573,
+      "milesFromAirport": 19.73
+    },
+    {
+      "name": "Frisco",
+      "slug": "frisco",
+      "geoid": "4827684",
+      "latitude": 33.155427,
+      "longitude": -96.822596,
+      "milesFromAirport": 21.76
+    },
+    {
+      "name": "Garland",
+      "slug": "garland",
+      "geoid": "4829000",
+      "latitude": 32.909826,
+      "longitude": -96.630334,
+      "milesFromAirport": 23.65
+    },
+    {
+      "name": "Garrett",
+      "slug": "garrett",
+      "geoid": "4829036",
+      "latitude": 32.374072,
+      "longitude": -96.65252,
+      "milesFromAirport": 42.53
+    },
+    {
+      "name": "Glenn Heights",
+      "slug": "glenn-heights",
+      "geoid": "4829840",
+      "latitude": 32.5513,
+      "longitude": -96.854388,
+      "milesFromAirport": 26.17
+    },
+    {
+      "name": "Godley",
+      "slug": "godley",
+      "geoid": "4829972",
+      "latitude": 32.462178,
+      "longitude": -97.533084,
+      "milesFromAirport": 41.64
+    },
+    {
+      "name": "Grand Prairie",
+      "slug": "grand-prairie",
+      "geoid": "4830464",
+      "latitude": 32.67893,
+      "longitude": -97.020743,
+      "milesFromAirport": 15.12
+    },
+    {
+      "name": "Grandview",
+      "slug": "grandview",
+      "geoid": "4830512",
+      "latitude": 32.268383,
+      "longitude": -97.178948,
+      "milesFromAirport": 44.22
+    },
+    {
+      "name": "Grapevine",
+      "slug": "grapevine",
+      "geoid": "4830644",
+      "latitude": 32.934969,
+      "longitude": -97.075912,
+      "milesFromAirport": 3.42
+    },
+    {
+      "name": "Grays Prairie",
+      "slug": "grays-prairie",
+      "geoid": "4830752",
+      "latitude": 32.47342,
+      "longitude": -96.350229,
+      "milesFromAirport": 49.55
+    },
+    {
+      "name": "Gunter",
+      "slug": "gunter",
+      "geoid": "4831616",
+      "latitude": 33.416309,
+      "longitude": -96.820799,
+      "milesFromAirport": 38.0
+    },
+    {
+      "name": "Hackberry",
+      "slug": "hackberry",
+      "geoid": "4831715",
+      "latitude": 33.149748,
+      "longitude": -96.918313,
+      "milesFromAirport": 18.77
+    },
+    {
+      "name": "Haltom City",
+      "slug": "haltom-city",
+      "geoid": "4831928",
+      "latitude": 32.817698,
+      "longitude": -97.271152,
+      "milesFromAirport": 14.62
+    },
+    {
+      "name": "Haslet",
+      "slug": "haslet",
+      "geoid": "4832720",
+      "latitude": 32.966518,
+      "longitude": -97.337825,
+      "milesFromAirport": 18.05
+    },
+    {
+      "name": "Heath",
+      "slug": "heath",
+      "geoid": "4832984",
+      "latitude": 32.853549,
+      "longitude": -96.46362,
+      "milesFromAirport": 33.45
+    },
+    {
+      "name": "Hebron",
+      "slug": "hebron",
+      "geoid": "4833020",
+      "latitude": 33.046186,
+      "longitude": -96.887136,
+      "milesFromAirport": 13.49
+    },
+    {
+      "name": "Hickory Creek",
+      "slug": "hickory-creek",
+      "geoid": "4833476",
+      "latitude": 33.110852,
+      "longitude": -97.034729,
+      "milesFromAirport": 14.76
+    },
+    {
+      "name": "Highland Park",
+      "slug": "highland-park",
+      "geoid": "4833824",
+      "latitude": 32.831056,
+      "longitude": -96.801235,
+      "milesFromAirport": 14.46
+    },
+    {
+      "name": "Highland Village",
+      "slug": "highland-village",
+      "geoid": "4833848",
+      "latitude": 33.089749,
+      "longitude": -97.061504,
+      "milesFromAirport": 13.37
+    },
+    {
+      "name": "Howe",
+      "slug": "howe",
+      "geoid": "4835084",
+      "latitude": 33.507477,
+      "longitude": -96.615543,
+      "milesFromAirport": 48.72
+    },
+    {
+      "name": "Hudson Oaks",
+      "slug": "hudson-oaks",
+      "geoid": "4835254",
+      "latitude": 32.750963,
+      "longitude": -97.700414,
+      "milesFromAirport": 39.78
+    },
+    {
+      "name": "Hurst",
+      "slug": "hurst",
+      "geoid": "4835576",
+      "latitude": 32.836643,
+      "longitude": -97.180627,
+      "milesFromAirport": 9.29
+    },
+    {
+      "name": "Hutchins",
+      "slug": "hutchins",
+      "geoid": "4835612",
+      "latitude": 32.643392,
+      "longitude": -96.709833,
+      "milesFromAirport": 25.89
+    },
+    {
+      "name": "Irving",
+      "slug": "irving",
+      "geoid": "4837000",
+      "latitude": 32.857748,
+      "longitude": -96.970022,
+      "milesFromAirport": 4.78
+    },
+    {
+      "name": "Italy",
+      "slug": "italy",
+      "geoid": "4837072",
+      "latitude": 32.186464,
+      "longitude": -96.885789,
+      "milesFromAirport": 49.9
+    },
+    {
+      "name": "Josephine",
+      "slug": "josephine",
+      "geoid": "4838068",
+      "latitude": 33.063107,
+      "longitude": -96.316643,
+      "milesFromAirport": 43.33
+    },
+    {
+      "name": "Joshua",
+      "slug": "joshua",
+      "geoid": "4838080",
+      "latitude": 32.459091,
+      "longitude": -97.383816,
+      "milesFromAirport": 36.35
+    },
+    {
+      "name": "Justin",
+      "slug": "justin",
+      "geoid": "4838332",
+      "latitude": 33.088002,
+      "longitude": -97.308144,
+      "milesFromAirport": 20.48
+    },
+    {
+      "name": "Kaufman",
+      "slug": "kaufman",
+      "geoid": "4838488",
+      "latitude": 32.577249,
+      "longitude": -96.313715,
+      "milesFromAirport": 47.53
+    },
+    {
+      "name": "Keene",
+      "slug": "keene",
+      "geoid": "4838548",
+      "latitude": 32.396131,
+      "longitude": -97.323489,
+      "milesFromAirport": 38.41
+    },
+    {
+      "name": "Keller",
+      "slug": "keller",
+      "geoid": "4838632",
+      "latitude": 32.932877,
+      "longitude": -97.224513,
+      "milesFromAirport": 11.11
+    },
+    {
+      "name": "Kennedale",
+      "slug": "kennedale",
+      "geoid": "4838896",
+      "latitude": 32.643979,
+      "longitude": -97.217173,
+      "milesFromAirport": 20.37
+    },
+    {
+      "name": "Krugerville",
+      "slug": "krugerville",
+      "geoid": "4839916",
+      "latitude": 33.277547,
+      "longitude": -96.989786,
+      "milesFromAirport": 26.42
+    },
+    {
+      "name": "Krum",
+      "slug": "krum",
+      "geoid": "4839928",
+      "latitude": 33.265033,
+      "longitude": -97.224939,
+      "milesFromAirport": 27.63
+    },
+    {
+      "name": "Lake Dallas",
+      "slug": "lake-dallas",
+      "geoid": "4840516",
+      "latitude": 33.127781,
+      "longitude": -97.022786,
+      "milesFromAirport": 15.95
+    },
+    {
+      "name": "Lakeside",
+      "slug": "lakeside",
+      "geoid": "4840744",
+      "latitude": 32.820836,
+      "longitude": -97.479431,
+      "milesFromAirport": 26.18
+    },
+    {
+      "name": "Lakewood Village",
+      "slug": "lakewood-village",
+      "geoid": "4841050",
+      "latitude": 33.136069,
+      "longitude": -96.976542,
+      "milesFromAirport": 16.88
+    },
+    {
+      "name": "Lake Worth",
+      "slug": "lake-worth",
+      "geoid": "4841056",
+      "latitude": 32.812981,
+      "longitude": -97.43054,
+      "milesFromAirport": 23.53
+    },
+    {
+      "name": "Lancaster",
+      "slug": "lancaster",
+      "geoid": "4841212",
+      "latitude": 32.596203,
+      "longitude": -96.773789,
+      "milesFromAirport": 25.84
+    },
+    {
+      "name": "Lavon",
+      "slug": "lavon",
+      "geoid": "4841800",
+      "latitude": 33.025513,
+      "longitude": -96.431636,
+      "milesFromAirport": 36.24
+    },
+    {
+      "name": "Lewisville",
+      "slug": "lewisville",
+      "geoid": "4842508",
+      "latitude": 33.050725,
+      "longitude": -96.974623,
+      "milesFromAirport": 11.22
+    },
+    {
+      "name": "Little Elm",
+      "slug": "little-elm",
+      "geoid": "4843012",
+      "latitude": 33.192497,
+      "longitude": -96.919975,
+      "milesFromAirport": 21.51
+    },
+    {
+      "name": "Lowry Crossing",
+      "slug": "lowry-crossing",
+      "geoid": "4844308",
+      "latitude": 33.169279,
+      "longitude": -96.544985,
+      "milesFromAirport": 34.17
+    },
+    {
+      "name": "Lucas",
+      "slug": "lucas",
+      "geoid": "4845012",
+      "latitude": 33.101031,
+      "longitude": -96.581182,
+      "milesFromAirport": 29.97
+    },
+    {
+      "name": "McKinney",
+      "slug": "mckinney",
+      "geoid": "4845744",
+      "latitude": 33.201125,
+      "longitude": -96.664161,
+      "milesFromAirport": 30.15
+    },
+    {
+      "name": "McLendon-Chisholm",
+      "slug": "mclendon-chisholm",
+      "geoid": "4845804",
+      "latitude": 32.847107,
+      "longitude": -96.391219,
+      "milesFromAirport": 37.67
+    },
+    {
+      "name": "Mansfield",
+      "slug": "mansfield",
+      "geoid": "4846452",
+      "latitude": 32.569188,
+      "longitude": -97.120532,
+      "milesFromAirport": 23.17
+    },
+    {
+      "name": "Maypearl",
+      "slug": "maypearl",
+      "geoid": "4847268",
+      "latitude": 32.311247,
+      "longitude": -97.006663,
+      "milesFromAirport": 40.53
+    },
+    {
+      "name": "Melissa",
+      "slug": "melissa",
+      "geoid": "4847496",
+      "latitude": 33.288521,
+      "longitude": -96.557632,
+      "milesFromAirport": 38.77
+    },
+    {
+      "name": "Mesquite",
+      "slug": "mesquite",
+      "geoid": "4847892",
+      "latitude": 32.75955,
+      "longitude": -96.584164,
+      "milesFromAirport": 28.0
+    },
+    {
+      "name": "Midlothian",
+      "slug": "midlothian",
+      "geoid": "4848096",
+      "latitude": 32.468198,
+      "longitude": -96.990724,
+      "milesFromAirport": 29.77
+    },
+    {
+      "name": "Mobile City",
+      "slug": "mobile-city",
+      "geoid": "4848858",
+      "latitude": 32.922832,
+      "longitude": -96.411149,
+      "milesFromAirport": 36.39
+    },
+    {
+      "name": "Murphy",
+      "slug": "murphy",
+      "geoid": "4850100",
+      "latitude": 33.016418,
+      "longitude": -96.608233,
+      "milesFromAirport": 26.22
+    },
+    {
+      "name": "Nevada",
+      "slug": "nevada",
+      "geoid": "4850760",
+      "latitude": 33.035329,
+      "longitude": -96.370639,
+      "milesFromAirport": 39.83
+    },
+    {
+      "name": "Newark",
+      "slug": "newark",
+      "geoid": "4850772",
+      "latitude": 33.013542,
+      "longitude": -97.488418,
+      "milesFromAirport": 27.34
+    },
+    {
+      "name": "New Fairview",
+      "slug": "new-fairview",
+      "geoid": "4850920",
+      "latitude": 33.109096,
+      "longitude": -97.43458,
+      "milesFromAirport": 27.26
+    },
+    {
+      "name": "New Hope",
+      "slug": "new-hope",
+      "geoid": "4851036",
+      "latitude": 33.211876,
+      "longitude": -96.558682,
+      "milesFromAirport": 35.24
+    },
+    {
+      "name": "Northlake",
+      "slug": "northlake",
+      "geoid": "4852212",
+      "latitude": 33.073812,
+      "longitude": -97.256248,
+      "milesFromAirport": 17.59
+    },
+    {
+      "name": "North Richland Hills",
+      "slug": "north-richland-hills",
+      "geoid": "4852356",
+      "latitude": 32.86058,
+      "longitude": -97.219146,
+      "milesFromAirport": 10.83
+    },
+    {
+      "name": "Oak Grove",
+      "slug": "oak-grove",
+      "geoid": "4852902",
+      "latitude": 32.533153,
+      "longitude": -96.318552,
+      "milesFromAirport": 48.79
+    },
+    {
+      "name": "Oak Leaf",
+      "slug": "oak-leaf",
+      "geoid": "4853115",
+      "latitude": 32.508902,
+      "longitude": -96.850507,
+      "milesFromAirport": 28.95
+    },
+    {
+      "name": "Oak Point",
+      "slug": "oak-point",
+      "geoid": "4853130",
+      "latitude": 33.17047,
+      "longitude": -96.987539,
+      "milesFromAirport": 19.1
+    },
+    {
+      "name": "Oak Ridge",
+      "slug": "oak-ridge",
+      "geoid": "4853160",
+      "latitude": 32.62596,
+      "longitude": -96.26844,
+      "milesFromAirport": 48.47
+    },
+    {
+      "name": "Ovilla",
+      "slug": "ovilla",
+      "geoid": "4854444",
+      "latitude": 32.541288,
+      "longitude": -96.883467,
+      "milesFromAirport": 26.18
+    },
+    {
+      "name": "Palmer",
+      "slug": "palmer",
+      "geoid": "4854744",
+      "latitude": 32.426731,
+      "longitude": -96.673833,
+      "milesFromAirport": 38.79
+    },
+    {
+      "name": "Pantego",
+      "slug": "pantego",
+      "geoid": "4855020",
+      "latitude": 32.714884,
+      "longitude": -97.153882,
+      "milesFromAirport": 14.29
+    },
+    {
+      "name": "Paradise",
+      "slug": "paradise",
+      "geoid": "4855056",
+      "latitude": 33.149771,
+      "longitude": -97.688614,
+      "milesFromAirport": 41.55
+    },
+    {
+      "name": "Parker",
+      "slug": "parker",
+      "geoid": "4855152",
+      "latitude": 33.060839,
+      "longitude": -96.625192,
+      "milesFromAirport": 26.45
+    },
+    {
+      "name": "Peaster",
+      "slug": "peaster",
+      "geoid": "4856432",
+      "latitude": 32.853289,
+      "longitude": -97.87215,
+      "milesFromAirport": 48.52
+    },
+    {
+      "name": "Pecan Hill",
+      "slug": "pecan-hill",
+      "geoid": "4856485",
+      "latitude": 32.490731,
+      "longitude": -96.781319,
+      "milesFromAirport": 31.8
+    },
+    {
+      "name": "Pelican Bay",
+      "slug": "pelican-bay",
+      "geoid": "4856640",
+      "latitude": 32.92275,
+      "longitude": -97.518921,
+      "milesFromAirport": 27.97
+    },
+    {
+      "name": "Pilot Point",
+      "slug": "pilot-point",
+      "geoid": "4857476",
+      "latitude": 33.398264,
+      "longitude": -96.955528,
+      "milesFromAirport": 34.94
+    },
+    {
+      "name": "Plano",
+      "slug": "plano",
+      "geoid": "4858016",
+      "latitude": 33.050769,
+      "longitude": -96.747944,
+      "milesFromAirport": 19.86
+    },
+    {
+      "name": "Poetry",
+      "slug": "poetry",
+      "geoid": "4858502",
+      "latitude": 32.839368,
+      "longitude": -96.259505,
+      "milesFromAirport": 45.34
+    },
+    {
+      "name": "Ponder",
+      "slug": "ponder",
+      "geoid": "4858664",
+      "latitude": 33.171716,
+      "longitude": -97.296467,
+      "milesFromAirport": 24.17
+    },
+    {
+      "name": "Post Oak Bend",
+      "slug": "post-oak-bend",
+      "geoid": "4859065",
+      "latitude": 32.633148,
+      "longitude": -96.320338,
+      "milesFromAirport": 45.5
+    },
+    {
+      "name": "Princeton",
+      "slug": "princeton",
+      "geoid": "4859576",
+      "latitude": 33.184474,
+      "longitude": -96.509393,
+      "milesFromAirport": 36.47
+    },
+    {
+      "name": "Prosper",
+      "slug": "prosper",
+      "geoid": "4859696",
+      "latitude": 33.240952,
+      "longitude": -96.80745,
+      "milesFromAirport": 27.23
+    },
+    {
+      "name": "Providence Village",
+      "slug": "providence-village",
+      "geoid": "4859748",
+      "latitude": 33.237843,
+      "longitude": -96.956797,
+      "milesFromAirport": 24.0
+    },
+    {
+      "name": "Red Oak",
+      "slug": "red-oak",
+      "geoid": "4861196",
+      "latitude": 32.509552,
+      "longitude": -96.78398,
+      "milesFromAirport": 30.58
+    },
+    {
+      "name": "Reno",
+      "slug": "reno",
+      "geoid": "4861604",
+      "latitude": 32.948835,
+      "longitude": -97.565987,
+      "milesFromAirport": 30.85
+    },
+    {
+      "name": "Rhome",
+      "slug": "rhome",
+      "geoid": "4861700",
+      "latitude": 33.078895,
+      "longitude": -97.493199,
+      "milesFromAirport": 29.23
+    },
+    {
+      "name": "Richardson",
+      "slug": "richardson",
+      "geoid": "4861796",
+      "latitude": 32.972291,
+      "longitude": -96.708069,
+      "milesFromAirport": 19.81
+    },
+    {
+      "name": "Richland Hills",
+      "slug": "richland-hills",
+      "geoid": "4861844",
+      "latitude": 32.810238,
+      "longitude": -97.226516,
+      "milesFromAirport": 12.5
+    },
+    {
+      "name": "Rio Vista",
+      "slug": "rio-vista",
+      "geoid": "4862240",
+      "latitude": 32.234545,
+      "longitude": -97.374835,
+      "milesFromAirport": 49.82
+    },
+    {
+      "name": "River Oaks",
+      "slug": "river-oaks",
+      "geoid": "4862384",
+      "latitude": 32.776571,
+      "longitude": -97.398355,
+      "milesFromAirport": 22.54
+    },
+    {
+      "name": "Road Runner",
+      "slug": "road-runner",
+      "geoid": "4862486",
+      "latitude": 33.484322,
+      "longitude": -97.084783,
+      "milesFromAirport": 40.66
+    },
+    {
+      "name": "Roanoke",
+      "slug": "roanoke",
+      "geoid": "4862504",
+      "latitude": 33.014743,
+      "longitude": -97.229034,
+      "milesFromAirport": 13.75
+    },
+    {
+      "name": "Rockwall",
+      "slug": "rockwall",
+      "geoid": "4862828",
+      "latitude": 32.918056,
+      "longitude": -96.43805,
+      "milesFromAirport": 34.81
+    },
+    {
+      "name": "Rosser",
+      "slug": "rosser",
+      "geoid": "4863404",
+      "latitude": 32.458337,
+      "longitude": -96.451867,
+      "milesFromAirport": 45.61
+    },
+    {
+      "name": "Rowlett",
+      "slug": "rowlett",
+      "geoid": "4863572",
+      "latitude": 32.915926,
+      "longitude": -96.548587,
+      "milesFromAirport": 28.4
+    },
+    {
+      "name": "Royse City",
+      "slug": "royse-city",
+      "geoid": "4863668",
+      "latitude": 32.97268,
+      "longitude": -96.31834,
+      "milesFromAirport": 42.04
+    },
+    {
+      "name": "Sachse",
+      "slug": "sachse",
+      "geoid": "4864064",
+      "latitude": 32.969015,
+      "longitude": -96.579523,
+      "milesFromAirport": 27.03
+    },
+    {
+      "name": "Saginaw",
+      "slug": "saginaw",
+      "geoid": "4864112",
+      "latitude": 32.865564,
+      "longitude": -97.365207,
+      "milesFromAirport": 19.13
+    },
+    {
+      "name": "St. Paul",
+      "slug": "st-paul",
+      "geoid": "4864220",
+      "latitude": 33.047486,
+      "longitude": -96.553391,
+      "milesFromAirport": 29.93
+    },
+    {
+      "name": "Sanctuary",
+      "slug": "sanctuary",
+      "geoid": "4865066",
+      "latitude": 32.913158,
+      "longitude": -97.58767,
+      "milesFromAirport": 31.92
+    },
+    {
+      "name": "Sanger",
+      "slug": "sanger",
+      "geoid": "4865408",
+      "latitude": 33.382098,
+      "longitude": -97.165412,
+      "milesFromAirport": 34.31
+    },
+    {
+      "name": "Sansom Park",
+      "slug": "sansom-park",
+      "geoid": "4865660",
+      "latitude": 32.802738,
+      "longitude": -97.402064,
+      "milesFromAirport": 22.13
+    },
+    {
+      "name": "Scurry",
+      "slug": "scurry",
+      "geoid": "4866368",
+      "latitude": 32.512771,
+      "longitude": -96.38427,
+      "milesFromAirport": 46.36
+    },
+    {
+      "name": "Seagoville",
+      "slug": "seagoville",
+      "geoid": "4866428",
+      "latitude": 32.653383,
+      "longitude": -96.545058,
+      "milesFromAirport": 33.21
+    },
+    {
+      "name": "Shady Shores",
+      "slug": "shady-shores",
+      "geoid": "4867100",
+      "latitude": 33.162126,
+      "longitude": -97.034991,
+      "milesFromAirport": 18.3
+    },
+    {
+      "name": "Southlake",
+      "slug": "southlake",
+      "geoid": "4869032",
+      "latitude": 32.954493,
+      "longitude": -97.148867,
+      "milesFromAirport": 7.56
+    },
+    {
+      "name": "Springtown",
+      "slug": "springtown",
+      "geoid": "4869800",
+      "latitude": 32.9693,
+      "longitude": -97.680424,
+      "milesFromAirport": 37.6
+    },
+    {
+      "name": "Sunnyvale",
+      "slug": "sunnyvale",
+      "geoid": "4871156",
+      "latitude": 32.799752,
+      "longitude": -96.55855,
+      "milesFromAirport": 28.62
+    },
+    {
+      "name": "Talty",
+      "slug": "talty",
+      "geoid": "4871756",
+      "latitude": 32.694439,
+      "longitude": -96.400763,
+      "milesFromAirport": 39.56
+    },
+    {
+      "name": "Terrell",
+      "slug": "terrell",
+      "geoid": "4872284",
+      "latitude": 32.725827,
+      "longitude": -96.298003,
+      "milesFromAirport": 44.56
+    },
+    {
+      "name": "The Colony",
+      "slug": "the-colony",
+      "geoid": "4872530",
+      "latitude": 33.089598,
+      "longitude": -96.903368,
+      "milesFromAirport": 15.4
+    },
+    {
+      "name": "Tioga",
+      "slug": "tioga",
+      "geoid": "4873112",
+      "latitude": 33.472108,
+      "longitude": -96.915704,
+      "milesFromAirport": 40.34
+    },
+    {
+      "name": "Trophy Club",
+      "slug": "trophy-club",
+      "geoid": "4873710",
+      "latitude": 32.992522,
+      "longitude": -97.172964,
+      "milesFromAirport": 10.24
+    },
+    {
+      "name": "Union Valley",
+      "slug": "union-valley",
+      "geoid": "4874372",
+      "latitude": 32.946925,
+      "longitude": -96.240293,
+      "milesFromAirport": 46.37
+    },
+    {
+      "name": "University Park",
+      "slug": "university-park",
+      "geoid": "4874492",
+      "latitude": 32.848624,
+      "longitude": -96.79525,
+      "milesFromAirport": 14.46
+    },
+    {
+      "name": "Valley View",
+      "slug": "valley-view",
+      "geoid": "4874756",
+      "latitude": 33.477348,
+      "longitude": -97.15692,
+      "milesFromAirport": 40.67
+    },
+    {
+      "name": "Van Alstyne",
+      "slug": "van-alstyne",
+      "geoid": "4874924",
+      "latitude": 33.421688,
+      "longitude": -96.583202,
+      "milesFromAirport": 44.77
+    },
+    {
+      "name": "Venus",
+      "slug": "venus",
+      "geoid": "4875236",
+      "latitude": 32.405247,
+      "longitude": -97.104448,
+      "milesFromAirport": 34.21
+    },
+    {
+      "name": "Watauga",
+      "slug": "watauga",
+      "geoid": "4876672",
+      "latitude": 32.871799,
+      "longitude": -97.251488,
+      "milesFromAirport": 12.53
+    },
+    {
+      "name": "Waxahachie",
+      "slug": "waxahachie",
+      "geoid": "4876816",
+      "latitude": 32.40248,
+      "longitude": -96.844493,
+      "milesFromAirport": 35.98
+    },
+    {
+      "name": "Weatherford",
+      "slug": "weatherford",
+      "geoid": "4876864",
+      "latitude": 32.755397,
+      "longitude": -97.765731,
+      "milesFromAirport": 43.39
+    },
+    {
+      "name": "Westlake",
+      "slug": "westlake",
+      "geoid": "4877620",
+      "latitude": 32.985461,
+      "longitude": -97.203788,
+      "milesFromAirport": 11.4
+    },
+    {
+      "name": "Weston",
+      "slug": "weston",
+      "geoid": "4877740",
+      "latitude": 33.330038,
+      "longitude": -96.665863,
+      "milesFromAirport": 36.84
+    },
+    {
+      "name": "Westover Hills",
+      "slug": "westover-hills",
+      "geoid": "4877788",
+      "latitude": 32.74366,
+      "longitude": -97.412266,
+      "milesFromAirport": 24.2
+    },
+    {
+      "name": "Westworth Village",
+      "slug": "westworth-village",
+      "geoid": "4878076",
+      "latitude": 32.759749,
+      "longitude": -97.423679,
+      "milesFromAirport": 24.34
+    },
+    {
+      "name": "White Settlement",
+      "slug": "white-settlement",
+      "geoid": "4878544",
+      "latitude": 32.755053,
+      "longitude": -97.460687,
+      "milesFromAirport": 26.45
+    },
+    {
+      "name": "Willow Park",
+      "slug": "willow-park",
+      "geoid": "4879492",
+      "latitude": 32.753942,
+      "longitude": -97.650172,
+      "milesFromAirport": 36.91
+    },
+    {
+      "name": "Wilmer",
+      "slug": "wilmer",
+      "geoid": "4879576",
+      "latitude": 32.597428,
+      "longitude": -96.680905,
+      "milesFromAirport": 29.31
+    },
+    {
+      "name": "Wylie",
+      "slug": "wylie",
+      "geoid": "4880356",
+      "latitude": 33.029144,
+      "longitude": -96.527032,
+      "milesFromAirport": 30.97
+    }
+  ]
+}

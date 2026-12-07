@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/prerender.mjs",
+    "check": "tsc --noEmit && node --test scripts/static-pages.test.mjs",
     "preview": "vite preview",
     "format": "oxfmt"
   },

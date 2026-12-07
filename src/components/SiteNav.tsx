@@ -73,7 +73,7 @@ export default function SiteNav({ variant = 'hero' }: SiteNavProps) {
   return (
     <nav
       aria-label="Primary"
-      className={`relative z-40 flex w-full items-center justify-between gap-4 ${variant === 'bar' ? 'border-b border-solid border-[rgba(196,196,196,0.4)] bg-white px-[var(--section-inline)] py-6' : 'min-[1080px]:p-6'}`}
+      className={`site-nav relative z-40 flex w-full items-center justify-between gap-4 ${variant === 'bar' ? 'border-b border-solid border-[rgba(196,196,196,0.4)] bg-white px-[var(--section-inline)] py-6' : 'min-[1080px]:p-6'}`}
     >
       <Link
         to="/"
@@ -84,7 +84,7 @@ export default function SiteNav({ variant = 'hero' }: SiteNavProps) {
       </Link>
 
       {/* Desktop pills */}
-      <div className="hidden w-[796px] shrink-0 items-center gap-6 min-[1080px]:flex">
+      <div className="site-nav-links hidden w-[796px] shrink-0 items-center gap-6 min-[1080px]:flex">
         {pills.map((p) => {
           const active = path === p.match || path.startsWith(`${p.match}/`)
           return (
@@ -108,7 +108,7 @@ export default function SiteNav({ variant = 'hero' }: SiteNavProps) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((o) => !o)}
-        className="relative flex size-12 shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] transition-transform duration-300 active:scale-90 min-[1080px]:hidden"
+        className="site-nav-toggle relative flex size-12 shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] transition-transform duration-300 active:scale-90 min-[1080px]:hidden"
       >
         <span className="sr-only">Menu</span>
         <span aria-hidden className="relative block h-[14px] w-[20px]">

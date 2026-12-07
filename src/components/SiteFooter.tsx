@@ -36,6 +36,7 @@ const links = [
   { to: '/about', label: 'About me', font: "font-['Manrope:Regular']" },
   { to: '/ai', label: 'Ollie', font: "font-['Manrope:Regular']" },
   { to: '/portfolio', label: 'Projects', font: "font-['Manrope:Regular']" },
+  { to: '/areas', label: 'Service Areas', font: "font-['Manrope:Regular']" },
   { to: '/contact', label: 'Contact', font: "font-['Manrope:Medium'] font-medium" },
 ]
 

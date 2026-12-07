@@ -1,0 +1,1482 @@
+[
+  {
+    "slug": "dallas",
+    "name": "Dallas",
+    "region": "Dallas & northern business centers",
+    "focus": "Healthcare discovery and complex customer journeys",
+    "context": "Dallas’s economic development office lists Texas Instruments and Southwest Airlines among the city’s corporate anchors, alongside a substantial healthcare employment base that includes UT Southwestern and Parkland. That mix makes Dallas a useful setting for discussing both complex information products and the digital services surrounding them.",
+    "brief": "For a Dallas team, I start by identifying the decision that is hardest for a customer to make: finding reliable information, comparing options, or knowing what to do after a search. A focused discovery engagement can connect those tasks to an information hierarchy and a prototype the team can evaluate. My healthcare work offers concrete examples of this reasoning.",
+    "question": "Which customer decision generates the most confusion, and what evidence would help your team choose a clearer next step?",
+    "skills": [
+      "product-design",
+      "ux-research",
+      "service-design"
+    ],
+    "projects": [
+      "webmd-search",
+      "webmd-care"
+    ],
+    "sources": [
+      {
+        "title": "Dallas Office of Economic Development: business environment",
+        "url": "https://dallasecodev.org/296/Business-Environment"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 17.3,
+    "latitude": 32.793333,
+    "longitude": -96.766513,
+    "contextLinks": [
+      {
+        "text": "Dallas’s economic development office",
+        "href": "https://dallasecodev.org/296/Business-Environment"
+      },
+      {
+        "text": "Texas Instruments",
+        "href": "https://www.ti.com/about-ti/company.html"
+      },
+      {
+        "text": "Southwest Airlines",
+        "href": "https://www.southwest.com/about-southwest/"
+      },
+      {
+        "text": "UT Southwestern",
+        "href": "https://www.utsouthwestern.edu/about-us/"
+      },
+      {
+        "text": "Parkland",
+        "href": "https://www.parklandhealth.org/"
+      }
+    ]
+  },
+  {
+    "slug": "fort-worth",
+    "name": "Fort Worth",
+    "region": "Fort Worth & western business centers",
+    "focus": "Connected experiences around operational complexity",
+    "context": "Fort Worth’s corporate landscape includes American Airlines and BNSF Railway headquarters. These are examples of the city’s connection to travel, transportation, and large operating organizations.",
+    "brief": "I approach an operational product by separating the needs of customers, employees, and supporting teams before defining interface patterns. The useful design question is often where someone loses context while moving between steps or channels. Service mapping can establish that picture, while product flows and prototypes give stakeholders something specific to examine together.",
+    "question": "Where does a task pass from one team or channel to another, and what information needs to travel with it?",
+    "skills": [
+      "service-design",
+      "product-design",
+      "design-systems"
+    ],
+    "projects": [
+      "homegenius",
+      "atomic"
+    ],
+    "sources": [
+      {
+        "title": "HUD: Fort Worth–Arlington–Grapevine market analysis",
+        "url": "https://www.huduser.gov/portal/publications/pdf/FortWorthArlingtonGrapevineTX-CHMA-25.pdf"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 19.73,
+    "latitude": 32.781954,
+    "longitude": -97.348573,
+    "contextLinks": [
+      {
+        "text": "American Airlines",
+        "href": "https://www.aa.com/i18n/customer-service/about-us/american-airlines-group.jsp"
+      },
+      {
+        "text": "BNSF Railway",
+        "href": "https://bnsf.com/about"
+      }
+    ]
+  },
+  {
+    "slug": "arlington",
+    "name": "Arlington",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Product journeys across commerce and large-scale operations",
+    "context": "Arlington Economic Development identifies General Motors assembly and financial-services operations, D.R. Horton, and the city’s sports economy as part of its business landscape. Those examples span industrial operations, consumer finance, housing, and experiences that people plan and purchase.",
+    "brief": "An Arlington product discussion could begin with a customer journey that involves several decisions rather than a single transaction. I examine what a person needs to compare, which details are essential before continuing, and where a handoff to a representative should happen. The Homegenius and WebMD Search cases provide different perspectives on guiding a decision while keeping useful information visible.",
+    "question": "What must a customer understand before submitting an inquiry, applying, or speaking with a member of your team?",
+    "skills": [
+      "product-design",
+      "service-design",
+      "ui-design"
+    ],
+    "projects": [
+      "homegenius",
+      "webmd-search"
+    ],
+    "sources": [
+      {
+        "title": "Arlington EDC: employers and industries",
+        "url": "https://arlingtontxedc.com/arlington-advantage/major-employers-key-industries"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 14.49,
+    "latitude": 32.700708,
+    "longitude": -97.124691,
+    "contextLinks": [
+      {
+        "text": "Arlington Economic Development",
+        "href": "https://arlingtontxedc.com/arlington-advantage/major-employers-key-industries"
+      },
+      {
+        "text": "General Motors",
+        "href": "https://www.gm.com/company/us-operations"
+      },
+      {
+        "text": "D.R. Horton",
+        "href": "https://investor.drhorton.com/resources/faqs"
+      }
+    ]
+  },
+  {
+    "slug": "irving",
+    "name": "Irving",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Enterprise and customer-facing products in Irving–Las Colinas",
+    "context": "Irving and Las Colinas form a significant corporate-office market. Caterpillar confirms its Irving headquarters, McKesson identifies its Las Colinas corporate headquarters, and Fluor lists its headquarters on Las Colinas Boulevard in Irving. These examples span industrial equipment, healthcare services, and engineering. This page covers both Irving and its Las Colinas business district.",
+    "brief": "For a corporate team in Irving–Las Colinas, I look for places where product rules and customer expectations become difficult to reconcile. A discovery conversation can clarify audiences, permission differences, information needs, and the steps that belong together. From there, reusable interface patterns and focused prototypes can help product and engineering discuss a direction in concrete terms.",
+    "question": "Which rules or information requirements make an otherwise simple customer task feel complicated?",
+    "skills": [
+      "product-design",
+      "design-systems",
+      "ux-research"
+    ],
+    "projects": [
+      "webmd-pharma",
+      "atomic"
+    ],
+    "sources": [
+      {
+        "title": "Caterpillar: Irving headquarters and office expansion",
+        "url": "https://www.caterpillar.com/en/news/corporate-press-releases/h/dfw-office-space.html"
+      },
+      {
+        "title": "McKesson: Las Colinas corporate headquarters",
+        "url": "https://careers.mckesson.com/en/dallas-las-colinas-careers"
+      },
+      {
+        "title": "Fluor: headquarters and office locations",
+        "url": "https://www.fluor.com/about-fluor/locations"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 4.78,
+    "latitude": 32.857748,
+    "longitude": -96.970022,
+    "contextLinks": [
+      {
+        "text": "Caterpillar",
+        "href": "https://www.caterpillar.com/en/news/corporate-press-releases/h/dfw-office-space.html"
+      },
+      {
+        "text": "McKesson",
+        "href": "https://careers.mckesson.com/en/dallas-las-colinas-careers"
+      },
+      {
+        "text": "Fluor",
+        "href": "https://www.fluor.com/about-fluor/locations"
+      }
+    ]
+  },
+  {
+    "slug": "plano",
+    "name": "Plano",
+    "region": "Dallas & northern business centers",
+    "focus": "Financial services, corporate platforms, and clear decision flows",
+    "context": "Plano’s 2026 employer list distinguishes Toyota Motor North America’s headquarters from regional financial operations such as JPMorgan Chase and Capital One. Yum’s 2026 reporting also describes KFC’s Plano headquarters presence.",
+    "brief": "A Plano team working on an account, application, or information-heavy platform may need to make a complicated decision feel manageable without concealing important requirements. I work through the task sequence, the information needed at each step, and the patterns that should stay consistent across the product. My portfolio’s guided-search and dense-content work offers relevant material for that conversation.",
+    "question": "Which requirements belong at the beginning of a flow, and which can wait until the user has enough context to answer?",
+    "skills": [
+      "product-design",
+      "design-systems",
+      "ux-research"
+    ],
+    "projects": [
+      "homegenius",
+      "webmd-pharma"
+    ],
+    "sources": [
+      {
+        "title": "Plano Economic Development: 2026 leading employers",
+        "url": "https://content.civicplus.com/api/assets/tx-plano/58356543-0b06-4005-b7b4-464e6e000d80"
+      },
+      {
+        "title": "Yum: 2026 reporting on brand headquarters",
+        "url": "https://www.sec.gov/Archives/edgar/data/1041061/000104106126000119/yum-20260331.htm"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 19.86,
+    "latitude": 33.050769,
+    "longitude": -96.747944,
+    "contextLinks": [
+      {
+        "text": "Plano’s 2026 employer list",
+        "href": "https://content.civicplus.com/api/assets/tx-plano/58356543-0b06-4005-b7b4-464e6e000d80"
+      },
+      {
+        "text": "Toyota Motor North America",
+        "href": "https://www.toyotafinancial.com/us/en/investor_relations/about_toyota.html"
+      },
+      {
+        "text": "JPMorgan Chase",
+        "href": "https://www.jpmorganchase.com/about"
+      },
+      {
+        "text": "Capital One",
+        "href": "https://www.capitalone.com/about/"
+      },
+      {
+        "text": "Yum",
+        "href": "https://www.yum.com/"
+      },
+      {
+        "text": "KFC",
+        "href": "https://global.kfc.com/"
+      }
+    ]
+  },
+  {
+    "slug": "frisco",
+    "name": "Frisco",
+    "region": "Dallas & northern business centers",
+    "focus": "Membership, financial products, and destination experiences",
+    "context": "Frisco hosts the PGA of America headquarters, while Toyota Financial Services announced expansion of its headquarters campus there in July 2026. These examples connect the city to membership organizations, visitor experiences, and financial products, rather than a single industry or a single type of customer.",
+    "brief": "For a Frisco organization, I explore how a digital experience supports a longer relationship: understanding an offering, making a choice, and returning for ongoing service. Research can reveal which terms or options are difficult to interpret. Product flows can then establish a clearer sequence, with shared interface patterns helping the experience stay coherent as it grows.",
+    "question": "How does the product help a first-time visitor become confident enough to take the next step and return later?",
+    "skills": [
+      "product-design",
+      "service-design",
+      "design-systems"
+    ],
+    "projects": [
+      "homegenius",
+      "atomic"
+    ],
+    "sources": [
+      {
+        "title": "City of Frisco: PGA of America partnership",
+        "url": "https://www.friscotexas.gov/1487/PGA-of-America"
+      },
+      {
+        "title": "Toyota: financial-services headquarters expansion, July 2026",
+        "url": "https://pressroom.toyota.com/toyota-financial-services-expands-headquarters/"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 21.76,
+    "latitude": 33.155427,
+    "longitude": -96.822596,
+    "contextLinks": [
+      {
+        "text": "PGA of America",
+        "href": "https://www.pgafrisco.com/about/"
+      },
+      {
+        "text": "Toyota Financial Services",
+        "href": "https://pressroom.toyota.com/toyota-financial-services-expands-headquarters/"
+      }
+    ]
+  },
+  {
+    "slug": "mckinney",
+    "name": "McKinney",
+    "region": "Dallas & northern business centers",
+    "focus": "Readable products for specialized information",
+    "context": "McKinney Economic Development’s notable-employer list includes Globe Life, Encore Wire, and Raytheon Intelligence & Space. That mix brings together insurance, manufacturing, and specialized technology work.",
+    "brief": "I begin a specialized-information project by understanding what the audience already knows and what the interface must explain. The challenge may be comparing options, reading detailed information, or finding a relevant answer without learning an entire system. Research and content hierarchy provide a practical starting point before adding new screens or controls.",
+    "question": "Which terms and distinctions do experienced users understand that new users still need help interpreting?",
+    "skills": [
+      "ux-research",
+      "ui-design",
+      "product-design"
+    ],
+    "projects": [
+      "webmd-pharma",
+      "webmd-search"
+    ],
+    "sources": [
+      {
+        "title": "McKinney EDC: notable employers",
+        "url": "https://uniquemckinney.com/notable-employers/"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 30.15,
+    "latitude": 33.201125,
+    "longitude": -96.664161,
+    "contextLinks": [
+      {
+        "text": "McKinney Economic Development",
+        "href": "https://uniquemckinney.com/notable-employers/"
+      },
+      {
+        "text": "Globe Life",
+        "href": "https://home.globelifeinsurance.com/"
+      },
+      {
+        "text": "Encore Wire",
+        "href": "https://www.encorewire.com/"
+      },
+      {
+        "text": "Raytheon Intelligence & Space",
+        "href": "https://www.rtx.com/raytheon"
+      }
+    ]
+  },
+  {
+    "slug": "richardson",
+    "name": "Richardson",
+    "region": "Dallas & northern business centers",
+    "focus": "Enterprise software and information architecture",
+    "context": "Richardson Economic Development lists State Farm, RealPage, Texas Instruments, and Cisco among its employer base. The Telecom Corridor legacy sits alongside insurance, property software, and other professional services. The local business context is especially relevant to products that need to organize specialized information for repeated use.",
+    "brief": "I work with a Richardson team to understand the primary tasks within a dense interface before considering a visual refresh. Clear grouping, meaningful labels, and reusable patterns can make a complex product easier to discuss and evaluate. The research-to-hierarchy decisions in WebMD Search and the reusable foundations in Atomic provide two complementary entry points into my work.",
+    "question": "Which repeated task asks users to search across too many sections, labels, or inconsistent patterns?",
+    "skills": [
+      "ux-research",
+      "design-systems",
+      "ui-design"
+    ],
+    "projects": [
+      "webmd-search",
+      "atomic"
+    ],
+    "sources": [
+      {
+        "title": "Richardson Economic Development: major employers",
+        "url": "https://richardsoneconomicdevelopment.com/major-employers/"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 19.81,
+    "latitude": 32.972291,
+    "longitude": -96.708069,
+    "contextLinks": [
+      {
+        "text": "Richardson Economic Development",
+        "href": "https://richardsoneconomicdevelopment.com/major-employers/"
+      },
+      {
+        "text": "State Farm",
+        "href": "https://www.statefarm.com/about-us/company-overview"
+      },
+      {
+        "text": "RealPage",
+        "href": "https://www.realpage.com/company/"
+      },
+      {
+        "text": "Texas Instruments",
+        "href": "https://www.ti.com/about-ti/company.html"
+      },
+      {
+        "text": "Cisco",
+        "href": "https://www.cisco.com/site/us/en/about/index.html"
+      }
+    ]
+  },
+  {
+    "slug": "denton",
+    "name": "Denton",
+    "region": "Northern corridor",
+    "focus": "Learning, information discovery, and distributed audiences",
+    "context": "Denton’s economic development partnership identifies Peterbilt, Sally Beauty, and other manufacturing or corporate employers in its business community. The city also has a university presence.",
+    "brief": "For a Denton team, I focus on how a person discovers information and moves through it without losing context. That could mean evaluating an education flow, a support experience, or a product with detailed content. Research can help distinguish a problem with the content itself from a problem with its sequence, terminology, or presentation.",
+    "question": "Where do people need an explanation, an example, or a clearer relationship between one piece of information and the next?",
+    "skills": [
+      "ux-research",
+      "product-design",
+      "ui-design"
+    ],
+    "projects": [
+      "webmd-classroom",
+      "webmd-search"
+    ],
+    "sources": [
+      {
+        "title": "Denton Economic Development Partnership: employers",
+        "url": "https://www.dentonedp.com/workforce/major-employers/"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 22.92,
+    "latitude": 33.217449,
+    "longitude": -97.141346,
+    "contextLinks": [
+      {
+        "text": "Denton’s economic development partnership",
+        "href": "https://www.dentonedp.com/workforce/major-employers/"
+      },
+      {
+        "text": "Peterbilt",
+        "href": "https://www.peterbilt.com/"
+      },
+      {
+        "text": "Sally Beauty",
+        "href": "https://www.sallybeautyholdings.com/"
+      }
+    ]
+  },
+  {
+    "slug": "addison",
+    "name": "Addison",
+    "region": "Dallas & northern business centers",
+    "focus": "Service businesses and customer-facing digital experiences",
+    "context": "Addison’s published economic and financial reporting identifies Concentra among its major employers. Its business landscape combines office-based organizations with customer services and commercial activity.",
+    "brief": "I help an Addison team examine the point where a visitor becomes a customer: recognizing the right service, understanding eligibility or options, and knowing how to make contact. A focused flow or information-hierarchy project can clarify that transition. My healthcare and real-estate cases show how I reason about information, confidence, and a useful next step.",
+    "question": "What does someone need to know before they feel comfortable booking, requesting information, or starting a conversation?",
+    "skills": [
+      "service-design",
+      "product-design",
+      "ui-design"
+    ],
+    "projects": [
+      "webmd-care",
+      "homegenius"
+    ],
+    "sources": [
+      {
+        "title": "Town of Addison: 2025 economic and employer profile",
+        "url": "https://www.addisontx.gov/files/sharedassets/main/v/1/finance/documents/pafr/toa-pafrdigital-2025-proof.pdf"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 12.69,
+    "latitude": 32.963744,
+    "longitude": -96.833805,
+    "contextLinks": [
+      {
+        "text": "Concentra",
+        "href": "https://www.concentra.com/about-us/"
+      }
+    ]
+  },
+  {
+    "slug": "carrollton",
+    "name": "Carrollton",
+    "region": "Dallas & northern business centers",
+    "focus": "Business tools built around repeated tasks",
+    "context": "Carrollton’s economic development office describes a business base spanning advanced manufacturing, professional and technical services, logistics, healthcare, and corporate operations. Its published employer information provides a way to examine the city’s operating businesses without treating every local facility as a headquarters.",
+    "brief": "For a Carrollton business, I want to understand the work people repeat and the information they need to complete it reliably. A tool can become difficult when its structure reflects internal departments instead of the task. Research, clear grouping, and reusable interface patterns can give the team a shared way to evaluate improvements before committing to a larger redesign.",
+    "question": "Which everyday task is most affected by duplicated information, unfamiliar labels, or inconsistent controls?",
+    "skills": [
+      "product-design",
+      "design-systems",
+      "html-css"
+    ],
+    "projects": [
+      "atomic",
+      "associa"
+    ],
+    "sources": [
+      {
+        "title": "Carrollton Economic Development: key industries",
+        "url": "https://www.carrolltontxdevelopment.com/business-resources/site-selector-resources/industry/-fsiteid-2"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 10.21,
+    "latitude": 32.989386,
+    "longitude": -96.89994,
+    "contextLinks": [
+      {
+        "text": "Carrollton’s economic development office",
+        "href": "https://www.carrolltontxdevelopment.com/business-resources/site-selector-resources/industry/-fsiteid-2"
+      }
+    ]
+  },
+  {
+    "slug": "farmers-branch",
+    "name": "Farmers Branch",
+    "region": "Dallas & northern business centers",
+    "focus": "Corporate services and reusable product foundations",
+    "context": "Farmers Branch approved a 2026 economic development agreement related to retaining TDIndustries’ corporate headquarters. That is a concrete example of the city’s corporate-services role.",
+    "brief": "I start by identifying who uses the product and where a lack of consistency makes the work harder. A design-system discussion might focus on repeated patterns and documentation, while a service-site project might focus on how customers find the relevant information. Atomic and Associa offer evidence for those two types of design conversation.",
+    "question": "Would clearer shared patterns or a clearer path through the content remove more friction for your team and customers?",
+    "skills": [
+      "design-systems",
+      "design-ops",
+      "html-css"
+    ],
+    "projects": [
+      "atomic",
+      "associa"
+    ],
+    "sources": [
+      {
+        "title": "City of Farmers Branch: TDIndustries headquarters agreement",
+        "url": "https://farmersbranch.legistar.com/LegislationDetail.aspx?GUID=2FB00DA7-0E75-4814-96F8-748BEC8174EC&ID=8040774&Options=&Search="
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 9.47,
+    "latitude": 32.927789,
+    "longitude": -96.878539,
+    "contextLinks": [
+      {
+        "text": "TDIndustries",
+        "href": "https://www.tdindustries.com/locations-licenses"
+      }
+    ]
+  },
+  {
+    "slug": "coppell",
+    "name": "Coppell",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Insurance and fulfillment-related customer journeys",
+    "context": "Coppell’s published employer reporting includes Amazon operations and AAA of Texas. Their presence illustrates the city’s connection to both fulfillment activity and insurance or membership services.",
+    "brief": "For a Coppell team, I explore the information a customer needs when a task moves between a digital interface and a service operation. Status, requirements, and the point of contact all matter. Mapping those transitions before refining the interface can help a team identify where a clearer explanation or a different sequence would be useful.",
+    "question": "At what point does a customer need to understand what has happened, what is still required, and who can help?",
+    "skills": [
+      "service-design",
+      "product-design",
+      "ux-research"
+    ],
+    "projects": [
+      "homegenius",
+      "webmd-care"
+    ],
+    "sources": [
+      {
+        "title": "City of Coppell: employer and financial forecast",
+        "url": "https://www.coppelltx.gov/DocumentCenter/View/5549/FY25-29-City-of-Coppell-Five-Year-Forecast"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 5.32,
+    "latitude": 32.963306,
+    "longitude": -96.990556,
+    "contextLinks": [
+      {
+        "text": "Amazon",
+        "href": "https://www.aboutamazon.com/"
+      },
+      {
+        "text": "AAA of Texas",
+        "href": "https://www.texas.aaa.com/"
+      }
+    ]
+  },
+  {
+    "slug": "grapevine",
+    "name": "Grapevine",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Retail discovery and products supporting a wider service",
+    "context": "Grapevine Economic Development identifies GameStop and Kubota among the corporate headquarters in the city. The local economy also connects business activity with a major airport and visitor destinations. Those organizations can involve both a public-facing experience and the information supporting a larger customer relationship.",
+    "brief": "I help a Grapevine team examine how people find the right option when a product or service has many variations. Content hierarchy and comparison points can be as important as the transaction itself. A research-led view of discovery can establish what users need to see first and what supporting information belongs nearby.",
+    "question": "What makes one option meaningfully different from another, and does the interface make that distinction clear?",
+    "skills": [
+      "ux-research",
+      "ui-design",
+      "product-design"
+    ],
+    "projects": [
+      "webmd-search",
+      "webmd-pharma"
+    ],
+    "sources": [
+      {
+        "title": "Grapevine Economic Development: corporate headquarters",
+        "url": "https://www.choosegrapevinetx.com/why-grapevine/business/major-sectors/corporate-headquarters"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 3.42,
+    "latitude": 32.934969,
+    "longitude": -97.075912,
+    "contextLinks": [
+      {
+        "text": "Grapevine Economic Development",
+        "href": "https://www.choosegrapevinetx.com/why-grapevine/business/major-sectors/corporate-headquarters"
+      },
+      {
+        "text": "GameStop",
+        "href": "https://investor.gamestop.com/"
+      },
+      {
+        "text": "Kubota",
+        "href": "https://www.kubotausa.com/locations"
+      }
+    ]
+  },
+  {
+    "slug": "southlake",
+    "name": "Southlake",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Travel technology and multi-step service decisions",
+    "context": "Sabre’s published corporate information places its headquarters in Southlake. That gives the city a direct connection to travel technology alongside its other businesses. Travel-related products are one example of an environment where options, constraints, and the sequence of decisions all affect the usefulness of an interface.",
+    "brief": "For a Southlake team, I begin with the choices a person needs to make and the information available at each point. A guided flow should make the next step understandable while preserving enough context to revise an earlier choice. My Homegenius and WebMD Search work provides a basis for discussing that balance.",
+    "question": "When a person changes an earlier choice, how does the product help them understand what else has changed?",
+    "skills": [
+      "product-design",
+      "service-design",
+      "ui-design"
+    ],
+    "projects": [
+      "homegenius",
+      "webmd-search"
+    ],
+    "sources": [
+      {
+        "title": "Sabre annual report: corporate headquarters",
+        "url": "https://www.sec.gov/Archives/edgar/data/1597033/000119312525053926/d865033dars.pdf"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 7.56,
+    "latitude": 32.954493,
+    "longitude": -97.148867,
+    "contextLinks": [
+      {
+        "text": "Sabre",
+        "href": "https://investors.sabre.com/corporate-governance/contact-the-board"
+      }
+    ]
+  },
+  {
+    "slug": "westlake",
+    "name": "Westlake",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Financial platforms, employee learning, and shared design language",
+    "context": "Westlake’s official business information identifies the Charles Schwab corporate campus, Fidelity Investments’ North Texas campus, and Deloitte University.",
+    "brief": "For a Westlake team, I focus on how a complicated financial or learning task becomes understandable to the person completing it. Information hierarchy can help a user identify the relevant detail, while shared patterns can keep a large product coherent. A useful starting discussion is where the experience needs consistency and where an audience or task needs a different approach.",
+    "question": "Which product decisions should stay consistent across the organization, and which need room to adapt to a specific audience?",
+    "skills": [
+      "design-systems",
+      "product-design",
+      "ux-research"
+    ],
+    "projects": [
+      "atomic",
+      "webmd-classroom"
+    ],
+    "sources": [
+      {
+        "title": "Town of Westlake: corporate campuses",
+        "url": "https://www.westlake-tx.org/35/Business?mobile=ON&nid=35"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 11.4,
+    "latitude": 32.985461,
+    "longitude": -97.203788,
+    "contextLinks": [
+      {
+        "text": "Westlake’s official business information",
+        "href": "https://www.westlake-tx.org/35/Business?mobile=ON&nid=35"
+      },
+      {
+        "text": "Charles Schwab",
+        "href": "https://www.aboutschwab.com/investor-relations"
+      },
+      {
+        "text": "Fidelity Investments",
+        "href": "https://jobs.fidelity.com/en/locations/westlake-texas/"
+      },
+      {
+        "text": "Deloitte University",
+        "href": "https://www.deloitte.com/us/en/offices/us-locations/deloitte-university.html"
+      }
+    ]
+  },
+  {
+    "slug": "roanoke",
+    "name": "Roanoke",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Operational information and customer-service handoffs",
+    "context": "Roanoke’s published annual financial reporting lists General Motors among its employers, while the city’s business program also highlights its downtown commercial activity. This combines an operational employment context with businesses serving customers directly.",
+    "brief": "I work with a Roanoke organization to identify where information changes hands: from an inquiry to a representative, from a selection to a next action, or between internal teams. Making that transition visible is a useful precursor to interface design. It can reveal which details should be collected once and carried forward rather than repeatedly requested.",
+    "question": "Which information does a customer or colleague have to repeat when a task moves to the next person?",
+    "skills": [
+      "service-design",
+      "product-design",
+      "design-ops"
+    ],
+    "projects": [
+      "homegenius",
+      "associa"
+    ],
+    "sources": [
+      {
+        "title": "City of Roanoke: 2025 employer reporting",
+        "url": "https://www.roanoketexas.gov/DocumentCenter/View/8294/City-of-Roanoke-TX---ACFR-Final?bidId="
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 13.75,
+    "latitude": 33.014743,
+    "longitude": -97.229034,
+    "contextLinks": [
+      {
+        "text": "General Motors",
+        "href": "https://www.gm.com/company/us-operations"
+      }
+    ]
+  },
+  {
+    "slug": "lewisville",
+    "name": "Lewisville",
+    "region": "Northern corridor",
+    "focus": "Interfaces connecting product knowledge and practical use",
+    "context": "Mary Kay’s Richard R. Rogers Manufacturing/R&D Center is in Lewisville, as described in the company’s published sustainability reporting. It is one example of the city’s connection to specialized product knowledge and operating activity.",
+    "brief": "For a Lewisville team, I look at how detailed information becomes usable in a real task. A customer, specialist, or colleague may need different levels of explanation. Research can help identify those differences, while clear hierarchy and reusable patterns can organize the information into an interface that is easier to navigate and discuss with engineering.",
+    "question": "Where does specialized product knowledge need to become a simpler explanation or action for another audience?",
+    "skills": [
+      "ux-research",
+      "ui-design",
+      "design-systems"
+    ],
+    "projects": [
+      "webmd-pharma",
+      "atomic"
+    ],
+    "sources": [
+      {
+        "title": "Mary Kay: 2026 report on the Lewisville R&D center",
+        "url": "https://marykayglobal.com/wp-content/uploads/2026/07/2026-Sustainability-Initiative-Report.pdf"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 11.22,
+    "latitude": 33.050725,
+    "longitude": -96.974623,
+    "contextLinks": [
+      {
+        "text": "Mary Kay’s Richard R. Rogers Manufacturing/R&D Center",
+        "href": "https://newsroom.marykay.com/media/mary-kay-inc-s-richard-r-rogers-manufacturing-rd-center-earns-leed-silver-certification/"
+      }
+    ]
+  },
+  {
+    "slug": "flower-mound",
+    "name": "Flower Mound",
+    "region": "Northern corridor",
+    "focus": "Healthcare and specialist-service experiences",
+    "context": "Flower Mound’s official employer list includes Stryker Communications, Texas Health Presbyterian Hospital Flower Mound, and other service or operating businesses. These are examples of a local business mix that includes healthcare and specialized products.",
+    "brief": "I help a Flower Mound organization examine how people understand a service before choosing what to do next. In a healthcare-related context, finding useful information and recognizing the right next step can involve significant uncertainty. My provider-discovery and health-search cases offer concrete examples of how I connect information presentation with the decisions people are making.",
+    "question": "What reassurance or explanation does a person need before they can confidently choose a service or contact a provider?",
+    "skills": [
+      "service-design",
+      "ux-research",
+      "ui-design"
+    ],
+    "projects": [
+      "webmd-care",
+      "webmd-search"
+    ],
+    "sources": [
+      {
+        "title": "Town of Flower Mound: major employers",
+        "url": "https://www.flowermound.gov/2409/Major-Employers"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 10.66,
+    "latitude": 33.03792,
+    "longitude": -97.113319,
+    "contextLinks": [
+      {
+        "text": "Flower Mound’s official employer list",
+        "href": "https://www.flowermound.gov/2409/Major-Employers"
+      },
+      {
+        "text": "Stryker Communications",
+        "href": "https://www.stryker.com/us/en/index.html"
+      },
+      {
+        "text": "Texas Health Presbyterian Hospital Flower Mound",
+        "href": "https://www.texashealth.org/Locations/Texas-Health-Flower-Mound"
+      }
+    ]
+  },
+  {
+    "slug": "the-colony",
+    "name": "The Colony",
+    "region": "Northern corridor",
+    "focus": "Retail, destination planning, and connecting digital choices to a visit",
+    "context": "Grandscape’s own visitor information locates the destination in The Colony and identifies businesses including NFM and Scheels. This provides specific context for the city’s retail and experience economy.",
+    "brief": "For a team in The Colony, I explore the decisions people make before a visit or purchase: finding a suitable option, understanding practical details, and deciding whether to continue. A useful digital experience can reduce the effort required to compare information and connect that research to a clear next action. The interface should support the visit or relationship beyond the initial page view.",
+    "question": "Which details do people repeatedly search for before they are ready to visit, choose an option, or make contact?",
+    "skills": [
+      "product-design",
+      "ui-design",
+      "service-design"
+    ],
+    "projects": [
+      "webmd-search",
+      "homegenius"
+    ],
+    "sources": [
+      {
+        "title": "Grandscape: The Colony location and businesses",
+        "url": "https://www.grandscape.com/getting-here/"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 15.4,
+    "latitude": 33.089598,
+    "longitude": -96.903368,
+    "contextLinks": [
+      {
+        "text": "Grandscape",
+        "href": "https://www.grandscape.com/getting-here/"
+      },
+      {
+        "text": "NFM",
+        "href": "https://www.grandscape.com/venue/nfm/"
+      },
+      {
+        "text": "Scheels",
+        "href": "https://www.scheels.com/store/the-colony/096/"
+      }
+    ]
+  },
+  {
+    "slug": "allen",
+    "name": "Allen",
+    "region": "Dallas & northern business centers",
+    "focus": "Business software, financial data, and connected technology",
+    "context": "Allen EDC’s business-community information includes NETSCOUT, Experian, and Jack Henry across technology, finance, and software. The page also distinguishes the city’s other industry clusters. That is a useful local context for products that must make complex information and repeated work easier to manage.",
+    "brief": "I help an Allen product team examine the structure of a business interface before refining individual screens. The research question may be how users recognize relevant information or recover their place in a repeated task. A reusable foundation then gives the team a way to make the same kind of decision consistently across different parts of the product.",
+    "question": "Which repeated decision appears in several parts of the product but is presented differently each time?",
+    "skills": [
+      "design-systems",
+      "product-design",
+      "ux-research"
+    ],
+    "projects": [
+      "atomic",
+      "webmd-search"
+    ],
+    "sources": [
+      {
+        "title": "Allen EDC: industries and business community",
+        "url": "https://www.allenedc.com/people-workforce"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 25.55,
+    "latitude": 33.107224,
+    "longitude": -96.674676,
+    "contextLinks": [
+      {
+        "text": "Allen EDC",
+        "href": "https://www.allenedc.com/people-workforce"
+      },
+      {
+        "text": "NETSCOUT",
+        "href": "https://www.netscout.com/company"
+      },
+      {
+        "text": "Experian",
+        "href": "https://www.experian.com/corporate/experian-profile"
+      },
+      {
+        "text": "Jack Henry",
+        "href": "https://www.jackhenry.com/"
+      }
+    ]
+  },
+  {
+    "slug": "garland",
+    "name": "Garland",
+    "region": "Eastern business centers",
+    "focus": "Manufacturing information and task-focused business interfaces",
+    "context": "Garland Economic Development identifies manufacturing and distribution as important sectors and lists companies including Kraft Heinz, Sherwin-Williams, and Epiroc among its employers.",
+    "brief": "For a Garland team, I focus on the people using an interface and the conditions under which they use it. A task involving detailed product information can require different levels of context for a specialist and a customer. Clear grouping, understandable labels, and a sensible hierarchy provide a starting point for exploring those needs in research and prototypes.",
+    "question": "Which information must be immediately visible to complete a task, and which details should remain available without overwhelming it?",
+    "skills": [
+      "ui-design",
+      "ux-research",
+      "html-css"
+    ],
+    "projects": [
+      "webmd-pharma",
+      "associa"
+    ],
+    "sources": [
+      {
+        "title": "Garland Economic Development: industries and employers",
+        "url": "https://garlandedp.com/invest-grow/fast-facts"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 23.65,
+    "latitude": 32.909826,
+    "longitude": -96.630334,
+    "contextLinks": [
+      {
+        "text": "Garland Economic Development",
+        "href": "https://garlandedp.com/invest-grow/fast-facts"
+      },
+      {
+        "text": "Kraft Heinz",
+        "href": "https://www.kraftheinzcompany.com/"
+      },
+      {
+        "text": "Sherwin-Williams",
+        "href": "https://corporate.sherwin-williams.com/"
+      },
+      {
+        "text": "Epiroc",
+        "href": "https://www.epiroc.com/en-us"
+      }
+    ]
+  },
+  {
+    "slug": "grand-prairie",
+    "name": "Grand Prairie",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Operational products and information that supports action",
+    "context": "Grand Prairie’s published employer reporting includes Lockheed Martin Missiles and Fire Control, Poly-America, and other manufacturing or operating businesses. The city’s business base provides context for interfaces used around complex products and services, while individual organizations can have very different requirements.",
+    "brief": "I begin an operational-interface project by understanding who needs to act, what they need to know, and what happens if a task is interrupted. That can help separate essential controls from supporting detail. Research and shared patterns can then make the design discussion more specific than a general request to make a product look modern.",
+    "question": "What must users be able to recognize immediately when they return to a task after an interruption?",
+    "skills": [
+      "product-design",
+      "ui-design",
+      "design-systems"
+    ],
+    "projects": [
+      "webmd-pharma",
+      "atomic"
+    ],
+    "sources": [
+      {
+        "title": "City of Grand Prairie: employer reporting",
+        "url": "https://www.gptx.org/files/sharedassets/public/v/1/departments/budget/documents/budget_in_brief/budget_budgetinbrief_2024.pdf"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 15.12,
+    "latitude": 32.67893,
+    "longitude": -97.020743,
+    "contextLinks": [
+      {
+        "text": "Lockheed Martin Missiles and Fire Control",
+        "href": "https://www.lockheedmartin.com/en-us/who-we-are/business-areas/missiles-and-fire-control.html"
+      },
+      {
+        "text": "Poly-America",
+        "href": "https://www.poly-america.com/"
+      }
+    ]
+  },
+  {
+    "slug": "mesquite",
+    "name": "Mesquite",
+    "region": "Eastern business centers",
+    "focus": "Distribution, manufacturing, and clearer service status",
+    "context": "Mesquite Economic Development lists employers including Canadian Solar, PepsiCo, FedEx Ground, and UPS across manufacturing and distribution.",
+    "brief": "For a Mesquite organization, I explore how customers or colleagues understand progress through a multi-step service. A status label can be confusing when it reflects an internal process rather than what the person needs to do. Mapping the journey can identify where an explanation, a requirement, or a clearer next action belongs before the team settles on the interface.",
+    "question": "Where does the product describe an internal status without telling the person what that status means for their next step?",
+    "skills": [
+      "service-design",
+      "product-design",
+      "ui-design"
+    ],
+    "projects": [
+      "homegenius",
+      "webmd-care"
+    ],
+    "sources": [
+      {
+        "title": "Mesquite Economic Development: local employers",
+        "url": "https://www.mesquiteecodev.com/why-mesquite/top-employers/p/item/27721/mesquite-modules"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 28.0,
+    "latitude": 32.75955,
+    "longitude": -96.584164,
+    "contextLinks": [
+      {
+        "text": "Mesquite Economic Development",
+        "href": "https://www.mesquiteecodev.com/why-mesquite/top-employers/p/item/27721/mesquite-modules"
+      },
+      {
+        "text": "Canadian Solar",
+        "href": "https://www.canadiansolar.com/"
+      },
+      {
+        "text": "PepsiCo",
+        "href": "https://www.pepsico.com/"
+      },
+      {
+        "text": "FedEx Ground",
+        "href": "https://www.fedex.com/en-us/about.html"
+      },
+      {
+        "text": "UPS",
+        "href": "https://about.ups.com/us/en/our-company.html"
+      }
+    ]
+  },
+  {
+    "slug": "rockwall",
+    "name": "Rockwall",
+    "region": "Eastern business centers",
+    "focus": "Specialist services and information that is easier to evaluate",
+    "context": "Rockwall EDC’s primary-employer directory includes L3Harris and Texas Specialty Underwriters, among other corporate and operating businesses. The examples connect the city to specialized technology and insurance activity without suggesting that every listed location is a global headquarters.",
+    "brief": "I work with a Rockwall team to understand how users compare a specialized offering or interpret detailed information. The design challenge may be making distinctions visible and explaining the right term at the right point in a task. My research-led health-information work offers relevant examples of structuring content while keeping a useful action in view.",
+    "question": "Which distinctions matter to your specialists but are difficult for a customer or new user to recognize?",
+    "skills": [
+      "ux-research",
+      "product-design",
+      "ui-design"
+    ],
+    "projects": [
+      "webmd-search",
+      "webmd-pharma"
+    ],
+    "sources": [
+      {
+        "title": "Rockwall EDC: primary employers",
+        "url": "https://rockwalledc.com/primary-employers"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 34.81,
+    "latitude": 32.918056,
+    "longitude": -96.43805,
+    "contextLinks": [
+      {
+        "text": "Rockwall EDC",
+        "href": "https://rockwalledc.com/primary-employers"
+      },
+      {
+        "text": "L3Harris",
+        "href": "https://www.l3harris.com/"
+      },
+      {
+        "text": "Texas Specialty Underwriters",
+        "href": "https://www.texasspecialty.com/"
+      }
+    ]
+  },
+  {
+    "slug": "wylie",
+    "name": "Wylie",
+    "region": "Eastern business centers",
+    "focus": "Manufacturing and business-service discovery",
+    "context": "Wylie’s published employer reporting includes Sanden International, and the Wylie EDC maintains a major-employer directory. This provides a concrete manufacturing context alongside the city’s other businesses.",
+    "brief": "For a Wylie organization, I examine how people move from understanding an offering to making an inquiry or taking a product action. A well-organized interface needs to support both someone arriving with a precise need and someone still learning the terminology. Research and clear information hierarchy can help a team design for those different starting points.",
+    "question": "Can a new customer find a useful starting point without already knowing your organization’s internal terms?",
+    "skills": [
+      "product-design",
+      "ux-research",
+      "html-css"
+    ],
+    "projects": [
+      "webmd-search",
+      "associa"
+    ],
+    "sources": [
+      {
+        "title": "Wylie EDC: major employers",
+        "url": "https://wylieedc.com/site-selection/major-employers"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 30.97,
+    "latitude": 33.029144,
+    "longitude": -96.527032,
+    "contextLinks": [
+      {
+        "text": "Sanden International",
+        "href": "https://www.sanden.com/"
+      },
+      {
+        "text": "Wylie EDC",
+        "href": "https://wylieedc.com/site-selection/major-employers"
+      }
+    ]
+  },
+  {
+    "slug": "keller",
+    "name": "Keller",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Professional services and confidence at the point of inquiry",
+    "context": "Keller’s published employer reporting includes Texas Rehab Hospital of Keller. The city’s economic development office also focuses on recruiting and retaining businesses that support its local economy. Healthcare and professional-service organizations offer a relevant setting for examining how a visitor becomes a confident prospective customer.",
+    "brief": "I help a Keller team look at what someone needs before making contact: understanding the offering, recognizing whether it fits, and knowing what happens next. The interface should explain that progression in language that matches the customer’s task. My provider-discovery and guided-search work offers ways to discuss the relationship between useful information and a meaningful inquiry.",
+    "question": "What uncertainty remains at the moment a visitor is deciding whether to call, book, or submit a request?",
+    "skills": [
+      "service-design",
+      "ui-design",
+      "product-design"
+    ],
+    "projects": [
+      "webmd-care",
+      "homegenius"
+    ],
+    "sources": [
+      {
+        "title": "City of Keller: employer reporting",
+        "url": "https://www.cityofkeller.com/home/showpublisheddocument/29940/638792002981670000"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 11.11,
+    "latitude": 32.932877,
+    "longitude": -97.224513,
+    "contextLinks": [
+      {
+        "text": "Texas Rehab Hospital of Keller",
+        "href": "https://www.texasrehabkeller.com/"
+      },
+      {
+        "text": "city’s economic development office",
+        "href": "https://www.cityofkeller.com/services/economic-development"
+      }
+    ]
+  },
+  {
+    "slug": "mansfield",
+    "name": "Mansfield",
+    "region": "Southern business centers",
+    "focus": "Technical catalogs and complex selection journeys",
+    "context": "Mansfield EDC lists Mouser Electronics among the city’s major employers. Electronics distribution is a useful example of a business context involving detailed product knowledge, comparison, and information retrieval.",
+    "brief": "For a Mansfield team, I focus on how a user narrows a large field of options into a manageable choice. The right hierarchy can help distinguish a broad question from a precise lookup. Research can then test whether labels, categories, and supporting details match the way people actually search and evaluate the information.",
+    "question": "Which details help users narrow a decision, and which add complexity before they know what they are looking for?",
+    "skills": [
+      "ux-research",
+      "product-design",
+      "design-systems"
+    ],
+    "projects": [
+      "webmd-search",
+      "webmd-pharma"
+    ],
+    "sources": [
+      {
+        "title": "Mansfield EDC: major employers",
+        "url": "https://mansfield-texas.com/site-selectors/major-employers"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 23.17,
+    "latitude": 32.569188,
+    "longitude": -97.120532,
+    "contextLinks": [
+      {
+        "text": "Mansfield EDC",
+        "href": "https://mansfield-texas.com/site-selectors/major-employers"
+      },
+      {
+        "text": "Mouser Electronics",
+        "href": "https://www.mouser.com/en/aboutus/"
+      }
+    ]
+  },
+  {
+    "slug": "burleson",
+    "name": "Burleson",
+    "region": "Southern business centers",
+    "focus": "Service businesses and connecting a digital experience to a person",
+    "context": "Burleson’s economic development corporation maintains a local employer directory, and the Burleson Area Chamber lists Chicken Express in its business community.",
+    "brief": "I work with a Burleson team on the points where a digital interaction needs to lead into a useful service conversation. A customer may need to understand an option, supply information, or find the appropriate contact. Mapping that sequence can reveal where the interface asks for too much too early or leaves the person uncertain about what will happen next.",
+    "question": "What should the digital experience explain or collect before a customer reaches a member of your team?",
+    "skills": [
+      "service-design",
+      "product-design",
+      "html-css"
+    ],
+    "projects": [
+      "homegenius",
+      "associa"
+    ],
+    "sources": [
+      {
+        "title": "Burleson Area Chamber: Chicken Express business listing",
+        "url": "https://business.burlesonchamber.com/list/Details/chicken-express-1655581"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 31.23,
+    "latitude": 32.514445,
+    "longitude": -97.323293,
+    "contextLinks": [
+      {
+        "text": "Burleson’s economic development corporation",
+        "href": "https://burlesontxedc.com/grow-here/major-employers"
+      },
+      {
+        "text": "Burleson Area Chamber",
+        "href": "https://business.burlesonchamber.com/list/Details/chicken-express-1655581"
+      },
+      {
+        "text": "Chicken Express",
+        "href": "https://web.chickene.com/our-story"
+      }
+    ]
+  },
+  {
+    "slug": "midlothian",
+    "name": "Midlothian",
+    "region": "Southern business centers",
+    "focus": "Industrial and data-rich product workflows",
+    "context": "Midlothian Economic Development’s workforce information identifies Gerdau in manufacturing and Google’s data-center activity. These are examples of operating facilities in the city, distinct from global-headquarters claims. They connect the local economy to industrial work and technical infrastructure.",
+    "brief": "For a Midlothian team, I look for product tasks where users must interpret detailed information before acting. The design work could involve simplifying a hierarchy, making a requirement clearer, or establishing reusable patterns across several workflows. My portfolio provides examples of organizing dense information and documenting reusable foundations.",
+    "question": "Which technical details need to become clearer without removing the context an experienced user depends on?",
+    "skills": [
+      "ui-design",
+      "design-systems",
+      "product-design"
+    ],
+    "projects": [
+      "webmd-pharma",
+      "atomic"
+    ],
+    "sources": [
+      {
+        "title": "Midlothian Economic Development: workforce and employers",
+        "url": "https://midlothian-tx.org/workforce-education/"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 29.77,
+    "latitude": 32.468198,
+    "longitude": -96.990724,
+    "contextLinks": [
+      {
+        "text": "Midlothian Economic Development",
+        "href": "https://midlothian-tx.org/workforce-education/"
+      },
+      {
+        "text": "Gerdau",
+        "href": "https://www.gerdau.com/"
+      },
+      {
+        "text": "Google",
+        "href": "https://www.datacenters.google/locations/texas/"
+      }
+    ]
+  },
+  {
+    "slug": "weatherford",
+    "name": "Weatherford",
+    "region": "Fort Worth & western business centers",
+    "focus": "Regional services and access to understandable information",
+    "context": "Weatherford’s economic development authority emphasizes business infrastructure and workforce access. Medical City Weatherford is also listed as a healthcare facility by the Centers for Medicare & Medicaid Services. Those references connect the city to regional business and healthcare services rather than a concentration of global headquarters.",
+    "brief": "I help a Weatherford organization examine how its digital presence serves people arriving with different levels of knowledge. A useful service page or product flow should establish what is available, help someone recognize the relevant option, and make the next action clear. Research and content structure can help identify where a more focused experience would be useful.",
+    "question": "Can someone unfamiliar with the service understand which option is relevant and how to continue without a separate explanation?",
+    "skills": [
+      "ux-research",
+      "ui-design",
+      "service-design"
+    ],
+    "projects": [
+      "webmd-care",
+      "associa"
+    ],
+    "sources": [
+      {
+        "title": "Weatherford Economic Development Authority",
+        "url": "https://chooseweatherford.com/"
+      },
+      {
+        "title": "CMS: Medical City Weatherford",
+        "url": "https://www.cms.gov/medicaremedicare-general-informationmedicareapprovedfacilitiecarotid-artery-stenting-facilities/medical-city-weatherford"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 43.39,
+    "latitude": 32.755397,
+    "longitude": -97.765731,
+    "contextLinks": [
+      {
+        "text": "Weatherford’s economic development authority",
+        "href": "https://chooseweatherford.com/"
+      },
+      {
+        "text": "Medical City Weatherford",
+        "href": "https://www.medicalcityhealthcare.com/locations/medical-city-weatherford"
+      },
+      {
+        "text": "Centers for Medicare & Medicaid Services",
+        "href": "https://www.cms.gov/"
+      }
+    ]
+  },
+  {
+    "slug": "euless",
+    "name": "Euless",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Airport-adjacent operations and service clarity",
+    "context": "Euless’s published employer reporting includes LSG Sky Chefs, connecting the city to aviation-related service operations near DFW Airport.",
+    "brief": "For an Euless team, I examine how a service communicates requirements and progress to the person completing a task. Operational terms can be useful internally while confusing a customer. A journey map and a task-focused prototype can help identify where status, supporting information, and a clear action need to come together.",
+    "question": "Which internal process terms need to be translated into language that helps the customer act?",
+    "skills": [
+      "service-design",
+      "product-design",
+      "ui-design"
+    ],
+    "projects": [
+      "homegenius",
+      "webmd-search"
+    ],
+    "sources": [
+      {
+        "title": "City of Euless: principal employers",
+        "url": "https://www.eulesstx.gov/home/showpublisheddocument/3544/638762721965100000"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 4.07,
+    "latitude": 32.849366,
+    "longitude": -97.078592,
+    "contextLinks": [
+      {
+        "text": "LSG Sky Chefs",
+        "href": "https://www.lsgskychefs.com/contact/"
+      },
+      {
+        "text": "DFW Airport",
+        "href": "https://www.dfwairport.com/"
+      }
+    ]
+  },
+  {
+    "slug": "bedford",
+    "name": "Bedford",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Healthcare information and access to services",
+    "context": "Bedford’s employer reporting identifies Texas Health Resources HEB as a major local employer. The city’s healthcare context offers a clear starting point for discussing how people find services, understand choices, and continue into a real-world interaction.",
+    "brief": "I approach a Bedford service experience by looking at the information people need before they can choose a provider or ask for help. A design team can use research to examine unfamiliar terminology, competing choices, and the moment when a visitor needs a more direct next step. The healthcare cases in my portfolio show the kinds of decisions I bring to this discussion.",
+    "question": "Which part of the service journey asks people to make a decision before they have enough information to understand it?",
+    "skills": [
+      "ux-research",
+      "service-design",
+      "ui-design"
+    ],
+    "projects": [
+      "webmd-care",
+      "webmd-search"
+    ],
+    "sources": [
+      {
+        "title": "City of Bedford: principal employers",
+        "url": "https://bedfordtx.gov/DocumentCenter/View/10371/2024-Annual-Comprehensive-Financial-Report"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 6.67,
+    "latitude": 32.845838,
+    "longitude": -97.135076,
+    "contextLinks": [
+      {
+        "text": "Texas Health Resources HEB",
+        "href": "https://www.texashealth.org/Locations/Texas-Health-HEB"
+      }
+    ]
+  },
+  {
+    "slug": "hurst",
+    "name": "Hurst",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Retail and service experiences across online and in-person touchpoints",
+    "context": "Hurst’s 2026 economic update describes new retail and service activity, including Primark and other businesses. This gives the city a specific commercial context within the Hurst–Euless–Bedford area.",
+    "brief": "For a Hurst team, I explore how the online experience prepares someone for an in-person visit or conversation. Useful information needs to be easy to find, and a request or booking flow should make its requirements clear. My work on information discovery and digital-to-human transitions provides a starting point for evaluating that connection.",
+    "question": "What practical information do people still have to ask for after they have already visited the website or used the product?",
+    "skills": [
+      "ui-design",
+      "service-design",
+      "product-design"
+    ],
+    "projects": [
+      "webmd-search",
+      "homegenius"
+    ],
+    "sources": [
+      {
+        "title": "City of Hurst: 2026 economic update",
+        "url": "https://www.hursttx.gov/about-us/departments/economic-development/hurst-businesses/economic-update"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 9.29,
+    "latitude": 32.836643,
+    "longitude": -97.180627,
+    "contextLinks": [
+      {
+        "text": "Primark",
+        "href": "https://www.primark.com/en-us/stores/hurst-tx/primark"
+      }
+    ]
+  },
+  {
+    "slug": "north-richland-hills",
+    "name": "North Richland Hills",
+    "region": "Mid-Cities & airport corridor",
+    "focus": "Healthcare and professional-service journeys",
+    "context": "Medical City North Hills describes its hospital location in North Richland Hills, while the city’s economic development information identifies professional office and business services among its target industries.",
+    "brief": "I work with a North Richland Hills organization to understand the information people need to choose and access a service. A useful interface can connect discovery, a clear explanation, and the next action without sending a visitor through unrelated sections. My provider-search and guided-journey work offers practical examples for discussing those transitions with a local team.",
+    "question": "Where does the journey become fragmented between learning about a service and taking the next step to access it?",
+    "skills": [
+      "service-design",
+      "ux-research",
+      "ui-design"
+    ],
+    "projects": [
+      "webmd-care",
+      "homegenius"
+    ],
+    "sources": [
+      {
+        "title": "Medical City North Hills: North Richland Hills location",
+        "url": "https://www.medicalcityhealthcare.com/locations/medical-city-north-hills-hospital/about-us"
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 10.83,
+    "latitude": 32.86058,
+    "longitude": -97.219146,
+    "contextLinks": [
+      {
+        "text": "Medical City North Hills",
+        "href": "https://www.medicalcityhealthcare.com/locations/medical-city-north-hills-hospital/about-us"
+      }
+    ]
+  },
+  {
+    "slug": "waxahachie",
+    "name": "Waxahachie",
+    "region": "Southern business centers",
+    "focus": "Manufacturing and regional healthcare services",
+    "context": "Waxahachie’s published employer information includes Dart Container, Owens Corning, and Baylor Medical Center at Waxahachie. The combination of manufacturing facilities and healthcare services offers several kinds of product context, from detailed product information to finding the appropriate service.",
+    "brief": "I help a Waxahachie team separate the audiences within a digital experience before deciding how to organize it. Someone looking for a precise technical detail may need a different entry point from someone who is still learning what a service offers. A clear information structure and task-based research can help the team support both audiences without forcing everyone through the same sequence.",
+    "question": "Which audiences arrive with a precise question, and which need guidance before they know what to ask?",
+    "skills": [
+      "ux-research",
+      "ui-design",
+      "service-design"
+    ],
+    "projects": [
+      "webmd-pharma",
+      "webmd-care"
+    ],
+    "sources": [
+      {
+        "title": "City of Waxahachie: 2026 employer profile",
+        "url": "https://www.waxahachietx.gov/DocumentCenter/View/580/FY-2026-Adopted-Budget-PDF?bidId="
+      }
+    ],
+    "reviewedOn": "2026-12-06",
+    "milesFromAirport": 35.98,
+    "latitude": 32.40248,
+    "longitude": -96.844493,
+    "contextLinks": [
+      {
+        "text": "Dart Container",
+        "href": "https://corporate.dartcontainer.com/location/waxahachie-tx/"
+      },
+      {
+        "text": "Owens Corning",
+        "href": "https://www.owenscorning.com/"
+      },
+      {
+        "text": "Baylor Medical Center at Waxahachie",
+        "href": "https://www.bswhealth.com/locations/hospital/waxahachie"
+      }
+    ]
+  }
+]

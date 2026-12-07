@@ -11,9 +11,13 @@ import siteConfiguration from './.figma/make/site.json'
 export default defineConfig(({ mode }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
+  const discovery = process.env.PORTFOLIO_DISCOVERY ?? 'draft'
+  if (!['draft', 'public'].includes(discovery)) throw new Error('PORTFOLIO_DISCOVERY must be draft or public')
+  const indexable = mode === 'production' && discovery === 'public'
+  const base = process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL.replace(/\/$/, '')}/` : '/'
 
   return {
-    base: process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL}/` : './',
+    base,
     build: {
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
@@ -21,7 +25,8 @@ export default defineConfig(({ mode }) => {
     plugins: [
 react(),
       tailwindcss(),
-      figmaSiteConfiguration(siteConfiguration),
+      figmaSiteConfiguration({ ...siteConfiguration, robots: { index: indexable } }, base),
+      staticPagePreview(),
       figmaErrorOverlayReplay(),
       figmaReactRefreshBoundaryFallback(),
       figmaMakeKitPlugin({ storiesGlob: '/src/**/*.stories.{ts,tsx,js,jsx}' }),
@@ -77,7 +82,7 @@ type FigmaSiteConfiguration = {
 }
 
 /** Applies /.figma/make/site.json to the generated document shell. */
-function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
+function figmaSiteConfiguration(config: FigmaSiteConfiguration, base: string): Plugin {
   function sanitizeHtmlValue(value: string | undefined): string {
     return value?.replace(/[^a-zA-Z0-9_-]/g, '') || ''
   }
@@ -125,6 +130,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
       order: 'pre',
       handler(html) {
         let result = html
+        result = result.replace('<html ', `<html data-discovery="${config.robots?.index ? 'public' : 'draft'}" `)
         result = replaceHtmlCommentSlot(result, 'figma:lang', language)
         result = replaceHtmlCommentSlot(result, 'figma:title', escapeHtmlText(title))
         result = replaceHtmlCommentSlot(result, 'figma:head-start', headStart)
@@ -132,7 +138,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         result = replaceHtmlCommentSlot(result, 'figma:body-start', bodyStart)
         result = replaceHtmlCommentSlot(result, 'figma:body-end', bodyEnd)
 
-        const tags: HtmlTagDescriptor[] = []
+        const tags: HtmlTagDescriptor[] = [{ tag: 'base', attrs: { href: base }, injectTo: 'head-prepend' }]
         if (description) {
           tags.push({ tag: 'meta', attrs: { name: 'description', content: description }, injectTo: 'head' })
         }
@@ -217,6 +223,30 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
           tags,
         }
       },
+    },
+  }
+}
+
+/** Mirror GitHub Pages' file-based delivery instead of preview's SPA fallback. */
+function staticPagePreview(): Plugin {
+  return {
+    name: 'static-page-preview',
+    configurePreviewServer(server) {
+      const root = path.resolve(server.config.root, server.config.build.outDir)
+      const base = new URL(server.config.base, 'https://preview.invalid').pathname
+      server.middlewares.use((req, res, next) => {
+        let pathname: string
+        try { pathname = decodeURIComponent(new URL(req.url ?? '/', 'https://preview.invalid').pathname) }
+        catch { res.statusCode = 400; res.end('Bad request'); return }
+        const relative = pathname.startsWith(base) ? pathname.slice(base.length) : null
+        const file = relative === null ? '' : path.resolve(root, relative)
+        if (file && (file === root || file.startsWith(root + path.sep)) &&
+            (fs.existsSync(path.join(file, 'index.html')) || (fs.existsSync(file) && fs.statSync(file).isFile()))) return next()
+        res.statusCode = 404
+        res.setHeader('Content-Type', 'text/html; charset=utf-8')
+        const fallback = path.join(root, '404.html')
+        res.end(fs.existsSync(fallback) ? fs.readFileSync(fallback) : 'Page not found')
+      })
     },
   }
 }
