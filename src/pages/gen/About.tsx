@@ -72,7 +72,7 @@ export default function AboutMe() {
           </div>
           <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">{"After more than 10 years in product design, I’m comfortable starting with a problem that has no obvious answer. I work through what’s happening for the people using a product and help the team decide where a design change can make a difference."}</p>
           <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[1rem] w-[min-content]">
-            Much of my work has been in healthcare, where the details matter and the person using a product may already be under pressure. Projects in real estate have also taught me to look beyond the screen, especially when an online task leads to a conversation or a consequential decision.
+            My design experience spans healthcare and real estate, with work in the automotive industry as well. Those projects often reach into other domains, including finance and online retail, where the needs of one industry overlap with another. That breadth helps me bring a useful perspective to a new industry while taking the time to understand what makes its problems different.
           </p>
           <PrimaryButton to="/portfolio">View Work</PrimaryButton>
         </div>
