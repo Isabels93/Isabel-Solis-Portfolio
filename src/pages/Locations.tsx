@@ -47,7 +47,7 @@ export default function Locations() {
           : 'I help teams turn complex digital products into experiences people can understand and use. Explore local business context, relevant design skills, and portfolio examples for 36 DFW cities and employment centers.'}</p>
       </div>
     </header>
-    <main id="content" className="section-shell mx-auto flex w-full max-w-[1440px] flex-col gap-12">
+    <main id="content" className="section-shell mx-auto flex w-full flex-col gap-12">
       {city ? <>
         <section className="max-w-4xl">
           <h2 className="mb-4 text-[26px] font-semibold md:text-[32px]">The {city.name === 'Irving' ? 'Irving–Las Colinas' : city.name} business landscape</h2>

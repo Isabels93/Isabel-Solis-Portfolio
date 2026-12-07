@@ -11,7 +11,7 @@ const imgRectangle548 = `${assetPathPrefix}/29abb.png`;
 
 export default function AboutMe() {
   return (
-    <div className="content-stretch flex flex-col items-center justify-center relative size-full">
+    <div className="site-page--compact content-stretch flex flex-col items-center justify-center relative size-full">
       <div className="flex w-full flex-col items-center gap-6 overflow-clip section-shell relative md:gap-10 lg:gap-[60px] max-md:py-6">
         <div aria-hidden className="absolute inset-0 pointer-events-none">
           <div className="absolute bg-white inset-0" />
@@ -19,7 +19,7 @@ export default function AboutMe() {
         </div>
         <SiteNav variant="hero" ollieMode="ask" />
         <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full">
-          <div className="flex w-full max-w-[1000px] flex-col items-start gap-[14px]">
+          <div className="hero-frame flex w-full flex-col items-start gap-[14px]">
             <div className="bg-white border border-[#c4c4c4] border-solid content-stretch flex items-center px-[12px] py-[6px] relative rounded-detail shrink-0">
               <p className="[word-break:break-word] capitalize font-['Hanken_Grotesk:Regular'] font-normal leading-[16px] relative shrink-0 text-[16px] text-black whitespace-nowrap">
                 👩🏻 About Me
