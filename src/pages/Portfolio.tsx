@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import Reveal from '../components/Reveal'
-import { ArrowLink, DotBackground } from '../components/ui'
+import { DotBackground, LinkArrow } from '../components/ui'
 import { Link, usePath } from '../lib/router'
 import { portfolioDescription } from '../lib/routes'
 import { caseStudies, categories, type CaseCategory } from '../data/caseStudies'
@@ -84,36 +84,41 @@ export default function Portfolio() {
         <div ref={results} className="flex w-full flex-col items-start section-gap">
           {items.map((c, i) => (
             <Reveal key={c.slug} delay={i * 70} className="w-full">
-              <article className="group grid w-full grid-cols-1 items-center gap-6 md:gap-10 lg:grid-cols-2">
-                <Link to={c.to} aria-label={c.title} className="relative block aspect-[4/3] w-full min-w-0 overflow-hidden rounded-detail border border-solid border-[#e6e6e6] bg-white">
-                  <AutoplayVideo
-                    src={c.video}
-                    poster={c.thumb}
-                    label={`${c.title} preview`}
-                    className="absolute inset-0 size-full object-contain"
-                  />
-                </Link>
-                <div className="flex min-w-0 flex-col items-start justify-center gap-8">
-                  <div className="flex w-full flex-col items-start gap-4 [word-break:break-word]">
-                    <div className="flex w-full flex-col items-start gap-[0.375rem]">
-                      <p className="w-full font-['Hanken_Grotesk:Regular'] text-[0.75rem] leading-[1rem] font-normal text-[#444]">{c.title} · {c.eyebrow}</p>
-                      <div className="flex w-full min-w-0 items-center gap-4">
-                        {c.company && <img
-                          src={companyLogos[c.company].src}
-                          alt={companyLogos[c.company].alt}
-                          width="56"
-                          height="56"
-                          loading="lazy"
-                          decoding="async"
-                          className="size-12 shrink-0 rounded-detail object-contain md:size-14"
-                        />}
-                        <h2 className="min-w-0 flex-1 text-balance font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[2.125rem] font-semibold text-black md:text-[2rem] md:leading-[2.625rem]">{c.headline.replace(/ (?=\S+$)/, '\u00a0')}</h2>
-                      </div>
-                    </div>
-                    <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[normal] font-normal text-[#444]">{c.blurb}</p>
+              <article className="w-full">
+                <Link to={c.to} aria-label={`${c.cta}: ${c.title}`} className="group grid w-full grid-cols-1 items-center gap-6 rounded-detail focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff] md:gap-10 lg:grid-cols-2">
+                  <div className="relative block aspect-[4/3] w-full min-w-0 overflow-hidden rounded-detail border border-solid border-[#e6e6e6] bg-white">
+                    <AutoplayVideo
+                      src={c.video}
+                      poster={c.thumb}
+                      label={`${c.title} preview`}
+                      className="absolute inset-0 size-full object-contain"
+                    />
                   </div>
-                  <ArrowLink to={c.to}>{c.cta}</ArrowLink>
-                </div>
+                  <div className="flex min-w-0 flex-col items-start justify-center gap-8">
+                    <div className="flex w-full flex-col items-start gap-4 [word-break:break-word]">
+                      <div className="flex w-full flex-col items-start gap-[0.375rem]">
+                        <p className="w-full font-['Hanken_Grotesk:Regular'] text-[0.75rem] leading-[1rem] font-normal text-[#444]">{c.title} · {c.eyebrow}</p>
+                        <div className="flex w-full min-w-0 items-center gap-4">
+                          {c.company && <img
+                            src={companyLogos[c.company].src}
+                            alt={companyLogos[c.company].alt}
+                            width="56"
+                            height="56"
+                            loading="lazy"
+                            decoding="async"
+                            className="size-12 shrink-0 rounded-detail object-contain md:size-14"
+                          />}
+                          <h2 className="min-w-0 flex-1 text-balance font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[2.125rem] font-semibold text-black md:text-[2rem] md:leading-[2.625rem]">{c.headline.replace(/ (?=\S+$)/, '\u00a0')}</h2>
+                        </div>
+                      </div>
+                      <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[normal] font-normal text-[#444]">{c.blurb}</p>
+                    </div>
+                    <span aria-hidden="true" className="inline-flex items-center justify-center gap-[0.875rem]">
+                      <span className="font-['Hanken_Grotesk:SemiBold'] text-[1rem] font-semibold whitespace-nowrap text-black underline decoration-solid [text-underline-position:from-font]">{c.cta}</span>
+                      <LinkArrow />
+                    </span>
+                  </div>
+                </Link>
               </article>
             </Reveal>
           ))}
