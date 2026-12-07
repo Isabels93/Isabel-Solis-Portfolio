@@ -303,8 +303,9 @@ export default function FigJamHero() {
           <CollaboratorCursors />
         </div>
         <div className="home-hero-copy relative z-[5] flex w-full flex-col items-start gap-4 sm:gap-6">
-          <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[1.875rem] leading-[1.2] sm:text-[2.125rem] sm:leading-[normal] font-medium text-[#2a2a28] md:text-[2.75rem] lg:text-[3.4375rem]">
-            I’m Isabel, a Product Design Leader. I see possibilities where others see the way things work.
+          <h1 className="home-hero-title w-full text-pretty font-['Hanken_Grotesk:Medium'] text-[1.875rem] leading-[1.2] font-medium text-[#2a2a28]">
+            I’m Isabel, a Product Design Leader. I see possibilities where others see the way{' '}
+            <span className="whitespace-nowrap">things work.</span>
           </h1>
           <div data-interactive className="home-hero-actions flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link to="/about" className="site-button site-button--secondary max-w-full sm:min-w-[9.375rem]">
