@@ -18,6 +18,7 @@ export default function Portfolio() {
   const active = slugToCategory[path.replace(/^\/portfolio\/?/, '')] ?? 'ux'
   const items = useMemo(() => caseStudies.filter((c) => c.category === active), [active])
   const categoryBar = useRef<HTMLElement>(null)
+  const results = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     const bar = categoryBar.current
@@ -29,6 +30,12 @@ export default function Portfolio() {
     if (tab.left < container.left) bar.scrollLeft += tab.left - container.left
     else if (tab.right > container.right) bar.scrollLeft += tab.right - container.right
   }, [active])
+
+  useEffect(() => {
+    const resetHeight = () => { if (results.current) results.current.style.minHeight = '' }
+    window.addEventListener('resize', resetHeight)
+    return () => window.removeEventListener('resize', resetHeight)
+  }, [])
 
   return (
     <div className="flex w-full flex-col items-start bg-white">
@@ -52,14 +59,26 @@ export default function Portfolio() {
         <nav ref={categoryBar} aria-label="Portfolio categories" className="portfolio-category-tabs">
           {categories.map(category => <Link
             key={category.id}
-            to={`${categoryToSlug[category.id]}#portfolio-results`}
+            to={categoryToSlug[category.id]}
+            preserveScroll
+            onClick={event => {
+              if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+              if (category.id === active) { event.preventDefault(); return }
+              const list = results.current
+              if (!list) return
+              // Leave only the space needed to avoid browser clamping when the
+              // next category is shorter than the current viewport position.
+              const outsideList = document.documentElement.scrollHeight - list.getBoundingClientRect().height
+              const minimum = window.scrollY > 0 ? Math.max(0, window.scrollY + window.innerHeight - outsideList) : 0
+              list.style.minHeight = `${Math.ceil(minimum)}px`
+            }}
             aria-current={category.id === active ? 'page' : undefined}
             className="portfolio-category-tab"
           >
             {category.label}
           </Link>)}
         </nav>
-        <div key={active} className="flex w-full flex-col items-start section-gap">
+        <div ref={results} className="flex w-full flex-col items-start section-gap">
           {items.map((c, i) => (
             <Reveal key={c.slug} delay={i * 70} className="w-full">
               <article className="group grid w-full grid-cols-1 items-center gap-6 md:gap-10 lg:grid-cols-2">

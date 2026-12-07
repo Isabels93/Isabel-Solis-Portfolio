@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react'
 import SiteNav from '../SiteNav'
 import { SocialButtons } from '../SiteFooter'
+import { PrimaryButton } from '../ui'
+import { Link } from '../../lib/router'
 import { layoutPixels } from '../../lib/layout'
 
 /* ------------------------------------------------------------------ */
@@ -346,6 +348,12 @@ export default function FigJamHero() {
           <h1 className="w-full font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-[normal] font-medium text-[#2a2a28] md:text-[2.75rem] lg:text-[3.4375rem]">
             I’m Isabel, a Product Design Leader. I help make complex products easy for people to use.
           </h1>
+          <div data-interactive className="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link to="/about" className="site-button site-button--secondary max-w-full sm:min-w-[9.375rem]">
+              Learn more about me
+            </Link>
+            <PrimaryButton to="/portfolio" className="max-sm:w-full">View portfolio</PrimaryButton>
+          </div>
           <SocialButtons />
         </div>
       </div>

@@ -64,7 +64,7 @@ function Routes() {
 
   return (
     <Suspense fallback={<div className="min-h-screen bg-white" />}>
-      <PageEntrance key={path}>
+      <PageEntrance key={Page === Portfolio ? '/portfolio' : path}>
         {content}
         <SectionNavigation />
       </PageEntrance>

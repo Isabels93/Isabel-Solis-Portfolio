@@ -93,7 +93,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, base: string): P
     return html.replace(`<!-- ${slotName} -->`, content)
   }
 
-  const title = config.title ?? "Isabel Solis — Senior Product Designer"
+  const title = config.title ?? "Isabel Solis: Senior Product Designer"
   const description = config.description ?? ''
   // Imported HTML keeps its own favicon. New Makes use PNG because Google Search does not
   // support SVG favicons, even though browsers do.

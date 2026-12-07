@@ -359,7 +359,7 @@ export default function Homegenius() {
               <div className="case-study-image-card__media">
                 <img loading="lazy" decoding="async" alt="Homegenius contact information step with autofill annotations" src={imgAutofillStep} />
               </div>
-              <figcaption>Early flow mapping — annotating every decision point where users dropped off.</figcaption>
+              <figcaption>Early flow mapping with annotations at every decision point where users dropped off.</figcaption>
             </figure>
           </div>
         </div>
@@ -424,7 +424,7 @@ export default function Homegenius() {
             <h2 id="reflection" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Reflection
             </h2>
-            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{`The project demonstrated that a common pattern—namely, a multi-step wizard, can still call for careful product thinking. The problem wasn't about adding more steps; it was about deciding which decisions should in fact have a step. The experience could seem more personal since redundant input is reduced, the user's familiar search habits are used, and a picture of what the buyer wanted is slowly formed.`}</p>
+            <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{`The project showed that even a familiar pattern like a multi-step wizard calls for careful product thinking. Rather than adding steps, I focused on which decisions needed a step of their own. Reducing repeated input and building on familiar search habits helped make the experience feel more personal while gradually revealing what each buyer was looking for.`}</p>
           </div>
           <div className="content-stretch flex flex-col h-[25rem] items-start overflow-clip relative rounded-detail shrink-0 w-full max-w-[37.5rem]">
             <div className="content-stretch flex h-[40.49075rem] items-start p-[0.625rem] relative shrink-0 w-full">
