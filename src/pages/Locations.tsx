@@ -1,3 +1,5 @@
+import RemoteWork from './RemoteWork'
+import Breadcrumbs from '../components/Breadcrumbs'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import { Link, usePath } from '../lib/router'
@@ -31,6 +33,7 @@ const projectNotes: Record<string, string> = {
 
 export default function Locations() {
   const path = usePath()
+  if (path === '/areas/remote') return <RemoteWork />
   const city = locations.find(item => path === `/areas/${item.slug}`)
   const regions = [...new Set(locations.map(item => item.region))]
   const nearby = city ? locations.filter(item => item.slug !== city.slug)
@@ -40,11 +43,11 @@ export default function Locations() {
     <header className="section-shell relative overflow-hidden bg-[#f3f5fd]">
       <SiteNav />
       <div className="hero-frame mx-auto mt-8 flex flex-col items-start gap-6">
-        <p className="text-[0.875rem] text-[#444]"><Link to="/">Home</Link> / <Link to="/areas">DFW design services</Link>{city ? ` / ${city.name}` : ''}</p>
-        <h1 className="hero-card hero-card--padded w-full rounded-panel border border-[#e5e5e5] bg-white font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-tight font-medium md:text-[2.75rem] lg:text-[3.4375rem]">{city ? `Product design and UX research in ${city.name}, Texas` : 'Product design and UX research across Dallas–Fort Worth'}</h1>
+        <Breadcrumbs />
+        <h1 className="hero-card hero-card--padded w-full rounded-panel border border-[#e5e5e5] bg-white font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-tight font-medium md:text-[2.75rem] lg:text-[3.4375rem]">{city ? `Product design and UX research in ${city.name}, Texas` : 'Product design in DFW and remotely across the United States'}</h1>
         <p className="max-w-3xl text-[1.125rem] leading-[1.7] text-[#444]">{city
           ? `I’m Isabel Solis, a Dallas–Fort Worth-based Product Design Leader. I offer design services for teams in ${city.name}, with remote collaboration and a willingness to commute for agreed on-site work.`
-          : "I work with teams across Dallas–Fort Worth on product problems that need a closer look. Find your city to explore the local context and see which of my projects may be relevant to the work you have in mind."}</p>
+          : "I work with teams across Dallas–Fort Worth and remotely throughout the United States. Explore your local business context, or see how we could work together from different places."}</p>
       </div>
     </header>
     <main id="content" className="section-shell mx-auto flex w-full flex-col gap-12">
@@ -100,6 +103,14 @@ export default function Locations() {
           <h2 className="mb-4 text-[1.625rem] font-semibold">A local base, with flexibility to collaborate</h2>
           <p className="leading-[1.8] text-[#444]">I’m based in Dallas–Fort Worth and willing to commute for agreed on-site collaboration. This first collection focuses on corporate campuses and active business centers within 50 straight-line miles of DFW International Airport. Work location and schedule are discussed directly; the radius is not a travel-time estimate.</p>
           <p className="mt-4 leading-[1.8] text-[#444]">Choose a location to see the business context and an example of the kind of design question we could work through together. The Irving page also covers Las Colinas.</p>
+        </section>
+        <section aria-labelledby="remote-service-area">
+          <h2 id="remote-service-area" className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">Working beyond DFW</h2>
+          <Link to="/areas/remote" className="flex flex-col items-start gap-4 rounded-panel border border-[#e5e5e5] bg-white p-6 transition-[border-color,box-shadow] hover:border-[#4a3aff] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]">
+            <h3 className="text-[1.5rem] font-semibold">Remote work across the United States</h3>
+            <p className="max-w-3xl leading-[1.8] text-[#444]">Available to work remotely with companies nationwide, including teams in Austin, San Francisco, and New York. See how I approach collaboration when we do not share an office.</p>
+            <span className="font-semibold text-[#4a3aff]">Explore remote collaboration <span aria-hidden="true">→</span></span>
+          </Link>
         </section>
         {regions.map(region => <section key={region}>
           <h2 className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">{region}</h2>

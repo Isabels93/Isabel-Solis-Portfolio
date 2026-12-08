@@ -45,7 +45,8 @@ export default function AboutMe() {
                 <SocialButtons />
               </div>
               <div className="flex w-full min-w-0 justify-center">
-                <div className="about-hero-portrait w-full max-w-[14rem] shrink-0 overflow-hidden rounded-panel border-[0.625rem] border-solid border-white bg-white shadow-[0_0.375rem_0.875rem_rgba(0,0,0,0.14)] md:max-w-[18rem]" data-about-portrait>
+                <div className="about-hero-portrait relative w-full max-w-[14rem] shrink-0 md:max-w-[18rem]" data-about-portrait>
+                  <div className="overflow-hidden rounded-panel border-[0.625rem] border-solid border-white bg-white shadow-[0_0.375rem_0.875rem_rgba(0,0,0,0.14)]">
                   <img
                     src={imgPortrait}
                     srcSet="./assets/optimized/isabel-graduation-320.webp 320w, ./assets/optimized/isabel-graduation-640.webp 640w, ./assets/optimized/isabel-graduation-960.webp 960w, ./assets/optimized/isabel-graduation-1440.webp 1440w, ./assets/optimized/isabel-graduation-1877.webp 1877w"
@@ -57,6 +58,13 @@ export default function AboutMe() {
                     decoding="async"
                     className="block h-auto w-full origin-[67%_60%] scale-[1.15]"
                   />
+                  </div>
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none" data-about-portrait-stickers>
+                    <img src={`${assetPathPrefix}/star.png`} alt="" width="71" height="71" draggable={false} className="absolute -left-[7%] top-[9%] h-auto w-[clamp(2rem,18%,3.25rem)] -rotate-[14deg]" />
+                    <img src={`${assetPathPrefix}/heart.png`} alt="" width="70" height="70" draggable={false} className="absolute -right-[8%] top-[27%] h-auto w-[clamp(2rem,15%,3rem)] rotate-[14deg]" />
+                    <img src={`${assetPathPrefix}/star.png`} alt="" width="71" height="71" draggable={false} className="absolute -left-[6%] bottom-[13%] h-auto w-[clamp(1.75rem,13%,2.625rem)] rotate-[12deg]" />
+                    <img src={`${assetPathPrefix}/heart.png`} alt="" width="70" height="70" draggable={false} className="absolute right-[13%] -bottom-[5%] h-auto w-[clamp(2.125rem,19%,3.5rem)] -rotate-[10deg]" />
+                  </div>
                 </div>
               </div>
             </div>
