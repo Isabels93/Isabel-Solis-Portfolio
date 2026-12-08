@@ -10,7 +10,7 @@ The site uses React, TypeScript, Vite, and Tailwind CSS. Production builds gener
 
 - Portfolio categories and 11 case studies, with images, video, and an image viewer.
 - About, Journal, Contact, and Ollie’s public portfolio assistant.
-- Nine skill pages connected to relevant portfolio examples.
+- Eleven skill pages connected to relevant portfolio examples.
 - A gallery linking to 36 DFW service-area pages and a nationwide remote-work page, accessible through the footer’s **Service Areas** link.
 - Real page URLs, compatibility with legacy hash bookmarks, and a dedicated 404 page.
 - Page-specific metadata, canonical URLs, social previews, and structured data.
@@ -78,7 +78,7 @@ Legacy bookmarks such as `/#/case/webmd-search` map to the corresponding real pa
 
 Case-study section links use stable fragments, for example `/portfolio/webmd-search/#research-and-early-thinking`. These work on direct loads, through client navigation, and without JavaScript.
 
-The build currently produces 85 pages, 30 alias documents, and `404.html`. A temporary server bundle is generated outside `dist/` and deleted after rendering.
+The build currently produces 88 pages (87 indexable), 33 alias documents, and `404.html`. A temporary server bundle is generated outside `dist/` and deleted after rendering.
 
 ## Project structure
 
@@ -161,11 +161,11 @@ A public build produces `/sitemap.xml` as an index of:
 | Child sitemap | Contents | URLs |
 | --- | --- | ---: |
 | `/sitemaps/pages.xml` | Public portfolio pages and reading guide | 20 |
-| `/sitemaps/skills.xml` | Skills hub and nine skills | 10 |
+| `/sitemaps/skills.xml` | Skills hub and eleven skills | 12 |
 | `/sitemaps/locations.xml` | Service-area gallery, 36 cities, and remote work | 38 |
 | `/sitemaps/approach.xml` | Six guides linked from the About capability cards | 6 |
 | `/sitemaps/toolkit.xml` | Eleven Toolkit guides | 11 |
-| **Total** | **Canonical public URLs** | **85** |
+| **Total** | **Canonical public URLs** | **87** |
 
 Aliases, restricted output, and error pages are excluded. Canonical URLs use `https://isabelcsolis.com` with trailing slashes. The sitemap uses known modification dates for new content and omits dates that have not been established.
 
@@ -194,7 +194,7 @@ After a deployment, verify the live homepage, representative nested pages, old b
 
 ## AI and text readability
 
-Public builds generate `/llms.txt` and an `index.md` companion for every canonical public page (85 documents). The HTML advertises both through `rel="alternate"` and `rel="describedby"`; these links follow client navigation. The Markdown is parsed from the same prerendered HTML shown to visitors, preserving narrative text, descriptive links, and case-study section references while omitting navigation, controls, decorative elements, scripts, and footers. It is generated during the build using the development-only `parse5` dependency.
+Public builds generate `/llms.txt` and an `index.md` companion for every canonical public page (87 documents). The HTML advertises both through `rel="alternate"` and `rel="describedby"`; these links follow client navigation. The Markdown is parsed from the same prerendered HTML shown to visitors, preserving narrative text, descriptive links, and case-study section references while omitting navigation, controls, decorative elements, scripts, and footers. It is generated during the build using the development-only `parse5` dependency.
 
 The footer links to `/guide/`, which provides evidence-based reading paths and a full directory. Edit its summaries and reading paths in `src/data/portfolio-guide.json`. Correcting page content updates the corresponding Markdown at the next build. Restricted pages, aliases, 404s, and draft builds do not get Markdown copies or reading-index entries. Public robots rules explicitly allow OpenAI and Anthropic search/user agents, retaining the `/ai/` indexing exclusion in every group; the existing general crawler policy is unchanged.
 

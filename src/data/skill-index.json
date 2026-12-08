@@ -70,5 +70,21 @@
     "description": "I built Digi to make finding and using illustrations inside Figma feel simpler. Here’s how I approach small tools that fit into a designer’s existing workflow.",
     "projectSlug": "digi",
     "modifiedOn": "2026-12-07"
+  },
+  {
+    "slug": "product-owner",
+    "label": "Product Owner",
+    "title": "Product ownership with a designer’s perspective",
+    "description": "How I bring design experience into product ownership, connecting research to priority decisions and using AI to support the work.",
+    "projectSlug": "webmd-search",
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "slug": "project-manager",
+    "label": "Project Manager",
+    "title": "Project management that makes room for reality",
+    "description": "How working across design and delivery prepares me to manage projects, with AI helping keep plans current as the work changes.",
+    "projectSlug": "associa",
+    "modifiedOn": "2026-12-08"
   }
 ]

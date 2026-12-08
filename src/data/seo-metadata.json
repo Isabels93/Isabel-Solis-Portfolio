@@ -170,5 +170,13 @@
   "/about/chatgpt": {
     "title": "ChatGPT in UX Design & Workshops | Isabel Solis",
     "description": "How Isabel Solis uses ChatGPT to question a design idea and prepare a more useful team discussion, with links to portfolio work and workshop examples."
+  },
+  "/skills/product-owner": {
+    "title": "Product Owner Skills & AI Workflows | Isabel Solis",
+    "description": "Explore Isabel Solis’s approach to product ownership, from Agile’s early years to AI-assisted decisions, with design case studies and dated references."
+  },
+  "/skills/project-manager": {
+    "title": "Project Manager Skills & AI Workflows | Isabel Solis",
+    "description": "See how Isabel Solis brings design experience to project management, with a history of the role, practical AI workflows, and portfolio examples."
   }
 }
