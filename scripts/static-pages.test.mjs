@@ -481,3 +481,66 @@ test('all local image, responsive image, poster, and deferred video files resolv
   assert.ok(files.size > 0)
   for (const file of files) await access(file)
 })
+
+test('every indexable page has unique descriptive metadata and consistent social cards', async () => {
+  const titles = new Set()
+  const descriptions = new Set()
+  for (const { url, html } of await publicDocuments()) {
+    const meta = new Map()
+    const canonicals = []
+    const titleNodes = []
+    walkNodes(parse(html), node => {
+      const attrs = Object.fromEntries((node.attrs ?? []).map(attr => [attr.name, attr.value]))
+      if (node.tagName === 'title') titleNodes.push(nodeText(node))
+      if (node.tagName === 'meta') {
+        const name = attrs.name ?? attrs.property
+        if (name) meta.set(name, [...(meta.get(name) ?? []), attrs.content])
+      }
+      if (node.tagName === 'link' && attrs.rel === 'canonical') canonicals.push(attrs.href)
+    })
+    assert.equal(titleNodes.length, 1, url)
+    const title = titleNodes[0]
+    const value = name => {
+      assert.equal(meta.get(name)?.length, 1, `${url}: ${name}`)
+      assert.ok(meta.get(name)[0]?.trim(), `${url}: ${name}`)
+      return meta.get(name)[0]
+    }
+    const description = value('description')
+    // Editorial bounds, not search-engine limits or ranking guarantees.
+    assert.ok(title.length >= 20 && title.length <= 80, url)
+    assert.ok(description.length >= 90 && description.length <= 170, url)
+    assert.ok(title.includes('Isabel Solis'), url)
+    assert.ok(!titles.has(title), `${url}: duplicate title`)
+    assert.ok(!descriptions.has(description), `${url}: duplicate description`)
+    titles.add(title)
+    descriptions.add(description)
+    assert.deepEqual(canonicals, [url], url)
+    assert.equal(value('robots'), 'index, follow')
+    assert.equal(value('og:title'), title)
+    assert.equal(value('twitter:title'), title)
+    assert.equal(value('og:description'), description)
+    assert.equal(value('twitter:description'), description)
+    assert.equal(value('og:url'), url)
+    assert.equal(value('og:site_name'), 'Isabel Solis')
+    assert.equal(value('og:locale'), 'en_US')
+    assert.equal(value('twitter:card'), 'summary_large_image')
+    assert.equal(value('og:image'), value('twitter:image'))
+    assert.equal(value('og:image:alt'), value('twitter:image:alt'))
+    const schema = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph']
+    const page = schema.find(item => item['@id'] === url + '#webpage')
+    assert.equal(page.name, title, url)
+    assert.equal(page.description, description, url)
+  }
+})
+
+test('the dead search result redirects home and stays out of canonical sitemaps', async () => {
+  const path = '/portfolio/webmd-search-experience/'
+  const html = await readFile(`dist${path}index.html`, 'utf8')
+  assert.ok(html.includes('location.replace("/"+location.search+location.hash)'))
+  assert.ok(html.includes('rel="canonical" href="https://isabelcsolis.com/"'))
+  assert.ok(html.includes('I see possibilities where others see the way'))
+  for (const file of ['pages', 'skills', 'locations', 'approach', 'toolkit']) {
+    const xml = await readFile(`dist/sitemaps/${file}.xml`, 'utf8')
+    assert.ok(!xml.includes(path))
+  }
+})

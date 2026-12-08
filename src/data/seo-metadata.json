@@ -1,0 +1,174 @@
+{
+  "/": {
+    "title": "Isabel Solis | Product Design Leader in Dallas–Fort Worth",
+    "description": "Isabel Solis is a Product Design Leader in Dallas–Fort Worth. Explore UX case studies and the reasoning behind her work across industries."
+  },
+  "/about": {
+    "title": "About Isabel Solis | Product Design Leader",
+    "description": "Meet Isabel Solis, a Product Design Leader whose work spans industries. Learn how that experience shapes her approach to UX and leading design teams."
+  },
+  "/portfolio": {
+    "title": "UX Design Portfolio & Case Studies | Isabel Solis",
+    "description": "Explore Isabel Solis’s UX portfolio through real project case studies, with research findings and the reasoning behind key design decisions."
+  },
+  "/portfolio/product": {
+    "title": "Product Design Case Studies | Isabel Solis",
+    "description": "See Isabel Solis’s product design work on tools people return to over time, with case studies about medication information and therapy support."
+  },
+  "/portfolio/figma": {
+    "title": "Figma Plugins & Design Systems | Isabel Solis",
+    "description": "Explore Isabel Solis’s Figma projects, including Digi’s illustration workflow and the Atomic design system, with a closer look at how the work took shape."
+  },
+  "/portfolio/brand": {
+    "title": "Brand Identity Portfolio | Isabel Solis",
+    "description": "See how Isabel Solis developed The Gin House’s visual identity, using the story of a historic jazz venue to shape its next chapter."
+  },
+  "/guide": {
+    "title": "Portfolio Guide | Isabel Solis’s UX Case Studies",
+    "description": "Find the case study most relevant to your question, then follow Isabel Solis’s design reasoning into specific project sections and supporting examples."
+  },
+  "/journal": {
+    "title": "UX Design Journal & Articles | Isabel Solis",
+    "description": "Ideas from Isabel Solis on UX practice, from running more useful workshops to understanding how people make decisions. Read her design articles."
+  },
+  "/contact": {
+    "title": "Contact Isabel Solis | Product Design & UX",
+    "description": "Get in touch with Isabel Solis about a product design role or UX project. Based in Dallas–Fort Worth and available to discuss the right way to work together."
+  },
+  "/skills": {
+    "title": "Product Design Skills & UX Expertise | Isabel Solis",
+    "description": "Explore Isabel Solis’s design skills through practical examples, with links to the portfolio projects that show how she puts each skill to work."
+  },
+  "/areas": {
+    "title": "DFW Product Design & UX Service Areas | Isabel Solis",
+    "description": "Find product design support across 36 Dallas–Fort Worth business centers. Explore Isabel Solis’s work and discuss on-site collaboration in your area."
+  },
+  "/ai": {
+    "title": "Ask Ollie About Isabel Solis’s Design Work",
+    "description": "Ask Ollie about Isabel Solis’s portfolio. Explore which case studies relate to your question and follow the conversation back to the work."
+  },
+  "/portfolio/sf-standard": {
+    "title": "SF Standard Local News UX Case Study | Isabel Solis",
+    "description": "How Isabel Solis explored local news discovery for The San Francisco Standard, with research into what helps readers choose their next story."
+  },
+  "/portfolio/webmd-search": {
+    "title": "WebMD Search UX Case Study | Isabel Solis",
+    "description": "Isabel Solis’s WebMD Search case study follows usability research into clearer health results, with prototypes that address how people decide what to open."
+  },
+  "/portfolio/webmd-classroom": {
+    "title": "WebMD Classroom UX Case Study | Isabel Solis",
+    "description": "See how Isabel Solis used caregiver research to rethink lesson navigation in WebMD Classroom and help learners keep their place in health education."
+  },
+  "/portfolio/webmd-pharma": {
+    "title": "WebMD Drug Database UX Case Study | Isabel Solis",
+    "description": "Explore Isabel Solis’s UX work on WebMD’s medication database, from finding interaction tools to making detailed drug information easier to navigate."
+  },
+  "/portfolio/homegenius": {
+    "title": "Homegenius Buyer Journey UX Case Study | Isabel Solis",
+    "description": "Follow Isabel Solis’s work on the Homegenius buyer questionnaire, where a guided flow helps people explain their needs before speaking with an agent."
+  },
+  "/portfolio/associa": {
+    "title": "The Associa Book Web Design Case Study | Isabel Solis",
+    "description": "How Isabel Solis brought The Associa Book to the web, adapting a familiar resource for responsive reading while keeping PDF access within reach."
+  },
+  "/portfolio/webmd-care": {
+    "title": "WebMD Care Provider Search UX Case Study | Isabel Solis",
+    "description": "Inside Isabel Solis’s WebMD Care case study, from comparing providers to the point where a patient is ready to book an appointment."
+  },
+  "/portfolio/tmt": {
+    "title": "Train My Tongue App Design Case Study | Isabel Solis",
+    "description": "See how Isabel Solis designed Train My Tongue around provider-guided practice, helping patients return to assigned therapy activities between visits."
+  },
+  "/portfolio/digi": {
+    "title": "Digi Figma Illustration Plugin Case Study | Isabel Solis",
+    "description": "Explore Digi, Isabel Solis’s illustration plugin for Figma. The case study follows the workflow from finding an asset to placing it in a design."
+  },
+  "/portfolio/atomic": {
+    "title": "Atomic Figma Design System Case Study | Isabel Solis",
+    "description": "A closer look at Atomic, Isabel Solis’s Figma design system, and the thinking behind reusable components another designer can adapt to a new product."
+  },
+  "/portfolio/gin-house": {
+    "title": "The Gin House Brand Identity Case Study | Isabel Solis",
+    "description": "Discover Isabel Solis’s brand identity work for The Gin House in Del Rio, where the history of a jazz venue informed its logo and visual direction."
+  },
+  "/skills/product-design": {
+    "title": "Product Design Skills & Practice | Isabel Solis",
+    "description": "How Isabel Solis decides what a product needs to help someone do, with examples of the design choices behind WebMD Search and Homegenius."
+  },
+  "/skills/ux-research": {
+    "title": "UX Research Skills & Case Studies | Isabel Solis",
+    "description": "Explore Isabel Solis’s UX research practice, from choosing a useful task to applying findings from WebMD usability studies to a design decision."
+  },
+  "/skills/ai": {
+    "title": "AI-Assisted Product Design | Isabel Solis",
+    "description": "See how Isabel Solis uses AI to examine early design ideas, then questions those suggestions against the product’s context. Includes portfolio examples."
+  },
+  "/skills/design-ops": {
+    "title": "Design Operations & Team Practices | Isabel Solis",
+    "description": "How Isabel Solis helps design work stay useful as it moves between people, with examples of shared patterns and documentation from Atomic and Associa."
+  },
+  "/skills/service-design": {
+    "title": "Service Design Skills & Customer Journeys | Isabel Solis",
+    "description": "Follow Isabel Solis’s service design thinking beyond the screen, with portfolio examples of how a digital task carries into a conversation or handoff."
+  },
+  "/skills/html-css": {
+    "title": "HTML & CSS for Product Design | Isabel Solis",
+    "description": "See how Isabel Solis uses HTML and CSS knowledge to design for real browser behavior, with responsive interface examples from Associa and WebMD."
+  },
+  "/skills/design-systems": {
+    "title": "Design Systems Skills & Atomic Case Study | Isabel Solis",
+    "description": "Explore Isabel Solis’s approach to design systems through Atomic, including how reusable components become a foundation another designer can work with."
+  },
+  "/skills/ui-design": {
+    "title": "UI Design Skills & Interface Examples | Isabel Solis",
+    "description": "How Isabel Solis decides what a screen should make noticeable, with interface examples from WebMD Search and The San Francisco Standard reading concept."
+  },
+  "/skills/custom-figma-plugins": {
+    "title": "Custom Figma Plugin Design | Isabel Solis",
+    "description": "Discover how Isabel Solis approaches custom Figma plugins through Digi, a tool built to help designers find and place illustrations within their workflow."
+  },
+  "/about/claude": {
+    "title": "Claude in Product Design & Development | Isabel Solis",
+    "description": "How Isabel Solis uses Claude when design work reaches into implementation, with portfolio examples of working through an interface before testing it."
+  },
+  "/about/figma": {
+    "title": "Figma Workflow & Portfolio Examples | Isabel Solis",
+    "description": "Explore Isabel Solis’s Figma workflow through Atomic and Homegenius, from reusable components to a prototype that tests how a product journey unfolds."
+  },
+  "/about/miro": {
+    "title": "Miro in UX Research & Design Workshops | Isabel Solis",
+    "description": "How Isabel Solis uses Miro to see the connections around a task and work through a problem with a team, with links to relevant portfolio examples."
+  },
+  "/about/github": {
+    "title": "GitHub in Product Design & Delivery | Isabel Solis",
+    "description": "See how Isabel Solis uses GitHub to connect interface behavior with the design decisions behind it, with examples from software projects in her portfolio."
+  },
+  "/about/user-testing": {
+    "title": "User Testing Methods & UX Examples | Isabel Solis",
+    "description": "How Isabel Solis plans task-based user testing and uses observed behavior to question a design direction, with evidence from WebMD research projects."
+  },
+  "/about/html-css": {
+    "title": "HTML & CSS in My Design Toolkit | Isabel Solis",
+    "description": "Explore how Isabel Solis uses HTML and CSS to examine a design in the browser, with links to responsive interface examples from Associa and WebMD."
+  },
+  "/about/prototyping": {
+    "title": "UX Prototyping Workflow & Examples | Isabel Solis",
+    "description": "See how Isabel Solis decides what a prototype needs to demonstrate, with a closer look at the Homegenius question flow and related portfolio examples."
+  },
+  "/about/design-systems": {
+    "title": "Design Systems in My Workflow | Isabel Solis",
+    "description": "A practical look at how Isabel Solis uses design systems, with Atomic examples that show how shared components support the person building the next screen."
+  },
+  "/about/webflow": {
+    "title": "Webflow Design Workflow & Associa Case Study | Isabel Solis",
+    "description": "How Isabel Solis brought The Associa Book into Webflow and refined the working site with its readers in mind. Follow the examples into the case study."
+  },
+  "/about/javascript": {
+    "title": "JavaScript in Product Design | Isabel Solis",
+    "description": "Explore how Isabel Solis works through interface behavior with JavaScript, with Homegenius and Digi examples that link design choices to implementation."
+  },
+  "/about/chatgpt": {
+    "title": "ChatGPT in UX Design & Workshops | Isabel Solis",
+    "description": "How Isabel Solis uses ChatGPT to question a design idea and prepare a more useful team discussion, with links to portfolio work and workshop examples."
+  }
+}

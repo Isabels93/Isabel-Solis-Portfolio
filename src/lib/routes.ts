@@ -5,12 +5,14 @@ import locations from '../data/location-index.json'
 import approaches from '../data/approach-index.json'
 import toolkit from '../data/toolkit-index.json'
 import guide from '../data/portfolio-guide.json'
+import seoMetadata from '../data/seo-metadata.json'
 import caseSections from '../data/case-sections.json'
 
 export type PageMetadata = { path: string; title: string; description: string; image: string; restricted?: boolean; group?: 'pages' | 'skills' | 'locations' | 'approach' | 'toolkit'; documentTitle?: string; modifiedOn?: string }
 export const siteOrigin = 'https://isabelcsolis.com'
 export const basePath = new URL(import.meta.env.BASE_URL, siteOrigin).pathname.replace(/\/*$/, '/')
 export const aliases: Record<string, string> = {
+  '/portfolio/webmd-search-experience': '/',
   '/archive/about': '/about',
   '/archive/blog': '/journal',
   '/portfolio/ux': '/portfolio', '/password': '/portfolio',
@@ -56,13 +58,17 @@ export const publicPages: PageMetadata[] = [
     .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb, modifiedOn: '2026-12-07' })),
 ]
 
-export const notFoundMetadata: PageMetadata = { path: '/404', title: 'Page not found', description: 'Page not found', image: portrait, restricted: true }
+export const notFoundMetadata: PageMetadata = { path: '/404', title: 'Page not found', description: 'That page could not be found. Explore Isabel Solis’s current portfolio or return to the homepage.', image: portrait, restricted: true }
 
 export function pageMetadata(path: string) {
   const page = publicPages.find(page => page.path === normalizePath(path)) ?? notFoundMetadata
+  const seo = (seoMetadata as Record<string, { title: string; description: string }>)[page.path]
+  const title = seo?.title ?? page.documentTitle ?? (page.path === '/' ? page.title : `${page.title} | Isabel Solis`)
   return {
     ...page,
-    title: page.documentTitle ?? (page.path === '/' ? page.title : `${page.title} | ${site.title}`),
+    ...(seo ?? {}),
+    title,
+    imageAlt: title.split(' | ')[0],
     canonical: new URL(publicHref(page.path), siteOrigin).href,
     image: new URL(page.image, siteOrigin + basePath).href,
   }

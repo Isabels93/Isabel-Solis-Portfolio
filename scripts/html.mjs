@@ -22,7 +22,11 @@ export function pageDocument(shell, content, metadata, indexable, schema = null)
     ] : []),
     ...Object.entries({ title: metadata.title, description: metadata.description, url: metadata.canonical, type: 'website', image: metadata.image })
       .map(([name, value]) => `<meta property="og:${name}" content="${escapeHtml(value)}">`),
+    '<meta property="og:site_name" content="Isabel Solis">',
+    '<meta property="og:locale" content="en_US">',
+    `<meta property="og:image:alt" content="${escapeHtml(metadata.imageAlt ?? metadata.title)}">`,
     '<meta name="twitter:card" content="summary_large_image">',
+    `<meta name="twitter:image:alt" content="${escapeHtml(metadata.imageAlt ?? metadata.title)}">`,
     `<meta name="twitter:title" content="${escapeHtml(metadata.title)}">`,
     `<meta name="twitter:description" content="${escapeHtml(metadata.description)}">`,
     `<meta name="twitter:image" content="${escapeHtml(metadata.image)}">`,

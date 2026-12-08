@@ -60,6 +60,8 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     for (const [key, value] of Object.entries({ title: metadata.title, description: metadata.description, url: metadata.canonical, image: metadata.image })) {
       setMeta(`meta[property="og:${key}"]`, value)
     }
+    setMeta('meta[property="og:image:alt"]', metadata.imageAlt)
+    setMeta('meta[name="twitter:image:alt"]', metadata.imageAlt)
     setMeta('meta[name="twitter:image"]', metadata.image)
     setMeta('meta[name="twitter:title"]', metadata.title)
     setMeta('meta[name="twitter:description"]', metadata.description)
