@@ -25,7 +25,7 @@ type Piece = {
 }
 
 const PIECES: Piece[] = [
-  { id: 'avatar', kind: 'avatar', src: './assets/isabel-headshot.webp', rot: 0, alt: 'Isabel Solis' },
+  { id: 'avatar', kind: 'avatar', src: './assets/isabel-ollie-home-672.webp', rot: 0, alt: 'Isabel Solis with her dog, Ollie' },
   { id: 'dog', kind: 'polaroid', src: './assets/hero-ollie.webp', rot: -16.1, alt: 'Isabel’s dog' },
   { id: 'heart', kind: 'sticker', src: './assets/heart.png', rot: 0, alt: 'Heart sticker' },
   { id: 'star', kind: 'sticker', src: './assets/star.png', rot: 0, alt: 'Star sticker' },
@@ -286,11 +286,24 @@ export default function FigJamHero() {
                         <img alt={p.alt} src={p.src} draggable={false} className="block size-full rounded-detail object-bottom" />
                       )}
                     </div>
+                  ) : p.kind === 'avatar' ? (
+                    <div className="absolute inset-[4%] overflow-hidden rounded-full border-[clamp(0.375rem,0.6vw,0.75rem)] border-white bg-white shadow-[0_0.375rem_0.75rem_rgba(0,0,0,0.15)]">
+                      <img
+                        alt={p.alt}
+                        src={p.src}
+                        srcSet="./assets/isabel-ollie-home-448.webp 448w, ./assets/isabel-ollie-home-672.webp 672w, ./assets/isabel-ollie-home-1086.webp 1086w"
+                        sizes="(min-width: 1440px) clamp(224px, calc(136.35px + 6.087vw), 448px), (min-width: 640px) min(23vw, 224px), 57vw"
+                        width={1086}
+                        height={1448}
+                        fetchPriority="high"
+                        draggable={false}
+                        className="block size-full object-cover object-[50%_65%]"
+                      />
+                    </div>
                   ) : (
                     <img
                       alt={p.alt}
                       src={p.src}
-                      fetchPriority={p.kind === 'avatar' ? 'high' : 'auto'}
                       draggable={false}
                       className={`block size-full ${p.kind === 'sticker' && !dragging ? 'animate-[float-bob_3.6s_ease-in-out_infinite]' : ''}`}
                     />
