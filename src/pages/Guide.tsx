@@ -10,7 +10,7 @@ const groups = [
   { label: 'Portfolio case studies', matches: (path: string) => path.startsWith('/portfolio/') && !['product', 'figma', 'brand'].includes(path.split('/').at(-1)!) },
   { label: 'Design approaches and toolkit', matches: (path: string) => path.startsWith('/about/') },
   { label: 'Design skills', matches: (path: string) => path.startsWith('/skills/') },
-  { label: 'DFW service areas', matches: (path: string) => path.startsWith('/areas/') },
+  { label: 'Service areas', matches: (path: string) => path.startsWith('/areas/') },
 ]
 
 export default function Guide() {

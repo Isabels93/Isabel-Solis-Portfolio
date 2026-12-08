@@ -50,10 +50,10 @@
   {
     "slug": "design-systems",
     "label": "Design Systems",
-    "title": "Building a design system people want to use",
-    "description": "What I learned while building Atomic about making a design system useful to another designer.",
+    "title": "Design systems built for how teams work now",
+    "description": "How design systems evolved from shared pattern libraries to agent-assisted products, and what that means for the teams that maintain and use them.",
     "projectSlug": "atomic",
-    "modifiedOn": "2026-12-07"
+    "modifiedOn": "2026-12-08"
   },
   {
     "slug": "ui-design",

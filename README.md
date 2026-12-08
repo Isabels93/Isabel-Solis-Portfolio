@@ -11,7 +11,7 @@ The site uses React, TypeScript, Vite, and Tailwind CSS. Production builds gener
 - Portfolio categories and 11 case studies, with images, video, and an image viewer.
 - About, Journal, Contact, and Ollie’s public portfolio assistant.
 - Nine skill pages connected to relevant portfolio examples.
-- A gallery linking to 36 DFW service-area pages, accessible through the footer’s **Service Areas** link.
+- A gallery linking to 36 DFW service-area pages and a nationwide remote-work page, accessible through the footer’s **Service Areas** link.
 - Real page URLs, compatibility with legacy hash bookmarks, and a dedicated 404 page.
 - Page-specific metadata, canonical URLs, social previews, and structured data.
 - A grouped XML sitemap and explicit public/draft crawl settings.
@@ -161,10 +161,10 @@ A public build produces `/sitemap.xml` as an index of:
 | --- | --- | ---: |
 | `/sitemaps/pages.xml` | Public portfolio pages and reading guide | 20 |
 | `/sitemaps/skills.xml` | Skills hub and nine skills | 10 |
-| `/sitemaps/locations.xml` | Service-area gallery and 36 cities | 37 |
+| `/sitemaps/locations.xml` | Service-area gallery, 36 cities, and remote work | 38 |
 | `/sitemaps/approach.xml` | Six guides linked from the About capability cards | 6 |
 | `/sitemaps/toolkit.xml` | Eleven Toolkit guides | 11 |
-| **Total** | **Canonical public URLs** | **84** |
+| **Total** | **Canonical public URLs** | **85** |
 
 Aliases, restricted output, and error pages are excluded. Canonical URLs use `https://isabelcsolis.com` with trailing slashes. The sitemap uses known modification dates for new content and omits dates that have not been established.
 
@@ -191,7 +191,7 @@ Browser checks and their limits are recorded in the project notes; they are sepa
 
 ## AI and text readability
 
-Public builds generate `/llms.txt` and an `index.md` companion for every canonical public page (84 documents). The HTML advertises both through `rel="alternate"` and `rel="describedby"`; these links follow client navigation. The Markdown is parsed from the same prerendered HTML shown to visitors, preserving narrative text, descriptive links, and case-study section references while omitting navigation, controls, decorative elements, scripts, and footers. It is generated during the build using the development-only `parse5` dependency.
+Public builds generate `/llms.txt` and an `index.md` companion for every canonical public page (85 documents). The HTML advertises both through `rel="alternate"` and `rel="describedby"`; these links follow client navigation. The Markdown is parsed from the same prerendered HTML shown to visitors, preserving narrative text, descriptive links, and case-study section references while omitting navigation, controls, decorative elements, scripts, and footers. It is generated during the build using the development-only `parse5` dependency.
 
 The footer links to `/guide/`, which provides evidence-based reading paths and a full directory. Edit its summaries and reading paths in `src/data/portfolio-guide.json`. Correcting page content updates the corresponding Markdown at the next build. Restricted pages, aliases, 404s, and draft builds do not get Markdown copies or reading-index entries. Public robots rules explicitly allow OpenAI and Anthropic search/user agents, retaining the `/ai/` indexing exclusion in every group; the existing general crawler policy is unchanged.
 

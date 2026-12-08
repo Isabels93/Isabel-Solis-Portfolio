@@ -1,0 +1,62 @@
+[
+  {
+    "name": "headspace-care",
+    "section": "2010s: the shared library becomes product infrastructure",
+    "layout": "split-right",
+    "alt": "Headspace Care’s shared icons and controls arranged around a mobile welcome screen.",
+    "caption": "A later example of the component-library model: Headspace Care’s shared design language carries through to a finished product. This image was published in Figma’s December 2023 case study.",
+    "credit": "Headspace, via Figma",
+    "source": "https://www.figma.com/blog/building-a-design-system-that-breathes-with-headspace/",
+    "original": "https://cdn.sanity.io/images/599r6htc/regionalized/48d0037449b1415c988daed739ef7403dd8f73ab-3804x2130.png",
+    "published": "2023-12-06",
+    "width": 1600,
+    "height": 896,
+    "src": "/assets/design-system-examples/headspace-care.jpg",
+    "smallSrc": "/assets/design-system-examples/headspace-care-800.webp"
+  },
+  {
+    "name": "headspace-tokens",
+    "section": "Early 2020s: keeping the system synchronized becomes the work",
+    "layout": "wide",
+    "alt": "Headspace’s Figma variable tables show primitive color values beside semantic tokens with light and dark modes.",
+    "caption": "Headspace’s color variables make the relationship visible: primitive values on the left, then semantic tokens with light and dark modes on the right. A shared decision can travel through the product without being redefined on every screen.",
+    "credit": "Headspace, via Figma",
+    "source": "https://www.figma.com/blog/building-a-design-system-that-breathes-with-headspace/",
+    "original": "https://cdn.sanity.io/images/599r6htc/regionalized/3450ec18334f4b50479575192a35ddf8d0055d02-3350x2301.png",
+    "published": "2023-12-06",
+    "width": 1600,
+    "height": 1099,
+    "src": "/assets/design-system-examples/headspace-tokens.jpg",
+    "smallSrc": "/assets/design-system-examples/headspace-tokens-800.webp"
+  },
+  {
+    "name": "atlassian-ai",
+    "section": "2026: a design system can operate as an AI-driven product",
+    "layout": "split-left",
+    "alt": "Atlassian Design System’s With AI page shows its illustrated banner and a catalog of agent skills.",
+    "caption": "Atlassian makes AI adoption part of the system’s documentation. The skill catalog shown here is for internal teams; the same page also documents its public CLI and MCP tooling. Screenshot captured December 8, 2026.",
+    "credit": "Atlassian Design System",
+    "source": "https://atlassian.design/get-started/with-ai",
+    "original": "https://atlassian.design/get-started/with-ai",
+    "captured": "2026-12-08",
+    "width": 2180,
+    "height": 1860,
+    "src": "/assets/design-system-examples/atlassian-ai.jpg",
+    "smallSrc": "/assets/design-system-examples/atlassian-ai-800.webp"
+  },
+  {
+    "name": "storybook-mcp",
+    "section": "Bring design and development into the same iteration",
+    "layout": "feature",
+    "alt": "Storybook’s MCP graphic shows connected AI agents and code editors below a colorful MCP title.",
+    "caption": "Storybook’s published MCP graphic puts the connection to agents and development tools front and center. Its accompanying article explains how that connection brings component knowledge into the implementation workflow.",
+    "credit": "Storybook",
+    "source": "https://storybook.js.org/blog/storybook-mcp-for-react/",
+    "original": "https://storage.ghost.io/c/f9/d7/f9d78a80-56f8-4adc-8ba1-0e2d6ee72b16/content/images/2026/03/Storybook-MCP-for-React.png",
+    "published": "2026-03-23",
+    "width": 2000,
+    "height": 1133,
+    "src": "/assets/design-system-examples/storybook-mcp.webp",
+    "smallSrc": "/assets/design-system-examples/storybook-mcp-800.webp"
+  }
+]

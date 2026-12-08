@@ -91,7 +91,7 @@ test('robots and sitemap agree with the explicit build policy', async () => {
     const skills = JSON.parse(await readFile('src/data/skill-index.json', 'utf8'))
     const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
     const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
-    assert.equal(urls.length, 20 + skills.length + 1 + locations.length + 1 + approaches.length + toolkit.length)
+    assert.equal(urls.length, 20 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -542,5 +542,38 @@ test('the dead search result redirects home and stays out of canonical sitemaps'
   for (const file of ['pages', 'skills', 'locations', 'approach', 'toolkit']) {
     const xml = await readFile(`dist/sitemaps/${file}.xml`, 'utf8')
     assert.ok(!xml.includes(path))
+  }
+})
+
+test('remote service area is discoverable with national coverage and valid portfolio section links', async () => {
+  const route = '/areas/remote/'
+  const html = await readFile(`dist${route}index.html`, 'utf8')
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1)
+  for (const phrase of ['United States', 'Austin', 'San Francisco', 'New York']) assert.ok(html.includes(phrase), phrase)
+  assert.ok(!html.includes('—'), 'No em dashes in the remote page')
+  assert.ok(html.includes('content="index, follow"'))
+  assert.ok(html.includes(`rel="canonical" href="https://isabelcsolis.com${route}"`))
+  const schema = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])
+  const service = schema['@graph'].find(item => item['@type'] === 'Service')
+  assert.deepEqual(service.areaServed, { '@type': 'Country', name: 'United States' })
+  assert.ok(!schema['@graph'].some(item => item['@type'] === 'LocalBusiness'))
+  const crumbs = schema['@graph'].find(item => item['@type'] === 'BreadcrumbList').itemListElement
+  assert.deepEqual(crumbs.map(item => new URL(item.item).pathname), ['/', '/areas/', route])
+  assert.ok(html.match(/<nav aria-label="Breadcrumb"[\s\S]*?<\/nav>/)?.[0].includes('Service areas'))
+  const gallery = await readFile('dist/areas/index.html', 'utf8')
+  assert.ok(gallery.includes(`href="${route}"`))
+  const gallerySchema = JSON.parse(gallery.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])
+  const list = gallerySchema['@graph'].find(item => item['@type'] === 'ItemList')
+  const cities = JSON.parse(await readFile('src/data/location-index.json', 'utf8'))
+  assert.equal(list.numberOfItems, cities.length + 1)
+  assert.equal(list.itemListElement.length, list.numberOfItems)
+  assert.ok(list.itemListElement.some(item => item.url === `https://isabelcsolis.com${route}`))
+  assert.ok((await readFile('dist/sitemaps/locations.xml', 'utf8')).includes(`https://isabelcsolis.com${route}`))
+  assert.ok((await readFile('dist/llms.txt', 'utf8')).includes(`https://isabelcsolis.com${route}index.md`))
+  const links = [...html.matchAll(/href="(\/portfolio\/[^"#]+\/#([^"#]+))"/g)]
+  assert.ok(links.length >= 3)
+  for (const [, href, section] of links) {
+    const path = href.split('#')[0]
+    assert.ok((await readFile(`dist${path}index.html`, 'utf8')).includes(`id="${section}"`), href)
   }
 })

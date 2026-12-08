@@ -124,7 +124,7 @@
     },
     {
       "title": "Find relevant skills and ways to work together",
-      "description": "The skills pages explain my services through portfolio examples. Service-area pages describe 36 DFW business centers within the selected 50-mile airport radius and willingness to commute for agreed on-site collaboration.",
+      "description": "The skills pages explain my services through portfolio examples. Service-area pages describe 36 DFW business centers within the selected 50-mile airport radius. The remote-work page covers availability to work with companies across the United States.",
       "links": [
         {
           "path": "/skills",
@@ -132,7 +132,7 @@
         },
         {
           "path": "/areas",
-          "label": "DFW service areas"
+          "label": "Service areas"
         },
         {
           "path": "/contact",
