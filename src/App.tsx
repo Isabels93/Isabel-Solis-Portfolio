@@ -1,4 +1,6 @@
-import { lazy, Suspense, type ComponentType } from 'react'
+import { Suspense, type ComponentType } from 'react'
+import { lazyPage } from './lib/lazy-page'
+import PageLoadBoundary, { PageLoading } from './components/PageLoadBoundary'
 import { RouterProvider, usePath } from './lib/router'
 import { useUnlocked } from './lib/access'
 import CaseStudyMedia from './components/CaseStudyMedia'
@@ -7,34 +9,34 @@ import BackToTop from './components/BackToTop'
 import SectionNavigation from './components/SectionNavigation'
 import { publicPages } from './lib/routes'
 
-const Home = lazy(() => import('./pages/Home'))
-const Portfolio = lazy(() => import('./pages/Portfolio'))
-const About = lazy(() => import('./pages/gen/About'))
-const AskAi = lazy(() => import('./pages/AskAi'))
-const Journal = lazy(() => import('./pages/gen/Journal'))
-const Contact = lazy(() => import('./pages/gen/Contact'))
-const Password = lazy(() => import('./pages/Password'))
-const NotFound = lazy(() => import('./pages/NotFound'))
-const Guide = lazy(() => import('./pages/Guide'))
-const Skills = lazy(() => import('./pages/Skills'))
-const Locations = lazy(() => import('./pages/Locations'))
-const Approach = lazy(() => import('./pages/Approach'))
-const Toolkit = lazy(() => import('./pages/Toolkit'))
+const Home = lazyPage(() => import('./pages/Home'))
+const Portfolio = lazyPage(() => import('./pages/Portfolio'))
+const About = lazyPage(() => import('./pages/gen/About'))
+const AskAi = lazyPage(() => import('./pages/AskAi'))
+const Journal = lazyPage(() => import('./pages/gen/Journal'))
+const Contact = lazyPage(() => import('./pages/gen/Contact'))
+const Password = lazyPage(() => import('./pages/Password'))
+const NotFound = lazyPage(() => import('./pages/NotFound'))
+const Guide = lazyPage(() => import('./pages/Guide'))
+const Skills = lazyPage(() => import('./pages/Skills'))
+const Locations = lazyPage(() => import('./pages/Locations'))
+const Approach = lazyPage(() => import('./pages/Approach'))
+const Toolkit = lazyPage(() => import('./pages/Toolkit'))
 
 const requirePortfolioPassword = false
 
 const cases: Record<string, ComponentType> = {
-  'sf-standard': lazy(() => import('./pages/gen/SfStandard')),
-  'webmd-search': lazy(() => import('./pages/WebmdSearchPage')),
-  'webmd-classroom': lazy(() => import('./pages/gen/WebmdClassroom')),
-  'webmd-pharma': lazy(() => import('./pages/gen/WebmdPharma')),
-  homegenius: lazy(() => import('./pages/gen/Homegenius')),
-  associa: lazy(() => import('./pages/gen/Associa')),
-  'webmd-care': lazy(() => import('./pages/gen/WebmdCare')),
-  tmt: lazy(() => import('./pages/gen/Tmt')),
-  digi: lazy(() => import('./pages/gen/Digi')),
-  atomic: lazy(() => import('./pages/gen/Atomic')),
-  'gin-house': lazy(() => import('./pages/gen/GinHouse')),
+  'sf-standard': lazyPage(() => import('./pages/gen/SfStandard')),
+  'webmd-search': lazyPage(() => import('./pages/WebmdSearchPage')),
+  'webmd-classroom': lazyPage(() => import('./pages/gen/WebmdClassroom')),
+  'webmd-pharma': lazyPage(() => import('./pages/gen/WebmdPharma')),
+  homegenius: lazyPage(() => import('./pages/gen/Homegenius')),
+  associa: lazyPage(() => import('./pages/gen/Associa')),
+  'webmd-care': lazyPage(() => import('./pages/gen/WebmdCare')),
+  tmt: lazyPage(() => import('./pages/gen/Tmt')),
+  digi: lazyPage(() => import('./pages/gen/Digi')),
+  atomic: lazyPage(() => import('./pages/gen/Atomic')),
+  'gin-house': lazyPage(() => import('./pages/gen/GinHouse')),
 }
 
 function Routes() {
@@ -63,12 +65,14 @@ function Routes() {
   const content = isCaseStudy && !needsPassword ? <CaseStudyMedia>{page}</CaseStudyMedia> : page
 
   return (
-    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+    <PageLoadBoundary path={path}>
+      <Suspense fallback={<PageLoading />}>
       <PageEntrance key={Page === Portfolio ? '/portfolio' : path}>
         {content}
         <SectionNavigation />
       </PageEntrance>
-    </Suspense>
+      </Suspense>
+    </PageLoadBoundary>
   )
 }
 

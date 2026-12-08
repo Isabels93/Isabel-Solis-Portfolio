@@ -43,6 +43,12 @@ jobs:
       - name: Check static pages and sitemap
         run: pnpm check
 
+      - name: Install browser for navigation checks
+        run: pnpm exec playwright-core install --with-deps chromium
+
+      - name: Check navigation recovery
+        run: pnpm check:navigation
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
