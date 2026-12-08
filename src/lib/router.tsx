@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type AnchorHTMLAttributes, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, useTransition, type AnchorHTMLAttributes, type ReactNode } from 'react'
 import { basePath, normalizePath, pageMetadata, publicHref, structuredData } from './routes'
 
 const RouterContext = createContext<string>('/')
@@ -17,6 +17,7 @@ export function migrateLegacyHash(): boolean {
 
 export function RouterProvider({ children, initialPath = '/' }: { children: ReactNode; initialPath?: string }) {
   const [path, setPath] = useState(() => normalizePath(initialPath))
+  const [isPending, startTransition] = useTransition()
   const pendingScroll = useRef<{ left: number; top: number } | null>(null)
 
   useLayoutEffect(() => {
@@ -28,9 +29,14 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
   useEffect(() => {
     const onChange = (event: Event) => {
       if (migrateLegacyHash()) return
-      pendingScroll.current = event instanceof PopStateEvent ? event.state?.preservedScroll ?? null : null
-      setPath(browserPath())
-      if (!pendingScroll.current && !window.location.hash) window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+      pendingScroll.current = (event instanceof PopStateEvent ? event.state?.preservedScroll : null)
+        ?? (window.location.hash ? null : { left: 0, top: 0 })
+      const destination = browserPath()
+      if (destination === path && pendingScroll.current) {
+        window.scrollTo({ ...pendingScroll.current, behavior: 'instant' })
+        pendingScroll.current = null
+      }
+      startTransition(() => setPath(destination))
     }
     window.addEventListener('popstate', onChange)
     window.addEventListener('hashchange', onChange)
@@ -38,7 +44,7 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
       window.removeEventListener('popstate', onChange)
       window.removeEventListener('hashchange', onChange)
     }
-  }, [])
+  }, [path, startTransition])
 
   useEffect(() => {
     const metadata = pageMetadata(path)
@@ -93,7 +99,13 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     setMeta('meta[name="robots"]', metadata.restricted || document.documentElement.dataset.discovery !== 'public' ? 'noindex, nofollow' : 'index, follow')
   }, [path])
 
-  return <RouterContext.Provider value={path}>{children}</RouterContext.Provider>
+  return <RouterContext.Provider value={path}>
+    {children}
+    {isPending && <div role="status" className="fixed bottom-6 left-6 z-50 flex max-w-[calc(100%_-_6rem)] flex-wrap items-center gap-x-4 gap-y-2 rounded-detail border border-[#ddd7ff] bg-white px-4 py-3 text-[0.9375rem] shadow-md">
+      <span>Opening page…</span>
+      <a href={window.location.href} className="font-semibold text-[#4a3aff] underline underline-offset-4">Open page</a>
+    </div>}
+  </RouterContext.Provider>
 }
 
 export function usePath() { return useContext(RouterContext) }

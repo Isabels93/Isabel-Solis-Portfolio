@@ -37,6 +37,7 @@ Open [localhost:8443](http://localhost:8443/). If you already have the repositor
 | `pnpm build` | Generate a complete draft build in `dist/`. |
 | `PORTFOLIO_DISCOVERY=public pnpm build` | Generate the crawlable production release, including sitemaps. |
 | `pnpm check` | Run TypeScript and the static-output tests; build first. |
+| `pnpm check:navigation` | Run controlled browser checks for navigation failures; build first. |
 | `pnpm preview` | Serve the current `dist/` output on port 8443. |
 | `pnpm format` | Format files with oxfmt; this command rewrites files. |
 
@@ -182,7 +183,9 @@ After a deployment, verify the live homepage, representative nested pages, old b
 
 `pnpm check` covers TypeScript, static route coverage, metadata escaping, public/restricted crawl policy, sitemap consistency, skill/city content integrity, and preservation of original public media and résumé bytes. The tests use Node’s built-in test runner.
 
-Browser checks and their limits are recorded in the project notes; they are separate from the CI tests.
+`pnpm check:navigation` starts its own production preview on port 8451 and runs ten browser regression tests, including delayed imports, missing deployment files, persistent failures, blocked session storage, offline navigation, and the loading deadline. It also checks rendering errors, overlapping navigation, preserved portfolio-tab scroll, and About anchors. CI installs Chromium and runs this suite before deployment. On macOS it uses installed Google Chrome; elsewhere run `pnpm exec playwright-core install chromium` first, or set `CHROME_PATH` to an existing browser executable. `NAVIGATION_TEST_URL` can point the suite at a separate local production preview.
+
+[Navigation reliability findings](docs/navigation-reliability.md) explain the reproduced white-screen failures, recovery behavior, and limits. Other browser checks and their limits are recorded in the project notes.
 
 - [SEO release notes and content sources](docs/seo-release.md)
 - [Technical implementation record and remaining work](docs/technical-plan.md)
