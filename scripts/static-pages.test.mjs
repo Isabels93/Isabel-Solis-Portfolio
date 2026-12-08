@@ -113,7 +113,7 @@ test('sitemap index groups only canonical, public documents and does not invent 
 
 test('each homepage skill has an evidence page, unique metadata, and service/breadcrumb data', async () => {
   const skills = JSON.parse(await readFile('src/data/skill-index.json', 'utf8'))
-  assert.equal(skills.length, 9)
+  assert.equal(skills.length, 11)
   const titles = new Set()
   for (const skill of skills) {
     const html = await readFile(`dist/skills/${skill.slug}/index.html`, 'utf8')
@@ -575,5 +575,39 @@ test('remote service area is discoverable with national coverage and valid portf
   for (const [, href, section] of links) {
     const path = href.split('#')[0]
     assert.ok((await readFile(`dist${path}index.html`, 'utf8')).includes(`id="${section}"`), href)
+  }
+})
+
+test('role skill guides are discoverable and include credited media and real case-study section links', async () => {
+  const roles = JSON.parse(await readFile('src/data/role-skills.json', 'utf8'))
+  const media = JSON.parse(await readFile('src/data/role-skill-media.json', 'utf8'))
+  const home = await readFile('dist/index.html', 'utf8')
+  const hub = await readFile('dist/skills/index.html', 'utf8')
+  const xml = await readFile('dist/sitemaps/skills.xml', 'utf8')
+  const reading = await readFile('dist/llms.txt', 'utf8')
+  assert.deepEqual(roles.map(role => role.slug), ['product-owner', 'project-manager'])
+  for (const role of roles) {
+    const route = `/skills/${role.slug}/`
+    for (const document of [home, hub, xml, reading]) assert.ok(document.includes(route), route)
+    const html = await readFile(`dist${route}index.html`, 'utf8')
+    assert.ok(!JSON.stringify(role).includes('—'), route)
+    const examples = media.filter(item => item.skill === role.slug)
+    assert.equal(examples.length, 3)
+    assert.equal(new Set(examples.map(item => item.section)).size, 3)
+    for (const example of examples) {
+      assert.ok(role.sections.some(section => section.title === example.section))
+      assert.ok(html.includes(`data-design-system-example="${example.name}"`))
+      assert.ok(html.includes(`href="${example.source}"`))
+      assert.ok(html.includes('Image source:'))
+      assert.equal(new URL(example.source).protocol, 'https:')
+      assert.ok(example.alt.trim())
+      for (const path of [example.src, example.smallSrc]) await access(`dist${path}`)
+    }
+    for (const project of role.projects) {
+      const link = `/portfolio/${project.slug}/#${project.section}`
+      assert.ok(html.includes(`href="${link}"`), link)
+      const destination = await readFile(`dist/portfolio/${project.slug}/index.html`, 'utf8')
+      assert.ok(destination.includes(`id="${project.section}"`), link)
+    }
   }
 })

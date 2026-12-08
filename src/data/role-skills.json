@@ -1,0 +1,196 @@
+[
+  {
+    "slug": "product-owner",
+    "intro": "Design has put me close to the decisions a Product Owner has to make. I work with those colleagues throughout a project, connecting what we learn about people to what the team builds next. I can bring that experience into product ownership, with AI giving me more capacity to work through the evidence and keep a decision moving.",
+    "sections": [
+      {
+        "title": "2000s: shorter cycles put customer decisions closer to the work",
+        "text": "The Agile Manifesto emerged in February 2001, giving software teams a shared argument for closer collaboration and responding to change. For product ownership, that context matters. When a team delivers in shorter cycles, someone has to keep deciding which problem deserves attention next.\n\nA requirement agreed months earlier can stop reflecting what people need. My design background makes me attentive to that gap. I want a customer observation to be able to change the plan while there is still time to act on it. That is where research starts to become a product decision.",
+        "references": [
+          {
+            "title": "February 2001: the history behind the Agile Manifesto",
+            "href": "https://agilemanifesto.org/history.html"
+          }
+        ]
+      },
+      {
+        "title": "2010s: the backlog needs a point of view",
+        "text": "The first Scrum Guide was published in 2010. It helped make the framework’s responsibilities explicit, including a Product Owner who orders the work around the value it can create. A backlog gives a team a place to hold possible work; it still needs someone to make a choice.\n\nAs a product grows, requests can come from people with different ideas of success. I am used to working through those disagreements with a design in front of us. A prototype makes a tradeoff concrete enough to discuss. That experience transfers to deciding what belongs in a release and explaining what will have to wait.",
+        "references": [
+          {
+            "title": "Scrum Guide: Product Owner accountability and the Product Goal",
+            "href": "https://scrumguides.org/scrum-guide.html"
+          }
+        ]
+      },
+      {
+        "title": "2020–2024: a shared goal needs shared context",
+        "text": "The November 2020 Scrum Guide makes the Product Goal a commitment associated with the Product Backlog. I find that useful because a team can finish a great deal of work without moving toward the same result. A clear goal gives a decision somewhere to return to.\n\nThe tools for carrying context also changed. Claude Projects launched in June 2024, bringing project material into an ongoing AI workspace. I can use that kind of workspace to examine research alongside the brief, so an early assumption does not quietly become an accepted fact. The source material still needs to remain traceable.\n\nThe same principle applies to a ChatGPT project: keep the brief and the decisions together, then make the instructions explicit. That gives the assistant a relevant starting point when the next question comes up.",
+        "references": [
+          {
+            "title": "Scrum Guide: Product Owner accountability and the Product Goal",
+            "href": "https://scrumguides.org/scrum-guide.html"
+          },
+          {
+            "title": "June 2024: Anthropic introduces Claude Projects",
+            "href": "https://www.anthropic.com/news/projects"
+          },
+          {
+            "title": "OpenAI: keeping project sources and instructions together",
+            "href": "https://help.openai.com/en/articles/10169521-projects-in-chatgpt"
+          }
+        ]
+      },
+      {
+        "title": "Late 2025–2026: more capacity to investigate a decision",
+        "text": "ChatGPT agent’s introduction in July 2025 marks a shift toward AI that can work through tasks using tools. By late 2025 and into 2026, a Product Owner has more ways to prepare the work behind a decision. The pressure is familiar: a team needs direction before every question has a perfect answer.\n\nI can use ChatGPT to explore an alternative explanation for a problem, then compare it with what the research actually shows. Microsoft 365 Copilot can help turn material in the team’s workspace into a draft update. That reduces preparation effort while leaving me responsible for the recommendation and the commitments it creates.",
+        "references": [
+          {
+            "title": "July 2025: OpenAI introduces ChatGPT agent",
+            "href": "https://openai.com/index/introducing-chatgpt-agent/"
+          },
+          {
+            "title": "Microsoft: Planner Agent capabilities within the Copilot workflow",
+            "href": "https://techcommunity.microsoft.com/blog/plannerblog/bringing-ai-assistance-to-basic-plans-in-microsoft-planner/4500074"
+          }
+        ]
+      },
+      {
+        "title": "Let the evidence change the order of the work",
+        "text": "WebMD Search is a useful example of how I think about priority. Usability work with 15 participants helped me understand what people struggled to recognize in a result. The design question became more specific because I had observed the decision someone was trying to make.\n\nIn a Product Owner role, I would carry that evidence into the backlog. A result that fails to explain why it is relevant may deserve attention before another way to filter the same confusing results. Claude can help organize observations around that question, but I would check each conclusion against the study. The aim is a defensible choice about what changes first."
+      },
+      {
+        "title": "Make scope something a team can examine",
+        "text": "Homegenius asked buyers to share preferences before connecting with an agent. The sequence mattered: a question could be reasonable in isolation and still appear before someone was ready to answer it. Working through that flow taught me to examine the boundaries of a feature, including what happens after it ends.\n\nThat translates into a small, testable release. I would describe the buyer’s task and agree with engineering on the behavior needed to complete it. Acceptance criteria should make that agreement observable. When an interaction needs a working example, GitHub Copilot can help me explore it with an engineer before we commit to a larger implementation."
+      },
+      {
+        "title": "Use the roadmap to explain the consequences",
+        "text": "A roadmap becomes useful when people can understand the reasoning behind the sequence. If we bring one piece of work forward, what does that delay? If a dependency changes, does the original promise still make sense? I want those conversations to happen while there is room to choose.\n\nDesign reviews have given me a lot of practice explaining a recommendation to colleagues who see the product from another angle. I can bring that same clarity to a roadmap. A score can help structure the discussion, while the final decision needs to account for the product’s context and the people who will live with the result.",
+        "references": [
+          {
+            "title": "Atlassian: prioritization and roadmapping in Jira Product Discovery",
+            "href": "https://www.atlassian.com/software/jira/product-discovery"
+          }
+        ]
+      },
+      {
+        "title": "The ownership I can bring to a team",
+        "text": "My collaboration with Product Owners has made the connection between research and commitment part of how I work. I can step into product ownership with that experience, using AI to prepare the surrounding material while I stay close to the decision itself.\n\nThat means agreeing on the outcome with stakeholders and taking responsibility for the order of the work. It also means knowing when a decision needs a conversation with engineering or a sponsor’s approval. The stronger opportunity is a designer who can connect an understanding of people to a product direction the team can act on."
+      }
+    ],
+    "projects": [
+      {
+        "slug": "webmd-search",
+        "section": "turning-research-into-direction",
+        "note": "Follow the point where observed search behavior became a design direction. It shows the evidence-to-priority reasoning I bring to product ownership."
+      },
+      {
+        "slug": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "See how a guided buyer journey developed around the questions someone was ready to answer, with a clear connection to the next step with an agent."
+      }
+    ],
+    "related": [
+      "project-manager",
+      "product-design",
+      "ux-research",
+      "ai"
+    ]
+  },
+  {
+    "slug": "project-manager",
+    "intro": "A product can have a thoughtful design and still stall between teams. Working alongside Project Managers has made me attentive to those handoffs and the decisions that keep work moving. I can bring that delivery perspective into a Project Manager role, using AI to reduce the coordination work that so often consumes the day.",
+    "sections": [
+      {
+        "title": "Before 2000: coordinating the work becomes a discipline",
+        "text": "Project management has a longer history than digital product design. PMI was founded in 1969 as professionals sought a way to share the practices behind planning and delivering complex work. That history helps explain why a project needs more than a list of tasks.\n\nA commitment has consequences for the people and resources around it. I need to know what depends on what, and who can resolve a decision when the plan changes. A schedule is useful when it exposes those relationships. Its value comes from helping a team act before a missed dependency becomes a missed commitment.",
+        "references": [
+          {
+            "title": "PMI: the profession’s history and the institute’s founding in 1969",
+            "href": "https://www.pmi.org/about/our-legacy"
+          }
+        ]
+      },
+      {
+        "title": "2000s: the plan has to make room for learning",
+        "text": "The Agile Manifesto in 2001 gave software teams a clearer language for adapting as they learned. A project plan could no longer be treated as proof that every important question had already been answered. Some of the work was figuring out what should change.\n\nThat is familiar territory in design. Research can expose a problem the original brief did not account for. I want to make the effect on delivery visible, then work with the team on a sensible response. Sometimes that means reducing the first release. Sometimes it means bringing a difficult dependency forward so we learn about it sooner.",
+        "references": [
+          {
+            "title": "February 2001: the history behind the Agile Manifesto",
+            "href": "https://agilemanifesto.org/history.html"
+          }
+        ]
+      },
+      {
+        "title": "2010s: make the relationships between teams visible",
+        "text": "As digital work crosses team boundaries, a shared project view has to explain more than who is busy. A design may be ready while the content it needs is still unresolved. Engineering may be waiting for a policy decision that does not appear on the board at all.\n\nI work through those connections during design and implementation, so the next person can understand what is ready to move. That habit transfers directly to managing dependencies. A visible owner and a decision date can be more useful than another meeting where everyone repeats their status.",
+        "references": [
+          {
+            "title": "Atlassian: connecting product plans to delivery",
+            "href": "https://www.atlassian.com/software/jira/product-discovery"
+          }
+        ]
+      },
+      {
+        "title": "2020–2024: coordination needs a memory outside the meeting",
+        "text": "When colleagues cannot all be in the same conversation, the reasoning behind a change needs somewhere to live. A written decision can keep a team moving across time zones. It also gives the next person a way to distinguish an agreement from an idea that was only being explored.\n\nBy September 2024, PMI was publishing research on generative AI’s role in project work. I see the practical opportunity in reducing the effort needed to keep context current. I can use a Claude project to examine a brief against later decisions, or ask ChatGPT to question the assumptions in a proposed sequence. I would resolve any contradiction with the people responsible for the work.",
+        "references": [
+          {
+            "title": "September 2024: PMI on generative AI in project management",
+            "href": "https://www.pmi.org/learning/thought-leadership/transforming-project-management-with-generative-ai"
+          },
+          {
+            "title": "June 2024: Anthropic introduces Claude Projects",
+            "href": "https://www.anthropic.com/news/projects"
+          }
+        ]
+      },
+      {
+        "title": "2025–2026: agents start participating in the plan",
+        "text": "Microsoft’s March 2026 Planner update is a useful marker of the shift. It renamed Project Manager Agent to Planner Agent and expanded agent-assisted work into basic plans for eligible Copilot users. Preparing an update and carrying out certain tasks are becoming features of the workspace itself.\n\nI can use Microsoft 365 Copilot and Planner to help prepare a status report, then check it against the actual decisions and blockers. A task marked complete does not necessarily mean the dependency is resolved. The value of that assistance is more time to examine the exception and work out who needs to act.",
+        "references": [
+          {
+            "title": "March 2026: Microsoft expands Planner Agent",
+            "href": "https://techcommunity.microsoft.com/blog/plannerblog/bringing-ai-assistance-to-basic-plans-in-microsoft-planner/4500074"
+          }
+        ]
+      },
+      {
+        "title": "Find the dependency before it becomes the delay",
+        "text": "The Associa project took a familiar printed resource into a Webflow microsite. A change like that connects the structure of the content to how the site will be built. Reviewing those pieces together makes it easier to see what needs to be settled before implementation can move forward.\n\nIn a Project Manager role, I would turn that understanding into a delivery plan with a clear first release. Content approval would have an owner, and any unresolved decision would have a visible effect on the schedule. If scope changed, I would bring the consequence back to the team before quietly moving a deadline."
+      },
+      {
+        "title": "Make an AI-prepared update worth acting on",
+        "text": "A useful update tells someone what decision or action is needed. I can ask Claude to compare the current brief with a proposed change and identify where the delivery assumptions no longer match. ChatGPT can help me explore a different sequence before I discuss it with the people doing the work.\n\nI would then check the result against the project’s record. An inferred date should not become a commitment, and a draft risk should not be presented as an observed problem. Planner’s own task example asks for more input when the agent lacks context. That is a helpful reminder to keep uncertainty visible instead of smoothing it out of a polished update.",
+        "references": [
+          {
+            "title": "Microsoft’s example of agent work that needs human input",
+            "href": "https://techcommunity.microsoft.com/blog/plannerblog/bringing-ai-assistance-to-basic-plans-in-microsoft-planner/4500074"
+          }
+        ]
+      },
+      {
+        "title": "Taking responsibility for delivery as a designer",
+        "text": "Working with Project Managers has given me a close view of how delivery decisions affect the experience we can actually ship. I can take on that coordination with a clear view of the product work, using AI to handle more of the preparation around it.\n\nI would make the authority around scope and spending explicit with the sponsor, then keep the plan connected to what the team can deliver. When a commitment is at risk, the responsibility is to make a decision possible early enough to matter. That is the kind of project management I want to bring to a team."
+      }
+    ],
+    "projects": [
+      {
+        "slug": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Follow the move from a printed guide to a working Webflow resource. The connection between content and implementation makes the delivery dependencies concrete."
+      },
+      {
+        "slug": "atomic",
+        "section": "reflection",
+        "note": "Atomic’s two-week period of iteration and testing offers a smaller example of defining a useful scope and learning within it before a public release."
+      }
+    ],
+    "related": [
+      "product-owner",
+      "design-ops",
+      "service-design",
+      "ai"
+    ]
+  }
+]

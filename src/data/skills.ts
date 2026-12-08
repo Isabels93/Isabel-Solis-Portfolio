@@ -1,4 +1,5 @@
 import skillIndex from './skill-index.json'
+import roleSkills from './role-skills.json'
 
 export type Skill = {
   slug: string
@@ -146,6 +147,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
       { slug: 'atomic', note: "Atomic is a Figma resource rather than a plugin. It shows why a different format made sense for a different kind of design task." },
     ], related: ['design-ops', 'html-css', 'ai'],
   },
+  ...roleSkills,
 ]
 
 export const skills: Skill[] = skillDetails.map(detail => ({ ...skillIndex.find(item => item.slug === detail.slug)!, ...detail }))

@@ -1,6 +1,7 @@
 import SiteNav from '../components/SiteNav'
 import DesignSystemExample from '../components/DesignSystemExample'
 import designSystemMedia from '../data/design-system-media.json'
+import roleSkillMedia from '../data/role-skill-media.json'
 import SiteFooter from '../components/SiteFooter'
 import { Link, usePath } from '../lib/router'
 import { skills } from '../data/skills'
@@ -9,6 +10,7 @@ import { caseStudies } from '../data/caseStudies'
 export default function Skills() {
   const path = usePath()
   const skill = skills.find(item => path === `/skills/${item.slug}`)
+  const media = skill?.slug === 'design-systems' ? designSystemMedia : roleSkillMedia.filter(item => item.skill === skill?.slug)
   return <div className="flex w-full flex-col bg-white">
     <header className="section-shell relative overflow-hidden bg-[#f3f5fd]">
       <SiteNav />
@@ -21,7 +23,7 @@ export default function Skills() {
     <main id="content" className="section-shell mx-auto flex w-full flex-col gap-12">
       {skill ? <>
         {skill.sections.map(section => {
-          const example = skill.slug === 'design-systems' ? designSystemMedia.find(item => item.section === section.title) : undefined
+          const example = media.find(item => item.section === section.title)
           const split = example?.layout.startsWith('split')
           const copy = <>
             <h2 className="mb-4 text-[1.625rem] leading-tight font-semibold md:text-[2rem]">{section.title}</h2>
