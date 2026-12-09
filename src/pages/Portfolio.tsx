@@ -49,8 +49,8 @@ export default function Portfolio() {
           </div>
           <div className="hero-card hero-card--padded flex w-full flex-col items-start justify-center gap-6 overflow-clip rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0_0.0625rem_0.1875rem_0_rgba(0,0,0,0.1),0_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
             <h1 className="w-full text-balance font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-[1.2] font-medium text-[#16150f] md:text-[2.75rem] lg:text-[3.4375rem]">
-              Finding the right problem. Making the next{' '}
-              <span className="whitespace-nowrap">move clear.</span>
+              The work, and the thinking{' '}
+              <span className="whitespace-nowrap">behind it.</span>
             </h1>
             <p className="w-full text-pretty font-['Hanken_Grotesk:Regular'] text-[1.125rem] leading-[1.6] text-[#444]">{portfolioDescription.replace(/ (?=\S+$)/, '\u00a0')}</p>
           </div>
