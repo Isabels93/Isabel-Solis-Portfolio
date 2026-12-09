@@ -569,7 +569,7 @@ test('the dead search result redirects home and stays out of canonical sitemaps'
   const html = await readFile(`dist${path}index.html`, 'utf8')
   assert.ok(html.includes('location.replace("/"+location.search+location.hash)'))
   assert.ok(html.includes('rel="canonical" href="https://isabelcsolis.com/"'))
-  assert.ok(html.includes('I see possibilities where others see the way'))
+  assert.ok(html.includes('I’m inspired by what’s possible and love helping good ideas'))
   for (const file of ['pages', 'skills', 'locations', 'approach', 'toolkit']) {
     const xml = await readFile(`dist/sitemaps/${file}.xml`, 'utf8')
     assert.ok(!xml.includes(path))
