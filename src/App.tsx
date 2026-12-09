@@ -21,6 +21,7 @@ const Guide = lazyPage(() => import('./pages/Guide'))
 const Recruiters = lazyPage(() => import('./pages/Recruiters'))
 const Skills = lazyPage(() => import('./pages/Skills'))
 const Locations = lazyPage(() => import('./pages/Locations'))
+const RemoteState = lazyPage(() => import('./pages/RemoteState'))
 const Approach = lazyPage(() => import('./pages/Approach'))
 const Toolkit = lazyPage(() => import('./pages/Toolkit'))
 
@@ -56,6 +57,7 @@ function Routes() {
   else if (path === '/journal') Page = Journal
   else if (path === '/contact') Page = Contact
   else if (path.startsWith('/skills') && publicPages.some(page => page.path === path)) Page = Skills
+  else if (path.startsWith('/areas/remote/') && publicPages.some(page => page.path === path)) Page = RemoteState
   else if (path.startsWith('/areas') && publicPages.some(page => page.path === path)) Page = Locations
   else if (publicPages.some(page => page.path === path && page.group === 'approach')) Page = Approach
   else if (publicPages.some(page => page.path === path && page.group === 'toolkit')) Page = Toolkit

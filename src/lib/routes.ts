@@ -2,6 +2,7 @@ import { caseStudies, categories } from '../data/caseStudies'
 import site from '../../.figma/make/site.json'
 import skills from '../data/skill-index.json'
 import locations from '../data/location-index.json'
+import remoteStates from '../data/remote-state-index.json'
 import approaches from '../data/approach-index.json'
 import toolkit from '../data/toolkit-index.json'
 import guide from '../data/portfolio-guide.json'
@@ -55,6 +56,7 @@ export const publicPages: PageMetadata[] = [
   ...toolkit.map(tool => ({ path: `/about/${tool.slug}`, title: tool.title, documentTitle: `${tool.label}: My Design Toolkit | Isabel Solis`, description: tool.description, image: caseStudies.find(project => project.slug === tool.projectSlug)!.thumb, group: 'toolkit' as const, modifiedOn: tool.modifiedOn })),
   { path: '/areas', title: 'Service areas', documentTitle: 'DFW & Remote UX Design Services | Isabel Solis', description: 'Work with Isabel Solis in Dallas–Fort Worth or remotely across the United States. Explore service areas and relevant product design case studies.', image: portrait, group: 'locations', modifiedOn: '2026-12-08' },
   { path: '/areas/remote', title: 'Remote work', documentTitle: 'Remote Product Designer for US Teams | Isabel Solis', description: 'Isabel Solis is available for remote product design work across the United States, including Austin, San Francisco, and New York. Explore her approach.', image: portrait, group: 'locations', modifiedOn: '2026-12-08' },
+  ...remoteStates.map(state => ({ path: `/areas/remote/${state.slug}`, title: `Remote product designer for ${state.name} teams`, documentTitle: `Remote Product Designer for ${state.name} Teams | Isabel Solis`, description: state.description, image: './assets/isabel-ollie-home-1086.webp', group: 'locations' as const, modifiedOn: state.modifiedOn })),
   ...locations.map(city => ({ path: `/areas/${city.slug}`, title: `Product design and UX research in ${city.name}, Texas`, documentTitle: `Product Designer in ${city.name}, TX | Isabel Solis`, description: city.description, image: portrait, group: 'locations' as const, modifiedOn: city.modifiedOn })),
   ...caseStudies.filter((project, index, projects) => project.to.startsWith('/portfolio/') && projects.findIndex(other => other.to === project.to) === index)
     .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb, modifiedOn: '2026-12-07' })),
@@ -82,6 +84,8 @@ export function pageBreadcrumbs(value: string): { path: string; title: string }[
   const page = publicPages.find(item => item.path === path)
   const skill = skills.find(item => path === `/skills/${item.slug}`)
   const city = locations.find(item => path === `/areas/${item.slug}`)
+  const state = remoteStates.find(item => path === `/areas/remote/${item.slug}`)
+  if (state) return [{ path: '/', title: 'Home' }, { path: '/areas', title: 'Service areas' }, { path: '/areas/remote', title: 'Remote work' }, { path, title: state.name }]
   const guide = [...approaches, ...toolkit].find(item => path === `/about/${item.slug}`)
   const parent = path.startsWith('/about/') ? { path: '/about', title: 'About me' }
     : path.startsWith('/portfolio/') ? { path: '/portfolio', title: 'Portfolio' }
@@ -98,6 +102,7 @@ export function structuredData(path: string) {
   path = normalizePath(path)
   const skill = skills.find(item => path === `/skills/${item.slug}`)
   const city = locations.find(item => path === `/areas/${item.slug}`)
+  const state = remoteStates.find(item => path === `/areas/remote/${item.slug}`)
   const project = caseStudies.find(item => item.to === path)
   const sections = caseSections[path.split('/').at(-1) as keyof typeof caseSections]
   const crumbs = pageBreadcrumbs(path)
@@ -107,9 +112,11 @@ export function structuredData(path: string) {
     { '@type': path === '/about' ? 'ProfilePage' : ['/areas', '/guide'].includes(path) ? 'CollectionPage' : 'WebPage', '@id': metadata.canonical + '#webpage', url: metadata.canonical, name: metadata.title, description: metadata.description, ...(metadata.modifiedOn ? { dateModified: metadata.modifiedOn } : {}), isPartOf: { '@id': `${siteOrigin}/#website` }, about: { '@id': person['@id'] }, inLanguage: 'en', ...(path === '/about' ? { mainEntity: { '@id': person['@id'] } } : project ? { mainEntity: { '@id': metadata.canonical + '#case-study' } } : {}), ...(path === '/areas' ? { mainEntity: { '@id': metadata.canonical + '#cities' } } : {}) },
     ...(project ? [{ '@type': 'CreativeWork', '@id': metadata.canonical + '#case-study', name: project.title, description: project.blurb, url: metadata.canonical, genre: 'Design case study', inLanguage: 'en', author: { '@id': person['@id'] }, image: metadata.image, keywords: project.eyebrow, isPartOf: { '@id': metadata.canonical + '#webpage' }, ...(sections ? { hasPart: Object.entries(sections).map(([id, name]) => ({ '@type': 'CreativeWork', name, url: metadata.canonical + '#' + id })) } : {}) }] : []),
     ...(path === '/areas' ? [{ '@type': 'ItemList', '@id': metadata.canonical + '#cities', name: 'DFW and remote design service areas', numberOfItems: locations.length + 1, itemListElement: [...locations.map((location, index) => ({ '@type': 'ListItem', position: index + 1, name: location.name, url: new URL(publicHref(`/areas/${location.slug}`), siteOrigin).href })), { '@type': 'ListItem', position: locations.length + 1, name: 'Remote work across the United States', url: new URL(publicHref('/areas/remote'), siteOrigin).href }] }] : []),
+    ...(['/areas', '/areas/remote'].includes(path) ? [{ '@type': 'ItemList', '@id': metadata.canonical + '#states', name: 'Remote product design by state', numberOfItems: remoteStates.length, itemListElement: remoteStates.map((state, index) => ({ '@type': 'ListItem', position: index + 1, name: state.name, url: new URL(publicHref(`/areas/remote/${state.slug}`), siteOrigin).href })) }] : []),
     { '@type': 'BreadcrumbList', itemListElement: crumbs.map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, name: crumb.title, item: new URL(publicHref(crumb.path), siteOrigin).href })) },
     ...(skill ? [{ '@type': 'Service', '@id': metadata.canonical + '#service', name: skill.label, serviceType: skill.title, description: skill.description, url: metadata.canonical, provider: { '@id': person['@id'] } }] : []),
     ...(path === '/areas/remote' ? [{ '@type': 'Service', '@id': metadata.canonical + '#service', name: 'Remote product design for US teams', serviceType: 'Product design and UX research', description: metadata.description, url: metadata.canonical, provider: { '@id': person['@id'] }, areaServed: { '@type': 'Country', name: 'United States' }, availableChannel: { '@type': 'ServiceChannel', serviceUrl: new URL(publicHref('/contact'), siteOrigin).href } }] : []),
+    ...(state ? [{ '@type': 'Service', '@id': metadata.canonical + '#service', name: `Remote product design for ${state.name} teams`, serviceType: 'Remote product design and UX research', description: state.description, url: metadata.canonical, provider: { '@id': person['@id'] }, areaServed: { '@type': 'State', name: state.name, containedInPlace: { '@type': 'Country', name: 'United States' } }, availableChannel: { '@type': 'ServiceChannel', serviceUrl: new URL(publicHref('/contact'), siteOrigin).href } }] : []),
     ...(city ? [{ '@type': 'Service', '@id': metadata.canonical + '#service', name: `Product design services in ${city.name}`, serviceType: 'Product design and UX research', description: city.description, url: metadata.canonical, provider: { '@id': person['@id'] }, areaServed: { '@type': 'City', name: city.name, containedInPlace: { '@type': 'State', name: 'Texas' } } }] : []),
   ] }
 }

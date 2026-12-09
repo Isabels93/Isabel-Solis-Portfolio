@@ -97,7 +97,8 @@ test('robots and sitemap agree with the explicit build policy', async () => {
     const skills = JSON.parse(await readFile('src/data/skill-index.json', 'utf8'))
     const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
     const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
-    assert.equal(urls.length, 21 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length)
+    const states = JSON.parse(await readFile('src/data/remote-state-index.json', 'utf8'))
+    assert.equal(urls.length, 21 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -656,4 +657,69 @@ test('recruiter introduction is crawlable with contact options and direct case-s
   const markdown = await readFile(`dist${route}index.md`, 'utf8')
   assert.ok(markdown.includes('mailto:isabelcsolisdesign@gmail.com'))
   assert.ok(markdown.includes('/portfolio/webmd-search/#turning-research-into-direction'))
+})
+
+test('48 contiguous-state remote pages have distinct content, honest coverage, and discoverable section links', async () => {
+  const states = JSON.parse(await readFile('src/data/remote-states.json', 'utf8'))
+  const index = JSON.parse(await readFile('src/data/remote-state-index.json', 'utf8'))
+  const expected = 'AL AZ AR CA CO CT DE FL GA ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ').sort()
+  assert.deepEqual(states.map(state => state.abbr).sort(), expected)
+  assert.deepEqual(index.map(state => state.slug), states.map(state => state.slug))
+  for (const key of ['description', 'lead', 'focusTitle', 'focus', 'remote']) assert.equal(new Set(states.map(state => state[key])).size, 48, key)
+  const gallery = await readFile('dist/areas/index.html', 'utf8')
+  const remote = await readFile('dist/areas/remote/index.html', 'utf8')
+  for (const html of [gallery, remote]) {
+    const directory = html.match(/<details\b[^>]*>[\s\S]*?<\/details>/)?.[0]
+    assert.ok(directory, 'Compact server-rendered directory')
+    assert.ok(nodeText(parse(directory)).includes('Browse all 48 states'))
+    assert.ok(!/^<details\b[^>]*\bopen(?:\s|=|>)/.test(directory), 'Collapsed by default')
+    const graph = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph']
+    const list = graph.find(item => item['@id']?.endsWith('#states'))
+    assert.equal(list.numberOfItems, 48)
+    assert.equal(list.itemListElement.length, 48)
+    for (const state of states) assert.ok(directory.includes(`href="/areas/remote/${state.slug}/"`), state.name)
+  }
+  const sitemap = await readFile('dist/sitemaps/locations.xml', 'utf8')
+  const readingIndex = await readFile('dist/llms.txt', 'utf8')
+  for (const state of states) {
+    const route = `/areas/remote/${state.slug}/`
+    const canonical = `https://isabelcsolis.com${route}`
+    const html = await readFile(`dist${route}index.html`, 'utf8')
+    const text = nodeText(parse(html))
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1, route)
+    assert.ok(text.includes(state.lead), route)
+    assert.ok(text.includes(state.focus), route)
+    assert.ok(text.includes(state.remote), route)
+    assert.ok(!text.includes('—'), route)
+    assert.ok(text.includes('Based in Dallas–Fort Worth, Texas'), route)
+    assert.ok(html.includes('content="index, follow"'), route)
+    assert.ok(html.includes(`rel="canonical" href="${canonical}"`), route)
+    assert.ok(html.includes('href="mailto:isabelcsolisdesign@gmail.com"'), route)
+    assert.ok(html.includes('href="/contact/"'), route)
+    assert.ok(html.includes(`href="${state.source.url.replaceAll('&', '&amp;')}"`), route)
+    assert.equal(new URL(state.source.url).hostname, 'www.trade.gov')
+    const graph = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph']
+    const service = graph.find(item => item['@type'] === 'Service')
+    assert.deepEqual(service.areaServed, { '@type': 'State', name: state.name, containedInPlace: { '@type': 'Country', name: 'United States' } })
+    assert.ok(!graph.some(item => item['@type'] === 'LocalBusiness'))
+    const person = graph.find(item => item['@type'] === 'Person')
+    assert.equal(person.homeLocation.name, 'Dallas–Fort Worth, Texas')
+    const crumbs = graph.find(item => item['@type'] === 'BreadcrumbList').itemListElement
+    assert.deepEqual(crumbs.map(crumb => new URL(crumb.item).pathname), ['/', '/areas/', '/areas/remote/', route])
+    assert.equal(crumbs.at(-1).name, state.name)
+    for (const example of state.examples) {
+      const href = `/portfolio/${example.project}/#${example.section}`
+      assert.ok(html.includes(`href="${href}"`), `${route}: ${href}`)
+      assert.ok((await readFile(`dist/portfolio/${example.project}/index.html`, 'utf8')).includes(`id="${example.section}"`), href)
+    }
+    for (const skill of state.skills) {
+      assert.ok(html.includes(`href="/skills/${skill}/"`), route)
+      await access(`dist/skills/${skill}/index.html`)
+    }
+    assert.ok(sitemap.includes(canonical), route)
+    assert.ok(readingIndex.includes(`${canonical}index.md`), route)
+    const readable = await readFile(`dist${route}index.md`, 'utf8')
+    assert.ok(readable.includes(state.focus), route)
+    assert.ok(readable.includes('/contact/'), route)
+  }
 })
