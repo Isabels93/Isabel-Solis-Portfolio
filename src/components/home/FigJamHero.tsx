@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import SiteNav from '../SiteNav'
 import AutoplayVideo from '../AutoplayVideo'
 import CollaboratorCursors from './CollaboratorCursors'
+import LogoSticker from '../LogoSticker'
 import { SocialButtons } from '../SiteFooter'
 import { PrimaryButton } from '../ui'
 import { Link } from '../../lib/router'
@@ -27,8 +28,9 @@ type Piece = {
 const PIECES: Piece[] = [
   { id: 'avatar', kind: 'avatar', src: './assets/isabel-ollie-home-672.webp', rot: 0, alt: 'Isabel Solis with her dog, Ollie' },
   { id: 'dog', kind: 'polaroid', src: './assets/hero-ollie.webp', rot: -16.1, alt: 'Isabel’s dog' },
-  { id: 'heart', kind: 'sticker', src: './assets/heart.png', rot: 0, alt: 'Heart sticker' },
-  { id: 'star', kind: 'sticker', src: './assets/star.png', rot: 0, alt: 'Star sticker' },
+  { id: 'claude', kind: 'sticker', src: './assets/logos/claude.webp', rot: -8, alt: 'Claude logo sticker' },
+  { id: 'figma', kind: 'sticker', src: './assets/logos/figma.webp', rot: 10, alt: 'Figma logo sticker' },
+  { id: 'chatgpt', kind: 'sticker', src: './assets/logos/chatgpt.svg', rot: -10, alt: 'ChatGPT logo sticker' },
   { id: 'ux-motion', kind: 'polaroid', src: './assets/hero/ux-mobile-loop.mp4', rot: 14.45, alt: 'Animated mobile UI prototype: search, browse results, and save a selection' },
 ]
 
@@ -252,7 +254,7 @@ export default function FigJamHero() {
 
       {/* hero copy */}
       <div className="hero-frame relative flex flex-col items-start">
-        <div className="home-hero-artwork relative mb-3 grid w-full items-center justify-items-center gap-x-4 px-2 py-1 sm:mb-8 sm:py-4 sm:flex sm:flex-wrap sm:justify-between sm:gap-y-6" data-hero-artwork>
+        <div className="home-hero-artwork relative mb-3 grid w-full items-center justify-items-center gap-x-4 px-2 py-1 sm:mb-8 sm:py-4 sm:flex sm:flex-nowrap sm:justify-between sm:gap-y-6" data-hero-artwork>
           {/* draggable pieces */}
           {PIECES.map((p) => {
             const at = positions[p.id] ?? { x: 0, y: 0 }
@@ -304,12 +306,7 @@ export default function FigJamHero() {
                       />
                     </div>
                   ) : (
-                    <img
-                      alt={p.alt}
-                      src={p.src}
-                      draggable={false}
-                      className={`block size-full ${p.kind === 'sticker' && !dragging ? 'animate-[float-bob_3.6s_ease-in-out_infinite]' : ''}`}
-                    />
+                    <LogoSticker src={p.src} label={p.alt} className={`block size-full ${!dragging ? 'animate-[float-bob_3.6s_ease-in-out_infinite]' : ''}`} />
                   )}
                 </div>
               </div>

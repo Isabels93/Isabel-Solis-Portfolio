@@ -2,6 +2,7 @@ import SiteNav from '../../components/SiteNav'
 import SiteFooter, { SocialButtons } from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import AutoplayVideo from '../../components/AutoplayVideo'
+import LogoSticker from '../../components/LogoSticker'
 import { PrimaryButton } from '../../components/ui'
 import { Link } from '../../lib/router'
 import approaches from '../../data/approach-index.json'
@@ -61,10 +62,10 @@ export default function AboutMe() {
                   />
                   </div>
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none" data-about-portrait-stickers>
-                    <img src={`${assetPathPrefix}/star.png`} alt="" width="71" height="71" draggable={false} className="absolute -left-[7%] top-[9%] h-auto w-[clamp(2rem,18%,3.25rem)] -rotate-[14deg]" />
-                    <img src={`${assetPathPrefix}/heart.png`} alt="" width="70" height="70" draggable={false} className="absolute -right-[8%] top-[27%] h-auto w-[clamp(2rem,15%,3rem)] rotate-[14deg]" />
-                    <img src={`${assetPathPrefix}/star.png`} alt="" width="71" height="71" draggable={false} className="absolute -left-[6%] bottom-[13%] h-auto w-[clamp(1.75rem,13%,2.625rem)] rotate-[12deg]" />
-                    <img src={`${assetPathPrefix}/heart.png`} alt="" width="70" height="70" draggable={false} className="absolute right-[13%] -bottom-[5%] h-auto w-[clamp(2.125rem,19%,3.5rem)] -rotate-[10deg]" />
+                    <LogoSticker src={`${assetPathPrefix}/logos/react.webp`} label="React logo sticker" className="absolute -left-[7%] top-[9%] h-auto w-[clamp(2rem,18%,3.25rem)] -rotate-[14deg]" />
+                    <LogoSticker src={`${assetPathPrefix}/logos/chatgpt.svg`} label="ChatGPT logo sticker" className="absolute -right-[8%] top-[27%] h-auto w-[clamp(2.375rem,18%,3.25rem)] rotate-[14deg]" />
+                    <LogoSticker src={`${assetPathPrefix}/logos/github.webp`} label="GitHub logo sticker" className="absolute -left-[6%] bottom-[13%] h-auto w-[clamp(2.375rem,18%,3.25rem)] rotate-[12deg]" />
+                    <LogoSticker src={`${assetPathPrefix}/logos/angular.webp`} label="Angular logo sticker" className="absolute right-[13%] -bottom-[5%] h-auto w-[clamp(2.125rem,19%,3.5rem)] -rotate-[10deg]" />
                   </div>
                 </div>
               </div>
