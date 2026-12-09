@@ -18,14 +18,16 @@ export function recoverPageLoad(): boolean {
 }
 
 /** Keep server rendering unchanged; recover failed or stalled browser imports. */
-export function lazyPage(load: () => Promise<{ default: ComponentType }>) {
-  return lazy(async () => {
-    if (typeof window === 'undefined') return load()
+export function lazyPage(load: () => Promise<{ default: ComponentType }>, modulePath: string) {
+  let pending: ReturnType<typeof load> | undefined
+  const preload = () => pending ??= load().catch(error => { pending = undefined; throw error })
+  const Page = lazy(async () => {
+    if (typeof window === 'undefined') return preload()
     const requestedPath = window.location.pathname
     let timeout: ReturnType<typeof setTimeout> | undefined
     try {
       return await Promise.race([
-        load(),
+        preload(),
         new Promise<never>((_, reject) => {
           timeout = setTimeout(() => reject(new Error('Page loading timed out')), PAGE_LOAD_TIMEOUT)
         }),
@@ -41,4 +43,5 @@ export function lazyPage(load: () => Promise<{ default: ComponentType }>) {
       clearTimeout(timeout)
     }
   })
+  return Object.assign(Page, { preload, modulePath })
 }

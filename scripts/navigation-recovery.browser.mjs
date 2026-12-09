@@ -53,6 +53,37 @@ function heldRequest() {
   return { promise, release }
 }
 
+test('hovering a destination warms its code without navigating or repeating the request', async t => {
+  const { page, errors } = await session(t)
+  let requests = 0
+  page.on('request', request => { if (aboutChunk.test(request.url())) requests++ })
+  await home(page)
+  assert.equal(requests, 0)
+  await aboutLink(page).hover()
+  await page.waitForFunction(() => performance.getEntriesByType('resource').some(r => /\/About-[^/]+\.js$/.test(r.name)))
+  assert.equal(new URL(page.url()).pathname, '/')
+  assert.match(await page.getByRole('heading', { level: 1 }).innerText(), /I’m Isabel/)
+  await aboutLink(page).click()
+  await expectAbout(page)
+  assert.equal(requests, 1)
+  assert.deepEqual(errors, [])
+})
+
+test('data saver avoids speculative page downloads', async t => {
+  const { context, page } = await session(t)
+  await context.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true, effectiveType: '4g' } }))
+  let requests = 0
+  page.on('request', request => { if (aboutChunk.test(request.url())) requests++ })
+  await home(page)
+  await aboutLink(page).hover()
+  await aboutLink(page).focus()
+  await page.waitForTimeout(200)
+  assert.equal(requests, 0)
+  await aboutLink(page).click()
+  await expectAbout(page)
+  assert.equal(requests, 1)
+})
+
 test('a delayed page keeps the current content and navigation visible until it is ready', async t => {
   const { page, errors } = await session(t)
   const gate = heldRequest()
@@ -81,7 +112,12 @@ test('a missing deployment chunk recovers once and preserves the query and secti
     dispatchEvent(new PopStateEvent('popstate'))
   })
   await expectAbout(page)
-  await page.waitForFunction(() => document.querySelector('.about-hero-portrait img')?.complete && window.scrollY > 300)
+  try {
+    await page.waitForFunction(() => document.querySelector('.about-hero-portrait img')?.complete && window.scrollY > 300)
+  } catch (error) {
+    console.error('Recovery state', await page.evaluate(() => ({ url: location.href, scroll: scrollY, ready: document.readyState, sectionTop: document.getElementById('toolkit')?.getBoundingClientRect().top, imageComplete: document.querySelector('.about-hero-portrait img')?.complete })))
+    throw error
+  }
   assert.equal(new URL(page.url()).search, '?source=recovery')
   assert.equal(new URL(page.url()).hash, '#toolkit')
   assert.equal(documents, 1)

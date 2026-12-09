@@ -1,0 +1,136 @@
+{
+  "conditions": {
+    "origin": "http://localhost:8443",
+    "viewport": "390x844",
+    "latencyMs": 100,
+    "downloadBytesPerSecond": 200000,
+    "cpuSlowdown": 4,
+    "samples": 3,
+    "cache": "new browser context for each sample",
+    "observation": "2500ms after hydration and visible priority image completion"
+  },
+  "before": [
+    {
+      "hydratedAt": 5185,
+      "font": 1775.4000005722046,
+      "homeCode": 2578.1000003814697,
+      "paint": [
+        {
+          "name": "first-paint",
+          "time": 948
+        },
+        {
+          "name": "first-contentful-paint",
+          "time": 948
+        }
+      ],
+      "requests": 41,
+      "bytes": 863690,
+      "journalRequests": [
+        "http://localhost:8443/assets/journal/brain.jpg",
+        "http://localhost:8443/assets/journal-persuasive.webp",
+        "http://localhost:8443/assets/journal/workshop.jpg"
+      ]
+    },
+    {
+      "hydratedAt": 5203.699999809265,
+      "font": 1762.1999998092651,
+      "homeCode": 2578.8999996185303,
+      "paint": [
+        {
+          "name": "first-paint",
+          "time": 900
+        },
+        {
+          "name": "first-contentful-paint",
+          "time": 900
+        }
+      ],
+      "requests": 41,
+      "bytes": 863690,
+      "journalRequests": [
+        "http://localhost:8443/assets/journal/brain.jpg",
+        "http://localhost:8443/assets/journal-persuasive.webp",
+        "http://localhost:8443/assets/journal/workshop.jpg"
+      ]
+    },
+    {
+      "hydratedAt": 5197.89999961853,
+      "font": 1793.3999996185303,
+      "homeCode": 2572.7999992370605,
+      "paint": [
+        {
+          "name": "first-paint",
+          "time": 916
+        },
+        {
+          "name": "first-contentful-paint",
+          "time": 916
+        }
+      ],
+      "requests": 41,
+      "bytes": 863690,
+      "journalRequests": [
+        "http://localhost:8443/assets/journal/brain.jpg",
+        "http://localhost:8443/assets/journal-persuasive.webp",
+        "http://localhost:8443/assets/journal/workshop.jpg"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "hydratedAt": 5211.89999961853,
+      "font": 1423.3000001907349,
+      "homeCode": 979.5,
+      "paint": [
+        {
+          "name": "first-paint",
+          "time": 1048
+        },
+        {
+          "name": "first-contentful-paint",
+          "time": 1048
+        }
+      ],
+      "requests": 40,
+      "bytes": 728530,
+      "journalRequests": []
+    },
+    {
+      "hydratedAt": 5152.199999809265,
+      "font": 1431.1999998092651,
+      "homeCode": 957.8999996185303,
+      "paint": [
+        {
+          "name": "first-paint",
+          "time": 868
+        },
+        {
+          "name": "first-contentful-paint",
+          "time": 868
+        }
+      ],
+      "requests": 40,
+      "bytes": 728530,
+      "journalRequests": []
+    },
+    {
+      "hydratedAt": 5159.300000190735,
+      "font": 1430.1000003814697,
+      "homeCode": 958.4000005722046,
+      "paint": [
+        {
+          "name": "first-paint",
+          "time": 828
+        },
+        {
+          "name": "first-contentful-paint",
+          "time": 828
+        }
+      ],
+      "requests": 40,
+      "bytes": 728530,
+      "journalRequests": []
+    }
+  ]
+}

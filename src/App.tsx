@@ -1,4 +1,4 @@
-import { Suspense, type ComponentType } from 'react'
+import { Suspense } from 'react'
 import { lazyPage } from './lib/lazy-page'
 import PageLoadBoundary, { PageLoading } from './components/PageLoadBoundary'
 import { RouterProvider, usePath } from './lib/router'
@@ -9,45 +9,41 @@ import BackToTop from './components/BackToTop'
 import SectionNavigation from './components/SectionNavigation'
 import { publicPages } from './lib/routes'
 
-const Home = lazyPage(() => import('./pages/Home'))
-const Portfolio = lazyPage(() => import('./pages/Portfolio'))
-const About = lazyPage(() => import('./pages/gen/About'))
-const AskAi = lazyPage(() => import('./pages/AskAi'))
-const Journal = lazyPage(() => import('./pages/gen/Journal'))
-const Contact = lazyPage(() => import('./pages/gen/Contact'))
-const Password = lazyPage(() => import('./pages/Password'))
-const NotFound = lazyPage(() => import('./pages/NotFound'))
-const Guide = lazyPage(() => import('./pages/Guide'))
-const Recruiters = lazyPage(() => import('./pages/Recruiters'))
-const Skills = lazyPage(() => import('./pages/Skills'))
-const Locations = lazyPage(() => import('./pages/Locations'))
-const RemoteState = lazyPage(() => import('./pages/RemoteState'))
-const Approach = lazyPage(() => import('./pages/Approach'))
-const Toolkit = lazyPage(() => import('./pages/Toolkit'))
+const Home = lazyPage(() => import('./pages/Home'), 'src/pages/Home.tsx')
+const Portfolio = lazyPage(() => import('./pages/Portfolio'), 'src/pages/Portfolio.tsx')
+const About = lazyPage(() => import('./pages/gen/About'), 'src/pages/gen/About.tsx')
+const AskAi = lazyPage(() => import('./pages/AskAi'), 'src/pages/AskAi.tsx')
+const Journal = lazyPage(() => import('./pages/gen/Journal'), 'src/pages/gen/Journal.tsx')
+const Contact = lazyPage(() => import('./pages/gen/Contact'), 'src/pages/gen/Contact.tsx')
+const Password = lazyPage(() => import('./pages/Password'), 'src/pages/Password.tsx')
+const NotFound = lazyPage(() => import('./pages/NotFound'), 'src/pages/NotFound.tsx')
+const Guide = lazyPage(() => import('./pages/Guide'), 'src/pages/Guide.tsx')
+const Recruiters = lazyPage(() => import('./pages/Recruiters'), 'src/pages/Recruiters.tsx')
+const Skills = lazyPage(() => import('./pages/Skills'), 'src/pages/Skills.tsx')
+const Locations = lazyPage(() => import('./pages/Locations'), 'src/pages/Locations.tsx')
+const RemoteState = lazyPage(() => import('./pages/RemoteState'), 'src/pages/RemoteState.tsx')
+const Approach = lazyPage(() => import('./pages/Approach'), 'src/pages/Approach.tsx')
+const Toolkit = lazyPage(() => import('./pages/Toolkit'), 'src/pages/Toolkit.tsx')
 
 const requirePortfolioPassword = false
 
-const cases: Record<string, ComponentType> = {
-  'sf-standard': lazyPage(() => import('./pages/gen/SfStandard')),
-  'webmd-search': lazyPage(() => import('./pages/WebmdSearchPage')),
-  'webmd-classroom': lazyPage(() => import('./pages/gen/WebmdClassroom')),
-  'webmd-pharma': lazyPage(() => import('./pages/gen/WebmdPharma')),
-  homegenius: lazyPage(() => import('./pages/gen/Homegenius')),
-  associa: lazyPage(() => import('./pages/gen/Associa')),
-  'webmd-care': lazyPage(() => import('./pages/gen/WebmdCare')),
-  tmt: lazyPage(() => import('./pages/gen/Tmt')),
-  digi: lazyPage(() => import('./pages/gen/Digi')),
-  atomic: lazyPage(() => import('./pages/gen/Atomic')),
-  'gin-house': lazyPage(() => import('./pages/gen/GinHouse')),
+const cases: Record<string, ReturnType<typeof lazyPage>> = {
+  'sf-standard': lazyPage(() => import('./pages/gen/SfStandard'), 'src/pages/gen/SfStandard.tsx'),
+  'webmd-search': lazyPage(() => import('./pages/WebmdSearchPage'), 'src/pages/WebmdSearchPage.tsx'),
+  'webmd-classroom': lazyPage(() => import('./pages/gen/WebmdClassroom'), 'src/pages/gen/WebmdClassroom.tsx'),
+  'webmd-pharma': lazyPage(() => import('./pages/gen/WebmdPharma'), 'src/pages/gen/WebmdPharma.tsx'),
+  homegenius: lazyPage(() => import('./pages/gen/Homegenius'), 'src/pages/gen/Homegenius.tsx'),
+  associa: lazyPage(() => import('./pages/gen/Associa'), 'src/pages/gen/Associa.tsx'),
+  'webmd-care': lazyPage(() => import('./pages/gen/WebmdCare'), 'src/pages/gen/WebmdCare.tsx'),
+  tmt: lazyPage(() => import('./pages/gen/Tmt'), 'src/pages/gen/Tmt.tsx'),
+  digi: lazyPage(() => import('./pages/gen/Digi'), 'src/pages/gen/Digi.tsx'),
+  atomic: lazyPage(() => import('./pages/gen/Atomic'), 'src/pages/gen/Atomic.tsx'),
+  'gin-house': lazyPage(() => import('./pages/gen/GinHouse'), 'src/pages/gen/GinHouse.tsx'),
 }
 
-function Routes() {
-  const path = usePath()
-  const unlocked = useUnlocked()
+function pageForPath(path: string) {
   const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
-  const isPortfolio = path.startsWith('/portfolio') || path === '/password'
-  const needsPassword = requirePortfolioPassword && !unlocked && (isPortfolio || isCaseStudy)
-  let Page: ComponentType = NotFound
+  let Page: ReturnType<typeof lazyPage> = NotFound
   if (path === '/') Page = Home
   else if (['/portfolio', '/portfolio/product', '/portfolio/figma', '/portfolio/brand'].includes(path)) Page = Portfolio
   else if (path === '/guide') Page = Guide
@@ -62,6 +58,23 @@ function Routes() {
   else if (publicPages.some(page => page.path === path && page.group === 'approach')) Page = Approach
   else if (publicPages.some(page => page.path === path && page.group === 'toolkit')) Page = Toolkit
   else if (isCaseStudy) Page = cases[path.slice('/portfolio/'.length)] ?? NotFound
+
+  return Page
+}
+
+export function pageModuleForPath(path: string) { return pageForPath(path).modulePath }
+
+function preloadPage(path: string) {
+  return pageForPath(path).preload()
+}
+
+function Routes() {
+  const path = usePath()
+  const unlocked = useUnlocked()
+  const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
+  const isPortfolio = path.startsWith('/portfolio') || path === '/password'
+  const needsPassword = requirePortfolioPassword && !unlocked && (isPortfolio || isCaseStudy)
+  let Page = pageForPath(path)
 
   if (needsPassword) Page = Password
 
@@ -82,7 +95,7 @@ function Routes() {
 
 export default function App({ initialPath = '/' }: { initialPath?: string }) {
   return (
-    <RouterProvider initialPath={initialPath}>
+    <RouterProvider initialPath={initialPath} preloadPage={preloadPage}>
       <Routes />
       <BackToTop />
     </RouterProvider>

@@ -19,10 +19,17 @@ export default function SectionNavigation() {
       })
     }
     scrollToSection()
+    // Faster preloaded hydration can finish before native load-time scroll
+    // restoration. Reapply a deep link once that restoration has completed.
+    const restoreSection = () => scrollToSection()
+    window.addEventListener('load', restoreSection, { once: true })
+    window.addEventListener('pageshow', restoreSection)
     window.addEventListener('hashchange', scrollToSection)
     window.addEventListener('popstate', scrollToSection)
     return () => {
       window.cancelAnimationFrame(frame)
+      window.removeEventListener('load', restoreSection)
+      window.removeEventListener('pageshow', restoreSection)
       window.removeEventListener('hashchange', scrollToSection)
       window.removeEventListener('popstate', scrollToSection)
     }

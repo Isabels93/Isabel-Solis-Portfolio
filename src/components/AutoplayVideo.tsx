@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type AutoplayVideoProps = {
   src: string
@@ -6,14 +6,16 @@ type AutoplayVideoProps = {
   className?: string
   label: string
   playWhenVisible?: boolean
+  deferPoster?: boolean
 }
 
 /**
  * Muted inline playback is required by browsers for reliable autoplay.
  * Calling play again after mount also covers pages restored from the browser cache.
  */
-export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = true }: AutoplayVideoProps) {
+export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = true, deferPoster = false }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
+  const [posterReady, setPosterReady] = useState(!deferPoster)
   const isAnimatedImage = /\.gif(?:$|\?)/i.test(src)
   const videoType = /\.(?:mp4|m4v)(?:$|\?)/i.test(src) ? 'video/mp4' : /\.webm(?:$|\?)/i.test(src) ? 'video/webm' : undefined
 
@@ -26,6 +28,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
     let isIntersecting = !playWhenVisible
 
     const ensurePlayback = () => {
+      setPosterReady(true)
       // Let the initial document and its visible images finish before loops
       // compete for bandwidth. Posters remain available during this wait.
       if (playWhenVisible && document.readyState !== 'complete') {
@@ -135,7 +138,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
       playsInline
       preload={playWhenVisible ? 'none' : 'metadata'}
       disablePictureInPicture
-      poster={poster}
+      poster={posterReady ? poster : undefined}
       className={className}
     >
       <source src={playWhenVisible ? undefined : src} data-src={playWhenVisible ? src : undefined} type={videoType} />

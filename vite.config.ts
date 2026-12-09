@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => {
   return {
     base,
     build: {
+      manifest: true,
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
     },
