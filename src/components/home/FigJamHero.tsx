@@ -29,7 +29,7 @@ const PIECES: Piece[] = [
   { id: 'dog', kind: 'polaroid', src: './assets/hero-ollie.webp', rot: -16.1, alt: 'Isabel’s dog' },
   { id: 'heart', kind: 'sticker', src: './assets/heart.png', rot: 0, alt: 'Heart sticker' },
   { id: 'star', kind: 'sticker', src: './assets/star.png', rot: 0, alt: 'Star sticker' },
-  { id: 'elmo', kind: 'polaroid', src: './assets/optimized/elmo.mp4', rot: 14.45, alt: 'Everything is fine' },
+  { id: 'ux-motion', kind: 'polaroid', src: './assets/hero/ux-mobile-loop.mp4', rot: 14.45, alt: 'Animated mobile UI prototype: search, browse results, and save a selection' },
 ]
 
 const STICKY_COLORS = ['#ffe58a', '#ffc9de', '#bfe7ff', '#c8f2c2', '#e3d3ff']
@@ -260,7 +260,7 @@ export default function FigJamHero() {
             const z = 12 + order.indexOf(p.id)
             const isPolaroid = p.kind === 'polaroid'
             return (
-              <div key={p.id} data-hero-piece={p.id} className={p.kind === 'avatar' ? 'sm:w-[clamp(5.25rem,23vw,14rem)]' : p.kind === 'polaroid' ? 'sm:w-[clamp(3.375rem,16vw,7.5rem)]' : 'sm:w-[clamp(1.75rem,9vw,4.4375rem)]'}>
+              <div key={p.id} data-hero-piece={p.id} className={p.kind === 'avatar' ? 'sm:w-[clamp(5.25rem,23vw,14rem)]' : p.id === 'ux-motion' ? 'sm:w-[clamp(3.88125rem,18.4vw,8.625rem)]' : p.kind === 'polaroid' ? 'sm:w-[clamp(3.375rem,16vw,7.5rem)]' : 'sm:w-[clamp(1.75rem,9vw,4.4375rem)]'}>
                 <div
                   data-interactive
                   onPointerDown={(e) => onPieceDown(e, p.id)}
@@ -280,8 +280,11 @@ export default function FigJamHero() {
                 >
                   {isPolaroid ? (
                     <div className="size-full overflow-clip rounded-detail border-8 border-solid border-white bg-white shadow-[0_0_0_0.0625rem_rgba(0,0,0,0.2),0_0_0.125rem_0_rgba(0,0,0,0.08),0_0.125rem_0.375rem_0_rgba(0,0,0,0.1)]">
-                      {p.id === 'elmo' ? (
-                        <AutoplayVideo src={p.src} poster="./assets/optimized/elmo.webp" label={p.alt} className="block size-full rounded-detail object-cover" />
+                      {p.id === 'ux-motion' ? (
+                        <div className="size-full">
+                          <img src="./assets/hero/ux-mobile-loop.webp" alt={p.alt} draggable={false} className="hidden size-full rounded-detail object-cover motion-reduce:block" />
+                          <AutoplayVideo src={p.src} poster="./assets/hero/ux-mobile-loop.webp" label={p.alt} className="block size-full rounded-detail object-cover motion-reduce:hidden" />
+                        </div>
                       ) : (
                         <img alt={p.alt} src={p.src} draggable={false} className="block size-full rounded-detail object-bottom" />
                       )}
