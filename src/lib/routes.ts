@@ -36,7 +36,7 @@ export function publicHref(path: string): string {
 const portrait = './assets/fbf7e.png'
 export const portfolioDescription = "These case studies walk through how the work took shape. I share what I learned along the way and how it influenced the design decisions we made as a team."
 export const publicPages: PageMetadata[] = [
-  { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Lead. I’m inspired by what’s possible and love helping good ideas take shape.', image: portrait, modifiedOn: '2026-12-09' },
+  { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Lead. I’m inspired by what’s possible and love helping complex experiences take shape.', image: portrait, modifiedOn: '2026-12-09' },
   ...categories.map(category => ({
     path: category.id === 'ux' ? '/portfolio' : `/portfolio/${category.id}`,
     title: category.id === 'ux' ? 'Portfolio' : category.label,
