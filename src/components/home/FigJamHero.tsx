@@ -254,7 +254,7 @@ export default function FigJamHero() {
 
       {/* hero copy */}
       <div className="hero-frame relative flex flex-col items-start">
-        <div className="home-hero-artwork relative mb-3 grid w-full items-center justify-items-center gap-x-4 px-2 py-1 sm:mb-8 sm:py-4 sm:flex sm:flex-nowrap sm:justify-between sm:gap-y-6" data-hero-artwork>
+        <div className="home-hero-artwork relative mb-3 grid w-full items-center justify-items-center gap-x-4 px-2 py-1 sm:mb-8 sm:py-4 sm:flex sm:flex-nowrap sm:gap-y-6" data-hero-artwork>
           {/* draggable pieces */}
           {PIECES.map((p) => {
             const at = positions[p.id] ?? { x: 0, y: 0 }
@@ -262,7 +262,7 @@ export default function FigJamHero() {
             const z = 12 + order.indexOf(p.id)
             const isPolaroid = p.kind === 'polaroid'
             return (
-              <div key={p.id} data-hero-piece={p.id} className={p.kind === 'avatar' ? 'sm:w-[clamp(5.25rem,23vw,14rem)]' : p.id === 'ux-motion' ? 'sm:w-[clamp(3.88125rem,18.4vw,8.625rem)]' : p.kind === 'polaroid' ? 'sm:w-[clamp(3.375rem,16vw,7.5rem)]' : 'sm:w-[clamp(1.75rem,9vw,4.4375rem)]'}>
+              <div key={p.id} data-hero-piece={p.id}>
                 <div
                   data-interactive
                   onPointerDown={(e) => onPieceDown(e, p.id)}

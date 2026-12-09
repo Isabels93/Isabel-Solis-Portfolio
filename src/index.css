@@ -82,12 +82,32 @@
 }
 
 @media (min-width: 640px) {
+  .home-hero-artwork {
+    /* Grow a little beyond the site's shared scale, with a firm 12% ceiling. */
+    --hero-artwork-unit: clamp(1rem, calc(0.88rem + 0.15vw), 1.12rem);
+    --hero-artwork-gap: clamp(0.75rem, 4vw, 3.75rem);
+    container-type: inline-size;
+    justify-content: flex-start;
+    column-gap: var(--hero-artwork-gap);
+  }
+
+  .home-hero-artwork [data-hero-piece] {
+    min-width: 0;
+    width: calc(4.4375 * var(--hero-artwork-unit));
+    /* Match the arranged desktop composition without pushing past the frame. */
+    --hero-position-unit: clamp(0px, calc((100cqi - 43.4375 * var(--hero-artwork-unit) - 5 * var(--hero-artwork-gap)) / 10.75), var(--hero-artwork-unit));
+  }
+
+  .home-hero-artwork [data-hero-piece='avatar'] { width: calc(14 * var(--hero-artwork-unit)); }
+  .home-hero-artwork [data-hero-piece='ux-schedule'] { width: calc(7.5 * var(--hero-artwork-unit)); }
+  .home-hero-artwork [data-hero-piece='ux-motion'] { width: calc(8.625 * var(--hero-artwork-unit)); }
   .home-hero-artwork .logo-sticker { scale: 0.9; }
-  .home-hero-artwork [data-hero-piece='avatar'] { translate: -2% 0; }
-  .home-hero-artwork [data-hero-piece='ux-schedule'] { translate: 30% -3%; }
-  .home-hero-artwork [data-hero-piece='claude'] { translate: 64% -1.5%; }
-  .home-hero-artwork [data-hero-piece='figma'] { translate: 11% -2%; }
-  .home-hero-artwork [data-hero-piece='chatgpt'] { translate: -15% 2%; }
+  .home-hero-artwork [data-hero-piece='avatar'] { translate: calc(-2% - 0.42 * var(--hero-position-unit)) -1.6%; }
+  .home-hero-artwork [data-hero-piece='ux-schedule'] { translate: calc(30% + 1.2 * var(--hero-position-unit)) -8.8%; }
+  .home-hero-artwork [data-hero-piece='claude'] { translate: calc(64% + 3.56 * var(--hero-position-unit)) -15.5%; }
+  .home-hero-artwork [data-hero-piece='figma'] { translate: calc(11% + 5.95 * var(--hero-position-unit)) -3%; }
+  .home-hero-artwork [data-hero-piece='chatgpt'] { translate: calc(-15% + 6.52 * var(--hero-position-unit)) -3.6%; }
+  .home-hero-artwork [data-hero-piece='ux-motion'] { translate: calc(10.73 * var(--hero-position-unit)) -2.6%; }
 }
 
 @media (width < 640px) {
