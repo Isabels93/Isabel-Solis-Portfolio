@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, usePath } from '../lib/router'
 
+// Set to false to restore the original palette. See docs/navigation-colors.md.
+const useUnifiedMenuBackgrounds = true
+
 const pills = [
   { to: '/about', label: '👩🏻 About Me', cls: 'bg-[#ffecbd] text-black', match: '/about' },
   { to: '/portfolio', label: '🎨 Portfolio', cls: 'bg-[#f3f5fd] text-black', match: '/portfolio' },
@@ -72,7 +75,7 @@ export default function SiteNav(_props: SiteNavProps) {
   return (
     <nav
       aria-label="Primary"
-      className="site-nav relative z-40 flex w-full items-center justify-between gap-4 min-[1080px]:py-6"
+      className={`site-nav ${useUnifiedMenuBackgrounds ? 'site-nav--unified' : ''} relative z-40 flex w-full items-center justify-between gap-4 min-[1080px]:py-6`}
     >
       <Link
         to="/"
