@@ -82,6 +82,7 @@
 }
 
 @media (min-width: 640px) {
+  .home-hero-artwork .logo-sticker { scale: 0.9; }
   .home-hero-artwork [data-hero-piece='avatar'] { translate: -2% 0; }
   .home-hero-artwork [data-hero-piece='ux-schedule'] { translate: 30% -3%; }
   .home-hero-artwork [data-hero-piece='claude'] { translate: 64% -1.5%; }
