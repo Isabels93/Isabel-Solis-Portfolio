@@ -1,7 +1,7 @@
 {
   "/": {
-    "title": "Isabel Solis | Product Design Leader in Dallas–Fort Worth",
-    "description": "Isabel Solis is a Product Design Leader in Dallas–Fort Worth. Explore UX case studies and the reasoning behind her work across industries."
+    "title": "Isabel Solis | Product Design Lead in Dallas–Fort Worth",
+    "description": "Isabel Solis is a Product Design Lead in Dallas–Fort Worth. Explore UX case studies and the reasoning behind her work across industries."
   },
   "/about": {
     "title": "About Isabel Solis | Product Design Leader",
@@ -26,6 +26,10 @@
   "/guide": {
     "title": "Portfolio Guide | Isabel Solis’s UX Case Studies",
     "description": "Find the case study most relevant to your question, then follow Isabel Solis’s design reasoning into specific project sections and supporting examples."
+  },
+  "/recruiters": {
+    "title": "Product Design Lead for Recruiters | Isabel Solis",
+    "description": "Meet Isabel Solis, a Product Design Lead in Dallas–Fort Worth available for US remote work. Explore selected UX projects, her résumé, and contact details."
   },
   "/journal": {
     "title": "UX Design Journal & Articles | Isabel Solis",
@@ -101,7 +105,7 @@
   },
   "/skills/ai": {
     "title": "AI-Assisted Product Design | Isabel Solis",
-    "description": "See how Isabel Solis uses AI to examine early design ideas, then questions those suggestions against the product’s context. Includes portfolio examples."
+    "description": "See how Isabel Solis uses Claude and ChatGPT to prototype in the actual product codebase, design with its frameworks, and give engineering a head start."
   },
   "/skills/design-ops": {
     "title": "Design Operations & Team Practices | Isabel Solis",
@@ -129,7 +133,7 @@
   },
   "/about/claude": {
     "title": "Claude in Product Design & Development | Isabel Solis",
-    "description": "How Isabel Solis uses Claude when design work reaches into implementation, with portfolio examples of working through an interface before testing it."
+    "description": "How Isabel Solis uses Claude to prototype in a product’s actual codebase, working with its frameworks and giving engineering a working starting point."
   },
   "/about/figma": {
     "title": "Figma Workflow & Portfolio Examples | Isabel Solis",
@@ -153,7 +157,7 @@
   },
   "/about/prototyping": {
     "title": "UX Prototyping Workflow & Examples | Isabel Solis",
-    "description": "See how Isabel Solis decides what a prototype needs to demonstrate, with a closer look at the Homegenius question flow and related portfolio examples."
+    "description": "How Isabel Solis prototypes with Claude and ChatGPT in a product’s codebase, using the existing frameworks to explore design and support development."
   },
   "/about/design-systems": {
     "title": "Design Systems in My Workflow | Isabel Solis",
@@ -168,8 +172,8 @@
     "description": "Explore how Isabel Solis works through interface behavior with JavaScript, with Homegenius and Digi examples that link design choices to implementation."
   },
   "/about/chatgpt": {
-    "title": "ChatGPT in UX Design & Workshops | Isabel Solis",
-    "description": "How Isabel Solis uses ChatGPT to question a design idea and prepare a more useful team discussion, with links to portfolio work and workshop examples."
+    "title": "ChatGPT for Codebase Prototyping | Isabel Solis",
+    "description": "How Isabel Solis uses ChatGPT to prototype with an existing tech stack, explore design in code, and give engineers a head start on development."
   },
   "/skills/product-owner": {
     "title": "Product Owner Skills & AI Workflows | Isabel Solis",

@@ -18,6 +18,7 @@ const Contact = lazyPage(() => import('./pages/gen/Contact'))
 const Password = lazyPage(() => import('./pages/Password'))
 const NotFound = lazyPage(() => import('./pages/NotFound'))
 const Guide = lazyPage(() => import('./pages/Guide'))
+const Recruiters = lazyPage(() => import('./pages/Recruiters'))
 const Skills = lazyPage(() => import('./pages/Skills'))
 const Locations = lazyPage(() => import('./pages/Locations'))
 const Approach = lazyPage(() => import('./pages/Approach'))
@@ -49,6 +50,7 @@ function Routes() {
   if (path === '/') Page = Home
   else if (['/portfolio', '/portfolio/product', '/portfolio/figma', '/portfolio/brand'].includes(path)) Page = Portfolio
   else if (path === '/guide') Page = Guide
+  else if (path === '/recruiters') Page = Recruiters
   else if (path === '/about') Page = About
   else if (path === '/ai') Page = AskAi
   else if (path === '/journal') Page = Journal

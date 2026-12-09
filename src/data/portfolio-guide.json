@@ -84,7 +84,7 @@
     },
     {
       "title": "Follow the design into a working product",
-      "description": "Atomic explains reusable components and Atomic Design. Digi explores an illustration workflow inside Figma. The toolkit guides connect software and AI-assisted design practices to specific sections of the portfolio.",
+      "description": "I use Claude and ChatGPT to prototype in the product’s actual codebase, so the existing framework informs design and engineers have a working starting point. Atomic and Digi offer examples of the system patterns and interface behavior explored in the toolkit guides.",
       "links": [
         {
           "path": "/portfolio/atomic#designing-the-system",

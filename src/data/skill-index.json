@@ -19,9 +19,9 @@
     "slug": "ai",
     "label": "AI",
     "title": "How I use AI in my design work",
-    "description": "How AI helps me examine an early idea, and why a plausible suggestion still needs to be questioned against the product’s context.",
+    "description": "How I use Claude and ChatGPT to prototype in the product’s codebase, design with its frameworks, and give engineering a working starting point.",
     "projectSlug": "digi",
-    "modifiedOn": "2026-12-07"
+    "modifiedOn": "2026-12-08"
   },
   {
     "slug": "design-ops",

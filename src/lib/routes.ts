@@ -44,6 +44,7 @@ export const publicPages: PageMetadata[] = [
     image: caseStudies.find(project => project.category === category.id)!.thumb,
   })),
   { path: '/guide', title: 'Portfolio Guide', description: "Find a starting point in Isabel Solis’s portfolio, then follow the reasoning behind the work into the full case studies.", image: portrait, modifiedOn: '2026-12-07' },
+  { path: '/recruiters', title: 'For recruiters', description: 'Meet Isabel Solis, a Product Design Lead in Dallas–Fort Worth available for US remote work. Explore selected UX projects, her résumé, and contact details.', image: './assets/isabel-ollie-home-1086.webp', modifiedOn: '2026-12-08' },
   { path: '/about', title: 'About Me', description: "Meet Isabel Solis, a Product Design Leader who helps teams understand where people get stuck and work out which design changes are worth making.", image: './assets/isabel-graduation-portrait.jpeg', modifiedOn: '2026-12-07' },
   { path: '/journal', title: 'Journal', description: 'Ideas, Experiments & Things Worth Sharing', image: './assets/journal/brain.jpg', modifiedOn: '2026-12-07' },
   { path: '/contact', title: 'Contact', description: "Let's work together.", image: portrait, modifiedOn: '2026-12-07' },

@@ -48,12 +48,18 @@ test('production output includes real documents for every baseline route and a s
   await assert.rejects(access('dist/.prerender/entry-server.js'))
 })
 
-test('all original public media and resume bytes are preserved', async () => {
+test('public media bytes are preserved, with the authorized resume replacement', async () => {
   const baseline = JSON.parse(await readFile('docs/baseline.json', 'utf8'))
-  for (const [file, expected] of Object.entries(baseline.public_sha256)) {
+  const resume = JSON.parse(await readFile('docs/resume-update.json', 'utf8'))
+  assert.equal(baseline.public_sha256[resume.path], resume.baselineSha256)
+  for (const [file, original] of Object.entries(baseline.public_sha256)) {
+    const expected = file === resume.path ? resume.sha256 : original
     assert.equal(createHash('sha256').update(await readFile(file)).digest('hex'), expected, file)
     assert.equal(createHash('sha256').update(await readFile(file.replace(/^public\//, 'dist/'))).digest('hex'), expected, `built ${file}`)
   }
+  assert.ok((await readFile(resume.path)).subarray(0, 5).toString() === '%PDF-')
+  const home = await readFile('dist/index.html', 'utf8')
+  assert.ok(home.includes('href="./assets/IsabelSolis-Resume.pdf"'))
 })
 
 test('robots and sitemap agree with the explicit build policy', async () => {
@@ -91,7 +97,7 @@ test('robots and sitemap agree with the explicit build policy', async () => {
     const skills = JSON.parse(await readFile('src/data/skill-index.json', 'utf8'))
     const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
     const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
-    assert.equal(urls.length, 20 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length)
+    assert.equal(urls.length, 21 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -610,4 +616,44 @@ test('role skill guides are discoverable and include credited media and real cas
       assert.ok(destination.includes(`id="${project.section}"`), link)
     }
   }
+})
+
+test('recruiter introduction is crawlable with contact options and direct case-study evidence', async () => {
+  const route = '/recruiters/'
+  const html = await readFile(`dist${route}index.html`, 'utf8')
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1)
+  assert.ok(html.includes('content="index, follow"'))
+  assert.ok(html.includes(`rel="canonical" href="https://isabelcsolis.com${route}"`))
+  assert.ok(!html.includes('—'))
+  assert.ok(html.includes('mailto:isabelcsolisdesign@gmail.com'))
+  assert.ok(html.includes('href="/assets/IsabelSolis-Resume.pdf"'))
+  await access('dist/assets/IsabelSolis-Resume.pdf')
+  assert.ok(html.includes('href="https://www.linkedin.com/in/isabel-solis/"'))
+  const images = []
+  walkNodes(parse(html), node => {
+    const attrs = Object.fromEntries((node.attrs ?? []).map(attr => [attr.name, attr.value]))
+    if (node.tagName === 'img' && attrs.alt?.startsWith('Isabel Solis')) images.push(attrs)
+  })
+  assert.equal(images.length, 2)
+  for (const image of images) {
+    assert.ok(image.srcset)
+    assert.ok(Number(image.width) > 0 && Number(image.height) > 0)
+  }
+  for (const fragment of ['selected-work', 'start-a-conversation']) {
+    assert.equal(html.split(`id="${fragment}"`).length - 1, 1)
+    assert.ok(html.includes(`href="${route}#${fragment}"`))
+  }
+  const caseLinks = [...html.matchAll(/href="(\/portfolio\/[^"#]+\/#([^"#]+))"/g)]
+  assert.equal(caseLinks.length, 3)
+  for (const [, href, fragment] of caseLinks) {
+    const destination = await readFile(`dist${href.split('#')[0]}index.html`, 'utf8')
+    assert.ok(destination.includes(`id="${fragment}"`), href)
+  }
+  for (const path of ['/about/', '/contact/', '/guide/']) {
+    assert.ok((await readFile(`dist${path}index.html`, 'utf8')).includes(`href="${route}"`), path)
+  }
+  for (const path of ['sitemaps/pages.xml', 'llms.txt']) assert.ok((await readFile(`dist/${path}`, 'utf8')).includes(route), path)
+  const markdown = await readFile(`dist${route}index.md`, 'utf8')
+  assert.ok(markdown.includes('mailto:isabelcsolisdesign@gmail.com'))
+  assert.ok(markdown.includes('/portfolio/webmd-search/#turning-research-into-direction'))
 })
