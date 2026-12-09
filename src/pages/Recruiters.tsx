@@ -66,23 +66,23 @@ export default function Recruiters() {
     </DotBackground>
 
     <main id="content" className="flex w-full flex-col">
-      <section aria-labelledby="what-i-bring" className="section-shell grid gap-8 xl:grid-cols-[0.85fr_1.5fr] xl:gap-16">
-        <div className="flex flex-col items-start gap-5">
-          <p className="text-[0.875rem] tracking-[0.1em] text-[#646464] uppercase">Beyond the job title</p>
-          <h2 id="what-i-bring" className={headingStyle}>Someone who can work through what the brief leaves open.</h2>
-          <p className="text-pretty leading-[1.8] text-[#444]">My experience includes healthcare, real estate, and automotive work. Those boundaries often cross into finance or online retail. Working across them has taught me to learn a domain without treating its familiar conventions as the only possible answer.</p>
-          <Link to="/about" className={linkStyle}>More about my background</Link>
-        </div>
-        <div className="flex flex-col gap-7">
-          <article className="border-t border-[#d9d9d9] pt-6">
-            <h3 className="mb-3 text-[1.375rem] leading-snug font-semibold">A brief opens a conversation.</h3>
-            <p className="mb-4 text-pretty leading-[1.8] text-[#444]">I want to understand what prompted a request before turning it into an interface. That can mean questioning a familiar flow or putting an early idea in front of someone to see where it breaks down. I help the team make that uncertainty useful, so the next decision rests on more than a convincing presentation.</p>
-            <Link to="/about/product-strategy" className={linkStyle}>How I approach product strategy</Link>
+      <section aria-labelledby="what-i-bring" className="section-shell">
+        <h2 id="what-i-bring" className="mb-6 text-[0.875rem] tracking-[0.1em] text-[#646464] uppercase">Beyond the job title</h2>
+        <div className="grid gap-8 md:grid-cols-3 lg:gap-10">
+          <article className="flex min-w-0 flex-col items-start gap-4 border-t border-[#d9d9d9] pt-6">
+            <h3 className="text-balance text-[1.375rem] leading-snug font-semibold">Someone who can work through what the brief leaves open.</h3>
+            <p className="text-pretty leading-[1.8] text-[#444]">My experience includes healthcare, real estate, and automotive work. Those boundaries often cross into finance or online retail. Working across them has taught me to learn a domain without treating its familiar conventions as the only possible answer.</p>
+            <Link to="/about" className={`${linkStyle} mt-auto`}>More about my background</Link>
           </article>
-          <article className="border-t border-[#d9d9d9] pt-6">
-            <h3 className="mb-3 text-[1.375rem] leading-snug font-semibold">The design has to survive contact with the product.</h3>
-            <p className="mb-4 text-pretty leading-[1.8] text-[#444]">I work with engineering while decisions are still taking shape. A prototype or a browser experiment gives us something concrete to examine together. My familiarity with implementation helps me explain the behavior that matters and work through a constraint without losing the purpose of the design.</p>
-            <Link to="/about/collaboration" className={linkStyle}>How I work across a team</Link>
+          <article className="flex min-w-0 flex-col items-start gap-4 border-t border-[#d9d9d9] pt-6">
+            <h3 className="text-balance text-[1.375rem] leading-snug font-semibold">A brief opens a conversation.</h3>
+            <p className="text-pretty leading-[1.8] text-[#444]">I want to understand what prompted a request before turning it into an interface. That can mean questioning a familiar flow or putting an early idea in front of someone to see where it breaks down. I help the team make that uncertainty useful, so the next decision rests on more than a convincing presentation.</p>
+            <Link to="/about/product-strategy" className={`${linkStyle} mt-auto`}>How I approach product strategy</Link>
+          </article>
+          <article className="flex min-w-0 flex-col items-start gap-4 border-t border-[#d9d9d9] pt-6">
+            <h3 className="text-balance text-[1.375rem] leading-snug font-semibold">The design has to survive contact with the product.</h3>
+            <p className="text-pretty leading-[1.8] text-[#444]">I work with engineering while decisions are still taking shape. A prototype or a browser experiment gives us something concrete to examine together. My familiarity with implementation helps me explain the behavior that matters and work through a constraint without losing the purpose of the design.</p>
+            <Link to="/about/collaboration" className={`${linkStyle} mt-auto`}>How I work across a team</Link>
           </article>
         </div>
       </section>
