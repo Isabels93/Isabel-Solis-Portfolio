@@ -27,7 +27,7 @@ type Piece = {
 
 const PIECES: Piece[] = [
   { id: 'avatar', kind: 'avatar', src: './assets/isabel-ollie-home-672.webp', rot: 0, alt: 'Isabel Solis with her dog, Ollie' },
-  { id: 'dog', kind: 'polaroid', src: './assets/hero-ollie.webp', rot: -16.1, alt: 'Isabel’s dog' },
+  { id: 'ux-schedule', kind: 'polaroid', src: './assets/hero/ux-schedule-loop.mp4', rot: -16.1, alt: 'Animated mobile scheduling prototype: choose a day, select a time, and confirm a booking' },
   { id: 'claude', kind: 'sticker', src: './assets/logos/claude.webp', rot: -8, alt: 'Claude logo sticker' },
   { id: 'figma', kind: 'sticker', src: './assets/logos/figma.webp', rot: 10, alt: 'Figma logo sticker' },
   { id: 'chatgpt', kind: 'sticker', src: './assets/logos/chatgpt.svg', rot: -10, alt: 'ChatGPT logo sticker' },
@@ -282,14 +282,10 @@ export default function FigJamHero() {
                 >
                   {isPolaroid ? (
                     <div className="size-full overflow-clip rounded-detail border-8 border-solid border-white bg-white shadow-[0_0_0_0.0625rem_rgba(0,0,0,0.2),0_0_0.125rem_0_rgba(0,0,0,0.08),0_0.125rem_0.375rem_0_rgba(0,0,0,0.1)]">
-                      {p.id === 'ux-motion' ? (
-                        <div className="size-full">
-                          <img src="./assets/hero/ux-mobile-loop.webp" alt={p.alt} draggable={false} className="hidden size-full rounded-detail object-cover motion-reduce:block" />
-                          <AutoplayVideo src={p.src} poster="./assets/hero/ux-mobile-loop.webp" label={p.alt} className="block size-full rounded-detail object-cover motion-reduce:hidden" />
-                        </div>
-                      ) : (
-                        <img alt={p.alt} src={p.src} draggable={false} className="block size-full rounded-detail object-bottom" />
-                      )}
+                      <div className="size-full">
+                        <img src={p.src.replace(/\.mp4$/, '.webp')} alt={p.alt} draggable={false} className="hidden size-full rounded-detail object-cover motion-reduce:block" />
+                        <AutoplayVideo src={p.src} poster={p.src.replace(/\.mp4$/, '.webp')} label={p.alt} className="block size-full rounded-detail object-cover motion-reduce:hidden" />
+                      </div>
                     </div>
                   ) : p.kind === 'avatar' ? (
                     <div className="absolute inset-[4%] overflow-hidden rounded-full border-[clamp(0.375rem,0.6vw,0.75rem)] border-white bg-white shadow-[0_0.375rem_0.75rem_rgba(0,0,0,0.15)]">
