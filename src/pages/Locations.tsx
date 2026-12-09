@@ -1,4 +1,5 @@
 import RemoteWork from './RemoteWork'
+import RemoteStateDirectory from '../components/RemoteStateDirectory'
 import Breadcrumbs from '../components/Breadcrumbs'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
@@ -112,6 +113,7 @@ export default function Locations() {
             <span className="font-semibold text-[#4a3aff]">Explore remote collaboration <span aria-hidden="true">→</span></span>
           </Link>
         </section>
+        <RemoteStateDirectory />
         {regions.map(region => <section key={region}>
           <h2 className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">{region}</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{locations.filter(item => item.region === region).map(item => <article key={item.slug} className="flex flex-col items-start gap-4 rounded-panel border border-[#e5e5e5] p-6">

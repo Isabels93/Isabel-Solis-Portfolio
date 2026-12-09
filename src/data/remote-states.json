@@ -1,0 +1,1730 @@
+[
+  {
+    "name": "Alabama",
+    "abbr": "AL",
+    "slug": "alabama",
+    "description": "Remote product designer for Alabama teams. Explore supplier portals and shared workflows with Isabel Solis, available to work remotely from Texas.",
+    "subject": "supplier portals and shared workflows",
+    "sectors": [
+      "Automotive Components",
+      "Industrial Equipment"
+    ],
+    "lead": "If your Alabama team is hiring a remote designer, I’d be interested in the work happening behind the customer-facing product too. A supplier portal or an internal tool can have just as much influence on the experience someone eventually receives.",
+    "focusTitle": "When a workflow has to hold up under pressure",
+    "focus": "For an automotive or equipment business, a missed status change can leave someone chasing an answer outside the system. I would start with a real handoff and follow it through, asking where the software stops explaining what is happening. That gives us somewhere concrete to begin before discussing a new dashboard.",
+    "remote": "I can work with your Alabama team from DFW. I’d use a shared prototype to make the handoff visible during reviews, then leave enough written context for colleagues who are closer to the operation to challenge it.",
+    "examples": [
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how I organized reusable components so a growing interface could remain understandable to the next designer."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "The Associa project follows an established resource into a different format, a useful example when people already have a way of getting the job done."
+      }
+    ],
+    "skills": [
+      "design-systems",
+      "service-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Alabama investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Alabama-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Arizona",
+    "abbr": "AZ",
+    "slug": "arizona",
+    "description": "Remote product designer for Arizona teams. Explore guided choices and customer onboarding with Isabel Solis, available to work remotely from Texas.",
+    "subject": "guided choices and customer onboarding",
+    "sectors": [
+      "Real Estate",
+      "Software & IT Services"
+    ],
+    "lead": "I’m available remotely for Arizona companies building software around important customer choices. For a team in Phoenix or Tucson, that might mean understanding what someone needs to know before they are ready to complete an application or speak with an adviser.",
+    "focusTitle": "Give a customer room to make a decision",
+    "focus": "An onboarding flow can look efficient to the business and still ask for too much too soon. I would look at the point where someone hesitates, then work out whether the question needs a better explanation or belongs later. Adding reassurance is useful only if we understand the uncertainty behind it.",
+    "remote": "Working from Texas, I’d agree on review times with your team rather than assume our calendars line up. An interactive flow gives us something specific to discuss without requiring everyone to watch the same screen at the same moment.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius is a close example: buyer preferences shape the experience before the next step involves an agent."
+      },
+      {
+        "project": "webmd-search",
+        "section": "turning-research-into-direction",
+        "note": "WebMD Search shows how observing an actual task changed my understanding of what information a person needed first."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: Arizona investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Arizona-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Arkansas",
+    "abbr": "AR",
+    "slug": "arkansas",
+    "description": "Remote product designer for Arkansas teams. Explore business tools and operational handoffs with Isabel Solis, available to work remotely from Texas.",
+    "subject": "business tools and operational handoffs",
+    "sectors": [
+      "Food & Beverages",
+      "Business Services"
+    ],
+    "lead": "For an Arkansas company opening a remote design role, I bring an interest in how a product fits into the working day. A customer’s request often passes through an internal process long before anyone can give them a useful answer.",
+    "focusTitle": "The person behind the next status update",
+    "focus": "In a food business or a service operation, a screen may need to connect a request with someone who can act on it. I would want to understand what happens when information is incomplete. Designing for that moment can be more valuable than making the normal path a few clicks shorter.",
+    "remote": "I’d collaborate remotely from DFW and make time to hear from the people using the process, including colleagues outside the product team. A written walkthrough can help someone point out an exception that a polished presentation would miss.",
+    "examples": [
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa is an example of adapting a familiar resource around the people who need to use it."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic offers a look at how I make repeated interface decisions easier for other team members to follow."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "design-ops"
+    ],
+    "source": {
+      "title": "SelectUSA: Arkansas investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Arkansas-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "California",
+    "abbr": "CA",
+    "slug": "california",
+    "description": "Remote product designer for California teams. Explore product exploration and prototypes in code with Isabel Solis, available to work remotely from Texas.",
+    "subject": "product exploration and prototypes in code",
+    "sectors": [
+      "Software & IT Services",
+      "Communications"
+    ],
+    "lead": "I’m open to remote product design work with California teams, including companies in San Francisco, Los Angeles, and San Diego. I like getting involved while there is still room to question how a feature should behave, rather than waiting until its boundaries have already been drawn.",
+    "focusTitle": "Try the idea where the product actually lives",
+    "focus": "For a software team, a promising interaction needs to work within the product’s existing frameworks. I use Claude and ChatGPT to prototype in the codebase so we can explore that behavior with engineering. A working version makes it easier to see where a design is pushing a useful boundary and where it is creating unnecessary friction.",
+    "remote": "I’m based in Texas and can arrange working overlap with a California team. I’d keep the reasoning alongside the prototype so a review can continue after the call, without leaving engineering to reconstruct how we reached a decision.",
+    "examples": [
+      {
+        "project": "digi",
+        "section": "designing-the-experience",
+        "note": "Digi shows my approach to a focused tool that fits into a designer’s existing workflow."
+      },
+      {
+        "project": "sf-standard",
+        "section": "designing-around-the-reading-experience",
+        "note": "The SF Standard concept follows the reader beyond the first article, showing how a broader experience can emerge from a specific interaction."
+      }
+    ],
+    "skills": [
+      "ai",
+      "custom-figma-plugins"
+    ],
+    "source": {
+      "title": "SelectUSA: California investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/California-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Colorado",
+    "abbr": "CO",
+    "slug": "colorado",
+    "description": "Remote product designer for Colorado teams. Explore software navigation and useful defaults with Isabel Solis, available to work remotely from Texas.",
+    "subject": "software navigation and useful defaults",
+    "sectors": [
+      "Software & IT Services",
+      "Energy"
+    ],
+    "lead": "A Colorado team looking for a remote designer might be working on a product people use every day but rarely have time to learn properly. I’m interested in those experiences, where a sensible default can matter more than another layer of customization.",
+    "focusTitle": "Help people begin without hiding the complexity",
+    "focus": "Whether the product serves a software customer or someone working with energy information, I would look at what the first screen assumes. Does a new user understand the language? Can an experienced user get straight to the task? Those needs can coexist if we design the entry point around real work.",
+    "remote": "From DFW, I’d share an early task walkthrough with your Colorado team before committing to a navigation model. Recorded context and a prototype let someone test the logic in their own time, then bring a useful objection to the next review.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "designing-a-clearer-search-experience",
+        "note": "WebMD Search examines how structure helps someone recognize a useful result without reading everything."
+      },
+      {
+        "project": "atomic",
+        "section": "turning-early-thinking-into-direction",
+        "note": "Atomic shows how early thinking became a foundation that could support more than one screen."
+      }
+    ],
+    "skills": [
+      "ui-design",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Colorado investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Colorado-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Connecticut",
+    "abbr": "CT",
+    "slug": "connecticut",
+    "description": "Remote product designer for Connecticut teams. Explore financial choices and clear explanations with Isabel Solis, available to work remotely from Texas.",
+    "subject": "financial choices and clear explanations",
+    "sectors": [
+      "Financial Services",
+      "Software & IT Services"
+    ],
+    "lead": "I’m available to work remotely with Connecticut companies whose products ask people to make a consequential choice. A financial interface, for example, has to explain enough for someone to understand the commitment without turning every step into a wall of information.",
+    "focusTitle": "Clarity before commitment",
+    "focus": "I would begin with the decision a customer is trying to make, then examine what the interface asks them to compare. A shorter page is not automatically a clearer one. The important detail may be a condition that deserves more attention, especially when an apparently small choice affects what happens later.",
+    "remote": "I can join your Connecticut team from Texas and use shared reviews to work through the language as well as the interaction. I’d want subject experts involved early enough to explain what a simplified screen might accidentally leave out.",
+    "examples": [
+      {
+        "project": "webmd-pharma",
+        "section": "from-design-to-live-product",
+        "note": "My medication-reference work is relevant to presenting detailed information without losing the question that brought someone there."
+      },
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius explores when a person has enough context to move from browsing into a conversation."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "service-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Connecticut investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Connecticut-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Delaware",
+    "abbr": "DE",
+    "slug": "delaware",
+    "description": "Remote product designer for Delaware teams. Explore account experiences and product continuity with Isabel Solis, available to work remotely from Texas.",
+    "subject": "account experiences and product continuity",
+    "sectors": [
+      "Software & IT Services",
+      "Business Services"
+    ],
+    "lead": "For a Delaware software or business-services team hiring remotely, I’d be interested in what happens after a customer creates an account. That first success can conceal a harder problem: helping them return later and understand where they left off.",
+    "focusTitle": "Design for the second visit too",
+    "focus": "I would walk through the experience with time between sessions. Does the product remember something useful, and can a person tell whether a task is finished? An account area should carry context forward. Otherwise, the customer has to keep their own notes just to make sense of the service.",
+    "remote": "I’d work remotely from DFW, keeping examples of those return visits in the design discussion. Your Delaware colleagues could review the same sequence asynchronously, including the moments between screens that are easy to overlook in a single meeting.",
+    "examples": [
+      {
+        "project": "sf-standard",
+        "section": "designing-around-the-reading-experience",
+        "note": "The reading concept considers what gives someone a reason to continue or return, beyond the first page they open."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how I approach consistency when the same behavior appears in different parts of a product."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Delaware investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Delaware-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Florida",
+    "abbr": "FL",
+    "slug": "florida",
+    "description": "Remote product designer for Florida teams. Explore property decisions and service journeys with Isabel Solis, available to work remotely from Texas.",
+    "subject": "property decisions and service journeys",
+    "sectors": [
+      "Real Estate",
+      "Business Services"
+    ],
+    "lead": "I’m available remotely to Florida teams working on the space between a digital inquiry and a real conversation. For a property or service business, a completed form can be the beginning of the customer’s experience rather than its conclusion.",
+    "focusTitle": "What happens after someone presses submit?",
+    "focus": "I would follow an inquiry through to the person who receives it. If the customer has explained their needs once, the service should be able to use that information. That may change the form itself, but it can also change the confirmation message and what the next conversation needs to cover.",
+    "remote": "Working from Texas, I’d use remote sessions with your Florida team to trace that journey across responsibilities. The useful output is a shared account of what happens next, with a prototype we can use to test the customer-facing parts.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius connects a buyer’s preferences with the next step of speaking to an agent."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa is another example of designing a digital resource within an existing service relationship."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: Florida investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Florida-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Georgia",
+    "abbr": "GA",
+    "slug": "georgia",
+    "description": "Remote product designer for Georgia teams. Explore operational visibility and decision support with Isabel Solis, available to work remotely from Texas.",
+    "subject": "operational visibility and decision support",
+    "sectors": [
+      "Transportation & Warehousing",
+      "Software & IT Services"
+    ],
+    "lead": "For a Georgia company hiring a remote designer, I’m interested in products that help people act on changing information. A software screen can show plenty of activity while still leaving someone unsure which issue actually needs their attention.",
+    "focusTitle": "A status should help someone do something",
+    "focus": "A transportation or operations interface needs more than a row of colored indicators. I would ask what a change in status means to the person responsible for it. The design should help them understand the next decision, including when the information is incomplete or a handoff has stalled.",
+    "remote": "I can work with your Georgia team from DFW and use short scenario reviews to examine those exceptions. Leaving the scenario next to the design gives a colleague a way to question a decision even if they could not attend the review.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "key-design-decisions",
+        "note": "WebMD Search shows how I decide which information belongs at the point where someone is choosing what to open."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic provides a foundation example for teams that need the meaning of a repeated pattern to stay consistent."
+      }
+    ],
+    "skills": [
+      "ui-design",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Georgia investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Georgia-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Idaho",
+    "abbr": "ID",
+    "slug": "idaho",
+    "description": "Remote product designer for Idaho teams. Explore smaller product teams and guided workflows with Isabel Solis, available to work remotely from Texas.",
+    "subject": "smaller product teams and guided workflows",
+    "sectors": [
+      "Software & IT Services",
+      "Food & Beverages"
+    ],
+    "lead": "I’m open to remote work with Idaho companies that need a designer who can stay close to the details without losing sight of the whole product. On a small team, the same person often needs to help define a problem and see the solution through.",
+    "focusTitle": "Keep a useful feature from becoming a separate chore",
+    "focus": "For a software tool supporting an existing business, adoption depends partly on where the feature fits. I would look for the moment someone naturally needs it and what they are doing immediately before that. A well-placed interaction can be easier to adopt than a separate destination with more capabilities.",
+    "remote": "I’d collaborate from Texas with a working prototype and a clear record of open questions. That lets your Idaho team review the parts that affect its own work without making every adjustment wait for a formal presentation.",
+    "examples": [
+      {
+        "project": "digi",
+        "section": "understanding-the-workflow",
+        "note": "Digi began with the task of finding an illustration inside a workflow, rather than asking someone to leave that workflow."
+      },
+      {
+        "project": "homegenius",
+        "section": "research-and-early-thinking",
+        "note": "Homegenius shows how understanding an existing journey can shape what a new guided experience should ask."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "custom-figma-plugins"
+    ],
+    "source": {
+      "title": "SelectUSA: Idaho investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Idaho-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Illinois",
+    "abbr": "IL",
+    "slug": "illinois",
+    "description": "Remote product designer for Illinois teams. Explore enterprise search and everyday business software with Isabel Solis, available to work remotely from Texas.",
+    "subject": "enterprise search and everyday business software",
+    "sectors": [
+      "Business Services",
+      "Software & IT Services"
+    ],
+    "lead": "An Illinois business-services or software team may have a product full of useful information that people still struggle to find. I’m available remotely to help work through that gap between what the system contains and what someone can actually recognize as relevant.",
+    "focusTitle": "Findability starts before the search box",
+    "focus": "I would look at the terms people use when they describe their work, then compare them with the product’s labels. Search results may be carrying a problem created much earlier in the information structure. Testing a real task can help us decide whether to change the result, the navigation, or the way content is described.",
+    "remote": "From DFW, I can work with your Illinois team through remote research and shared design reviews. I’d bring specific examples from those sessions into the discussion so the conversation stays connected to what people did, rather than competing preferences.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "turning-research-into-direction",
+        "note": "The WebMD study offers a direct example of research changing the direction of a search experience."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa shows how an established collection of information can be reorganized for a different way of finding it."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "ui-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Illinois investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Illinois-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Indiana",
+    "abbr": "IN",
+    "slug": "indiana",
+    "description": "Remote product designer for Indiana teams. Explore specialist tools and repeatable interface patterns with Isabel Solis, available to work remotely from Texas.",
+    "subject": "specialist tools and repeatable interface patterns",
+    "sectors": [
+      "Industrial Equipment",
+      "Automotive Components"
+    ],
+    "lead": "I’m available remotely for Indiana teams designing software around specialist work. A product used in an equipment or automotive business may need to respect an expert’s habits while still making sense to someone learning the job.",
+    "focusTitle": "Make expertise available without making it a prerequisite",
+    "focus": "I would work through a task with an experienced user and ask which judgments the interface leaves unexplained. Some of those can become a useful default or a better indication of what changed. The goal is to make the reasoning easier to follow without slowing down someone who already knows the work.",
+    "remote": "I’d join from Texas and make space for the people using the tool to respond to realistic prototypes. An asynchronous walkthrough can be particularly useful when your Indiana team cannot pull everyone away from the operation for the same meeting.",
+    "examples": [
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how a repeatable pattern can give another designer a reliable starting point."
+      },
+      {
+        "project": "webmd-pharma",
+        "section": "research-and-early-thinking",
+        "note": "The medication-information work offers an example of approaching a domain where the details cannot simply be edited away."
+      }
+    ],
+    "skills": [
+      "design-systems",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: Indiana investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Indiana-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Iowa",
+    "abbr": "IA",
+    "slug": "iowa",
+    "description": "Remote product designer for Iowa teams. Explore practical workflows and durable product patterns with Isabel Solis, available to work remotely from Texas.",
+    "subject": "practical workflows and durable product patterns",
+    "sectors": [
+      "Food & Beverages",
+      "Industrial Equipment"
+    ],
+    "lead": "For an Iowa company hiring remotely, I’d like to understand the part of the business that a product team rarely gets to see. A tool supporting a food or equipment business should make sense in the working day, including when someone needs an answer quickly.",
+    "focusTitle": "Build around the task people already recognize",
+    "focus": "I would start with an example of the work as it happens now, even if it involves a spreadsheet or a phone call. That makes it easier to see which parts of the process are valuable and which are simply workarounds. A new interface should preserve useful knowledge rather than make everyone begin again.",
+    "remote": "I can collaborate with your Iowa team from DFW. I’d keep the current workflow alongside the prototype during reviews, so a change can be judged against what it helps someone accomplish instead of how new it looks.",
+    "examples": [
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa shows how I carried a familiar resource into a digital experience without losing its purpose."
+      },
+      {
+        "project": "atomic",
+        "section": "turning-early-thinking-into-direction",
+        "note": "Atomic explores how a foundation can make later design decisions more coherent."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Iowa investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Iowa-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Kansas",
+    "abbr": "KS",
+    "slug": "kansas",
+    "description": "Remote product designer for Kansas teams. Explore technical products and helpful explanations with Isabel Solis, available to work remotely from Texas.",
+    "subject": "technical products and helpful explanations",
+    "sectors": [
+      "Industrial Equipment",
+      "Communications"
+    ],
+    "lead": "I’m available for remote design work with Kansas companies whose customers need to understand a technical service before they can use it. I’m interested in the point where the business’s vocabulary stops matching the customer’s question.",
+    "focusTitle": "Explain the choice at the moment it matters",
+    "focus": "For an equipment or communications product, an option may be obvious to the team that built it and unfamiliar to everyone else. I would test the choice in context rather than rely on a glossary. Sometimes the right change is a short explanation; sometimes the product is asking the question before a customer is ready.",
+    "remote": "Working remotely from Texas, I’d bring subject experts into focused reviews with your Kansas team. We could examine one decision at a time and leave a record of the meaning we need the interface to preserve.",
+    "examples": [
+      {
+        "project": "webmd-pharma",
+        "section": "from-design-to-live-product",
+        "note": "My medication-reference work is a useful example of designing around technical information that still needs to be understood."
+      },
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius examines the timing of a question within a guided decision."
+      }
+    ],
+    "skills": [
+      "ui-design",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Kansas investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Kansas-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Kentucky",
+    "abbr": "KY",
+    "slug": "kentucky",
+    "description": "Remote product designer for Kentucky teams. Explore workflow changes and operational adoption with Isabel Solis, available to work remotely from Texas.",
+    "subject": "workflow changes and operational adoption",
+    "sectors": [
+      "Automotive Components",
+      "Industrial Equipment"
+    ],
+    "lead": "A Kentucky team can bring me into a remote design role to work on the moments when a new product meets an established process. In an automotive or equipment business, people may already have a dependable way of getting around the current tool’s limitations.",
+    "focusTitle": "Understand the workaround before removing it",
+    "focus": "I would want to see why someone leaves the product to complete a task. A note on paper may carry context the system never captured. If a redesign removes that workaround without replacing its purpose, the experience can become less useful even while the screens look more organized.",
+    "remote": "I’d work from DFW and invite your Kentucky colleagues to walk through those situations remotely. The prototype would include exceptions, giving the people closest to the process something concrete to disagree with before development moves too far.",
+    "examples": [
+      {
+        "project": "associa",
+        "section": "research-and-early-thinking",
+        "note": "Associa offers a way into the question of how a familiar resource should change when it moves online."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how I make repeated design choices explicit enough for others to use."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "design-ops"
+    ],
+    "source": {
+      "title": "SelectUSA: Kentucky investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Kentucky-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Louisiana",
+    "abbr": "LA",
+    "slug": "louisiana",
+    "description": "Remote product designer for Louisiana teams. Explore specialist information and service handoffs with Isabel Solis, available to work remotely from Texas.",
+    "subject": "specialist information and service handoffs",
+    "sectors": [
+      "Energy",
+      "Business Services"
+    ],
+    "lead": "I’m available remotely for Louisiana companies turning specialist knowledge into a service people can use. For an energy or business-services team, that may involve explaining what a request requires before someone can give a reliable answer.",
+    "focusTitle": "Design the space between asking and answering",
+    "focus": "I would examine what a customer knows when they begin and what the person handling the request needs to find out. A form can collect plenty of data while missing the reason for the inquiry. Following that conversation can show us what belongs on the screen and what is better handled by a person.",
+    "remote": "From Texas, I’d work with your Louisiana team through shared examples of those requests. I’d document the reasoning around each handoff so colleagues can review it without needing to repeat the whole conversation.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius connects an online decision with a conversation that continues beyond the product."
+      },
+      {
+        "project": "webmd-pharma",
+        "section": "research-and-early-thinking",
+        "note": "The medication-reference study shows how I approach detailed subject matter without assuming the first explanation is enough."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: Louisiana investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Louisiana-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Maine",
+    "abbr": "ME",
+    "slug": "maine",
+    "description": "Remote product designer for Maine teams. Explore property information and readable resources with Isabel Solis, available to work remotely from Texas.",
+    "subject": "property information and readable resources",
+    "sectors": [
+      "Real Estate",
+      "Energy"
+    ],
+    "lead": "For a Maine company considering a remote designer, I’m interested in helping people understand an unfamiliar decision without overwhelming them. Property information and energy services can both ask a customer to interpret details they do not deal with every day.",
+    "focusTitle": "Let the important detail earn its place",
+    "focus": "I would look at what someone is trying to decide before proposing a content hierarchy. The information the business considers most important may not be what helps a person take the next step. A realistic reading task can show us where a useful explanation gets lost in the surrounding material.",
+    "remote": "I’d collaborate from DFW with your Maine team, using written walkthroughs when a question deserves time to consider. That gives the people who know the subject a chance to respond to the explanation rather than only its appearance.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "The Homegenius flow is an example of guiding a property decision before introducing an agent."
+      },
+      {
+        "project": "sf-standard",
+        "section": "designing-around-the-reading-experience",
+        "note": "The reading concept explores how the surrounding experience can help someone stay oriented in content."
+      }
+    ],
+    "skills": [
+      "ui-design",
+      "service-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Maine investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Maine-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Maryland",
+    "abbr": "MD",
+    "slug": "maryland",
+    "description": "Remote product designer for Maryland teams. Explore research-led software and specialist decisions with Isabel Solis, available to work remotely from Texas.",
+    "subject": "research-led software and specialist decisions",
+    "sectors": [
+      "Biotechnology",
+      "Software & IT Services"
+    ],
+    "lead": "I’m available for remote product design work with Maryland teams dealing with specialist information. A biotechnology or software product can be technically thorough and still leave a person uncertain about how to interpret what it shows.",
+    "focusTitle": "Keep the evidence connected to the decision",
+    "focus": "I would work with subject experts to understand which distinctions the design needs to preserve. Then I would test whether people can use those distinctions in an actual task. The aim is not to make a technical subject sound simple; it is to help someone understand the part they need at that moment.",
+    "remote": "I can join your Maryland team remotely from Texas. Shared research notes and prototypes would give us a way to revisit the evidence when an appealing design starts drifting away from the original need.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "research-and-early-thinking",
+        "note": "WebMD Search shows how observing people work through health information helped me frame the design question."
+      },
+      {
+        "project": "webmd-pharma",
+        "section": "from-design-to-live-product",
+        "note": "The medication-reference project is relevant to interfaces where an important distinction must remain visible."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Maryland investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Maryland-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Massachusetts",
+    "abbr": "MA",
+    "slug": "massachusetts",
+    "description": "Remote product designer for Massachusetts teams. Explore health information and complex product decisions with Isabel Solis, available to work remotely from Texas.",
+    "subject": "health information and complex product decisions",
+    "sectors": [
+      "Biotechnology",
+      "Pharmaceuticals"
+    ],
+    "lead": "For a Massachusetts team hiring a remote designer, I bring experience in healthcare and an interest in how people make sense of specialist information. A life-sciences product needs to respect the subject while still helping someone use it.",
+    "focusTitle": "Work carefully where interpretation matters",
+    "focus": "I would want to understand the question behind a search before reorganizing its results. A person may be looking for an explanation, a comparison, or a reason to seek help. Those are different needs, even if the same phrase brings them to the page. Research helps me separate them before deciding how the interface should respond.",
+    "remote": "Working from DFW, I’d make room for focused conversations with your Massachusetts team’s experts. I’d also share the working interpretation in writing, so a missed nuance can be corrected before it spreads into the design.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "turning-research-into-direction",
+        "note": "This study shows how findings from 15 participants informed the direction of WebMD Search."
+      },
+      {
+        "project": "webmd-pharma",
+        "section": "research-and-early-thinking",
+        "note": "The medication-information work offers a second view of how I approach detailed health content."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "ui-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Massachusetts investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Massachusetts-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Michigan",
+    "abbr": "MI",
+    "slug": "michigan",
+    "description": "Remote product designer for Michigan teams. Explore automotive experiences and software continuity with Isabel Solis, available to work remotely from Texas.",
+    "subject": "automotive experiences and software continuity",
+    "sectors": [
+      "Automotive Components",
+      "Software & IT Services"
+    ],
+    "lead": "I’m open to remote roles with Michigan companies working where the auto industry meets digital products. My own work across the auto industry and other domains has made me interested in how an online choice carries through to the service someone receives.",
+    "focusTitle": "Follow the decision past the screen",
+    "focus": "For an automotive experience, I would look at the expectations a digital step creates. Does the next person in the process know what the customer has already shared? A journey can feel disconnected when the interface promises continuity that the wider service does not support. That is a design question worth examining with the team.",
+    "remote": "I’d join your Michigan team remotely from Texas and use a shared journey walkthrough to connect the product discussion with the people delivering the service. The details around a handoff would stay visible alongside the screens.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius is a cross-domain example of carrying preferences from a digital flow into a human conversation."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa shows how an online resource can stay connected to an established service relationship."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Michigan investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Michigan-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Minnesota",
+    "abbr": "MN",
+    "slug": "minnesota",
+    "description": "Remote product designer for Minnesota teams. Explore business software and consistent product behavior with Isabel Solis, available to work remotely from Texas.",
+    "subject": "business software and consistent product behavior",
+    "sectors": [
+      "Software & IT Services",
+      "Industrial Equipment"
+    ],
+    "lead": "For a Minnesota software team opening a remote role, I can help examine the rules that sit underneath an interface. A product becomes difficult to learn when the same action behaves differently in different places, even if each screen seems reasonable on its own.",
+    "focusTitle": "Consistency needs a reason",
+    "focus": "I would compare related tasks before turning a pattern into a component. Sometimes two screens should behave alike; sometimes the underlying decisions are genuinely different. A useful design system makes that distinction understandable, so a team can reuse a solution without copying the wrong assumption into a new context.",
+    "remote": "I’d collaborate remotely from DFW and keep the rationale next to the examples your Minnesota team uses. That gives a designer or engineer a way to make a sound decision when the original author is not in the room.",
+    "examples": [
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how I organized the foundation another designer would need to understand and use."
+      },
+      {
+        "project": "digi",
+        "section": "key-design-decisions",
+        "note": "Digi offers a smaller product example of making repeated interactions fit a specific workflow."
+      }
+    ],
+    "skills": [
+      "design-systems",
+      "design-ops"
+    ],
+    "source": {
+      "title": "SelectUSA: Minnesota investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Minnesota-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Mississippi",
+    "abbr": "MS",
+    "slug": "mississippi",
+    "description": "Remote product designer for Mississippi teams. Explore operational tools and task recovery with Isabel Solis, available to work remotely from Texas.",
+    "subject": "operational tools and task recovery",
+    "sectors": [
+      "Industrial Equipment",
+      "Energy"
+    ],
+    "lead": "I’m available remotely for Mississippi companies building tools around operational work. An interface for an equipment or energy business needs to help when the task stops going to plan, not only when every field is complete.",
+    "focusTitle": "Give an unfinished task somewhere to go",
+    "focus": "I would examine how someone recovers after an interruption or a missing piece of information. Can they tell what is saved? Do they know who needs to respond next? The design should make that unfinished state understandable, rather than treating it as a failure the person has to work around.",
+    "remote": "From Texas, I can work with your Mississippi team using scenarios that include those interruptions. Colleagues could review a short sequence in their own time and explain where it differs from the work they actually do.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "research-and-early-thinking",
+        "note": "Homegenius provides an example of examining what a person knows at different points in a guided task."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how a shared foundation can help states and behaviors stay coherent across an interface."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Mississippi investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Mississippi-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Missouri",
+    "abbr": "MO",
+    "slug": "missouri",
+    "description": "Remote product designer for Missouri teams. Explore service requests and information structure with Isabel Solis, available to work remotely from Texas.",
+    "subject": "service requests and information structure",
+    "sectors": [
+      "Business Services",
+      "Communications"
+    ],
+    "lead": "A Missouri team can work with me remotely on products where the customer’s question crosses more than one part of the business. A communications or service interface should help someone find the right place to begin without needing to understand the organization behind it.",
+    "focusTitle": "Organize around the question people bring",
+    "focus": "I would compare the way customers describe a need with the way the business divides its services. If those structures do not match, a tidy menu can still send people down the wrong path. Research can help us decide which distinctions matter at the entry point and which can wait until later.",
+    "remote": "I’d collaborate from DFW with your Missouri colleagues, sharing examples of the language people use during a task. That gives us a practical basis for deciding how the product should introduce its options.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "designing-a-clearer-search-experience",
+        "note": "WebMD Search looks at the relationship between a question and the information presented in response."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa is relevant to organizing an existing body of material for people who need to use it differently."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "service-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Missouri investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Missouri-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Montana",
+    "abbr": "MT",
+    "slug": "montana",
+    "description": "Remote product designer for Montana teams. Explore property journeys and considered customer choices with Isabel Solis, available to work remotely from Texas.",
+    "subject": "property journeys and considered customer choices",
+    "sectors": [
+      "Real Estate",
+      "Energy"
+    ],
+    "lead": "For a Montana company hiring a remote designer, I’d be interested in the decisions a customer makes slowly. A property search or an unfamiliar service may involve several visits before someone feels ready to take the next step.",
+    "focusTitle": "Remember what mattered last time",
+    "focus": "I would look at what helps a person return to a decision without starting over. A saved preference is useful only if the experience makes its meaning clear. The design also needs to explain what has changed since the last visit, so returning feels like progress rather than another round of searching.",
+    "remote": "I can work from DFW with your Montana team, using prototypes that show the experience over time. That lets us discuss the gaps between visits as well as the steps someone takes while the product is open.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius shows how buyer preferences can shape a more guided property experience."
+      },
+      {
+        "project": "sf-standard",
+        "section": "designing-around-the-reading-experience",
+        "note": "The SF Standard concept considers how someone finds a reason to keep exploring, rather than treating each page as an isolated event."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "service-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Montana investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Montana-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Nebraska",
+    "abbr": "NE",
+    "slug": "nebraska",
+    "description": "Remote product designer for Nebraska teams. Explore business processes and useful self-service with Isabel Solis, available to work remotely from Texas.",
+    "subject": "business processes and useful self-service",
+    "sectors": [
+      "Food & Beverages",
+      "Energy"
+    ],
+    "lead": "I’m available for remote work with Nebraska companies that want a digital service to reduce avoidable back-and-forth. In a food or energy business, the customer may be trying to resolve a practical question rather than spend time learning a new portal.",
+    "focusTitle": "Make self-service worth using",
+    "focus": "I would begin with the questions people still ask after they have visited the website or opened the account page. Those conversations can reveal what the interface has failed to explain. The answer may be a better status message or a clearer route to a person, rather than another feature for customers to manage themselves.",
+    "remote": "Working remotely from Texas, I’d keep your Nebraska team involved through specific examples of those unresolved questions. We could use a short prototype to find out whether the proposed change actually answers them.",
+    "examples": [
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa explores how a resource can support a real relationship beyond the page itself."
+      },
+      {
+        "project": "webmd-search",
+        "section": "turning-research-into-direction",
+        "note": "The WebMD research shows how I use what people actually do to reconsider the direction of an interface."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: Nebraska investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Nebraska-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Nevada",
+    "abbr": "NV",
+    "slug": "nevada",
+    "description": "Remote product designer for Nevada teams. Explore property services and responsive customer journeys with Isabel Solis, available to work remotely from Texas.",
+    "subject": "property services and responsive customer journeys",
+    "sectors": [
+      "Real Estate",
+      "Software & IT Services"
+    ],
+    "lead": "For a Nevada company considering a remote designer, I’m interested in how a customer moves between research and action. A property or software experience may begin on a phone, then continue later when someone has more time or better information.",
+    "focusTitle": "Carry the task across different circumstances",
+    "focus": "I would test what remains understandable when the screen gets smaller or the person is interrupted. Responsive design is more than fitting the same content into less space. It can reveal a priority problem that was hidden when the desktop layout had room for everything.",
+    "remote": "I’d collaborate from DFW with your Nevada team and review the same task in a few realistic conditions. That keeps the discussion focused on the continuity of the experience instead of treating mobile as a separate finishing step.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "The guided home search offers an example of deciding what a person needs at each stage of an inquiry."
+      },
+      {
+        "project": "sf-standard",
+        "section": "key-design-decisions",
+        "note": "The SF Standard concept is relevant to prioritizing reading and navigation within the same experience."
+      }
+    ],
+    "skills": [
+      "ui-design",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Nevada investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Nevada-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "New Hampshire",
+    "abbr": "NH",
+    "slug": "new-hampshire",
+    "description": "Remote product designer for New Hampshire teams. Explore technical software and first-use confidence with Isabel Solis, available to work remotely from Texas.",
+    "subject": "technical software and first-use confidence",
+    "sectors": [
+      "Biotechnology",
+      "Software & IT Services"
+    ],
+    "lead": "I’m open to remote design roles with New Hampshire teams whose products have a learning curve. Technical software can ask a new user to make judgments long before the interface has helped them understand the consequences.",
+    "focusTitle": "The first task is part of the explanation",
+    "focus": "I would look for a meaningful action someone can complete early, rather than begin with a tour of every feature. That first task should introduce the product’s logic in context. If the person needs an expert to explain each step, the interface may be relying on knowledge it has not helped them build.",
+    "remote": "From Texas, I’d work with your New Hampshire team on a first-use prototype that experts and new users can both review. Their different reactions would help us separate useful guidance from information that only gets in the way.",
+    "examples": [
+      {
+        "project": "digi",
+        "section": "designing-the-experience",
+        "note": "Digi shows how I approach introducing a focused capability inside a tool someone already uses."
+      },
+      {
+        "project": "webmd-pharma",
+        "section": "research-and-early-thinking",
+        "note": "The medication-reference work is a useful example of respecting technical distinctions while examining how someone approaches the information."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: New Hampshire investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/New%20Hampshire-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "New Jersey",
+    "abbr": "NJ",
+    "slug": "new-jersey",
+    "description": "Remote product designer for New Jersey teams. Explore medication information and decision clarity with Isabel Solis, available to work remotely from Texas.",
+    "subject": "medication information and decision clarity",
+    "sectors": [
+      "Pharmaceuticals",
+      "Software & IT Services"
+    ],
+    "lead": "For a New Jersey company hiring a remote designer, my healthcare work offers a useful starting point for a conversation. I’m interested in interfaces where the person needs a reliable explanation, especially when the underlying information is detailed or unfamiliar.",
+    "focusTitle": "Put the explanation next to the question",
+    "focus": "I would examine which detail a person needs before choosing what to read next. In a medication-information product, a long page can contain the answer and still make it hard to recognize. The work begins with understanding that reading task, then deciding how the structure can support it.",
+    "remote": "I can collaborate with your New Jersey team remotely from DFW. I’d use shared task examples to keep subject experts and engineering connected to the reason behind a design change, including the details we decide to keep prominent.",
+    "examples": [
+      {
+        "project": "webmd-pharma",
+        "section": "from-design-to-live-product",
+        "note": "The pharmaceutical-reference project gives a direct view into my work with medication information."
+      },
+      {
+        "project": "webmd-search",
+        "section": "key-design-decisions",
+        "note": "WebMD Search offers another perspective on helping people recognize what a result can tell them."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "ui-design"
+    ],
+    "source": {
+      "title": "SelectUSA: New Jersey investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/New%20Jersey-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "New Mexico",
+    "abbr": "NM",
+    "slug": "new-mexico",
+    "description": "Remote product designer for New Mexico teams. Explore energy services and understandable digital resources with Isabel Solis, available to work remotely from Texas.",
+    "subject": "energy services and understandable digital resources",
+    "sectors": [
+      "Energy",
+      "Business Services"
+    ],
+    "lead": "I’m available remotely for New Mexico companies making specialist services easier to approach. An energy or business-services product may ask someone to begin a process before they understand what information they will need or who will help them next.",
+    "focusTitle": "Show what the process will ask of someone",
+    "focus": "I would look at the expectations created before the first form field. A person should have a reasonable idea of the commitment involved and what happens after they submit a request. When that context is missing, a streamlined form can simply move the uncertainty to a later conversation.",
+    "remote": "Working from Texas, I’d map that sequence with your New Mexico team and test the explanation as part of the prototype. Written decisions would make it possible for colleagues to review the journey without joining every design session.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "research-and-early-thinking",
+        "note": "Homegenius is relevant to deciding what someone needs to understand before sharing preferences."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa shows how I approach a resource that needs to remain useful within an ongoing service."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: New Mexico investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/New%20Mexico-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "New York",
+    "abbr": "NY",
+    "slug": "new-york",
+    "description": "Remote product designer for New York teams. Explore financial decisions and information-rich products with Isabel Solis, available to work remotely from Texas.",
+    "subject": "financial decisions and information-rich products",
+    "sectors": [
+      "Financial Services",
+      "Software & IT Services"
+    ],
+    "lead": "I’m available for remote product design work with New York companies, including teams based in New York City. I’m interested in products where the right information is present but the decision still feels difficult, a challenge that can cross finance and everyday software.",
+    "focusTitle": "Help someone judge what they are looking at",
+    "focus": "I would look at the comparison the interface expects a person to make. If two options use different language or hide an important condition in different places, visual polish cannot resolve the uncertainty. Research gives us a way to find out what a person understands before deciding how to present the choice.",
+    "remote": "I’d join your New York team from DFW and use working examples to keep reviews specific. A prototype can hold the question between conversations, while written context helps a distributed team remember why one direction was worth pursuing.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "turning-research-into-direction",
+        "note": "The WebMD study shows how I used observed behavior to rethink what a results page should make clear."
+      },
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius demonstrates how a consequential choice can be supported without asking every question at once."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: New York investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/New%20York-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "North Carolina",
+    "abbr": "NC",
+    "slug": "north-carolina",
+    "description": "Remote product designer for North Carolina teams. Explore business platforms and research-led priorities with Isabel Solis, available to work remotely from Texas.",
+    "subject": "business platforms and research-led priorities",
+    "sectors": [
+      "Business Services",
+      "Software & IT Services"
+    ],
+    "lead": "For a North Carolina team hiring remotely, I can help connect a product request with the work people are actually trying to do. A business platform may accumulate features while the reason someone needed it in the first place becomes harder to follow.",
+    "focusTitle": "Find out what deserves the next iteration",
+    "focus": "I would work through a real task before assuming the next improvement needs another capability. Sometimes people need the existing product to explain a state or make a relationship more visible. Understanding that difference helps a team decide where a smaller design change could be more useful than a broader new feature.",
+    "remote": "From Texas, I’d share the evidence behind those choices with your North Carolina colleagues. Early prototypes and a short decision record let the team challenge the priority before too much time is committed to a direction.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "turning-research-into-direction",
+        "note": "WebMD Search shows how research can change what a team chooses to address first."
+      },
+      {
+        "project": "atomic",
+        "section": "turning-early-thinking-into-direction",
+        "note": "Atomic offers a view of how early choices shape the work that follows."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "product-owner"
+    ],
+    "source": {
+      "title": "SelectUSA: North Carolina investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/North%20Carolina-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "North Dakota",
+    "abbr": "ND",
+    "slug": "north-dakota",
+    "description": "Remote product designer for North Dakota teams. Explore operational information and deliberate alerts with Isabel Solis, available to work remotely from Texas.",
+    "subject": "operational information and deliberate alerts",
+    "sectors": [
+      "Energy",
+      "Communications"
+    ],
+    "lead": "I’m available remotely for North Dakota companies building digital tools around operational information. An energy or communications interface needs to help someone distinguish a meaningful change from the activity they can safely leave alone.",
+    "focusTitle": "An alert needs a reason to interrupt",
+    "focus": "I would ask what a person is expected to do when something changes, and how they know whether another colleague is already handling it. A notification can create work without resolving uncertainty. Designing the response alongside the message helps us understand whether the interruption is worthwhile.",
+    "remote": "I’d work with your North Dakota team from DFW, using a few detailed scenarios to review how those states behave. That gives colleagues a way to explain unusual cases without needing a design vocabulary to describe the problem.",
+    "examples": [
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic is relevant to giving repeated states and interactions a coherent foundation."
+      },
+      {
+        "project": "webmd-search",
+        "section": "key-design-decisions",
+        "note": "The WebMD decisions show how I think about which information should attract attention during a task."
+      }
+    ],
+    "skills": [
+      "ui-design",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: North Dakota investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/North%20Dakota-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Ohio",
+    "abbr": "OH",
+    "slug": "ohio",
+    "description": "Remote product designer for Ohio teams. Explore specialist workflows and internal product design with Isabel Solis, available to work remotely from Texas.",
+    "subject": "specialist workflows and internal product design",
+    "sectors": [
+      "Industrial Equipment",
+      "Automotive Components"
+    ],
+    "lead": "For an Ohio company hiring a remote designer, I’m interested in software that supports people doing specialist work. An equipment or automotive workflow may involve decisions that are obvious to an experienced colleague but barely represented in the interface.",
+    "focusTitle": "Bring the hidden decisions into the product",
+    "focus": "I would follow one task closely enough to see where someone pauses to make a judgment outside the system. The next question is whether the product can support that decision without pretending to replace expertise. That might mean showing a relationship or a useful exception, rather than adding another mandatory step.",
+    "remote": "I can collaborate from Texas with your Ohio team through realistic task reviews. I’d keep the assumptions open to correction and give engineering a prototype that explains behavior, rather than only showing a finished arrangement of screens.",
+    "examples": [
+      {
+        "project": "webmd-pharma",
+        "section": "research-and-early-thinking",
+        "note": "My medication-information work is a cross-domain example of designing around detail that matters to the task."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how I approach a common foundation without assuming every situation should use an identical solution."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Ohio investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Ohio-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Oklahoma",
+    "abbr": "OK",
+    "slug": "oklahoma",
+    "description": "Remote product designer for Oklahoma teams. Explore energy products and cross-team service decisions with Isabel Solis, available to work remotely from Texas.",
+    "subject": "energy products and cross-team service decisions",
+    "sectors": [
+      "Energy",
+      "Aerospace"
+    ],
+    "lead": "I’m based in nearby Texas and available for remote work with Oklahoma companies. For a team building an energy or aerospace-related product, I’d be interested in the point where a technical process needs to make sense to someone outside the team that created it.",
+    "focusTitle": "A specialist process still needs a clear entry point",
+    "focus": "I would examine what someone needs to know before they can make a useful request. If the interface assumes they already understand the internal process, it may collect an answer that looks complete but needs to be clarified later. Working through that mismatch can improve the conversation as well as the form.",
+    "remote": "Remote collaboration from DFW would give your Oklahoma team a shared prototype to review between conversations. We could use it to examine the same request from the customer’s perspective and from the person responsible for responding.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius explores how to gather preferences before introducing the next person in a service."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa offers another example of translating an established process into an approachable digital resource."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "ui-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Oklahoma investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Oklahoma-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Oregon",
+    "abbr": "OR",
+    "slug": "oregon",
+    "description": "Remote product designer for Oregon teams. Explore product workflow fit and practical prototyping with Isabel Solis, available to work remotely from Texas.",
+    "subject": "product workflow fit and practical prototyping",
+    "sectors": [
+      "Software & IT Services",
+      "Electronic Components"
+    ],
+    "lead": "For an Oregon company looking for a remote designer, I can help explore how a new capability belongs inside the product people already use. A useful idea can lose its appeal if adopting it means creating a second way of managing the same task.",
+    "focusTitle": "Fit the feature to the work",
+    "focus": "I would start by watching where the need appears in an existing workflow. Then I’d prototype the smallest useful version in context. On software projects, working in the actual codebase with Claude and ChatGPT helps me examine the design against the frameworks engineering will use, rather than leave that discovery until later.",
+    "remote": "I’d work from Texas and agree on useful review overlap with your Oregon team. The working prototype would remain available between calls so someone could try the behavior and bring a concrete observation to the discussion.",
+    "examples": [
+      {
+        "project": "digi",
+        "section": "understanding-the-workflow",
+        "note": "Digi offers a direct example of designing a tool around the workflow it needs to join."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic is relevant to making a new capability feel connected to the rest of a product."
+      }
+    ],
+    "skills": [
+      "ai",
+      "custom-figma-plugins"
+    ],
+    "source": {
+      "title": "SelectUSA: Oregon investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Oregon-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Pennsylvania",
+    "abbr": "PA",
+    "slug": "pennsylvania",
+    "description": "Remote product designer for Pennsylvania teams. Explore specialist content and usable product structure with Isabel Solis, available to work remotely from Texas.",
+    "subject": "specialist content and usable product structure",
+    "sectors": [
+      "Pharmaceuticals",
+      "Software & IT Services"
+    ],
+    "lead": "I’m available remotely for Pennsylvania companies working with information that needs careful interpretation. My healthcare experience is a useful starting point for a team that wants a product to remain accurate while becoming easier to navigate.",
+    "focusTitle": "The structure has to respect the subject",
+    "focus": "I would look at how people move between an initial question and the detail they need to answer it. In a pharmaceutical or software product, the distinction between two pieces of content may be essential. The design needs to make that distinction understandable without making someone read the entire system before they can begin.",
+    "remote": "I’d collaborate from DFW and bring specific reading tasks into reviews with your Pennsylvania team. Subject experts could respond to the interpretation itself, while engineering could examine how the interaction would behave with real content.",
+    "examples": [
+      {
+        "project": "webmd-pharma",
+        "section": "from-design-to-live-product",
+        "note": "The medication-reference project is directly relevant to organizing detailed subject matter around a person’s question."
+      },
+      {
+        "project": "webmd-search",
+        "section": "designing-a-clearer-search-experience",
+        "note": "WebMD Search shows how the presentation of information can support a decision about what to read next."
+      }
+    ],
+    "skills": [
+      "ui-design",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: Pennsylvania investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Pennsylvania-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Rhode Island",
+    "abbr": "RI",
+    "slug": "rhode-island",
+    "description": "Remote product designer for Rhode Island teams. Explore health products and understandable interactions with Isabel Solis, available to work remotely from Texas.",
+    "subject": "health products and understandable interactions",
+    "sectors": [
+      "Medical Devices",
+      "Software & IT Services"
+    ],
+    "lead": "For a Rhode Island company hiring remotely, I bring an interest in the relationship between an interface and the person relying on it. A medical-device or software team may need to explain a result without assuming the user shares the team’s background knowledge.",
+    "focusTitle": "Ask what someone thinks the result means",
+    "focus": "I would test the interpretation of a screen as well as whether someone can find the right control. A person can complete a task successfully and still walk away with the wrong understanding. Research needs to leave room for that distinction, particularly when the next step happens outside the product.",
+    "remote": "I can work with your Rhode Island team remotely from Texas. I’d keep observations tied to the relevant prototype so a later design discussion can return to what someone understood, rather than only what they clicked.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "research-and-early-thinking",
+        "note": "The WebMD study gives an example of examining how people approach health-related information."
+      },
+      {
+        "project": "webmd-pharma",
+        "section": "research-and-early-thinking",
+        "note": "My medication-reference work is relevant to the question of what an interface assumes its reader already knows."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Rhode Island investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Rhode%20Island-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "South Carolina",
+    "abbr": "SC",
+    "slug": "south-carolina",
+    "description": "Remote product designer for South Carolina teams. Explore manufacturing workflows and connected interface states with Isabel Solis, available to work remotely from Texas.",
+    "subject": "manufacturing workflows and connected interface states",
+    "sectors": [
+      "Industrial Equipment",
+      "Automotive Components"
+    ],
+    "lead": "I’m open to remote design work with South Carolina teams building products for an established operation. In equipment or automotive work, a status on a screen may represent something that another person is already doing elsewhere.",
+    "focusTitle": "Keep the digital state connected to the real work",
+    "focus": "I would trace what creates a status change and who needs to understand it. If the interface updates without explaining the consequence, people may keep checking through another channel. A useful design makes the relationship clearer, including what a person can do when the system is waiting on someone else.",
+    "remote": "Working from DFW, I’d use shared scenarios with your South Carolina team to examine those transitions. Written notes alongside the prototype would help people in different parts of the operation review the meaning of each state.",
+    "examples": [
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how repeated patterns can become a shared foundation rather than separate decisions on every screen."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa offers an example of keeping a digital resource connected to the wider context in which it is used."
+      }
+    ],
+    "skills": [
+      "design-systems",
+      "service-design"
+    ],
+    "source": {
+      "title": "SelectUSA: South Carolina investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/South%20Carolina-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "South Dakota",
+    "abbr": "SD",
+    "slug": "south-dakota",
+    "description": "Remote product designer for South Dakota teams. Explore customer questions and focused business software with Isabel Solis, available to work remotely from Texas.",
+    "subject": "customer questions and focused business software",
+    "sectors": [
+      "Business Services",
+      "Food & Beverages"
+    ],
+    "lead": "For a South Dakota company considering a remote designer, I can help a product team work through the customer questions its current experience does not quite answer. A service or food business may have a useful digital tool that still requires someone to explain it on every call.",
+    "focusTitle": "Find the explanation the product keeps outsourcing",
+    "focus": "I would begin with a question the team hears repeatedly and look at what happens just before the customer asks it. The answer may already be on the page but appear too late or use language the person does not recognize. That is something we can investigate before deciding the product needs a broader redesign.",
+    "remote": "I’d work with your South Dakota team remotely from Texas and share those task examples early. A focused prototype gives us a practical way to see whether a small change removes the uncertainty or merely moves it.",
+    "examples": [
+      {
+        "project": "webmd-search",
+        "section": "turning-research-into-direction",
+        "note": "The WebMD research shows how I connect observed uncertainty to a design direction."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa is relevant to making an existing resource more useful for the people who depend on it."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "ui-design"
+    ],
+    "source": {
+      "title": "SelectUSA: South Dakota investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/South%20Dakota-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Tennessee",
+    "abbr": "TN",
+    "slug": "tennessee",
+    "description": "Remote product designer for Tennessee teams. Explore guided processes and clearer product handoffs with Isabel Solis, available to work remotely from Texas.",
+    "subject": "guided processes and clearer product handoffs",
+    "sectors": [
+      "Automotive Components",
+      "Real Estate"
+    ],
+    "lead": "I’m available for remote roles with Tennessee companies whose digital experiences lead into a larger service. My work across the auto industry and real estate has made me pay attention to what happens when someone leaves the interface and speaks to another person.",
+    "focusTitle": "Do not make the customer carry the context alone",
+    "focus": "I would follow a customer’s choices through the handoff and ask what the next person actually receives. If the service starts by asking the same questions again, the product may be collecting information without putting it to work. Improving that connection can change which questions we ask in the first place.",
+    "remote": "From DFW, I’d review that journey with your Tennessee team using an end-to-end prototype. It would show the part handled by the interface and where a conversation needs to take over, so the boundary can be designed deliberately.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius provides a direct example of gathering buyer preferences before connecting with an agent."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "The Associa case study shows how a resource can support a service relationship rather than stand apart from it."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Tennessee investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Tennessee-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Texas",
+    "abbr": "TX",
+    "slug": "texas",
+    "description": "Remote product designer for Texas teams. Explore remote collaboration and prototypes in the codebase with Isabel Solis, available to work remotely from Texas.",
+    "subject": "remote collaboration and prototypes in the codebase",
+    "sectors": [
+      "Software & IT Services",
+      "Business Services"
+    ],
+    "lead": "I’m based in Dallas–Fort Worth and available for remote work with Texas companies, including teams in Austin, Houston, and San Antonio. Being in the same state does not mean we need to share an office to work closely on a product.",
+    "focusTitle": "Bring design and engineering into the same exploration",
+    "focus": "For a software team, I use Claude and ChatGPT to prototype directly in the product’s codebase. That lets me consider the existing frameworks while exploring an interaction with engineering. The work becomes a starting point we can examine together, with what we learn feeding back into the design before the direction is treated as settled.",
+    "remote": "We can work remotely across Texas and decide what meeting overlap is useful for the project. If your team is in DFW and wants to discuss in-person collaboration, the local service-area pages offer another starting point for that conversation.",
+    "examples": [
+      {
+        "project": "digi",
+        "section": "designing-the-experience",
+        "note": "Digi shows how I work through an interaction in the context of the tool it belongs to."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic is relevant to giving that exploration a foundation other designers can understand and extend."
+      }
+    ],
+    "skills": [
+      "ai",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Texas investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Texas-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Utah",
+    "abbr": "UT",
+    "slug": "utah",
+    "description": "Remote product designer for Utah teams. Explore software onboarding and useful product defaults with Isabel Solis, available to work remotely from Texas.",
+    "subject": "software onboarding and useful product defaults",
+    "sectors": [
+      "Software & IT Services",
+      "Real Estate"
+    ],
+    "lead": "For a Utah company hiring a remote designer, I’m interested in the gap between a person signing up and finding the product useful. An account can be technically ready while the customer is still unsure what they should do first.",
+    "focusTitle": "The first useful moment deserves design attention",
+    "focus": "I would look for the task that gives a new user a meaningful result, then examine what the product asks them to do before reaching it. A guided experience should introduce the right amount of information at the right time. Asking every possible preference early can postpone the reason someone came to the product.",
+    "remote": "I can collaborate from Texas with your Utah team through a working onboarding prototype. Remote reviews would focus on what a new user understands at each point, with the decisions documented for colleagues who join the discussion later.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "Homegenius explores when to ask for preferences within a guided experience."
+      },
+      {
+        "project": "digi",
+        "section": "understanding-the-workflow",
+        "note": "Digi offers a focused example of introducing a capability where someone already has a reason to use it."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: Utah investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Utah-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Vermont",
+    "abbr": "VT",
+    "slug": "vermont",
+    "description": "Remote product designer for Vermont teams. Explore specialist products and thoughtful interaction details with Isabel Solis, available to work remotely from Texas.",
+    "subject": "specialist products and thoughtful interaction details",
+    "sectors": [
+      "Medical Devices",
+      "Software & IT Services"
+    ],
+    "lead": "I’m available remotely for Vermont companies that need careful design work in a focused product team. In medical-device or software work, a small interaction can carry more meaning than its size on the screen suggests.",
+    "focusTitle": "Look closely at the moment someone has to judge",
+    "focus": "I would examine a specific decision rather than start with a broad redesign proposal. What tells the person an action has worked, and what do they think will happen next? A well-considered confirmation can matter as much as the control itself when someone needs confidence before continuing.",
+    "remote": "Working from DFW, I’d share those detailed interactions with your Vermont team early. A prototype lets people respond to the behavior, while a short explanation preserves the reasoning behind choices that might otherwise seem purely visual.",
+    "examples": [
+      {
+        "project": "webmd-pharma",
+        "section": "from-design-to-live-product",
+        "note": "The medication-reference project is relevant to the care required when an interface presents detailed health information."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how attention to small patterns can support a more coherent product."
+      }
+    ],
+    "skills": [
+      "ui-design",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Vermont investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Vermont-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Virginia",
+    "abbr": "VA",
+    "slug": "virginia",
+    "description": "Remote product designer for Virginia teams. Explore software workflows and clear team decisions with Isabel Solis, available to work remotely from Texas.",
+    "subject": "software workflows and clear team decisions",
+    "sectors": [
+      "Software & IT Services",
+      "Communications"
+    ],
+    "lead": "For a Virginia company opening a remote design role, I can help work through products whose complexity has grown with the organization. A software or communications tool may have several reasonable ways of doing the same thing, leaving people unsure which one they should choose.",
+    "focusTitle": "Make the product’s rules understandable",
+    "focus": "I would compare the paths people take through a task and ask why each variation exists. Some differences reflect a real need; others are the result of separate decisions made over time. Understanding that history lets us improve consistency without removing a capability someone still relies on.",
+    "remote": "I’d collaborate remotely from Texas and make those comparisons visible to your Virginia team. A shared prototype and an explicit decision record help colleagues review the tradeoffs without needing to be present for every discussion.",
+    "examples": [
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic gives a view into how I structure a shared design foundation."
+      },
+      {
+        "project": "digi",
+        "section": "key-design-decisions",
+        "note": "Digi shows how I work through choices within a focused software experience."
+      }
+    ],
+    "skills": [
+      "design-systems",
+      "design-ops"
+    ],
+    "source": {
+      "title": "SelectUSA: Virginia investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Virginia-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Washington",
+    "abbr": "WA",
+    "slug": "washington",
+    "description": "Remote product designer for Washington teams. Explore connected software experiences and product exploration with Isabel Solis, available to work remotely from Texas.",
+    "subject": "connected software experiences and product exploration",
+    "sectors": [
+      "Software & IT Services",
+      "Business Services"
+    ],
+    "lead": "I’m available for remote work with Washington companies, including software teams in Seattle and Bellevue. I’m interested in products where a person moves between several related tasks and expects the experience to remember the context.",
+    "focusTitle": "A connected product should feel connected",
+    "focus": "I would follow a task across the boundaries between features. Does a useful choice carry forward, or does the person have to explain it again? Prototyping in the actual codebase with Claude and ChatGPT helps me explore those transitions alongside engineering and see what the existing frameworks make possible.",
+    "remote": "From DFW, I’d agree on working overlap with your Washington team and keep the prototype available between reviews. Written context would explain the question we are testing, so trying an alternative does not depend on catching the next live meeting.",
+    "examples": [
+      {
+        "project": "digi",
+        "section": "designing-the-experience",
+        "note": "Digi is an example of fitting a focused interaction into the environment someone already uses."
+      },
+      {
+        "project": "sf-standard",
+        "section": "designing-around-the-reading-experience",
+        "note": "The reading concept considers the connection between discovering one piece of content and deciding where to go next."
+      }
+    ],
+    "skills": [
+      "ai",
+      "product-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Washington investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Washington-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "West Virginia",
+    "abbr": "WV",
+    "slug": "west-virginia",
+    "description": "Remote product designer for West Virginia teams. Explore operational services and understandable next steps with Isabel Solis, available to work remotely from Texas.",
+    "subject": "operational services and understandable next steps",
+    "sectors": [
+      "Energy",
+      "Industrial Equipment"
+    ],
+    "lead": "For a West Virginia company hiring remotely, I can help a team look at the customer-facing side of a specialist process. An energy or equipment service may be familiar to the business while still leaving a customer unsure how to ask for the right help.",
+    "focusTitle": "Give a request enough context to move forward",
+    "focus": "I would look at what someone can reasonably know before they begin. If the interface asks for an internal term or a detail they cannot yet provide, the process may stall before the team can help. A useful design makes room for that uncertainty and explains how it will be resolved.",
+    "remote": "I’d work with your West Virginia team from Texas through shared request scenarios. We could examine where a digital step is useful and where a person needs to take over, leaving that reasoning visible for the team implementing the change.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "research-and-early-thinking",
+        "note": "Homegenius examines what someone understands before a guided inquiry asks for more information."
+      },
+      {
+        "project": "associa",
+        "section": "from-printed-guide-to-digital-resource",
+        "note": "Associa shows how I adapt a resource to the context in which a person will use it."
+      }
+    ],
+    "skills": [
+      "service-design",
+      "ux-research"
+    ],
+    "source": {
+      "title": "SelectUSA: West Virginia investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/West%20Virginia-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Wisconsin",
+    "abbr": "WI",
+    "slug": "wisconsin",
+    "description": "Remote product designer for Wisconsin teams. Explore technical workflows and readable business tools with Isabel Solis, available to work remotely from Texas.",
+    "subject": "technical workflows and readable business tools",
+    "sectors": [
+      "Industrial Equipment",
+      "Biotechnology"
+    ],
+    "lead": "I’m open to remote roles with Wisconsin companies working on specialist products. An equipment or biotechnology team may need an interface that supports expert judgment while giving a newer colleague enough context to participate.",
+    "focusTitle": "Help the next person understand the reasoning",
+    "focus": "I would look at the decisions an experienced user makes almost without noticing. The interface may be recording an outcome while leaving the reason behind it invisible. Making that context available can help a team discuss an exception or pick up a task without needing the original person to explain everything again.",
+    "remote": "From Texas, I’d review realistic scenarios with your Wisconsin colleagues and keep the reasoning beside the prototype. That gives the team a useful reference between meetings and makes it easier to spot where an interpretation needs correcting.",
+    "examples": [
+      {
+        "project": "webmd-pharma",
+        "section": "research-and-early-thinking",
+        "note": "The medication-reference work offers a cross-domain example of approaching specialist information carefully."
+      },
+      {
+        "project": "atomic",
+        "section": "designing-the-system",
+        "note": "Atomic shows how I organize decisions so the next designer has something understandable to build on."
+      }
+    ],
+    "skills": [
+      "ux-research",
+      "design-systems"
+    ],
+    "source": {
+      "title": "SelectUSA: Wisconsin investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Wisconsin-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  },
+  {
+    "name": "Wyoming",
+    "abbr": "WY",
+    "slug": "wyoming",
+    "description": "Remote product designer for Wyoming teams. Explore software services and clear product expectations with Isabel Solis, available to work remotely from Texas.",
+    "subject": "software services and clear product expectations",
+    "sectors": [
+      "Software & IT Services",
+      "Energy"
+    ],
+    "lead": "For a Wyoming company considering a remote designer, I’m interested in products that need to explain their value without making a customer learn the business first. A software or energy service can be well defined internally and still feel difficult to approach from outside.",
+    "focusTitle": "Let the first interaction set an honest expectation",
+    "focus": "I would look at what the product seems to promise when someone begins a task, then follow what actually happens. A small mismatch can make a service feel unreliable even if the process works as intended. The design should explain the commitment in language a person can use to decide whether to continue.",
+    "remote": "I can work remotely with your Wyoming team from DFW. A shared walkthrough would let us compare the expectation with the experience, while written notes keep the open questions available after a review ends.",
+    "examples": [
+      {
+        "project": "homegenius",
+        "section": "designing-a-more-guided-search",
+        "note": "The guided home search offers an example of introducing a service without asking someone to understand every part of it at once."
+      },
+      {
+        "project": "webmd-search",
+        "section": "key-design-decisions",
+        "note": "The WebMD decisions show how I consider what someone needs to recognize before choosing the next step."
+      }
+    ],
+    "skills": [
+      "product-design",
+      "service-design"
+    ],
+    "source": {
+      "title": "SelectUSA: Wyoming investment fact sheet",
+      "url": "https://www.trade.gov/sites/default/files/2026-08/Wyoming-508.pdf"
+    },
+    "modifiedOn": "2026-12-08"
+  }
+]

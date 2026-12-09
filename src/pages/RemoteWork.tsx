@@ -1,4 +1,5 @@
 import Breadcrumbs from '../components/Breadcrumbs'
+import RemoteStateDirectory from '../components/RemoteStateDirectory'
 import SiteNav from '../components/SiteNav'
 import SiteFooter from '../components/SiteFooter'
 import { DotBackground, PageTag } from '../components/ui'
@@ -64,6 +65,7 @@ export default function RemoteWork() {
         <h2 className="mb-4 text-[1.625rem] font-semibold">Explore the practice behind the work</h2>
         <p className="mb-4 leading-[1.8] text-[#444]">For more about how I approach a project, start with <Link to="/skills/product-design" className="underline underline-offset-4">product design</Link> or follow the evidence through my <Link to="/skills/ux-research" className="underline underline-offset-4">UX research</Link> work. My <Link to="/about/collaboration" className="underline underline-offset-4">approach to collaboration</Link> explains how I work through decisions with colleagues.</p>
       </section>
+      <RemoteStateDirectory />
       <section className="flex flex-col items-start gap-4 rounded-panel bg-[#e9dbec] p-6 md:p-10">
         <h2 className="text-[1.625rem] font-semibold">Have a remote role or project in mind?</h2>
         <p className="max-w-3xl leading-[1.8] text-[#444]">Tell me what your team is working on and where you could use a design perspective. We can discuss the role and what working together remotely would look like.</p>
