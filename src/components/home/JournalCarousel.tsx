@@ -50,7 +50,10 @@ export default function JournalCarousel() {
             <a key={post.title} href={post.url} target="_blank" rel="noreferrer" aria-label={`Read ${post.title} on Medium`} className="group flex w-full max-w-[26.75rem] shrink-0 snap-start flex-col items-start bg-white">
               <div className="relative aspect-[428.2578125/321.1875] w-full shrink-0 overflow-hidden rounded-panel">
                 {post.video ? (
-                  <AutoplayVideo src={post.video} poster={post.image} label={`${post.title} article preview`} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <>
+                    <img loading="lazy" decoding="async" src={post.image} alt="" className="absolute inset-0 size-full object-cover" />
+                    <AutoplayVideo deferPoster src={post.video} poster={post.image} label={`${post.title} article preview`} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </>
                 ) : (
                   <img loading="lazy" decoding="async" alt="" src={post.image} className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                 )}

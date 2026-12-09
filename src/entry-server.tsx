@@ -1,6 +1,7 @@
 import { PassThrough } from 'node:stream'
 import { renderToPipeableStream } from 'react-dom/server'
 import App from './App'
+export { pageModuleForPath } from './App'
 export { publicPages, aliases, pageMetadata, publicHref, structuredData } from './lib/routes'
 
 /** Wait for lazy routes before emitting HTML; effects and unlocked views never run. */

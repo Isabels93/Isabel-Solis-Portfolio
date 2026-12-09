@@ -432,6 +432,30 @@ test('portfolio guide routes readers to real case-study evidence and remains in 
   for (const name of ['spotlight', 'filters', 'slideshows']) assert.ok(search.includes(`id="search-feature-panel-${name}"`), name)
 })
 
+test('each static document preloads its own page dependencies without downloading other pages', async () => {
+  const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'))
+  for (const [route, source] of [
+    ['', 'src/pages/Home.tsx'],
+    ['about/', 'src/pages/gen/About.tsx'],
+    ['portfolio/', 'src/pages/Portfolio.tsx'],
+    ['areas/remote/california/', 'src/pages/RemoteState.tsx'],
+  ]) {
+    const html = await readFile(`dist/${route}index.html`, 'utf8')
+    const visited = new Set()
+    function check(key) {
+      if (visited.has(key)) return
+      visited.add(key)
+      const chunk = manifest[key]
+      assert.ok(html.includes(`/assets/${chunk.file.split('/').pop()}`), `${route}: ${key}`)
+      for (const dependency of chunk.imports ?? []) check(dependency)
+    }
+    check(source)
+    for (const [key, chunk] of Object.entries(manifest)) {
+      if (chunk.isDynamicEntry && !visited.has(key)) assert.ok(!html.includes(`href="/${chunk.file}"`), `${route} does not preload ${key}`)
+    }
+  }
+})
+
 test('initial rendering uses self-hosted fonts and defers offscreen video sources', async () => {
   const html = await readFile('dist/index.html', 'utf8')
   const stylesheets = [...html.matchAll(/<link\b[^>]*href="([^"]+\.css)"[^>]*>/g)].map(match => match[1])

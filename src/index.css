@@ -687,63 +687,63 @@
   font-display: swap;
   font-style: normal;
   font-weight: 600;
-  src: url('/fonts/BricolageGrotesque-Semibold-14.woff2') format('woff2');
+  src: url('/fonts/BricolageGrotesque-site.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Hanken Grotesk:Bold';
   font-display: swap;
   font-style: normal;
   font-weight: 700;
-  src: url('/fonts/HankenGrotesk_wght__1.woff2') format('woff2');
+  src: url('/fonts/HankenGrotesk-site.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Hanken Grotesk:Medium';
   font-display: swap;
   font-style: normal;
   font-weight: 500;
-  src: url('/fonts/HankenGrotesk_wght__1.woff2') format('woff2');
+  src: url('/fonts/HankenGrotesk-site.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Hanken Grotesk:Regular';
   font-display: swap;
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/HankenGrotesk_wght__1.woff2') format('woff2');
+  src: url('/fonts/HankenGrotesk-site.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Hanken Grotesk:SemiBold';
   font-display: swap;
   font-style: normal;
   font-weight: 600;
-  src: url('/fonts/HankenGrotesk_wght__1.woff2') format('woff2');
+  src: url('/fonts/HankenGrotesk-site.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Manrope:Medium';
   font-display: swap;
   font-style: normal;
   font-weight: 500;
-  src: url('/fonts/Manrope_wght__1.woff2') format('woff2');
+  src: url('/fonts/Manrope-site.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Manrope:Regular';
   font-display: swap;
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/Manrope_wght__1.woff2') format('woff2');
+  src: url('/fonts/Manrope-site.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Manrope:SemiBold';
   font-display: swap;
   font-style: normal;
   font-weight: 600;
-  src: url('/fonts/Manrope_wght__1.woff2') format('woff2');
+  src: url('/fonts/Manrope-site.woff2') format('woff2');
 }
 @font-face {
   font-family: 'Montserrat:Regular';
   font-display: swap;
   font-style: normal;
   font-weight: 400;
-  src: url('/fonts/Montserrat-Regular.woff2') format('woff2');
+  src: url('/fonts/Montserrat-site.woff2') format('woff2');
 }
 
 @layer base {

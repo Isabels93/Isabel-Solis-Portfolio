@@ -1,0 +1,30 @@
+[
+  {
+    "source": "HankenGrotesk_wght__1.woff2",
+    "optimized": "HankenGrotesk-site.woff2",
+    "before": 57420,
+    "after": 49016,
+    "verifiedCharacters": 503
+  },
+  {
+    "source": "Manrope_wght__1.woff2",
+    "optimized": "Manrope-site.woff2",
+    "before": 53660,
+    "after": 38924,
+    "verifiedCharacters": 482
+  },
+  {
+    "source": "Montserrat-Regular.woff2",
+    "optimized": "Montserrat-site.woff2",
+    "before": 104640,
+    "after": 62680,
+    "verifiedCharacters": 872
+  },
+  {
+    "source": "BricolageGrotesque-Semibold-14.woff2",
+    "optimized": "BricolageGrotesque-site.woff2",
+    "before": 37888,
+    "after": 34712,
+    "verifiedCharacters": 499
+  }
+]

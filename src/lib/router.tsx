@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { basePath, normalizePath, pageMetadata, publicHref, structuredData } from './routes'
 
 const RouterContext = createContext<string>('/')
+const PreloadContext = createContext<(path: string) => Promise<unknown>>(async () => {})
 
 export function browserPath(): string {
   const pathname = window.location.pathname
@@ -15,7 +16,7 @@ export function migrateLegacyHash(): boolean {
   return true
 }
 
-export function RouterProvider({ children, initialPath = '/' }: { children: ReactNode; initialPath?: string }) {
+export function RouterProvider({ children, initialPath = '/', preloadPage = async () => {} }: { children: ReactNode; initialPath?: string; preloadPage?: (path: string) => Promise<unknown> }) {
   const [path, setPath] = useState(() => normalizePath(initialPath))
   const [isPending, startTransition] = useTransition()
   const pendingScroll = useRef<{ left: number; top: number } | null>(null)
@@ -99,13 +100,13 @@ export function RouterProvider({ children, initialPath = '/' }: { children: Reac
     setMeta('meta[name="robots"]', metadata.restricted || document.documentElement.dataset.discovery !== 'public' ? 'noindex, nofollow' : 'index, follow')
   }, [path])
 
-  return <RouterContext.Provider value={path}>
+  return <RouterContext.Provider value={path}><PreloadContext.Provider value={preloadPage}>
     {children}
     {isPending && <div role="status" className="fixed bottom-6 left-6 z-50 flex max-w-[calc(100%_-_6rem)] flex-wrap items-center gap-x-4 gap-y-2 rounded-detail border border-[#ddd7ff] bg-white px-4 py-3 text-[0.9375rem] shadow-md">
       <span>Opening page…</span>
       <a href={window.location.href} className="font-semibold text-[#4a3aff] underline underline-offset-4">Open page</a>
     </div>}
-  </RouterContext.Provider>
+  </PreloadContext.Provider></RouterContext.Provider>
 }
 
 export function usePath() { return useContext(RouterContext) }
@@ -119,10 +120,19 @@ export function navigate(to: string, { preserveScroll = false }: { preserveScrol
 
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'> & { to: string; preserveScroll?: boolean }
 
-export function Link({ to, children, onClick, preserveScroll = false, ...rest }: LinkProps) {
+export function Link({ to, children, onClick, onPointerEnter, onFocus, onPointerDown, preserveScroll = false, ...rest }: LinkProps) {
+  const preload = useContext(PreloadContext)
+  const warm = () => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    if (external || rest.download || (rest.target && rest.target !== '_self') || !navigator.onLine || connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? '')) return
+    if (normalizePath(to) !== browserPath()) void preload(normalizePath(to)).catch(() => {})
+  }
   const external = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(to)
   return (
     <a href={external ? to : publicHref(to)} {...(external ? { target: '_blank', rel: 'noreferrer' } : {})} {...rest}
+      onPointerEnter={event => { onPointerEnter?.(event); if (!event.defaultPrevented && event.pointerType === 'mouse') warm() }}
+      onFocus={event => { onFocus?.(event); if (!event.defaultPrevented) warm() }}
+      onPointerDown={event => { onPointerDown?.(event); if (!event.defaultPrevented && event.button === 0) warm() }}
       onClick={event => {
         onClick?.(event)
         if (external || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || rest.download || (rest.target && rest.target !== '_self')) return
