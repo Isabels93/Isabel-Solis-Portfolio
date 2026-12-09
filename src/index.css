@@ -73,6 +73,14 @@
   filter: drop-shadow(0 0.0625rem 0.0625rem rgb(0 0 0 / 22%)) drop-shadow(0 0.125rem 0.125rem rgb(0 0 0 / 12%));
 }
 
+.site-nav--unified > a,
+.site-nav--unified .site-nav-links a,
+.site-nav--unified .site-nav-toggle,
+.site-nav--unified #mobile-menu a {
+  background-color: #f3f5fd;
+  color: var(--site-body-text) !important;
+}
+
 @media (min-width: 640px) {
   .home-hero-artwork [data-hero-piece='avatar'] { translate: -2% 0; }
   .home-hero-artwork [data-hero-piece='ux-schedule'] { translate: 30% -3%; }
