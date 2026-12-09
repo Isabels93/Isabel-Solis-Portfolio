@@ -1,4 +1,5 @@
 import SiteNav from '../../components/SiteNav'
+import { Link } from '../../lib/router'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 
@@ -63,6 +64,7 @@ export default function Contact() {
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[2rem] min-w-full relative shrink-0 text-[#444] text-[1.125rem] md:text-[1.5rem] w-[min-content]">
                 Have a project in mind? Tell me what you’re working on and where you could use another perspective. I’d be glad to hear from you.
               </p>
+              <Link to="/recruiters" className="text-[1rem] font-medium text-[#4a3aff] underline underline-offset-4">Recruiting a designer? Get to know my work.</Link>
             </div>
           </div>
         </div>

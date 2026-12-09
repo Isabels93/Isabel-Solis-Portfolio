@@ -49,7 +49,7 @@ export function readingIndex(pages, metadataFor, guide, siteBase) {
   const available = pages.filter(page => !page.restricted)
   const markdownUrl = path => new URL('index.md', metadataFor(path).canonical).href
   const groups = [
-    ['Start here', page => ['/', '/about', '/guide', '/portfolio', '/journal', '/contact', '/skills', '/areas'].includes(page.path)],
+    ['Start here', page => ['/', '/about', '/guide', '/recruiters', '/portfolio', '/journal', '/contact', '/skills', '/areas'].includes(page.path)],
     ['Case studies and portfolio categories', page => page.path.startsWith('/portfolio/')],
     ['Design approaches', page => page.group === 'approach'],
     ['Design toolkit', page => page.group === 'toolkit'],

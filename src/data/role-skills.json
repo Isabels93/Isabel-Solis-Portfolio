@@ -61,7 +61,7 @@
       },
       {
         "title": "Make scope something a team can examine",
-        "text": "Homegenius asked buyers to share preferences before connecting with an agent. The sequence mattered: a question could be reasonable in isolation and still appear before someone was ready to answer it. Working through that flow taught me to examine the boundaries of a feature, including what happens after it ends.\n\nThat translates into a small, testable release. I would describe the buyer’s task and agree with engineering on the behavior needed to complete it. Acceptance criteria should make that agreement observable. When an interaction needs a working example, GitHub Copilot can help me explore it with an engineer before we commit to a larger implementation."
+        "text": "Homegenius asked buyers to share preferences before connecting with an agent. The sequence mattered: a question could be reasonable in isolation and still appear before someone was ready to answer it. Working through that flow taught me to examine the boundaries of a feature, including what happens after it ends.\n\nThat translates into a small, testable release. I would describe the buyer’s task and agree with engineering on the behavior needed to complete it. Acceptance criteria should make that agreement observable. I use Claude and ChatGPT to prototype interactions in the product’s actual codebase, with GitHub Copilot also supporting the code work. That gives engineering a head start and brings the existing framework into the scope discussion while the design can still change."
       },
       {
         "title": "Use the roadmap to explain the consequences",
@@ -157,7 +157,7 @@
       },
       {
         "title": "Find the dependency before it becomes the delay",
-        "text": "The Associa project took a familiar printed resource into a Webflow microsite. A change like that connects the structure of the content to how the site will be built. Reviewing those pieces together makes it easier to see what needs to be settled before implementation can move forward.\n\nIn a Project Manager role, I would turn that understanding into a delivery plan with a clear first release. Content approval would have an owner, and any unresolved decision would have a visible effect on the schedule. If scope changed, I would bring the consequence back to the team before quietly moving a deadline."
+        "text": "The Associa project took a familiar printed resource into a Webflow microsite. A change like that connects the structure of the content to how the site will be built. Reviewing those pieces together makes it easier to see what needs to be settled before implementation can move forward.\n\nIn a Project Manager role, I would turn that understanding into a delivery plan with a clear first release. Content approval would have an owner, and any unresolved decision would have a visible effect on the schedule. If scope changed, I would bring the consequence back to the team before quietly moving a deadline.\n\nMy current work with Claude and ChatGPT includes prototyping within the actual codebase. That gives a delivery discussion a working reference: engineering can examine the changes, identify what remains, and build on the prototype as the design develops."
       },
       {
         "title": "Make an AI-prepared update worth acting on",

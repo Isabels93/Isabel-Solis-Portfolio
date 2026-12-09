@@ -154,7 +154,7 @@ const details: ApproachDetails[] = [
   },
   {
     slug: 'prototyping-ai',
-    intro: "A prototype gives the team something to question before we commit to building it. I choose what to represent by asking what we need to find out. AI can help me explore a possibility, but the work still has to make sense in the context of the product.",
+    intro: "I use Claude and ChatGPT to prototype in the product’s actual codebase. Working with its frameworks lets me push a design while understanding what it asks of the implementation. The prototype gives engineering a head start and gives us a working experience to question while the design is still taking shape.",
     steps: [
       {
         title: 'Choose what the prototype needs to teach us',
@@ -172,12 +172,12 @@ const details: ApproachDetails[] = [
         example: { slug: 'atomic', text: "I spent two weeks iterating and testing Atomic before releasing it in the Figma Community. Trying the resource helped me question whether another designer would know how to pick it up and use it." },
       },
       {
-        title: 'Give AI-assisted exploration clear boundaries',
-        text: "I give an AI tool a focused question and treat its response as a draft to examine. A plausible suggestion can still rest on an assumption that is wrong for this product. I compare the idea with what we know and use a prototype when it needs to be tested through use.",
+        title: 'Prototype with the product’s framework in mind',
+        text: "I give Claude or ChatGPT context about the relevant code and work through a focused change using the patterns already in the application. I try the result and review it with engineering. That makes room for a more ambitious design without leaving its technical implications for someone else to discover later.",
         example: { slug: 'webmd-search', text: "WebMD Search provides a useful reference for that judgment. A proposed change should address a difficulty observed in the study, such as people missing information while scanning results." },
       },
     ],
-    outcomes: ['A prototype tied to a specific learning goal.', 'Observations and revisions that explain the next design decision.', "An explanation of how an AI-assisted idea was evaluated before it became a design decision."],
+    outcomes: ['A prototype tied to a specific learning goal.', 'Observations and revisions that explain the next design decision.', "A working codebase prototype engineering can review and develop further."],
     related: ['interaction-design', 'collaboration'], skills: ['ai', 'custom-figma-plugins'],
     reading: { title: 'Enhancing Design Thinking Workshops with ChatGPT', href: 'https://medium.com/design-bootcamp/enhancing-design-thinking-workshops-with-chatgpt-a-new-era-of-collaborative-problem-solving-93ab8bc834cc' },
   },

@@ -209,6 +209,170 @@
   line-height: 1.18;
 }
 
+/* Recruiter layouts follow the available content width, including the site's
+   larger-screen type scale, rather than switching every panel at one viewport. */
+.recruiter-hero-frame {
+  container: recruiter-hero / inline-size;
+}
+
+.recruiter-hero-card {
+  display: grid;
+  grid-template-areas: 'copy' 'portrait';
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4cqi, 3rem);
+}
+
+.recruiter-hero-copy {
+  grid-area: copy;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.recruiter-hero-heading {
+  grid-area: heading;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  min-width: 0;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.recruiter-hero-eyebrow {
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.recruiter-hero-title {
+  font-size: clamp(1.625rem, 8.5cqi, 3.25rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.recruiter-hero-summary {
+  grid-area: summary;
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.recruiter-hero-actions {
+  grid-area: actions;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.recruiter-hero-actions > a {
+  flex: 1 1 auto;
+}
+
+.recruiter-hero-availability {
+  grid-area: availability;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+}
+
+.recruiter-hero-portrait {
+  grid-area: portrait;
+  width: min(100%, 32rem);
+  margin-inline: auto;
+}
+
+.recruiter-hero-portrait img {
+  aspect-ratio: 5 / 6;
+}
+
+@container recruiter-hero (min-width: 40rem) {
+  .recruiter-hero-card {
+    grid-template-areas: 'copy portrait';
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 4cqi, 3rem);
+  }
+
+  .recruiter-hero-portrait {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: 0;
+    justify-self: end;
+  }
+
+  .recruiter-hero-actions > a {
+    flex: 0 1 auto;
+  }
+}
+
+.recruiter-evidence {
+  container: recruiter-evidence / inline-size;
+}
+
+.recruiter-evidence-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.recruiter-evidence-card {
+  flex-direction: column;
+}
+
+.recruiter-evidence-card > img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+
+@container recruiter-evidence (min-width: 36rem) {
+  .recruiter-evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recruiter-evidence-feature {
+    grid-column: 1 / -1;
+  }
+
+  .recruiter-evidence-feature > a {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .recruiter-evidence-feature img {
+    width: 42%;
+    flex-shrink: 0;
+  }
+}
+
+@container recruiter-evidence (min-width: 62rem) {
+  .recruiter-evidence-feature {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+
+  .recruiter-evidence-feature > a {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .recruiter-evidence-feature img {
+    width: 100%;
+  }
+
+  .recruiter-evidence-grid > article:not(.recruiter-evidence-feature) > a {
+    flex-direction: row;
+  }
+
+  .recruiter-evidence-grid > article:not(.recruiter-evidence-feature) img {
+    width: 34%;
+    flex-shrink: 0;
+    align-self: center;
+  }
+}
+
 @container about-hero (min-width: 52rem) {
   .about-hero-card {
     grid-template-columns: repeat(2, minmax(0, 1fr));

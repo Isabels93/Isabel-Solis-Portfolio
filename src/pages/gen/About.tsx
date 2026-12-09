@@ -43,6 +43,7 @@ export default function AboutMe() {
                   <PrimaryButton to="/about#toolkit" className="max-sm:w-full">My toolkit</PrimaryButton>
                 </div>
                 <SocialButtons />
+                <Link to="/recruiters" className="text-[0.9375rem] font-medium text-[#4a3aff] underline underline-offset-4">Hiring for a design role? Start here.</Link>
               </div>
               <div className="flex w-full min-w-0 justify-center">
                 <div className="about-hero-portrait relative w-full max-w-[14rem] shrink-0 md:max-w-[18rem]" data-about-portrait>

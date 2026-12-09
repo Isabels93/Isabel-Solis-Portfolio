@@ -49,8 +49,8 @@
     "label": "Prototyping + AI",
     "cardText": "Building enough of an idea to find out whether it deserves to go further.",
     "title": "Prototyping and AI exploration with a clear purpose",
-    "description": "How Isabel Solis chooses what a prototype needs to show, and where AI assistance helps her explore a question before testing it.",
+    "description": "How I prototype with Claude and ChatGPT in the product’s actual codebase, exploring design within its frameworks and giving engineering a head start.",
     "projectSlug": "digi",
-    "modifiedOn": "2026-12-07"
+    "modifiedOn": "2026-12-08"
   }
 ]
