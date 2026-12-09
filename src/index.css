@@ -62,7 +62,7 @@
   }
 
   .home-hero-title {
-    font-size: clamp(2rem, 3.9cqi, 3.4375rem);
+    font-size: clamp(1.875rem, 3.6cqi, 3.4375rem);
     line-height: 1.18;
     text-wrap: balance;
   }
