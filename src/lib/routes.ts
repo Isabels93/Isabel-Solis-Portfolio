@@ -33,14 +33,14 @@ export function publicHref(path: string): string {
 }
 
 const portrait = './assets/fbf7e.png'
-export const portfolioDescription = "I question the familiar way of doing things when it gets in someone’s way. These projects show how I work from that question toward a design people can use."
+export const portfolioDescription = "These case studies walk through how the work took shape. I share what I learned along the way and how it influenced the design decisions we made as a team."
 export const publicPages: PageMetadata[] = [
   { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Leader. I help make complex products easy for people to use.', image: portrait, modifiedOn: '2026-12-07' },
   ...categories.map(category => ({
     path: category.id === 'ux' ? '/portfolio' : `/portfolio/${category.id}`,
     title: category.id === 'ux' ? 'Portfolio' : category.label,
     description: portfolioDescription,
-    modifiedOn: '2026-12-07',
+    modifiedOn: '2026-12-08',
     image: caseStudies.find(project => project.category === category.id)!.thumb,
   })),
   { path: '/guide', title: 'Portfolio Guide', description: "Find a starting point in Isabel Solis’s portfolio, then follow the reasoning behind the work into the full case studies.", image: portrait, modifiedOn: '2026-12-07' },
