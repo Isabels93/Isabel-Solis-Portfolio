@@ -572,6 +572,11 @@
 }
 
 @media (any-pointer: fine) {
+  .visitor-cursor-enabled {
+    --figjam-cursor: url('/assets/visitor-arrow.svg') 2 2;
+    --site-pointer-cursor: url('/assets/visitor-pointer.svg') 12 4, pointer;
+  }
+
   body {
     cursor: var(--figjam-cursor), auto;
   }
@@ -581,9 +586,10 @@
   [role='button']:not([aria-disabled='true']),
   [role='link']:not([aria-disabled='true']),
   [role='tab']:not([aria-disabled='true']),
-  input:is([type='button'], [type='submit'], [type='reset']):not(:disabled),
+  input:is([type='button'], [type='submit'], [type='reset'], [type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']):not(:disabled),
+  select:not(:disabled),
   summary {
-    cursor: pointer;
+    cursor: var(--site-pointer-cursor, pointer);
   }
 
   button:disabled,
@@ -593,9 +599,36 @@
   }
 
   input,
-  textarea {
+  textarea,
+  [contenteditable='true'] {
     cursor: text;
   }
+
+  .visitor-cursor-enabled .case-study-media img[data-case-study-media='true'] {
+    cursor: var(--site-pointer-cursor, pointer) !important;
+  }
+}
+
+.visitor-cursor-label {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  z-index: 2147483646;
+  width: max-content;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 0 0.75rem 0.75rem 0.75rem;
+  background: #0d99ff;
+  color: #fff;
+  font-family: 'Hanken Grotesk:SemiBold', system-ui, sans-serif;
+  font-size: clamp(12px, 0.75rem, 18px);
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 0.125rem 0.25rem rgb(0 0 0 / 22%);
+  pointer-events: none;
+  user-select: none;
+  visibility: hidden;
+  transform: translate3d(-200px, -200px, 0);
 }
 
 .site-button {

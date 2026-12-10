@@ -6,6 +6,7 @@ import { useUnlocked } from './lib/access'
 import CaseStudyMedia from './components/CaseStudyMedia'
 import PageEntrance from './components/PageEntrance'
 import BackToTop from './components/BackToTop'
+import VisitorCursor from './components/VisitorCursor'
 import SectionNavigation from './components/SectionNavigation'
 import { publicPages } from './lib/routes'
 
@@ -98,6 +99,7 @@ export default function App({ initialPath = '/' }: { initialPath?: string }) {
     <RouterProvider initialPath={initialPath} preloadPage={preloadPage}>
       <Routes />
       <BackToTop />
+      <VisitorCursor />
     </RouterProvider>
   )
 }
