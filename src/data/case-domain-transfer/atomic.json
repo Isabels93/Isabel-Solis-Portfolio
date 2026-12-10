@@ -1,0 +1,35 @@
+{
+  "project": "atomic",
+  "premise": "Atomic explored how a reusable design resource can offer a dependable foundation while leaving room for a product’s own needs. The components mattered, but so did the explanation another designer would use to adapt them. That is a shared problem for teams building related experiences across a business.",
+  "evidence": {
+    "id": "designing-the-system",
+    "label": "Revisit the system foundations"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "A financial product family needs recognizable interaction patterns, while different tasks may call for different explanations. The system would need to show which foundations can be shared and give teams a reason to choose a specialized pattern when the decision calls for it."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A SaaS platform can grow into several tools with different workflows. I would examine which patterns should feel familiar across them and document when a team should adapt a pattern instead of forcing a new task into an old layout."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A vehicle brand may connect a configurator with ownership and service experiences. Shared visual foundations can make those touchpoints recognizable, while their different tasks still need room to influence the interaction design."
+    },
+    {
+      "domain": "Food",
+      "text": "A food business with ordering and staff-facing products may share brand foundations without sharing every interaction. The system needs to account for how each product is used, including the moments when a purpose-built pattern would serve the task better."
+    },
+    {
+      "domain": "Retail",
+      "text": "A retailer’s web store and in-store tools can benefit from common foundations. I would work through how those foundations support both experiences without assuming that a shopper’s task and an associate’s task should use the same interface."
+    }
+  ],
+  "perspective": {
+    "title": "Document a decision so another team can build on it",
+    "text": "A system becomes more useful when people understand the reason for a pattern and the circumstances that might justify changing it. Experience with a reusable Figma resource gives me a way to discuss consistency without equating it with making every screen alike.",
+    "adaptation": "I would learn the product family and involve the teams who would maintain and adopt the system. Domain-specific interactions would need their own research and documentation; shared tokens alone cannot settle those decisions."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "project": "webmd-pharma",
+  "premise": "The medication database required a way into dense reference material without removing the depth people might need. Making an interaction tool easier to recognize was part of that work. The underlying design problem is how to connect a particular question to the right detail within a complex product.",
+  "evidence": {
+    "id": "from-design-to-live-product",
+    "label": "Revisit the database experience"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "A person comparing account terms may arrive with one question about a charge or restriction. I would explore an entry point organized around that question, while preserving access to the complete terms and checking the presentation with the team responsible for the content."
+    },
+    {
+      "domain": "SaaS",
+      "text": "An administrator setting up an integration may need one answer buried in technical documentation. Bringing the relevant setting into the explanation could connect reading to action, while the full reference remains available for the next question."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A vehicle owner looking up a warning needs information that applies to their model. The reference needs to help them reach the relevant explanation and keep the broader manual accessible when the first answer raises another question."
+    },
+    {
+      "domain": "Food",
+      "text": "A supplier catalog can hold detailed ingredient information that a buyer needs for a specific menu decision. I would work through how to find the relevant record and clearly distinguish confirmed information from details that still need to be checked."
+    },
+    {
+      "domain": "Retail",
+      "text": "A specification page may already contain the answer to a buyer’s compatibility question. The design opportunity is to make that answer recognizable within the larger reference. A more useful hierarchy can matter more than a shorter page."
+    }
+  ],
+  "perspective": {
+    "title": "Keep useful complexity, improve the way into it",
+    "text": "This work changed my instinct to simplify by subtraction. Sometimes the information is necessary and the difficulty is finding the right part. That perspective can help a team question a redesign that removes detail people depend on simply because the page looks crowded.",
+    "adaptation": "The next step would be to learn which details people depend on in that reference. Working with subject specialists and testing realistic questions would give the hierarchy a basis in the new domain."
+  }
+}

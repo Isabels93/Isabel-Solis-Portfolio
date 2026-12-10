@@ -413,6 +413,42 @@ test('all public pages have one semantic main heading and case-study schema iden
   }
 })
 
+test('every case study explains domain transfer with distinct examples, working evidence links, and readable markup', async () => {
+  const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))
+  const examples = new Set()
+  assert.equal(Object.keys(sections).length, 11)
+  for (const slug of Object.keys(sections)) {
+    const content = JSON.parse(await readFile(`src/data/case-domain-transfer/${slug}.json`, 'utf8'))
+    const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
+    const markdown = await readFile(`dist/portfolio/${slug}/index.md`, 'utf8')
+    let section
+    walkNodes(parse(html), node => {
+      if (node.attrs?.some(attr => attr.name === 'data-domain-transfer' && attr.value === slug)) section = node
+    })
+    assert.ok(section, slug)
+    const text = normalizeText(nodeText(section))
+    assert.equal(content.project, slug)
+    assert.deepEqual(content.applications.map(item => item.domain), ['Finance', 'SaaS', 'Automotive', 'Food', 'Retail'])
+    for (const paragraph of [content.premise, ...content.applications.map(item => item.text), ...Object.values(content.perspective)]) {
+      assert.ok(text.includes(normalizeText(paragraph)), `${slug}: visible copy`)
+      assert.ok(normalizeText(markdown).includes(normalizeText(paragraph)), `${slug}: readable copy`)
+      assert.ok(!paragraph.includes('—'), `${slug}: no em dashes`)
+    }
+    for (const item of content.applications) {
+      assert.ok(!examples.has(item.text), `${slug}: examples are tailored to the project`)
+      examples.add(item.text)
+    }
+    assert.ok(html.includes(`href="/portfolio/${slug}/#${content.evidence.id}"`), slug)
+    assert.ok(html.includes(`id="${content.evidence.id}"`), slug)
+    assert.ok(sections[slug][content.evidence.id], `${slug}: registered evidence section`)
+    assert.ok(html.indexOf('id="across-domains"') < html.indexOf('<footer'), `${slug}: before footer`)
+    const graph = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])['@graph']
+    const work = graph.find(item => item['@type'] === 'CreativeWork')
+    assert.ok(work.hasPart.some(item => item.url === `https://isabelcsolis.com/portfolio/${slug}/#across-domains`), slug)
+  }
+  assert.equal(examples.size, 55)
+})
+
 test('portfolio guide routes readers to real case-study evidence and remains in the public sitemap', async () => {
   const data = JSON.parse(await readFile('src/data/portfolio-guide.json', 'utf8'))
   const html = await readFile('dist/guide/index.html', 'utf8')

@@ -1,3 +1,5 @@
+import CaseDomainTransfer from '../../components/CaseDomainTransfer'
+import domainTransfer from '../../data/case-domain-transfer/webmd-care.json'
 import CaseStudyHeading from '../../components/CaseStudyHeading'
 import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
@@ -345,7 +347,7 @@ export default function TheWebMdCareSaaSPlatform() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
-            <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="designing-around-the-healthcare-decision" data-case-section="" tabIndex={-1} className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
               Designing Around the Healthcare Decision
             </h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
@@ -454,6 +456,7 @@ export default function TheWebMdCareSaaSPlatform() {
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14993.webp" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />
         </div>
+        <CaseDomainTransfer content={domainTransfer} />
       </div>
       <SiteFooter withCopyright={false} />
       <SiteCopyright />

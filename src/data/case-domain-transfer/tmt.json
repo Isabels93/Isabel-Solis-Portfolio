@@ -1,0 +1,35 @@
+{
+  "project": "tmt",
+  "premise": "Train My Tongue connected provider-assigned activities to a mobile experience a patient could return to between appointments. The challenge was continuity over time, with an access model tied to the provider. That combination also appears in products where an expert helps someone follow an ongoing plan.",
+  "evidence": {
+    "id": "designing-a-guided-therapy-journey",
+    "label": "Revisit the guided practice journey"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "An education or budgeting program could help someone return to an agreed learning activity and see what comes next. Useful progress would need to reflect the purpose of the program, giving the next session a connection to what the person was working toward."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A SaaS adoption program might connect tasks agreed with a customer-success specialist to the work a customer completes between calls. I would investigate how to make the next useful task apparent and keep the shared plan understandable when someone returns."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A vehicle-care experience could help an owner follow up on guidance from a service team. The design question is how to keep the current task apparent when the product also holds a much broader library of maintenance information."
+    },
+    {
+      "domain": "Food",
+      "text": "A food-service training program may assign practice between supervised sessions. Someone needs to recognize the assigned activity when they return, with progress that gives the trainer useful context for the next session."
+    },
+    {
+      "domain": "Retail",
+      "text": "A retailer introducing new operational procedures could give staff a guided way to practice between team briefings. I would explore how the experience supports a return to the assigned work without relying on badges as the main reason to continue."
+    }
+  ],
+  "perspective": {
+    "title": "Design for a useful return, rather than another visit",
+    "text": "The therapy context gave engagement a specific purpose: helping someone continue assigned practice. That perspective can challenge a product discussion centered only on visits or streaks. I would bring the question of what a return enables, then work out whether the interface supports it.",
+    "adaptation": "I’d work with the team to understand who owns the plan and what useful progress looks like. That context would shape the sequence of activities and how the product helps someone prepare for the next session."
+  }
+}

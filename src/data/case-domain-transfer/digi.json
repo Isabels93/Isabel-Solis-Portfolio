@@ -1,0 +1,35 @@
+{
+  "project": "digi",
+  "premise": "Digi focused on a small interruption: leaving a design file to find an illustration, then bringing it back into the work. The broader problem is the effort of finding and using a resource across separate tools. It is especially relevant to software used as part of someone’s everyday workflow.",
+  "evidence": {
+    "id": "understanding-the-workflow",
+    "label": "Revisit the interrupted asset workflow"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "An analyst may move between a reference source and a report while checking figures. I would investigate where that switching creates repeated work and whether bringing the relevant context closer to the report would help, while keeping the source traceable."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A customer assembling a proposal may leave the product repeatedly to find approved material. An embedded resource picker could address that narrow task within the existing workflow, giving the customer a way to choose the material and get back to the proposal."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A service adviser looking up a part while writing a repair estimate has a similar handoff between finding something and using it. Studying lookup and insertion together could reveal where context is lost as the reference becomes part of the estimate."
+    },
+    {
+      "domain": "Food",
+      "text": "A menu-planning team may need ingredient or supplier information while building a dish. I would explore how to make the relevant reference available within that task, with a clear connection back to the source when details need checking."
+    },
+    {
+      "domain": "Retail",
+      "text": "A merchandiser building a promotion may repeatedly leave the working file to find approved product assets. An embedded picker could shorten that interruption and keep the information needed to use the asset correctly beside the choice."
+    }
+  ],
+  "perspective": {
+    "title": "Follow the interruption instead of adding another destination",
+    "text": "Designing a plugin made the surrounding workflow impossible to ignore. A standalone product view can hide the work someone does before and after using it. I would bring that wider view to another domain and ask whether a focused connection between tools would help more than a larger feature set.",
+    "adaptation": "I would observe the actual tools and work with engineering on what can be connected safely. A useful shortcut has to preserve the context people rely on, rather than hiding an important check along with the extra steps."
+  }
+}

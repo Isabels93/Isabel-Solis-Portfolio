@@ -1,0 +1,35 @@
+{
+  "project": "webmd-search",
+  "premise": "In WebMD Search, finding a result was only part of the problem. People also needed enough context to recognize whether it answered their question. That distinction matters wherever a search returns plausible options and leaves the person doing the hard work of deciding which one is useful.",
+  "evidence": {
+    "id": "designing-a-clearer-search-experience",
+    "label": "Revisit the search experience"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "Searching a financial help center for a fee should lead to the explanation for the account someone actually has. A useful result would communicate that context early, so a plausible match does not send them to guidance for a different situation."
+    },
+    {
+      "domain": "SaaS",
+      "text": "An employee searching a workspace may see documents with similar names but different owners or versions. Result previews could help them judge which item belongs to their current task, with filters grounded in how the team actually works."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A parts search can return an item with the right name that does not fit the vehicle. What counts as a useful result depends on compatibility. That information needs a place in the decision before someone opens or orders the part."
+    },
+    {
+      "domain": "Food",
+      "text": "Searching for a dish involves more than matching words on a menu. I would explore how the results communicate relevant ingredients and availability, then validate what people need to know before choosing where to order."
+    },
+    {
+      "domain": "Retail",
+      "text": "A shopper may search using a description rather than a catalog term. I would examine how search handles that vocabulary and how the result preview helps someone compare items without repeatedly opening pages that turn out to be unsuitable."
+    }
+  ],
+  "perspective": {
+    "title": "Question what a relevant result actually means",
+    "text": "Healthcare search gave me a reason to look past whether a query returned matches. In another domain, I would bring that same question to the team: what must someone understand before a result becomes useful? It creates room to reconsider familiar search patterns against the actual decision.",
+    "adaptation": "The useful filters and result details would come from research in that domain. For a parts catalog, for example, I would need to understand compatibility with the people responsible for the data before designing how it appears."
+  }
+}

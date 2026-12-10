@@ -1,0 +1,35 @@
+{
+  "project": "webmd-classroom",
+  "premise": "WebMD Classroom focused on helping a learner understand their place in a program and continue without losing the thread. The subject was health education, but the problem also belongs to any product that asks someone to build understanding over more than one visit.",
+  "evidence": {
+    "id": "designing-a-clearer-learning-path",
+    "label": "Revisit the learning-path design"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "Someone returning to a financial education program may need to remember how a lesson about borrowing connects to what they already covered. A visible learning sequence could help them pick up the reasoning without working through the course from the beginning."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A complex SaaS product often introduces features before a new customer knows when to use them. I would explore a learning path tied to the customer’s current task, with a clear way to resume after they return to their normal work."
+    },
+    {
+      "domain": "Automotive",
+      "text": "After a vehicle handover, an owner may need to learn a feature when they first encounter it. The course-navigation problem becomes a question of reaching the right guidance and understanding where to go next, often with only a phone at hand."
+    },
+    {
+      "domain": "Food",
+      "text": "A restaurant training program has to remain understandable across shifts. I would investigate how a team member resumes a topic and sees which material still needs attention, rather than treating every visit as the start of a new course."
+    },
+    {
+      "domain": "Retail",
+      "text": "A store associate may learn a new product range over several short sessions. Clear progress and lesson relationships could help them build on the previous session instead of repeatedly searching the training library for their place."
+    }
+  ],
+  "perspective": {
+    "title": "Make room for how learning happens at work",
+    "text": "An education product offers a useful perspective on onboarding. Instead of measuring the experience only by whether someone reached the last screen, I would ask whether they understood enough to continue when they came back. That can change what a team chooses to make prominent.",
+    "adaptation": "The sequence would need to fit the new audience’s knowledge and working conditions. I would work with the people responsible for the subject matter and test whether learners can resume independently in that setting."
+  }
+}

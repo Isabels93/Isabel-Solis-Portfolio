@@ -1,3 +1,5 @@
+import CaseDomainTransfer from '../components/CaseDomainTransfer'
+import domainTransfer from '../data/case-domain-transfer/webmd-search.json'
 import CaseStudyHeading from '../components/CaseStudyHeading'
 import CaseHeroFrame from '../components/CaseHeroFrame'
 import SearchFeatureTabs from '../components/SearchFeatureTabs'
@@ -416,6 +418,7 @@ export default function WebMdSearch() {
             </div>
           </div>
         </div>
+        <CaseDomainTransfer content={domainTransfer} />
       </div>
       <SiteFooter withCopyright={false} />
       <SiteCopyright />

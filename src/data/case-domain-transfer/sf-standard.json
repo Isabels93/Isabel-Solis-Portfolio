@@ -1,0 +1,35 @@
+{
+  "project": "sf-standard",
+  "premise": "The SF Standard concept asked what helps someone stay with information long enough to find it useful. A reader may need a quick overview before going deeper, or a definition without leaving the page. Those are reading and comprehension problems that show up well beyond a news product.",
+  "evidence": {
+    "id": "key-design-decisions",
+    "label": "Revisit the reading and content decisions"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "A person reading about a financial product may need to understand a term before they can judge an offer. Short explanations beside the relevant content could help them make sense of it, with the full detail still available when they need to go further."
+    },
+    {
+      "domain": "SaaS",
+      "text": "When someone opens a long release note or help article, they usually have a task in mind. The same attention to scanning could help them find the change that affects their work before deciding whether to read everything."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A vehicle comparison can become a wall of unfamiliar feature names. Here, the reading problem is understanding what a feature means in everyday use. An explanation close to the specification could help a buyer judge whether it matters to them."
+    },
+    {
+      "domain": "Food",
+      "text": "A recipe can serve someone checking ingredients and someone cooking from it. Designing for those different reading moments could mean a concise overview first, with explanations available when a step needs more context."
+    },
+    {
+      "domain": "Retail",
+      "text": "Product information has to help someone decide whether an item fits their needs. The same question about emphasis applies: which detail helps a person make that judgment, and where would an explanation save them another round of searching?"
+    }
+  ],
+  "perspective": {
+    "title": "Start with the moment someone needs an explanation",
+    "text": "Looking at a product page as a reading experience can reveal questions that a conventional purchase funnel overlooks. The connection I would bring from this work is an interest in how someone understands the material, before assuming that another prompt to continue will help.",
+    "adaptation": "I’d test the content with people making that specific decision. Their questions would help me judge where the reading approach carries over and where the new context calls for a different explanation."
+  }
+}

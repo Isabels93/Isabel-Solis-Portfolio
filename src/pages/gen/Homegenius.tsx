@@ -1,3 +1,5 @@
+import CaseDomainTransfer from '../../components/CaseDomainTransfer'
+import domainTransfer from '../../data/case-domain-transfer/homegenius.json'
 import CaseStudyHeading from '../../components/CaseStudyHeading'
 import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
@@ -431,6 +433,7 @@ export default function Homegenius() {
             </div>
           </div>
         </div>
+        <CaseDomainTransfer content={domainTransfer} />
       </div>
       <SiteFooter withCopyright={false} />
       <SiteCopyright />

@@ -1,3 +1,5 @@
+import CaseDomainTransfer from '../../components/CaseDomainTransfer'
+import domainTransfer from '../../data/case-domain-transfer/atomic.json'
 import CaseStudyHeading from '../../components/CaseStudyHeading'
 import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
@@ -394,6 +396,7 @@ export default function Atomic() {
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/15245.webp" className="shrink-0 w-full h-auto block rounded-detail" />
         </div>
+        <CaseDomainTransfer content={domainTransfer} />
       </div>
       <SiteFooter withCopyright={false} />
       <SiteCopyright />
