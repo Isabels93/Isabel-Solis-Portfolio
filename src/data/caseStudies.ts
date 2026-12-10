@@ -10,6 +10,8 @@ export type CaseStudy = {
   blurb: string
   thumb: string
   video: string
+  /** Native video ratio reserves the correct frame before playback starts. */
+  previewAspectRatio: string
   company?: CompanyLogoKey
   category: CaseCategory
   /** Route used by the "View Case Study" link; external entries open in a new tab. */
@@ -33,6 +35,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "For The San Francisco Standard, I followed the reader’s journey beyond opening an article to ask what would make the next story worth exploring.",
     thumb: './assets/thumbs/sf-standard.jpg',
     video: './assets/video/sf-standard.mp4',
+    previewAspectRatio: '720 / 720',
     category: 'ux',
     to: '/portfolio/sf-standard',
     cta: 'View Case Study',
@@ -46,6 +49,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "The WebMD research showed where people struggled to recognize a useful result. I used those observations to rethink the search page.",
     thumb: './assets/thumbs/webmd-search.jpg',
     video: './assets/video/webmd-search.mp4',
+    previewAspectRatio: '962 / 720',
     category: 'ux',
     to: '/portfolio/webmd-search',
     cta: 'View Case Study',
@@ -59,6 +63,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "I worked on how WebMD Classroom guides someone through a lesson, with particular attention to the point where they need to continue.",
     thumb: './assets/thumbs/webmd-classroom.jpg',
     video: './assets/video/classroom.mp4',
+    previewAspectRatio: '1104 / 720',
     category: 'ux',
     to: '/portfolio/webmd-classroom',
     cta: 'View Case Study',
@@ -72,6 +77,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "I worked on WebMD’s drug database so people could get to a specific answer without losing access to the detail around it.",
     thumb: './assets/thumbs/webmd-pharma.jpg',
     video: './assets/video/pharma.mp4',
+    previewAspectRatio: '962 / 720',
     category: 'ux',
     to: '/portfolio/webmd-pharma',
     cta: 'View Case Study',
@@ -85,6 +91,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "The Homegenius questions collect information for a conversation with an agent. I designed the flow with that next step in mind.",
     thumb: './assets/thumbs/homegenius.jpg',
     video: './assets/video/homegenius.mp4',
+    previewAspectRatio: '962 / 720',
     category: 'ux',
     to: '/portfolio/homegenius',
     cta: 'View Case Study',
@@ -98,6 +105,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "I adapted The Associa Book for a responsive digital format, with familiar content structures and PDF access for teams working across locations.",
     thumb: './assets/thumbs/associa.jpg',
     video: './assets/video/associa-book.mp4',
+    previewAspectRatio: '962 / 720',
     category: 'ux',
     to: '/portfolio/associa',
     cta: 'View Case Study',
@@ -111,6 +119,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "I worked through the choices a patient makes before booking care and how WebMD could support the transition into scheduling.",
     thumb: './assets/thumbs/webmd-care.jpg',
     video: './assets/video/webmd-care.mp4',
+    previewAspectRatio: '962 / 720',
     category: 'product',
     to: '/portfolio/webmd-care',
     cta: 'View Case Study',
@@ -124,6 +133,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "I adapted WebMD’s medication experience for smaller screens, where finding a particular detail needs a different layout.",
     thumb: './assets/thumbs/webmd-pharma-app.jpg',
     video: './assets/video/pharma-app.mp4',
+    previewAspectRatio: '962 / 720',
     category: 'product',
     to: '/portfolio/webmd-pharma',
     cta: 'View Case Study',
@@ -136,6 +146,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "I designed the Train My Tongue mobile experience around the practice a provider assigns and how a patient returns to it between visits.",
     thumb: './assets/thumbs/tmt.jpg',
     video: './assets/optimized/tmt-motion.mp4',
+    previewAspectRatio: '500 / 400',
     category: 'product',
     to: '/portfolio/tmt',
     cta: 'View Case Study',
@@ -148,6 +159,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "I built Digi to bring asset browsing and illustration selection into Figma, reducing the need to switch tools.",
     thumb: './assets/thumbs/digi.jpg',
     video: './assets/video/digi.mp4',
+    previewAspectRatio: '1058 / 720',
     category: 'figma',
     to: '/portfolio/digi',
     cta: 'View In Figma',
@@ -160,6 +172,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "A virtual Crazy 8s resource that gives a remote team a shared structure for sketching ideas and comparing the results.",
     thumb: './assets/thumbs/crazy8.jpg',
     video: './assets/video/crazy8.mp4',
+    previewAspectRatio: '1280 / 662',
     category: 'figma',
     to: 'https://www.figma.com/community',
     cta: 'View In Figma',
@@ -172,6 +185,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "Atomic brings reusable Figma components and documentation into a flexible foundation that can adapt to different products.",
     thumb: './assets/thumbs/atomic.jpg',
     video: './assets/video/atomic.mp4',
+    previewAspectRatio: '1280 / 662',
     category: 'figma',
     to: '/portfolio/atomic',
     cta: 'View In Figma',
@@ -184,6 +198,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: "For the Gin House Jazz Club in Del Rio, I drew on the building’s history to develop a logo and identity that connect its past with a new audience.",
     thumb: './assets/thumbs/gin-house.jpg',
     video: './assets/video/gin-house.mp4',
+    previewAspectRatio: '854 / 720',
     category: 'brand',
     to: '/portfolio/gin-house',
     cta: 'View Case Study',
