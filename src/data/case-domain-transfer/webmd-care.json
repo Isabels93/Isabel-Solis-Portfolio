@@ -1,0 +1,35 @@
+{
+  "project": "webmd-care",
+  "premise": "WebMD Care addressed the transition from comparing providers to making an appointment. A search result still needed to give someone a reason to choose it, and the booking step needed to carry that choice forward. The same break in continuity appears in many service marketplaces.",
+  "evidence": {
+    "id": "designing-around-the-healthcare-decision",
+    "label": "Revisit provider selection and scheduling"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "A person choosing a financial adviser may need to understand the service offered before booking a conversation. I would investigate which information helps them decide whom to contact and preserve that context when they move into scheduling."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A customer choosing a SaaS implementation partner faces more than a directory search. They need a way to judge whether the provider fits their situation, then carry what they have established into an enquiry without explaining everything again."
+    },
+    {
+      "domain": "Automotive",
+      "text": "Before selecting a service appointment, an owner needs to know whether the workshop supports their vehicle. Suitability belongs in the booking journey alongside availability, so choosing a time does not leave an important question unresolved."
+    },
+    {
+      "domain": "Food",
+      "text": "A restaurant reservation begins with deciding whether the venue fits the occasion. Useful details should support that choice, with the selected venue and preferences carried into the reservation step."
+    },
+    {
+      "domain": "Retail",
+      "text": "A retailer offering installation or consultations needs to explain what a service includes before asking someone to book it. This work transfers to the point where product research becomes a service appointment, including the context the store needs to keep."
+    }
+  ],
+  "perspective": {
+    "title": "Look at the decision between discovery and booking",
+    "text": "A booking flow can be mechanically simple and still begin too soon for the person using it. The provider-selection work makes me ask what someone needs to understand before committing. That is a useful question to bring to a marketplace that already assumes its scheduling pattern is settled.",
+    "adaptation": "I would learn how suitability and availability are determined in the new service. Research would need to include the people delivering it, because the promise made during selection has to survive the actual appointment."
+  }
+}

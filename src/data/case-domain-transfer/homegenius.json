@@ -1,0 +1,35 @@
+{
+  "project": "homegenius",
+  "premise": "Homegenius turned an early, fairly open-ended intention into useful context for a conversation with an agent. The questions needed a reason to exist beyond completing a form. That problem appears wherever a digital experience prepares someone for advice or a more considered purchase.",
+  "evidence": {
+    "id": "designing-a-more-guided-search",
+    "label": "Revisit the guided question sequence"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "Before a conversation with a financial specialist, an intake flow could help someone explain what they want to accomplish without asking them to select a product too early. I would use each question to prepare a more useful discussion, not presume that the form can make the decision for them."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A SaaS setup flow can ask for detailed configuration before a customer has tried the product. This is another sequencing problem: which answers help someone begin, and which decisions become more useful after they have had a chance to do the work?"
+    },
+    {
+      "domain": "Automotive",
+      "text": "A person considering a vehicle may understand their daily travel better than their preferred technical specification. I would explore questions grounded in those needs and carry the answers into the conversation with a dealer, so the buyer does not have to start over."
+    },
+    {
+      "domain": "Food",
+      "text": "An event catering enquiry needs enough context for a useful response, but the customer may not have a complete plan. Early questions could help the conversation develop, leaving room to work out the finer details with the catering team."
+    },
+    {
+      "domain": "Retail",
+      "text": "A shopper planning a room may know how they want to use it before choosing products. A guided consultation could build from that intention, then carry the context into an appointment with a store specialist."
+    }
+  ],
+  "perspective": {
+    "title": "Give a question a purpose beyond collecting an answer",
+    "text": "Working on the agent handoff made me pay attention to what happens after a form is submitted. In another domain, that perspective can move the discussion from collecting more information to asking what would make the next interaction more useful for both people.",
+    "adaptation": "I would map the actual handoff with the people receiving the enquiry and test whether the questions fit how customers think. The next conversation, rather than the completion rate alone, would help judge the design."
+  }
+}

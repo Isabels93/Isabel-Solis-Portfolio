@@ -1,0 +1,35 @@
+{
+  "project": "gin-house",
+  "premise": "The Gin House identity began with something particular to the venue: its historic building. Research helped turn that context into a visual direction. The connection to other domains is how to find a brand’s own source of meaning before reaching for the visual language its competitors already use.",
+  "evidence": {
+    "id": "designing-the-identity",
+    "label": "Revisit the identity development"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "A community financial business may want its identity to reflect a relationship with a place. Research could establish what that relationship actually means to customers and whether a local reference gives the visual identity a credible direction."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A SaaS company can begin to look interchangeable with products that solve quite different problems. I would explore what is distinctive about its purpose and audience, then use those findings to give the identity a direction beyond familiar technology imagery."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A specialist automotive business may have a history that explains why customers choose it. Understanding which parts of that story still matter could give the identity a foundation that feels relevant to the business today."
+    },
+    {
+      "domain": "Food",
+      "text": "A restaurant or food producer may draw meaning from its location or family history. The useful enquiry is what makes that connection specific to this business, and how it could guide an identity across the places customers encounter it."
+    },
+    {
+      "domain": "Retail",
+      "text": "An independent retailer may have a story that customers recognize but its current identity does not express. I would investigate that story with the business and its audience, then explore a direction grounded in what makes the shop distinctive."
+    }
+  ],
+  "perspective": {
+    "title": "Find a starting point that belongs to the business",
+    "text": "The building gave Gin House a direction that a generic venue identity would have missed. Bringing experience from another domain can help a team pause before adopting a category’s familiar look. The useful contribution is a different line of enquiry, followed by research that tests whether it has meaning.",
+    "adaptation": "I would check that the references are credible to the people who know the business and test the identity in its real applications. A distinctive idea still has to work for the audience it is meant to reach."
+  }
+}

@@ -59,7 +59,7 @@ export const publicPages: PageMetadata[] = [
   ...remoteStates.map(state => ({ path: `/areas/remote/${state.slug}`, title: `Remote product designer for ${state.name} teams`, documentTitle: `Remote Product Designer for ${state.name} Teams | Isabel Solis`, description: state.description, image: './assets/isabel-ollie-home-1086.webp', group: 'locations' as const, modifiedOn: state.modifiedOn })),
   ...locations.map(city => ({ path: `/areas/${city.slug}`, title: `Product design and UX research in ${city.name}, Texas`, documentTitle: `Product Designer in ${city.name}, TX | Isabel Solis`, description: city.description, image: portrait, group: 'locations' as const, modifiedOn: city.modifiedOn })),
   ...caseStudies.filter((project, index, projects) => project.to.startsWith('/portfolio/') && projects.findIndex(other => other.to === project.to) === index)
-    .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb, modifiedOn: '2026-12-07' })),
+    .map(project => ({ path: project.to, title: project.title, description: project.blurb, image: project.thumb, modifiedOn: '2026-12-10' })),
 ]
 
 export const notFoundMetadata: PageMetadata = { path: '/404', title: 'Page not found', description: 'That page could not be found. Explore Isabel Solis’s current portfolio or return to the homepage.', image: portrait, restricted: true }

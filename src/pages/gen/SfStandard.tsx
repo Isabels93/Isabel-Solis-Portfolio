@@ -1,3 +1,5 @@
+import CaseDomainTransfer from '../../components/CaseDomainTransfer'
+import domainTransfer from '../../data/case-domain-transfer/sf-standard.json'
 import CaseStudyHeading from '../../components/CaseStudyHeading'
 import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
@@ -523,6 +525,7 @@ export default function SfStandard() {
             </div>
           </div>
         </div>
+        <CaseDomainTransfer content={domainTransfer} />
       </div>
       <SiteFooter withCopyright={false} />
       <SiteCopyright />

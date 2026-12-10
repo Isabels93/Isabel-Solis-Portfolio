@@ -1,3 +1,5 @@
+import CaseDomainTransfer from '../../components/CaseDomainTransfer'
+import domainTransfer from '../../data/case-domain-transfer/associa.json'
 import CaseStudyHeading from '../../components/CaseStudyHeading'
 import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
@@ -388,6 +390,7 @@ export default function AssociaBook() {
           </div>
           <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14892.webp" className="h-[25rem] shrink-0 w-full max-w-[37.5rem] object-cover block rounded-detail" />
         </div>
+        <CaseDomainTransfer content={domainTransfer} />
       </div>
       <SiteFooter withCopyright={false} />
       <SiteCopyright />

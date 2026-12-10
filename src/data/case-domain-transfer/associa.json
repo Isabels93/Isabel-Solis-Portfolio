@@ -1,0 +1,35 @@
+{
+  "project": "associa",
+  "premise": "The Associa Book moved an established printed reference into a responsive digital experience. Existing readers already knew its organization, so familiarity was something to preserve. The transferable challenge is making working knowledge easier to reach without disrupting the way people already understand it.",
+  "evidence": {
+    "id": "from-printed-guide-to-digital-resource",
+    "label": "Revisit the print-to-digital decisions"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "An adviser may need to find an explanation during a customer conversation rather than after returning to a desk. The reference would need to support that moment and make it clear whether the material in front of them is the current approved version."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A SaaS team moving documentation out of scattered files could retain useful categories its customers already recognize. I would investigate where that familiarity helps and where the digital format creates a better way to find an answer."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A dealership reference guide may be used both at a desk and beside a vehicle. Familiar organization could make the digital version easier to adopt, while clear model and version information would help someone find the right guidance."
+    },
+    {
+      "domain": "Food",
+      "text": "A restaurant team converting a printed operations handbook needs more than a web copy of every page. I would follow how staff look something up during a shift and consider how to make the relevant guidance accessible when it is needed."
+    },
+    {
+      "domain": "Retail",
+      "text": "A store team may rely on a well-known merchandising guide. Moving it online offers a chance to make updates easier to reach while preserving the organizational cues that help experienced staff find their way through it."
+    }
+  ],
+  "perspective": {
+    "title": "Recognize familiarity as part of the product",
+    "text": "A digital transition can invite a complete reorganization, even when people already have a useful mental map. This project gives me a reason to question that impulse. Starting in another domain can help separate habits worth reconsidering from familiar structures that genuinely support the work.",
+    "adaptation": "I would observe how people use the existing reference and learn how its content is maintained. The right balance between a live resource and a downloadable copy depends on that working context."
+  }
+}

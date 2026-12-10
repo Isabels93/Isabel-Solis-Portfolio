@@ -4,36 +4,59 @@
     "turning-research-into-direction": "Turning Research Into Direction",
     "designing-a-clearer-search-experience": "Designing a Clearer Search Experience",
     "key-design-decisions": "Key Design Decisions",
-    "reflection": "Reflection"
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
   },
   "homegenius": {
     "research-and-early-thinking": "Research and Early Thinking",
     "designing-a-more-guided-search": "Designing a More Guided Search",
-    "reflection": "Reflection"
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
   },
   "sf-standard": {
     "research-and-early-thinking": "Research and Early Thinking",
     "designing-around-the-reading-experience": "Designing Around the Reading Experience",
-    "key-design-decisions": "Key Design Decisions"
+    "key-design-decisions": "Key Design Decisions",
+    "across-domains": "How this work applies across domains"
   },
   "webmd-pharma": {
     "research-and-early-thinking": "Research and Early Thinking",
     "from-design-to-live-product": "From Design to Live Product",
-    "reflection": "Reflection"
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
   },
   "associa": {
     "research-and-early-thinking": "Research and Early Thinking",
     "from-printed-guide-to-digital-resource": "From Printed Guide to Digital Resource",
-    "reflection": "Reflection"
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
   },
   "atomic": {
     "turning-early-thinking-into-direction": "Turning Early Thinking Into Direction",
     "designing-the-system": "Designing the System",
-    "reflection": "Reflection"
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
   },
   "digi": {
     "understanding-the-workflow": "Understanding the Workflow",
     "designing-the-experience": "Designing the Experience",
-    "key-design-decisions": "Key Design Decisions"
+    "key-design-decisions": "Key Design Decisions",
+    "across-domains": "How this work applies across domains"
+  },
+  "webmd-classroom": {
+    "designing-a-clearer-learning-path": "Designing a Clearer Learning Path",
+    "across-domains": "How this work applies across domains"
+  },
+  "webmd-care": {
+    "designing-around-the-healthcare-decision": "Designing Around the Healthcare Decision",
+    "across-domains": "How this work applies across domains"
+  },
+  "tmt": {
+    "designing-a-guided-therapy-journey": "Designing a Guided Therapy Journey",
+    "across-domains": "How this work applies across domains"
+  },
+  "gin-house": {
+    "designing-the-identity": "Designing the Identity",
+    "across-domains": "How this work applies across domains"
   }
 }
