@@ -120,7 +120,7 @@ test('sitemap index groups only canonical, public documents and does not invent 
 
 test('each homepage skill has an evidence page, unique metadata, and service/breadcrumb data', async () => {
   const skills = JSON.parse(await readFile('src/data/skill-index.json', 'utf8'))
-  assert.equal(skills.length, 11)
+  assert.equal(skills.length, 12)
   const titles = new Set()
   for (const skill of skills) {
     const html = await readFile(`dist/skills/${skill.slug}/index.html`, 'utf8')
@@ -141,6 +141,47 @@ test('structured data cannot terminate its JSON script element', () => {
   const json = html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1]
   assert.equal(JSON.parse(json).name, '</script><script>bad()</script>')
   assert.ok(!json.includes('<'))
+})
+
+test('AI-native SDLC is discoverable with crawlable evidence, credited responsive media, and accurate metadata', async () => {
+  const route = '/skills/ai-native-sdlc/'
+  for (const path of ['index.html', 'skills/index.html', 'recruiters/index.html', 'sitemaps/skills.xml', 'llms.txt']) {
+    assert.ok((await readFile(`dist/${path}`, 'utf8')).includes(route), path)
+  }
+  const html = await readFile(`dist${route}index.html`, 'utf8')
+  const markdown = await readFile(`dist${route}index.md`, 'utf8')
+  assert.ok(html.includes('<title>AI-native SDLC &amp; Product Design | Isabel Solis</title>'))
+  assert.ok(html.includes(`rel="canonical" href="https://isabelcsolis.com${route}"`))
+  assert.ok(html.includes('content="index, follow"'))
+  assert.ok(html.includes('property="og:description"'))
+  assert.ok(html.includes('name="twitter:description"'))
+  const copy = JSON.parse(await readFile('src/data/ai-native-sdlc.json', 'utf8'))
+  assert.ok(!JSON.stringify(copy).includes('—'))
+  for (const section of copy.sections) {
+    assert.ok(html.includes(`id="${section.id}"`))
+    assert.ok(markdown.includes(section.text.split('\n\n')[0]))
+  }
+  assert.ok(html.includes(`href="${route}#project-examples"`))
+  assert.ok(html.includes('id="project-examples"'))
+  const references = [...html.matchAll(/href="(\/portfolio\/[^"#]+\/#([^"#]+))"/g)]
+  assert.ok(references.length >= 6)
+  for (const [, href, section] of references) {
+    const destination = href.split('#')[0]
+    assert.ok((await readFile(`dist${destination}index.html`, 'utf8')).includes(`id="${section}"`), href)
+  }
+  const media = JSON.parse(await readFile('src/data/ai-native-sdlc-media.json', 'utf8'))
+  assert.equal(media.length, 3)
+  assert.equal(new Set(media.map(item => item.layout)).size, 3)
+  for (const example of media) {
+    assert.ok(html.includes(`data-design-system-example="${example.name}"`))
+    assert.ok(html.includes(`href="${example.source}"`))
+    assert.ok(html.includes(example.smallSrc))
+    for (const asset of [example.src, example.smallSrc]) await access(`dist${asset}`)
+  }
+  const schema = JSON.parse(html.match(/<script id="page-schema"[^>]*>([\s\S]*?)<\/script>/)[1])
+  assert.ok(schema['@graph'].some(item => item['@type'] === 'Service' && item.name === 'AI-native SDLC'))
+  assert.ok(schema['@graph'].some(item => item['@type'] === 'Person' && item.knowsAbout.includes('AI-native SDLC')))
+  assert.deepEqual(schema['@graph'].find(item => item['@type'] === 'BreadcrumbList').itemListElement.map(item => item.item), ['https://isabelcsolis.com/', 'https://isabelcsolis.com/skills/', `https://isabelcsolis.com${route}`])
 })
 
 test('all six About cards open crawlable process guides with working case-study references', async () => {

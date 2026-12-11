@@ -1,0 +1,60 @@
+{
+  "slug": "ai-native-sdlc",
+  "intro": "I use Claude and ChatGPT to prototype in the product’s actual codebase. That brings the existing framework into the design conversation early and gives engineers something they can build on. The skill is knowing how to carry a design decision through that work without losing the reason for it.",
+  "sections": [
+    {
+      "id": "how-the-process-changed",
+      "title": "2000s–2024: shorter cycles, but a familiar handoff",
+      "text": "The Agile Manifesto’s principles in 2001 called for frequent delivery and close collaboration between business people and developers. That ambition still makes sense. A working product gives a team a way to learn that a document alone cannot.\n\nIn my work, the awkward part has often been the gap between agreeing on a design and discovering what it means in the application. A question that looked settled in Figma can reopen during implementation. I want that conversation to happen while the design is still easy to change.",
+      "references": [{ "title": "2001: the principles behind the Agile Manifesto", "href": "https://agilemanifesto.org/principles.html" }]
+    },
+    {
+      "id": "what-ai-native-means",
+      "title": "2025–2026: the process around the code has to catch up",
+      "text": "An AI-native software development lifecycle, or SDLC, makes AI part of how work moves from an idea into a maintained product. It is also called an agentic SDLC. Anthropic’s August 2026 playbook describes a connected loop, with versioned work carrying context between stages and people remaining accountable for decisions.\n\nThat gives me a useful way to think about design operations. If generating an implementation gets faster, an unclear brief can still hold everything up. So can a review that arrives too late. Teams will adopt this at different speeds; I look for the part of their workflow where a closer connection would actually help.",
+      "references": [{ "title": "August 2026: Anthropic’s AI-native SDLC playbook", "href": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2" }]
+    },
+    {
+      "id": "start-with-the-design-question",
+      "title": "A design question comes before a build request",
+      "text": "I start by making the problem specific enough to examine. WebMD Search is a good example: the usability work revealed where people struggled to recognize a useful result. Asking an agent to redesign a search page would leave too much open. Explaining what a person needs to recognize gives the prototype a purpose.\n\nI keep that evidence close to the brief and make unresolved questions visible. An AI-generated suggestion can be worth trying without becoming a research finding. That distinction matters when someone else picks up the work.",
+      "references": [{ "title": "WebMD Search: how the research became a design direction", "href": "/portfolio/webmd-search/#turning-research-into-direction" }]
+    },
+    {
+      "id": "prototype-in-the-codebase",
+      "title": "Prototype where the product will run",
+      "text": "In recent work, I use Claude and ChatGPT inside the existing codebase to explore an interaction. I work with the application’s framework and its available components, so I can push a design further while understanding what it asks of the product. Engineers get a working starting point to review and develop. What we learn in that version feeds back into the design.\n\nThe SF Standard reading concept shows the kind of interaction question I bring into that process. How should listening sit alongside an article without interrupting reading? A code-backed prototype lets me examine that relationship as someone moves through the page, rather than judge it from an isolated screen.",
+      "references": [{ "title": "SF Standard: designing around the reading experience", "href": "/portfolio/sf-standard/#designing-around-the-reading-experience" }]
+    },
+    {
+      "id": "keep-the-context-useful",
+      "title": "Give the next session a useful starting point",
+      "text": "A long chat is a poor substitute for a decision another person can find. I keep the explanation of a change alongside the work, including what remains open. The next engineer should be able to understand why the prototype behaves that way without reconstructing the conversation that produced it.\n\nDigi connects this approach to a concrete tool. Its case study includes the plugin interface and the SVG source behind its illustrations. That relationship between the experience and its implementation is where I want design to stay involved. In an AI-assisted workflow, the repository also needs clear project instructions so an agent can work within its conventions.",
+      "references": [{ "title": "Digi: the interface and its implementation", "href": "/portfolio/digi/#designing-the-experience" }, { "title": "Claude Code: reusable project skills and instructions", "href": "https://code.claude.com/docs/en/skills" }]
+    },
+    {
+      "id": "make-reuse-operational",
+      "title": "Make the system easier for an agent to use",
+      "text": "Atomic is the foundation for how I think about reusable guidance. I kept documentation close to the components so another designer could understand a pattern while deciding whether it fit the task. An agent needs that context too. A component name alone cannot explain when using it would be a mistake.\n\nExtending that foundation today means giving an agent access to the system’s current guidance and reviewing what it produces against the actual components. Repeated mistakes tell me where an instruction needs work. A rule that must always hold also needs an automated check; written guidance cannot guarantee compliance on its own.",
+      "references": [{ "title": "Atomic: the structure behind the reusable components", "href": "/portfolio/atomic/#designing-the-system" }, { "title": "My design-systems approach, including agent-assisted adoption", "href": "/skills/design-systems/" }]
+    },
+    {
+      "id": "review-and-release",
+      "title": "Review the journey, then release the change",
+      "text": "A prototype can look convincing and still fail when someone tries to use it. I review the task in the browser, including what happens with a keyboard or a narrower screen. Engineering review still matters before prototype code becomes production code, especially where a change touches sensitive information or a business rule.\n\nThis portfolio gives a recent, inspectable example. The Visitor cursor update went through a pull request with browser checks for navigation and dragging. It also checked text entry and touch behavior before deployment. The change was then verified on the live site. That is the kind of operational follow-through I want around a small design change, rather than treating a successful build as the end of the work.",
+      "references": [{ "title": "Recent project example: the Visitor cursor release and its browser checks", "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/pull/42" }]
+    },
+    {
+      "id": "what-i-bring-to-a-team",
+      "title": "Judge the process by what the team can do next",
+      "text": "I care about whether a team reaches a useful decision sooner and spends less time rebuilding context. I would compare how long a design question stays unresolved and how often it returns after implementation begins. Those measures say more about the workflow than the amount of code an agent generates.\n\nFor a team hiring into an AI-native workflow, I bring a designer who can stay with the work as it becomes software. I can help turn an uncertain idea into something people can try, then use what we learn to decide where it should go next."
+    }
+  ],
+  "projects": [
+    { "slug": "sf-standard", "section": "designing-around-the-reading-experience", "note": "The reading concept brings an interaction question into focus: how listening can support an article without competing with it. It is a useful example of what I examine in a working prototype." },
+    { "slug": "digi", "section": "designing-the-experience", "note": "Digi connects a tool’s interface with the source behind its illustration assets. Follow the case into the implementation details that inform how I prototype within an existing application." },
+    { "slug": "atomic", "section": "designing-the-system", "note": "Atomic shows how I organize reusable components and explain their relationships. That foundation informs how I would make system guidance useful to an agent as well as a designer." }
+  ],
+  "related": ["ai", "design-ops", "design-systems", "product-owner", "project-manager"],
+  "reading": { "title": "The AI-native SDLC playbook, by Louis Claxton at Anthropic", "href": "https://claude.com/resources/articles/the-ai-native-sdlc-playbook#sd-s2" }
+}

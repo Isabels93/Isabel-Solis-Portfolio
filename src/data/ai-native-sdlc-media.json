@@ -1,0 +1,41 @@
+[
+  {
+    "name": "sdlc-reading-prototype",
+    "section": "Prototype where the product will run",
+    "layout": "split-right",
+    "caption": "The SF Standard concept follows an article through different mobile reading states. The listening control is part of that larger experience, which gives a working prototype a specific relationship to explore.",
+    "alt": "Three mobile article layouts from Isabel’s SF Standard concept, including a Listen control below the story image.",
+    "credit": "Isabel Solis, SF Standard case study",
+    "source": "/portfolio/sf-standard/#designing-around-the-reading-experience",
+    "src": "/assets/optimized/slots/9986.webp",
+    "smallSrc": "/assets/ai-native-sdlc/sf-reading-800.webp",
+    "width": 1280,
+    "height": 648
+  },
+  {
+    "name": "sdlc-digi-code",
+    "section": "2025–2026: the process around the code has to catch up",
+    "layout": "feature",
+    "caption": "Digi’s case study includes this view of the plugin’s HTML and SVG assets in the editor. It is a concrete connection between the design work and the implementation a teammate needs to understand.",
+    "alt": "Digi’s ui.html file open in Visual Studio Code, showing the illustration grid and SVG markup inside the Figma plugin.",
+    "credit": "Isabel Solis, Digi case study",
+    "source": "/portfolio/digi/#designing-the-experience",
+    "src": "/assets/ai-native-sdlc/digi-code.webp",
+    "smallSrc": "/assets/ai-native-sdlc/digi-code-800.webp",
+    "width": 2000,
+    "height": 1219
+  },
+  {
+    "name": "sdlc-atomic-guidance",
+    "section": "Make the system easier for an agent to use",
+    "layout": "split-left",
+    "caption": "Atomic documents button variants and their interaction states alongside the components. This existing library illustrates the foundation I would extend with agent-readable guidance today.",
+    "alt": "Atomic’s Figma library displays primary and secondary buttons in default, hover, pressed, disabled, and focused states.",
+    "credit": "Isabel Solis, Atomic case study",
+    "source": "/portfolio/atomic/#designing-the-system",
+    "src": "/assets/optimized/2d443.webp",
+    "smallSrc": "/assets/ai-native-sdlc/atomic-components-800.webp",
+    "width": 2510,
+    "height": 1624
+  }
+]
