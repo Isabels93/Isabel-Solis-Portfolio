@@ -24,6 +24,14 @@
     "modifiedOn": "2026-12-08"
   },
   {
+    "slug": "ai-native-sdlc",
+    "label": "AI-native SDLC",
+    "title": "AI-native SDLC: designing where the product gets built",
+    "description": "How Isabel Solis uses Claude and ChatGPT to prototype in product codebases and connect UX decisions with engineering in an AI-native SDLC workflow.",
+    "projectSlug": "digi",
+    "modifiedOn": "2026-12-10"
+  },
+  {
     "slug": "design-ops",
     "label": "Design Ops",
     "title": "Helping design teams work well together",

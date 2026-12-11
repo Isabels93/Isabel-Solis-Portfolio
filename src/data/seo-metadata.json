@@ -1,4 +1,8 @@
 {
+  "/skills/ai-native-sdlc": {
+    "title": "AI-native SDLC & Product Design | Isabel Solis",
+    "description": "How Isabel Solis uses Claude and ChatGPT to prototype in product codebases and connect UX decisions with engineering in an AI-native SDLC workflow."
+  },
   "/": {
     "title": "Isabel Solis | Product Design Lead in Dallas–Fort Worth",
     "description": "Isabel Solis is a Product Design Lead in Dallas–Fort Worth. Explore UX case studies and the reasoning behind her work across industries."

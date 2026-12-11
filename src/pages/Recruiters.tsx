@@ -125,7 +125,7 @@ export default function Recruiters() {
           <p className="max-w-[65ch] text-pretty leading-[1.8] text-[#e5e5e5]">I use Claude and ChatGPT to prototype directly in the product’s codebase. Working with its existing frameworks lets me push a design further while seeing how it behaves within the actual tech stack. Engineers get a working starting point they can review and build on, and what we learn in code feeds back into the design.</p>
           <p className="max-w-[65ch] text-pretty leading-[1.8] text-[#e5e5e5]">Working closely with Product Owners and Project Managers has also shaped how I think about scope and delivery. I can bring that broader perspective into a design role, with a clear understanding of who needs to make the next call.</p>
           <div className="flex flex-wrap gap-x-6 gap-y-3 text-[0.9375rem]">
-            <Link to="/about/claude" className="underline underline-offset-4 hover:text-[#bfb8ff]">My AI-assisted workflow</Link>
+            <Link to="/skills/ai-native-sdlc" className="underline underline-offset-4 hover:text-[#bfb8ff]">My AI-native workflow</Link>
             <Link to="/skills/product-owner" className="underline underline-offset-4 hover:text-[#bfb8ff]">Product ownership</Link>
             <Link to="/skills/project-manager" className="underline underline-offset-4 hover:text-[#bfb8ff]">Project management</Link>
           </div>

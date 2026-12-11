@@ -1,5 +1,6 @@
 import skillIndex from './skill-index.json'
 import roleSkills from './role-skills.json'
+import aiNativeSdlc from './ai-native-sdlc.json'
 
 export type Skill = {
   slug: string
@@ -7,7 +8,7 @@ export type Skill = {
   title: string
   description: string
   intro: string
-  sections: { title: string; text: string; references?: { title: string; href: string }[] }[]
+  sections: { id?: string; title: string; text: string; references?: { title: string; href: string }[] }[]
   projects: { slug: string; note: string; section?: string }[]
   related: string[]
   reading?: { title: string; href: string }
@@ -53,7 +54,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
     projects: [
       { slug: 'digi', note: 'Digi shows the kind of focused tool experience I’m interested in: helping a designer complete a task without interrupting the rest of their work.' },
       { slug: 'atomic', note: 'Atomic is a look at how I organize reusable patterns, which also gives me a consistent starting point when exploring ideas with AI.' },
-    ], related: ['product-design', 'design-ops', 'custom-figma-plugins'],
+    ], related: ['ai-native-sdlc', 'product-design', 'design-ops', 'custom-figma-plugins'],
     reading: { title: 'Enhancing Design Thinking Workshops with ChatGPT', href: 'https://medium.com/design-bootcamp/enhancing-design-thinking-workshops-with-chatgpt-a-new-era-of-collaborative-problem-solving-93ab8bc834cc' },
   },
   {
@@ -67,7 +68,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
     projects: [
       { slug: 'atomic', note: "Atomic shows how I organize a resource so another designer can understand it and find a useful place to begin." },
       { slug: 'associa', note: "The Associa case follows the design through the reviews that shaped it and into the Webflow build." },
-    ], related: ['design-systems', 'ux-research', 'custom-figma-plugins'],
+    ], related: ['ai-native-sdlc', 'design-systems', 'ux-research', 'custom-figma-plugins'],
   },
   {
     slug: 'service-design',
@@ -114,7 +115,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
     projects: [
       { slug: 'atomic', section: 'designing-the-system', note: 'I built Atomic around Atomic Design, following basic elements into larger patterns and complete pages. The structure gives another designer a foundation they can understand and adapt. I released it in the Figma Community after two weeks of iteration and testing. It gives this discussion a concrete library example; the agent workflows above describe how I would extend that approach today.' },
       { slug: 'webmd-pharma', section: 'from-design-to-live-product', note: 'The pharmaceutical experience shows what reusable patterns need to support in practice. Someone moving through detailed medication information needs familiar behavior across devices. That is the kind of product context I would use to judge whether a system is serving its adopters well.' },
-    ], related: ['design-ops', 'ai', 'custom-figma-plugins', 'ui-design', 'html-css'],
+    ], related: ['ai-native-sdlc', 'design-ops', 'ai', 'custom-figma-plugins', 'ui-design', 'html-css'],
     references: [
       { title: 'Adobe Spectrum: bring the system into the assistant', note: 'Spectrum provides an Agent Skill and an MCP server for access to its official design-system data. It is a concrete example of making the system available inside an assistant, so an adopter can consult the source while working.', href: 'https://spectrum.adobe.com/support/ai-resource-guide' },
       { title: 'Atlassian: several ways to reach the same guidance', note: 'Atlassian describes a shared source of design-system content delivered through a skill, an MCP server, and a command-line tool. The useful idea is maintaining the guidance together, then making it accessible in the environment where an agent is running.', href: 'https://www.atlassian.com/blog/ai-at-work/giving-ai-agents-design-system-context-from-the-terminal-what-we-learned-building-a-cli' },
@@ -147,6 +148,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
       { slug: 'atomic', note: "Atomic is a Figma resource rather than a plugin. It shows why a different format made sense for a different kind of design task." },
     ], related: ['design-ops', 'html-css', 'ai'],
   },
+  aiNativeSdlc,
   ...roleSkills,
 ]
 
