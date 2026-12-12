@@ -5,10 +5,10 @@ import { Link, usePath } from '../lib/router'
 const useUnifiedMenuBackgrounds = true
 
 const pills = [
-  { to: '/about', label: '👩🏻 About Me', cls: 'bg-[#ffecbd] text-black', match: '/about' },
-  { to: '/portfolio', label: '🎨 Portfolio', cls: 'bg-[#f3f5fd] text-black', match: '/portfolio' },
-  { to: '/journal', label: '📝 Journal', cls: 'bg-[#e9dbec] text-black', match: '/journal' },
-  { to: '/contact', label: '👋 Contact', cls: 'bg-[#4a3aff] text-white', match: '/contact' },
+  { to: '/about', label: 'About Me', cls: 'bg-[#ffecbd] text-black', match: '/about' },
+  { to: '/portfolio', label: 'Portfolio', cls: 'bg-[#f3f5fd] text-black', match: '/portfolio' },
+  { to: '/journal', label: 'Journal', cls: 'bg-[#e9dbec] text-black', match: '/journal' },
+  { to: '/contact', label: 'Contact', cls: 'bg-[#4a3aff] text-white', match: '/contact' },
 ]
 
 /**
