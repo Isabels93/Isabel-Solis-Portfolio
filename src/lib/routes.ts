@@ -13,6 +13,7 @@ export type PageMetadata = { path: string; title: string; description: string; i
 export const siteOrigin = 'https://isabelcsolis.com'
 export const basePath = new URL(import.meta.env.BASE_URL, siteOrigin).pathname.replace(/\/*$/, '/')
 export const aliases: Record<string, string> = {
+  '/skills/html-css': '/skills/front-end-development',
   '/portfolio/webmd-search-experience': '/',
   '/archive/about': '/about',
   '/archive/blog': '/journal',
@@ -36,7 +37,7 @@ export function publicHref(path: string): string {
 const portrait = './assets/fbf7e.png'
 export const portfolioDescription = "These case studies walk through how the work took shape. I share what I learned along the way and how it influenced the design decisions we made as a team."
 export const publicPages: PageMetadata[] = [
-  { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Lead. I’m inspired by what’s possible and love helping complex experiences take shape.', image: portrait, modifiedOn: '2026-12-09' },
+  { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Lead. I’m inspired by what’s possible and love helping complex experiences take shape.', image: portrait, modifiedOn: '2026-12-12' },
   ...categories.map(category => ({
     path: category.id === 'ux' ? '/portfolio' : `/portfolio/${category.id}`,
     title: category.id === 'ux' ? 'Portfolio' : category.label,
@@ -50,7 +51,7 @@ export const publicPages: PageMetadata[] = [
   { path: '/journal', title: 'Journal', description: 'Ideas, Experiments & Things Worth Sharing', image: './assets/journal/brain.jpg', modifiedOn: '2026-12-07' },
   { path: '/contact', title: 'Contact', description: "Let's work together.", image: portrait, modifiedOn: '2026-12-07' },
   { path: '/ai', title: 'Ask Ollie', description: 'Ask Ollie which of Isabel’s projects would be a useful place to start and how she approached the work.', image: './assets/optimized/about-ollie-avatar.webp', restricted: true },
-  { path: '/skills', title: 'Design Skills', documentTitle: 'Product Design Skills & Services | Isabel Solis', description: "See how I think through a design problem, with examples that follow the work into my own projects.", image: portrait, group: 'skills', modifiedOn: '2026-12-07' },
+  { path: '/skills', title: 'Design Skills', documentTitle: 'Product Design Skills & Services | Isabel Solis', description: "See how I think through a design problem, with examples that follow the work into my own projects.", image: portrait, group: 'skills', modifiedOn: '2026-12-12' },
   ...skills.map(skill => ({ path: `/skills/${skill.slug}`, title: skill.title, documentTitle: `${skill.label} Services | Isabel Solis`, description: skill.description, image: caseStudies.find(project => project.slug === skill.projectSlug)!.thumb, group: 'skills' as const, modifiedOn: skill.modifiedOn })),
   ...approaches.map(approach => ({ path: `/about/${approach.slug}`, title: approach.title, documentTitle: `${approach.label}: My Design Approach | Isabel Solis`, description: approach.description, image: caseStudies.find(project => project.slug === approach.projectSlug)!.thumb, group: 'approach' as const, modifiedOn: approach.modifiedOn })),
   ...toolkit.map(tool => ({ path: `/about/${tool.slug}`, title: tool.title, documentTitle: `${tool.label}: My Design Toolkit | Isabel Solis`, description: tool.description, image: caseStudies.find(project => project.slug === tool.projectSlug)!.thumb, group: 'toolkit' as const, modifiedOn: tool.modifiedOn })),

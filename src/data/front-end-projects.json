@@ -1,0 +1,34 @@
+[
+  {
+    "name":"My Garage",
+    "eyebrow":"Interactive product demonstration",
+    "description":"A vehicle dashboard becomes a real front-end problem when someone adds a vehicle, corrects a field, or waits for a lookup. This React and TypeScript demonstration carries those tasks through their intermediate states, with browser-local persistence so changes survive a refresh.",
+    "note":"Independent portfolio demonstration with fictional data and simulated services. It does not connect to Good Sam customer accounts.",
+    "stack":["React","TypeScript","Vite","CSS"],
+    "image":"garage",
+    "alt":"My Garage portfolio demonstration showing vehicle cards, account navigation, and vehicle protection options.",
+    "live":"https://my-garage-good-sam.vercel.app",
+    "repository":"https://github.com/Isabels93/My-Garage---Good-Sam",
+    "sources":[
+      {"label":"Interface and state","href":"https://github.com/Isabels93/My-Garage---Good-Sam/blob/main/src/App.tsx"},
+      {"label":"Typed vehicle data","href":"https://github.com/Isabels93/My-Garage---Good-Sam/blob/main/src/types.ts"},
+      {"label":"Simulated service boundary","href":"https://github.com/Isabels93/My-Garage---Good-Sam/blob/main/src/services.ts"}
+    ]
+  },
+  {
+    "name":"This portfolio",
+    "eyebrow":"A public site with a release workflow",
+    "description":"The work here includes more than the visible pages. React renders public HTML for search engines, route code loads on demand, and navigation has a recovery path when a download fails. Browser checks exercise those behaviors before a release reaches the live site.",
+    "note":"The repository makes the implementation and its checks available to inspect. Screenshots captured December 12, 2026.",
+    "stack":["React","TypeScript","Tailwind CSS","Vite","Playwright"],
+    "image":"portfolio",
+    "alt":"Isabel Solis’s live portfolio homepage with draggable design stickers and its primary navigation.",
+    "live":"https://isabelcsolis.com/",
+    "repository":"https://github.com/Isabels93/Isabel-Solis-Portfolio",
+    "sources":[
+      {"label":"Rendering and routes","href":"https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/entry-server.tsx"},
+      {"label":"Loading and recovery","href":"https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/lib/lazy-page.ts"},
+      {"label":"Browser checks","href":"https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/scripts/navigation-recovery.browser.mjs"}
+    ]
+  }
+]
