@@ -815,6 +815,8 @@ test('every portfolio category stays accessible on phones with no horizontal cat
   for (const [category, route] of [['development','/portfolio/development/'],['brand','/portfolio/brand/'],['figma','/portfolio/figma/'],['product','/portfolio/product/'],['ux','/portfolio/']]) {
     await picker.selectOption(category)
     await page.waitForURL(base + route)
+    // The URL updates before React commits the controlled selection.
+    await page.waitForFunction(value => document.getElementById('portfolio-category')?.value === value, category)
     assert.equal(await picker.inputValue(), category)
   }
   assert.deepEqual(errors, [])
