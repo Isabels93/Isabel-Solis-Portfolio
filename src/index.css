@@ -1208,6 +1208,14 @@
   line-height: normal;
 }
 
+/* Every shared video preview, including its poster, fills the available frame.
+   Preserve proportions and crop excess rather than leaving letterboxed edges. */
+.video-preview-fill {
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
 /* Figma's in-page walkthrough slot is 1280 × 647.852. Keeping one shared
    frame prevents individual recordings from changing section height, while
    object-fit: cover reproduces the crop used by the Figma video fills. */

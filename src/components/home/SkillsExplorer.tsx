@@ -10,9 +10,8 @@ const groups = [
     title: 'Start with what people need.',
     description: 'I use research to understand where an experience gets in someone’s way, then help the team decide what is worth changing.',
     skills: ['product-design', 'ux-research', 'service-design', 'product-owner'],
-    example: 'In WebMD Search, I tested the experience with 15 people. What I observed led me to rethink how the results were organized.',
+    example: 'In WebMD Search, user testing helped me rethink how the results were organized.',
     project: 'WebMD Search', to: '/portfolio/webmd-search',
-    image: './assets/thumbs/webmd-search.jpg', alt: 'WebMD website preview displayed on a laptop',
   },
   {
     id: 'design', label: 'Design', hint: 'Work through the experience',
@@ -21,7 +20,6 @@ const groups = [
     skills: ['ui-design', 'design-systems', 'custom-figma-plugins', 'design-ops'],
     example: 'With Atomic, I connected reusable Figma components to complete layouts, giving teams a foundation they could adapt.',
     project: 'Atomic', to: '/portfolio/atomic',
-    image: './assets/thumbs/atomic.jpg', alt: 'Atomic Figma design system components and page layouts',
   },
   {
     id: 'deliver', label: 'Deliver', hint: 'Bring it into the product',
@@ -30,7 +28,6 @@ const groups = [
     skills: ['ai', 'ai-native-sdlc', 'front-end-development', 'project-manager'],
     example: 'My Garage carries adding a vehicle through a working flow. The data is simulated, so you can explore the behavior without a customer account.',
     project: 'My Garage', to: '/portfolio/my-garage',
-    image: './assets/front-end-development/garage-800.webp', alt: 'My Garage vehicle dashboard with vehicle information and protection options',
   },
 ]
 
@@ -67,10 +64,7 @@ export default function SkillsExplorer() {
               {group.skills.map(slug => { const skill = skills.find(item => item.slug === slug)!; return <li key={slug}><Link to={`/skills/${slug}`}>{skill.label}<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 10h12m-5-5 5 5-5 5" /></svg></Link></li> })}
             </ul>
           </div>
-          <Link to={group.to} className="home-skill-example" aria-label={`Explore ${group.project}`}>
-            <div className={`home-skill-preview home-skill-preview--${group.id}`}><img src={group.image} alt={group.alt} width="640" height="400" loading="lazy" decoding="async" /></div>
-            <div className="home-skill-proof"><span className="home-skills-eyebrow">A closer look</span><p>{group.example}</p><span className="home-skill-case-link">Explore {group.project}<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 10h12m-5-5 5 5-5 5" /></svg></span></div>
-          </Link>
+          <div className="home-skill-proof"><span className="home-skills-eyebrow">Case study</span><p>{group.example}</p><Link to={group.to} className="home-skill-case-link">View {group.project} case study<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 10h12m-5-5 5 5-5 5" /></svg></Link></div>
         </div>)}
       </div>
     </Reveal>

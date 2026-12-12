@@ -1055,7 +1055,7 @@ test('home skills connect all twelve guides to practical examples with accessibl
   await tabs.nth(0).focus()
   await page.keyboard.press('ArrowRight')
   assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true')
-  await skills.getByRole('tabpanel').getByRole('link', { name: 'Explore Atomic', exact: true }).waitFor()
+  await skills.getByRole('tabpanel').getByRole('link', { name: 'View Atomic case study', exact: true }).waitFor()
   await page.keyboard.press('End')
   assert.equal(await tabs.nth(2).getAttribute('aria-selected'), 'true')
   const deliver = skills.getByRole('tabpanel')
@@ -1064,7 +1064,7 @@ test('home skills connect all twelve guides to practical examples with accessibl
   assert.equal(await deliver.locator('.home-skill-links a').count(), 4)
   await page.keyboard.press('Home')
   assert.equal(await tabs.nth(0).getAttribute('aria-selected'), 'true')
-  assert.equal(await skills.getByRole('tabpanel').getByRole('link', { name: 'Explore WebMD Search', exact: true }).getAttribute('href'), '/portfolio/webmd-search/')
+  assert.equal(await skills.getByRole('tabpanel').getByRole('link', { name: 'View WebMD Search case study', exact: true }).getAttribute('href'), '/portfolio/webmd-search/')
   await minimizeOllie(page)
   for (const width of [320,390,768,1024,1440,1920]) {
     await page.setViewportSize({ width, height: 1000 })
@@ -1077,7 +1077,7 @@ test('home skills connect all twelve guides to practical examples with accessibl
       assert.equal(await skills.getByRole('tabpanel').locator('.home-skill-links a').count(), 4)
     }
   }
-  await skills.getByRole('tabpanel').getByRole('link', { name: 'Explore My Garage', exact: true }).click()
+  await skills.getByRole('tabpanel').getByRole('link', { name: 'View My Garage case study', exact: true }).click()
   await page.waitForURL('**/portfolio/my-garage/')
   assert.deepEqual(errors, [])
 })
@@ -1099,5 +1099,35 @@ test('the shared Google tag initializes once and stays mounted across client nav
   await expectAbout(page)
   assert.equal(await page.evaluate(() => window.__googleTagLoadCount), 1)
   assert.equal(await page.evaluate(() => window.dataLayer.filter(command => command[0] === 'js').length), 1)
+  assert.deepEqual(errors, [])
+})
+
+test('shared video previews and posters cover their frames across case studies and listings', { timeout: 60_000 }, async t => {
+  const { page, errors } = await session(t)
+  const paths = ['/portfolio/', '/portfolio/product/', '/portfolio/webmd-search/', '/portfolio/sf-standard/', '/portfolio/webmd-care/', '/portfolio/my-garage/', '/journal/', '/about/']
+  for (const width of [320,768,1440]) {
+    await page.setViewportSize({ width, height: 1000 })
+    for (const path of paths) {
+      await page.goto(base + path, { waitUntil: 'domcontentloaded' })
+      await page.waitForFunction(() => typeof document.querySelector('.site-nav-links a')?.onclick === 'function')
+      const media = await page.locator('video').evaluateAll(videos => videos.filter(video => video.getBoundingClientRect().width > 0).map(video => ({
+        source: video.querySelector('source')?.getAttribute('data-src') ?? video.querySelector('source')?.getAttribute('src'),
+        fit: getComputedStyle(video).objectFit,
+        position: getComputedStyle(video).objectPosition,
+        shared: video.classList.contains('video-preview-fill'),
+        width: video.offsetWidth,
+        frame: video.parentElement.clientWidth - parseFloat(getComputedStyle(video.parentElement).paddingLeft) - parseFloat(getComputedStyle(video.parentElement).paddingRight),
+        poster: video.getAttribute('poster'),
+      })))
+      assert.ok(media.length > 0, `${path} has preview media`)
+      for (const item of media) {
+        assert.equal(item.shared, true, `${path}: ${item.source}`)
+        assert.equal(item.fit, 'cover', `${path} at ${width}: ${item.source}`)
+        assert.equal(item.position, '50% 50%')
+        assert.ok(Math.abs(item.width - item.frame) <= 2, `${path} at ${width}: ${JSON.stringify(item)}`)
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path)
+    }
+  }
   assert.deepEqual(errors, [])
 })

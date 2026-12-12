@@ -125,7 +125,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
   }, [playWhenVisible, src])
 
   if (isAnimatedImage) {
-    return <img loading="lazy" decoding="async" src={src} alt={label} className={className} />
+    return <img loading="lazy" decoding="async" src={src} alt={label} className={`${className} video-preview-fill`.trim()} />
   }
 
   return (
@@ -139,7 +139,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
       preload={playWhenVisible ? 'none' : 'metadata'}
       disablePictureInPicture
       poster={posterReady ? poster : undefined}
-      className={className}
+      className={`${className} video-preview-fill`.trim()}
     >
       <source src={playWhenVisible ? undefined : src} data-src={playWhenVisible ? src : undefined} type={videoType} />
     </video>
@@ -179,7 +179,7 @@ export function CaseHeroVideo({ src, poster, title }: CaseHeroVideoProps) {
         src={src}
         poster={poster}
         label={`${title} project preview`}
-        className="absolute inset-0 size-full object-contain"
+        className="absolute inset-0 size-full object-cover"
       />
     </div>
   )
