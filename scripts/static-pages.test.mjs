@@ -143,6 +143,42 @@ test('structured data cannot terminate its JSON script element', () => {
   assert.ok(!json.includes('<'))
 })
 
+test('front-end development replaces the HTML/CSS skill with a canonical evidence page and a preserved redirect', async () => {
+  const route = '/skills/front-end-development/'
+  const html = await readFile(`dist${route}index.html`, 'utf8')
+  const markdown = await readFile(`dist${route}index.md`, 'utf8')
+  for (const path of ['index.html', 'skills/index.html', 'sitemaps/skills.xml', 'llms.txt']) {
+    const document = await readFile(`dist/${path}`, 'utf8')
+    assert.ok(document.includes(route), path)
+    assert.ok(!document.includes('href="/skills/html-css/"'), path)
+  }
+  const alias = await readFile('dist/skills/html-css/index.html', 'utf8')
+  assert.ok(alias.includes(`location.replace("${route}"+location.search+location.hash)`))
+  assert.ok(alias.includes(`rel="canonical" href="https://isabelcsolis.com${route}"`))
+  assert.ok(html.includes('content="index, follow"'))
+  assert.ok(html.includes('data-interface-study=""'))
+  assert.ok(html.includes('data-framework-explorer=""'))
+  assert.ok(!html.includes('—'))
+  assert.ok(markdown.includes('Front-end development'))
+  const frameworks = JSON.parse(await readFile('src/data/front-end-frameworks.json', 'utf8'))
+  assert.equal(frameworks.length, 20)
+  for (const item of frameworks) {
+    assert.ok(html.includes(item.name))
+    assert.ok(html.includes(`href="${item.href}"`))
+    assert.equal(new URL(item.href).protocol, 'https:')
+  }
+  const projects = JSON.parse(await readFile('src/data/front-end-projects.json', 'utf8'))
+  for (const project of projects) {
+    for (const href of [project.live, project.repository, ...project.sources.map(item => item.href)]) assert.ok(html.includes(`href="${href}"`))
+    for (const width of [800, 1440]) await access(`dist/assets/front-end-development/${project.image}-${width}.webp`)
+  }
+  assert.ok(html.includes('fictional data and simulated services'))
+  assert.ok(html.includes('wider explorer shows how I’d evaluate'))
+  for (const [, href, section] of html.matchAll(/href="(\/portfolio\/[^"#]+\/#([^"#]+))"/g)) {
+    assert.ok((await readFile(`dist${href.split('#')[0]}index.html`, 'utf8')).includes(`id="${section}"`), href)
+  }
+})
+
 test('AI-native SDLC is discoverable with crawlable evidence, credited responsive media, and accurate metadata', async () => {
   const route = '/skills/ai-native-sdlc/'
   for (const path of ['index.html', 'skills/index.html', 'recruiters/index.html', 'sitemaps/skills.xml', 'llms.txt']) {

@@ -1,0 +1,24 @@
+{
+  "reviewedOn": "2026-12-12",
+  "canonicalPath": "/skills/front-end-development/",
+  "previousPath": "/skills/html-css/",
+  "accountConfirmedByUser": "Isabels93",
+  "projects": [
+    {
+      "repository": "https://github.com/Isabels93/My-Garage---Good-Sam",
+      "reviewedFiles": ["README.md", "package.json", "src/App.tsx", "src/types.ts", "src/services.ts", "src/mockData.ts"],
+      "evidence": "React and TypeScript product demonstration with local storage, vehicle editing, form validation, simulated asynchronous lookup and enrollment. README explicitly identifies fictional data and no live Good Sam systems."
+    },
+    {
+      "repository": "https://github.com/Isabels93/Isabel-Solis-Portfolio",
+      "reviewedFiles": ["package.json", "src/entry-server.tsx", "src/lib/lazy-page.ts", "scripts/navigation-recovery.browser.mjs"],
+      "evidence": "React, TypeScript, Tailwind CSS, Vite, prerendered HTML, lazy routes, recovery behavior, and Playwright browser checks."
+    }
+  ],
+  "scope": "Framework explorer entries explain technical choices, not claimed production experience. React and Tailwind CSS have linked public repository evidence. Empty repositories and the forked mdb-docs-and-content repository were not presented as original application work.",
+  "screenshots": {
+    "capturedOn": "2026-12-12",
+    "sources": ["https://my-garage-good-sam.vercel.app", "https://isabelcsolis.com/"],
+    "format": "WebP at 1440px and 800px widths, quality 94. Each image links to its original live project."
+  }
+}

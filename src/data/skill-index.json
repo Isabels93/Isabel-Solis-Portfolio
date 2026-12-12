@@ -48,12 +48,12 @@
     "modifiedOn": "2026-12-07"
   },
   {
-    "slug": "html-css",
-    "label": "HTML/CSS",
-    "title": "HTML and CSS help me design for the browser",
-    "description": "How knowing HTML and CSS helps me work through what happens when a design meets real content in a browser.",
-    "projectSlug": "associa",
-    "modifiedOn": "2026-12-07"
+    "slug": "front-end-development",
+    "label": "Front-end Development",
+    "title": "Front-end development that stays true to the design",
+    "description": "Explore Isabel Solis’s front-end development through React and TypeScript projects, working UI states, and thoughtful choices across modern web frameworks.",
+    "projectSlug": "digi",
+    "modifiedOn": "2026-12-12"
   },
   {
     "slug": "design-systems",

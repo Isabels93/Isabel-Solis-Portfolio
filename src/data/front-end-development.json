@@ -1,0 +1,16 @@
+{
+  "slug": "front-end-development",
+  "title": "Front-end development that stays true to the design",
+  "intro": "I like staying close to a design as it becomes something people can use. Working in the codebase lets me explore the behavior, see where an assumption breaks down, and give engineering a starting point they can actually build on.",
+  "sections": [
+    { "title": "The browser is part of the design process", "text": "HTML and CSS give an interface its structure, but the experience keeps unfolding after the first screen appears. Someone submits a form. A request takes longer than expected. The next result is empty. I work through those moments alongside the layout because they change what a person can do next." },
+    { "title": "Work with the application already in place", "text": "I use Claude and ChatGPT to prototype within the product’s actual codebase. The existing framework becomes part of the design conversation while there is still room to explore. A component that already handles a difficult interaction may be a better starting point than a new one. Where the design needs to go further, the working version gives us something specific to review together." },
+    { "title": "Make the next change easier to understand", "text": "I want the next person opening a component to understand what it is responsible for. Typed data can make an assumption explicit, while a clear boundary between the interface and a service makes a failure easier to investigate. That is how a prototype starts becoming useful to a team rather than depending on the person who made it." }
+  ],
+  "projects": [
+    { "slug": "digi", "section": "designing-the-experience", "note": "Digi connects a Figma plugin interface to the HTML and SVG source behind its illustration workflow." },
+    { "slug": "associa", "section": "from-printed-guide-to-digital-resource", "note": "Associa follows a content-heavy printed guide into a responsive Webflow experience." },
+    { "slug": "atomic", "section": "designing-the-system", "note": "Atomic explains the reusable patterns and interaction states behind a shared component library." }
+  ],
+  "related": ["ai-native-sdlc", "design-systems", "ui-design", "custom-figma-plugins"]
+}

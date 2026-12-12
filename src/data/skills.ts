@@ -1,6 +1,7 @@
 import skillIndex from './skill-index.json'
 import roleSkills from './role-skills.json'
 import aiNativeSdlc from './ai-native-sdlc.json'
+import frontEndDevelopment from './front-end-development.json'
 
 export type Skill = {
   slug: string
@@ -83,19 +84,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
       { slug: 'webmd-care', note: 'WebMD Care brings provider discovery and appointment booking into one experience, with information to help people make their choice along the way.' },
     ], related: ['ux-research', 'product-design', 'ui-design'],
   },
-  {
-    slug: 'html-css',
-    intro: "I like knowing how a design will behave in the browser. Understanding HTML and CSS helps me work through a layout question with engineers while the direction is still open. It gives us a more specific discussion than comparing screenshots.",
-    sections: [
-      { title: 'Think about what happens when the content changes', text: "I try the content that is less convenient for the layout. A longer title can expose an assumption about how much room a section needs. Working through that example helps me decide which relationships should stay consistent as the screen changes size." },
-      { title: 'Take the work into a browser', text: "For Associa, I carried the reviewed design into a Webflow microsite. Keeping a connection to the printed table of contents gave existing readers a familiar route into the material. Trying the site in Associa’s environment also revealed questions that were harder to see in the design file." },
-      { title: 'Stay involved in the details', text: "Technical understanding helps me stay involved when implementation raises a design question. I can work through how a section responds to its content instead of only describing what looks different. Digi also brought that connection into view through the SVG assets inside a working Figma plugin." },
-    ],
-    projects: [
-      { slug: 'associa', note: 'The Associa case follows the book’s move into a working Webflow site, including the content structure and reviews that shaped it.' },
-      { slug: 'digi', note: 'Digi brings illustration assets and a small tool interface together. The case includes a look at the SVG material behind the illustrations.' },
-    ], related: ['ui-design', 'design-systems', 'custom-figma-plugins'],
-  },
+  frontEndDevelopment,
   {
     slug: 'design-systems',
     intro: "The design-system conversation has changed because the work around it has changed. In the 2000s, shared patterns helped teams stop solving familiar interactions from scratch. By late 2025 and into 2026, agents could consult system guidance and help act on it. I see that as a change in what the system delivers, with consequences for how it is maintained and who needs to maintain it.",
@@ -115,7 +104,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
     projects: [
       { slug: 'atomic', section: 'designing-the-system', note: 'I built Atomic around Atomic Design, following basic elements into larger patterns and complete pages. The structure gives another designer a foundation they can understand and adapt. I released it in the Figma Community after two weeks of iteration and testing. It gives this discussion a concrete library example; the agent workflows above describe how I would extend that approach today.' },
       { slug: 'webmd-pharma', section: 'from-design-to-live-product', note: 'The pharmaceutical experience shows what reusable patterns need to support in practice. Someone moving through detailed medication information needs familiar behavior across devices. That is the kind of product context I would use to judge whether a system is serving its adopters well.' },
-    ], related: ['ai-native-sdlc', 'design-ops', 'ai', 'custom-figma-plugins', 'ui-design', 'html-css'],
+    ], related: ['ai-native-sdlc', 'design-ops', 'ai', 'custom-figma-plugins', 'ui-design', 'front-end-development'],
     references: [
       { title: 'Adobe Spectrum: bring the system into the assistant', note: 'Spectrum provides an Agent Skill and an MCP server for access to its official design-system data. It is a concrete example of making the system available inside an assistant, so an adopter can consult the source while working.', href: 'https://spectrum.adobe.com/support/ai-resource-guide' },
       { title: 'Atlassian: several ways to reach the same guidance', note: 'Atlassian describes a shared source of design-system content delivered through a skill, an MCP server, and a command-line tool. The useful idea is maintaining the guidance together, then making it accessible in the environment where an agent is running.', href: 'https://www.atlassian.com/blog/ai-at-work/giving-ai-agents-design-system-context-from-the-terminal-what-we-learned-building-a-cli' },
@@ -133,7 +122,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
     projects: [
       { slug: 'webmd-search', note: "WebMD Search shows how I decided what someone needed to recognize while scanning the results page." },
       { slug: 'sf-standard', note: 'SF Standard is a reading-experience concept where I explored how features such as listening and definitions could sit alongside an article.' },
-    ], related: ['product-design', 'design-systems', 'html-css'],
+    ], related: ['product-design', 'design-systems', 'front-end-development'],
   },
   {
     slug: 'custom-figma-plugins',
@@ -146,7 +135,7 @@ const skillDetails: Omit<Skill, 'label' | 'title' | 'description'>[] = [
     projects: [
       { slug: 'digi', note: "The Digi case follows the interruption that prompted the plugin into the decisions behind its interface." },
       { slug: 'atomic', note: "Atomic is a Figma resource rather than a plugin. It shows why a different format made sense for a different kind of design task." },
-    ], related: ['design-ops', 'html-css', 'ai'],
+    ], related: ['design-ops', 'front-end-development', 'ai'],
   },
   aiNativeSdlc,
   ...roleSkills,

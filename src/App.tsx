@@ -21,6 +21,7 @@ const NotFound = lazyPage(() => import('./pages/NotFound'), 'src/pages/NotFound.
 const Guide = lazyPage(() => import('./pages/Guide'), 'src/pages/Guide.tsx')
 const Recruiters = lazyPage(() => import('./pages/Recruiters'), 'src/pages/Recruiters.tsx')
 const Skills = lazyPage(() => import('./pages/Skills'), 'src/pages/Skills.tsx')
+const FrontEndDevelopment = lazyPage(() => import('./pages/FrontEndDevelopment'), 'src/pages/FrontEndDevelopment.tsx')
 const Locations = lazyPage(() => import('./pages/Locations'), 'src/pages/Locations.tsx')
 const RemoteState = lazyPage(() => import('./pages/RemoteState'), 'src/pages/RemoteState.tsx')
 const Approach = lazyPage(() => import('./pages/Approach'), 'src/pages/Approach.tsx')
@@ -53,6 +54,7 @@ function pageForPath(path: string) {
   else if (path === '/ai') Page = AskAi
   else if (path === '/journal') Page = Journal
   else if (path === '/contact') Page = Contact
+  else if (path === '/skills/front-end-development') Page = FrontEndDevelopment
   else if (path.startsWith('/skills') && publicPages.some(page => page.path === path)) Page = Skills
   else if (path.startsWith('/areas/remote/') && publicPages.some(page => page.path === path)) Page = RemoteState
   else if (path.startsWith('/areas') && publicPages.some(page => page.path === path)) Page = Locations

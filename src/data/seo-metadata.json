@@ -119,10 +119,6 @@
     "title": "Service Design Skills & Customer Journeys | Isabel Solis",
     "description": "Follow Isabel Solis’s service design thinking beyond the screen, with portfolio examples of how a digital task carries into a conversation or handoff."
   },
-  "/skills/html-css": {
-    "title": "HTML & CSS for Product Design | Isabel Solis",
-    "description": "See how Isabel Solis uses HTML and CSS knowledge to design for real browser behavior, with responsive interface examples from Associa and WebMD."
-  },
   "/skills/design-systems": {
     "title": "Design Systems & AI-Assisted Workflows | Isabel Solis",
     "description": "Explore how Isabel Solis approaches design systems, from 2000s pattern libraries to AI-driven workflows in 2026, with examples and dated references."
@@ -186,5 +182,9 @@
   "/skills/project-manager": {
     "title": "Project Manager Skills & AI Workflows | Isabel Solis",
     "description": "See how Isabel Solis brings design experience to project management, with a history of the role, practical AI workflows, and portfolio examples."
+  },
+  "/skills/front-end-development": {
+    "title": "Front-end Development & React Projects | Isabel Solis",
+    "description": "Explore Isabel Solis’s front-end development through React and TypeScript projects, working UI states, and thoughtful choices across modern web frameworks."
   }
 }

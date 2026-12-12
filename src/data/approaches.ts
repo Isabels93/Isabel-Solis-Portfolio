@@ -150,7 +150,7 @@ const details: ApproachDetails[] = [
       },
     ],
     outcomes: ['An agreed problem and a clear set of stakeholder considerations.', 'Reviews connected to specific decisions and recorded follow-up.', 'Shared design knowledge that supports implementation and future work.'],
-    related: ['systems-thinking', 'prototyping-ai'], skills: ['design-ops', 'html-css'],
+    related: ['systems-thinking', 'prototyping-ai'], skills: ['design-ops', 'front-end-development'],
   },
   {
     slug: 'prototyping-ai',
