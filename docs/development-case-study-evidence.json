@@ -1,0 +1,33 @@
+{
+  "capturedOn": "2026-12-12",
+  "projects": [
+    {
+      "slug": "my-garage",
+      "live": "https://my-garage-good-sam.vercel.app",
+      "repository": "https://github.com/Isabels93/My-Garage---Good-Sam",
+      "screenshots": [
+        "garage-add",
+        "garage-validation",
+        "garage-identify",
+        "garage-details"
+      ],
+      "recording": "public/assets/development-cases/my-garage-preview.mp4",
+      "notes": "Captured the running public portfolio demonstration at 1280 × 800. The VIN response, vehicle records, and service behavior are simulated. No customer accounts or business outcomes are represented."
+    },
+    {
+      "slug": "portfolio-platform",
+      "live": "https://isabelcsolis.com/",
+      "repository": "https://github.com/Isabels93/Isabel-Solis-Portfolio",
+      "screenshots": [
+        "portfolio-about",
+        "portfolio-codebase"
+      ],
+      "recording": "public/assets/development-cases/portfolio-platform-preview.mp4",
+      "notes": "Captured the public homepage, About navigation, and front-end guide UI-state example at 1280 × 800 before the portfolio card redesign. Written case-study details follow the implementation in the public repository."
+    }
+  ],
+  "encoding": {
+    "screenshots": "Responsive WebP exports at 1280 and 800 pixels, quality 92.",
+    "video": "H.264 MP4, CRF 22, 24fps, yuv420p, no audio, faststart. Both recordings are below 450 KB. Initial page-loading frames removed from both recordings."
+  }
+}

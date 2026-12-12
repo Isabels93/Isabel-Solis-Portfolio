@@ -1,0 +1,35 @@
+{
+  "project": "my-garage",
+  "premise": "My Garage connects a record to the decisions someone makes about it. The vehicle is specific to this demonstration, but the relationship between an item, its details, and its ongoing care appears in many products. These are examples of how I would explore that problem in other domains.",
+  "evidence": {
+    "id": "designing-the-vehicle-flow",
+    "label": "Revisit the vehicle flow"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "An account holder adding an asset should understand which details identify it and which decisions come later. I would explore a review step that lets them confirm the record before moving into a separate financial product or service."
+    },
+    {
+      "domain": "SaaS",
+      "text": "Adding a workspace often leads to managing its settings over time. The same distinction between creating a record and maintaining it could help a team design onboarding without turning it into a form that asks for everything at once."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A fleet manager may need a dependable vehicle record before arranging maintenance. I would investigate how the dashboard distinguishes information about the vehicle from the status of a service, especially when the record is incomplete."
+    },
+    {
+      "domain": "Food",
+      "text": "A restaurant operator tracking kitchen equipment needs to connect an individual appliance with its service history. The vehicle-to-service relationship offers a starting point for that workflow, while the equipment details would come from the people maintaining it."
+    },
+    {
+      "domain": "Retail",
+      "text": "A retailer managing equipment across stores needs to know which location owns an item and what happens if it moves. I would use that question to test the boundary between editing a record and changing an associated service agreement."
+    }
+  ],
+  "perspective": {
+    "title": "Follow the record beyond the first form",
+    "text": "Building this demonstration made the transitions between adding and managing a vehicle concrete. In another domain, I would bring the same attention to what someone expects to remain true after a record changes.",
+    "adaptation": "The relationships and permissions would need to be established with that team. A fleet service agreement and a store equipment record may look similar on a screen while carrying very different responsibilities."
+  }
+}

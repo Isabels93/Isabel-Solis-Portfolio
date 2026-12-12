@@ -1,6 +1,6 @@
 import type { CompanyLogoKey } from './companyLogos'
 
-export type CaseCategory = 'ux' | 'product' | 'figma' | 'brand'
+export type CaseCategory = 'ux' | 'product' | 'figma' | 'brand' | 'development'
 
 export type CaseStudy = {
   slug: string
@@ -17,6 +17,9 @@ export type CaseStudy = {
   /** Route used by the "View Case Study" link; external entries open in a new tab. */
   to: string
   cta: string
+  stack?: string[]
+  live?: string
+  repository?: string
 }
 
 export const categories: { id: CaseCategory; label: string }[] = [
@@ -24,9 +27,42 @@ export const categories: { id: CaseCategory; label: string }[] = [
   { id: 'product', label: 'Product Design' },
   { id: 'figma', label: 'Figma Community' },
   { id: 'brand', label: 'Brand Identity' },
+  { id: 'development', label: 'Development' },
 ]
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'my-garage',
+    title: 'My Garage',
+    headline: 'Keeping vehicle information and protection decisions connected',
+    eyebrow: 'Automotive + Interactive Demonstration',
+    blurb: 'A working vehicle dashboard that follows adding and managing a vehicle through the states between the screens, with sample data and simulated services.',
+    thumb: './assets/front-end-development/garage-1440.webp',
+    video: './assets/development-cases/my-garage-preview.mp4',
+    previewAspectRatio: '1280 / 800',
+    category: 'development',
+    to: '/portfolio/my-garage',
+    cta: 'View Case Study',
+    stack: ['React', 'TypeScript', 'Vite', 'CSS'],
+    live: 'https://my-garage-good-sam.vercel.app',
+    repository: 'https://github.com/Isabels93/My-Garage---Good-Sam',
+  },
+  {
+    slug: 'portfolio-platform',
+    title: 'Isabel Solis Portfolio',
+    headline: 'Helping visitors find the right work without losing their place',
+    eyebrow: 'Portfolio + Front-end Development',
+    blurb: 'A public portfolio built around readable case studies and dependable navigation, with interactive details and browser checks that follow a change into production.',
+    thumb: './assets/front-end-development/portfolio-1440.webp',
+    video: './assets/development-cases/portfolio-platform-preview.mp4',
+    previewAspectRatio: '1280 / 800',
+    category: 'development',
+    to: '/portfolio/portfolio-platform',
+    cta: 'View Case Study',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Playwright'],
+    live: 'https://isabelcsolis.com/',
+    repository: 'https://github.com/Isabels93/Isabel-Solis-Portfolio',
+  },
   {
     slug: 'sf-standard',
     title: 'SF Standard',

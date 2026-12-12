@@ -11,14 +11,13 @@ export default function CollaboratorCursors() {
   useEffect(() => {
     const root = ref.current
     if (!root || typeof root.animate !== 'function' || typeof IntersectionObserver === 'undefined' || typeof ResizeObserver === 'undefined') return
-    const wide = window.matchMedia('(min-width: 768px)')
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
     let visible = false
     let animations: Animation[] = []
     const update = () => {
       animations.forEach(animation => animation.cancel())
       animations = []
-      const active = wide.matches && !reduce.matches && visible && document.visibilityState === 'visible'
+      const active = (root.closest('#ollie-page-content')?.clientWidth ?? root.clientWidth) >= 768 && !reduce.matches && visible && document.visibilityState === 'visible'
       root.style.visibility = active ? 'visible' : 'hidden'
       if (!active) return
       const { width, height } = root.getBoundingClientRect()
@@ -33,14 +32,12 @@ export default function CollaboratorCursors() {
     observer.observe(root)
     const resize = new ResizeObserver(update)
     resize.observe(root)
-    wide.addEventListener('change', update)
     reduce.addEventListener('change', update)
     document.addEventListener('visibilitychange', update)
     return () => {
       animations.forEach(animation => animation.cancel())
       observer.disconnect()
       resize.disconnect()
-      wide.removeEventListener('change', update)
       reduce.removeEventListener('change', update)
       document.removeEventListener('visibilitychange', update)
     }

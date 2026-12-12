@@ -1,0 +1,35 @@
+{
+  "project": "portfolio-platform",
+  "premise": "This portfolio gives visitors several ways into the same body of work. A direct link needs to make sense on its own, while browsing should help someone find a useful next step. Those navigation problems extend well beyond a portfolio. The examples below describe possibilities rather than additional client projects.",
+  "evidence": {
+    "id": "designing-the-navigation",
+    "label": "Revisit the navigation decisions"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "A research portal may receive visitors through a link to one report. I would examine how that page supplies enough context to understand the report and find related material without requiring a trip back to the homepage."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A teammate sharing a link to a specific task expects it to survive a refresh and open in the right context. The route and recovery work here provides a practical starting point for reviewing that expectation in a workspace product."
+    },
+    {
+      "domain": "Automotive",
+      "text": "An owner portal might organize guides by vehicle and topic. I would explore whether switching a category keeps the person oriented, rather than moving them unexpectedly or making them search for the guide again."
+    },
+    {
+      "domain": "Food",
+      "text": "An internal recipe library needs readable instructions even when someone arrives from a shared link. I would test how the recipe page connects back to its collection and what remains available when a supporting download is slow."
+    },
+    {
+      "domain": "Retail",
+      "text": "A catalog with editorial guides creates a similar choice between browsing and following a direct product link. I would review whether the page carries enough context for either path and whether the surrounding cards make their destinations clear."
+    }
+  ],
+  "perspective": {
+    "title": "Design for the page someone actually opens",
+    "text": "A site map describes how content is organized, but a visitor does not always start at the top. Working on this portfolio keeps that difference visible, from a case-study link in a message to a category change midway down the page.",
+    "adaptation": "In another product, the right navigation would depend on the task and access rules. I would establish those constraints before carrying over any of the visual patterns used here."
+  }
+}

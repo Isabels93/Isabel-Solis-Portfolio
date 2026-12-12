@@ -1,0 +1,45 @@
+{
+  "project":"portfolio-platform",
+  "role":"Product design and AI-assisted front-end development",
+  "status":"Published portfolio with an ongoing release workflow",
+  "overview":"A portfolio can contain the right project and still make it hard to reach. Someone may arrive from a search result, follow a recruiter link, or move between projects while comparing experience. I built this site around those different starting points and the path into the work.",
+  "goal":"Help a visitor find a relevant project, understand the decisions behind it, and keep moving through the site when the content or network takes longer than expected.",
+  "challenge":"The site needs expressive interactions without making the work harder to read or slower to reach. A direct case-study link also has to make sense on its own, even when the visitor has never seen the homepage.",
+  "focus":[
+    {"title":"Finding relevant work","text":"Use recognizable categories and project summaries to give visitors a useful starting point. Keep a connection from the summary into the part of the case study it describes."},
+    {"title":"Dependable navigation","text":"Keep the current page useful while the next one loads. A failed download should offer a way forward instead of leaving the visitor with an empty screen."}
+  ],
+  "sections":[
+    {
+      "id":"understanding-the-visit",
+      "title":"Start with the visit someone is making",
+      "paragraphs":["A recruiter looking for a particular kind of experience has a different starting question from a designer interested in the process. The site provides a recruiter introduction alongside the full project collection. Both routes lead into the same underlying work.","I kept case-study URLs independent of the homepage. Visible breadcrumbs help someone understand where a page sits, while links into named sections let a skill page point to the evidence it is discussing."],
+      "images":[{"src":"portfolio-about","alt":"The portfolio’s About page introduces Isabel alongside her photo and links to sections of the page.","caption":"The About page offers another route into the work, with clear next steps and a shared navigation structure."}]
+    },
+    {
+      "id":"designing-the-navigation",
+      "title":"Make the project list a useful starting point",
+      "paragraphs":["The portfolio categories organize different kinds of work without asking a visitor to leave the collection. Changing a category preserves their vertical position. A tab should change which projects they see, rather than unexpectedly move them somewhere else on the page.","Project cards combine a moving preview with the problem being explored. The card opens the case study, while clearly labeled live-project and source links offer separate paths for development work. That distinction gives someone a choice between understanding a decision and inspecting its implementation."],
+      "sources":[{"label":"Category navigation and scroll preservation","href":"https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/pages/Portfolio.tsx"}]
+    },
+    {
+      "id":"building-for-the-browser",
+      "title":"Let the first page arrive before the whole application",
+      "paragraphs":["React generates a public HTML document for each route during the build. A visitor or crawler can receive meaningful page content before client-side interaction starts. The browser then hydrates the page, and other page modules load when they are needed.","Media follows the same principle. Images have reserved dimensions and responsive sources where appropriate. Muted preview videos begin when visible, rather than making every animation compete with the first page load. Self-hosted fonts keep another part of that initial experience under the site’s control."],
+      "walkthrough":true,
+      "sources":[{"label":"Prerendering public documents","href":"https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/entry-server.tsx"},{"label":"Visibility-aware preview video","href":"https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/components/AutoplayVideo.tsx"}]
+    },
+    {
+      "id":"reviewing-navigation",
+      "title":"Keep a failed download from becoming a dead end",
+      "paragraphs":["Loading a route is part of the interface. The site keeps the current page visible during navigation and has a bounded recovery path when a page module cannot be fetched. A persistent failure leaves the visitor with explicit recovery links.","Browser checks exercise delayed downloads and offline navigation as well as ordinary links. They also cover the interactive canvas and section scrolling. A release passes through those checks before deployment, followed by a live review of the behavior that changed."],
+      "images":[{"src":"portfolio-codebase","alt":"The front-end development page pairs design context with an interactive UI-state study.","caption":"The UI-state study is a small example of making intermediate states visible and testable within the site."}],
+      "sources":[{"label":"Lazy-page recovery behavior","href":"https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/lib/lazy-page.ts"},{"label":"Navigation and interaction browser checks","href":"https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/scripts/navigation-recovery.browser.mjs"}]
+    },
+    {
+      "id":"reflection",
+      "title":"Reflection",
+      "paragraphs":["This is an ongoing product rather than a finished collection of screenshots. A content change can affect wrapping or image loading. A new interaction can affect focus and keyboard use. Keeping those relationships visible makes a small change easier to review responsibly.","Working with AI in the actual codebase brings the design into contact with those constraints early. I can explore an interaction, test what changed, and carry the result through the same release process as the rest of the site. The repository makes that process available to inspect."]
+    }
+  ]
+}

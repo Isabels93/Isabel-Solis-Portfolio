@@ -1,0 +1,37 @@
+import AutoplayVideo from './AutoplayVideo'
+import { LinkArrow } from './ui'
+import { Link } from '../lib/router'
+import { companyLogos } from '../data/companyLogos'
+import type { CaseStudy } from '../data/caseStudies'
+import developmentProjects from '../data/front-end-projects.json'
+
+/** One stretched case-study link, with independent live/source controls above it. */
+export default function PortfolioProjectCard({ project }: { project: CaseStudy }) {
+  const implementation = developmentProjects.find(item => item.repository === project.repository)
+  const external = /^https?:/.test(project.to)
+  return <article className="portfolio-project-card group" data-portfolio-project={project.slug}>
+    <div className="portfolio-project-media" style={{ aspectRatio: project.previewAspectRatio }}>
+      <AutoplayVideo src={project.video} poster={project.thumb} label={`${project.title} preview`} className="absolute inset-0 size-full object-cover" />
+    </div>
+    <div className="portfolio-project-copy">
+      <p className="portfolio-project-eyebrow">{project.title}</p>
+      <div className="portfolio-project-heading">
+        {project.company && <img src={companyLogos[project.company].src} alt={companyLogos[project.company].alt} width="56" height="56" loading="lazy" decoding="async" />}
+        <h2>{project.headline.replace(/ (?=\S+$)/, '\u00a0')}</h2>
+      </div>
+      <ul className="portfolio-project-tags" aria-label={`${project.title} project context`}>
+        {(project.stack ?? project.eyebrow.split('+').map(item => item.trim())).map(item => <li key={item}>{item}</li>)}
+      </ul>
+      <p className="portfolio-project-description">{project.blurb}</p>
+      <div className="portfolio-project-actions">
+        <Link to={project.to} aria-label={`${external ? project.cta : 'View Case Study'}: ${project.title}`} className="portfolio-project-primary">
+          <span>{external ? project.cta : 'View case study'}</span><span className="portfolio-project-arrow" aria-hidden="true"><LinkArrow /></span>
+        </Link>
+        {project.live && <a href={project.live} target="_blank" rel="noreferrer">Open live project ↗</a>}
+        {project.repository && <a href={project.repository} target="_blank" rel="noreferrer">GitHub repository ↗</a>}
+      </div>
+      {implementation && <details className="portfolio-project-source"><summary>Look inside the implementation</summary><ul>{implementation.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}</ul></details>}
+      {project.slug === 'my-garage' && <p className="portfolio-project-note">Independent demonstration with fictional data and simulated services.</p>}
+    </div>
+  </article>
+}

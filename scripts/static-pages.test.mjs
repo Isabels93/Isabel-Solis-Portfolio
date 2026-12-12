@@ -41,10 +41,10 @@ test('production output includes real documents for every baseline route and a s
   assert.ok((await readFile('dist/404.html', 'utf8')).includes('Page not found'))
   const gate = await readFile('dist/ai/index.html', 'utf8')
   assert.ok(!gate.includes('type="password"'))
-  assert.ok(gate.includes('aria-label="Ask about a project"'))
+  assert.ok(gate.includes('Open Ask Ollie'))
   assert.ok(!gate.includes('Password protected'))
   assert.ok(gate.includes('content="noindex, nofollow"'))
-  assert.ok(gate.includes('Hi, I&#x27;m Ollie.'))
+  assert.ok(gate.includes('Your conversation stays with you as you browse.'))
   await assert.rejects(access('dist/.prerender/entry-server.js'))
 })
 
@@ -98,7 +98,7 @@ test('robots and sitemap agree with the explicit build policy', async () => {
     const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
     const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
     const states = JSON.parse(await readFile('src/data/remote-state-index.json', 'utf8'))
-    assert.equal(urls.length, 21 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
+    assert.equal(urls.length, 24 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -493,7 +493,7 @@ test('all public pages have one semantic main heading and case-study schema iden
 test('every case study explains domain transfer with distinct examples, working evidence links, and readable markup', async () => {
   const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))
   const examples = new Set()
-  assert.equal(Object.keys(sections).length, 11)
+  assert.equal(Object.keys(sections).length, 13)
   for (const slug of Object.keys(sections)) {
     const content = JSON.parse(await readFile(`src/data/case-domain-transfer/${slug}.json`, 'utf8'))
     const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
@@ -523,7 +523,7 @@ test('every case study explains domain transfer with distinct examples, working 
     const work = graph.find(item => item['@type'] === 'CreativeWork')
     assert.ok(work.hasPart.some(item => item.url === `https://isabelcsolis.com/portfolio/${slug}/#across-domains`), slug)
   }
-  assert.equal(examples.size, 55)
+  assert.equal(examples.size, 65)
 })
 
 test('portfolio guide routes readers to real case-study evidence and remains in the public sitemap', async () => {
@@ -858,5 +858,41 @@ test('48 contiguous-state remote pages have distinct content, honest coverage, a
     const readable = await readFile(`dist${route}index.md`, 'utf8')
     assert.ok(readable.includes(state.focus), route)
     assert.ok(readable.includes('/contact/'), route)
+  }
+})
+
+test('development projects have full case studies and portfolio cards preserve every animated preview', async () => {
+  const source = await readFile('src/data/caseStudies.ts', 'utf8')
+  const development = await readFile('dist/portfolio/development/index.html', 'utf8')
+  assert.equal((development.match(/data-portfolio-project=/g) ?? []).length, 2)
+  for (const slug of ['my-garage', 'portfolio-platform']) {
+    assert.ok(development.includes(`href="/portfolio/${slug}/"`))
+    const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
+    const copy = JSON.parse(await readFile(`src/data/development-cases/${slug}.json`, 'utf8'))
+    for (const section of copy.sections) assert.ok(html.includes(`id="${section.id}"`), `${slug}: ${section.id}`)
+    assert.ok(html.includes('View GitHub repository'))
+    assert.ok(html.includes('Open live project'))
+    for (const section of copy.sections) for (const image of section.images ?? []) {
+      await readFile(`public/assets/development-cases/${image.src}-1280.webp`)
+      await readFile(`public/assets/development-cases/${image.src}-800.webp`)
+    }
+    assert.ok(!JSON.stringify(copy).includes('—'))
+    const video = await readFile(`public/assets/development-cases/${slug}-preview.mp4`)
+    assert.ok(video.length > 10000 && video.length < 2_000_000)
+  }
+  const html = (await Promise.all(['', '/product', '/figma', '/brand'].map(category => readFile(`dist/portfolio${category}/index.html`, 'utf8')))).join('')
+  const videos = [...source.matchAll(/video:\s*['"]([^'"]+)['"]/g)].map(match => match[1]).filter(path => !path.includes('development-cases'))
+  assert.equal(videos.length, 13)
+  for (const video of videos) assert.ok(html.includes(video.replace(/^\.\//, '/')), video)
+})
+
+test('the shared chat launcher is crawl-safe and static documents never include a streamed page placeholder', async () => {
+  for (const { url, html } of await publicDocuments()) {
+    assert.equal((html.match(/aria-label="Open Ask Ollie chat"/g) ?? []).length, 1, url)
+    assert.ok(html.includes('id="ollie-page-content"'), url)
+    assert.ok(!html.includes('Opening this page…'), url)
+    assert.ok(!html.includes('id="ollie-chat-panel"'), `${url}: chat is client-opened`)
+    assert.ok(!html.includes('$RC('), `${url}: no streamed replacement scripts`)
+    assert.ok(!/<link[^>]+rel="modulepreload"[^>]+OllieChatPanel/.test(html), `${url}: chat loads on demand`)
   }
 })

@@ -58,5 +58,21 @@
   "gin-house": {
     "designing-the-identity": "Designing the Identity",
     "across-domains": "How this work applies across domains"
+  },
+  "my-garage": {
+    "understanding-the-workflow": "Working through the vehicle journey",
+    "designing-the-vehicle-flow": "Keeping progress clear through the form",
+    "building-the-demo": "Make the behavior concrete without pretending the service is live",
+    "reviewing-the-journey": "Look at what happens between the screens",
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
+  },
+  "portfolio-platform": {
+    "understanding-the-visit": "Start with the visit someone is making",
+    "designing-the-navigation": "Make the project list a useful starting point",
+    "building-for-the-browser": "Let the first page arrive before the whole application",
+    "reviewing-navigation": "Keep a failed download from becoming a dead end",
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
   }
 }

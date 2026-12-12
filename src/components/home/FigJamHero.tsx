@@ -180,6 +180,7 @@ export default function FigJamHero() {
 
   /* ---- pointer handling on the board ---- */
   const onBoardMove = (e: RPointerEvent) => {
+    if (chat.open) return
     const p = toLocal(e)
     setPointer(p)
     if (drawing !== null) setStrokes((s) => s.map((st) => (st.id === drawing ? { ...st, pts: [...st.pts, p] } : st)))
@@ -367,7 +368,7 @@ export default function FigJamHero() {
 
       {/* chat bubbles */}
       {bubbles.map((b) => (
-        <div key={b.id} className="pointer-events-none absolute z-[50] max-w-[13.75rem] rounded-detail rounded-tl-none bg-[#4a3aff] px-3 py-2 font-['Hanken_Grotesk:Medium'] text-[0.875rem] leading-tight font-medium text-white shadow-lg" style={{ left: b.x + 14, top: b.y + 14, animation: 'bubble-out 4.2s ease both' }}>
+        <div key={b.id} className="pointer-events-none absolute z-[50] max-w-[13.75rem] rounded-detail rounded-tl-none bg-[#4a3aff] px-3 py-2 font-['Hanken_Grotesk:Medium'] text-[0.875rem] leading-tight font-medium text-white shadow-lg" style={{ left: `clamp(0.5rem, ${b.x + 14}px, calc(100% - 14.75rem))`, top: `clamp(0.5rem, ${b.y + 14}px, calc(100% - 8rem))`, animation: 'bubble-out 4.2s ease both' }}>
           {b.text}
         </div>
       ))}
@@ -381,7 +382,7 @@ export default function FigJamHero() {
       {chat.open && pointer && (
         <form
           className="absolute z-[55]"
-          style={{ left: pointer.x + 14, top: pointer.y + 14 }}
+          style={{ left: `clamp(0.5rem, ${pointer.x + 14}px, calc(100% - 13rem))`, top: `clamp(0.5rem, ${pointer.y + 14}px, calc(100% - 3.5rem))`, maxWidth: 'calc(100% - 1rem)' }}
           onSubmit={(e) => {
             e.preventDefault()
             if (chat.text.trim()) say(pointer, chat.text.trim())
@@ -396,7 +397,7 @@ export default function FigJamHero() {
             onChange={(e) => setChat({ open: true, text: e.target.value })}
             onBlur={() => setChat({ open: false, text: '' })}
             placeholder="Say something…"
-            className="site-field w-[12.5rem] bg-white px-3 py-2 text-[1rem] shadow-lg placeholder:text-[#757575]"
+            className="site-field w-[12.5rem] max-w-full bg-white px-3 py-2 text-[1rem] shadow-lg placeholder:text-[#757575]"
           />
         </form>
       )}

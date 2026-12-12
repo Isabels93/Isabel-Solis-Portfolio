@@ -101,16 +101,16 @@
 .fe-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding: 2rem; border-radius: var(--panel-radius); background: #e9dbec; }
 .fe-contact .fe-kicker { margin: 0; }
 .fe-contact > p:not(.fe-kicker) { max-inline-size: 55ch; line-height: 1.8; }
-@media (min-width: 768px) {
+@container site-page (min-width: 768px) {
   .fe-capabilities,.fe-project-grid,.fe-framework-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .fe-contact { padding: 3rem; }
 }
-@media (min-width: 1024px) {
+@container site-page (min-width: 1024px) {
   .fe-hero-grid { grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 3rem; }
   .fe-codebase { grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 3rem; }
   .fe-framework-grid,.fe-case-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
-@media (max-width: 420px) {
+@container site-page (max-width: 420px) {
   .fe-ctas { inline-size: 100%; flex-direction: column; }
   .fe-ctas .site-button { inline-size: 100%; }
   .fe-vehicle { padding: .75rem; gap: .5rem; }

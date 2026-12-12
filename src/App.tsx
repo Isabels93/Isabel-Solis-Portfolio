@@ -1,4 +1,4 @@
-import { Suspense } from 'react'
+import { Suspense, type ComponentType } from 'react'
 import { lazyPage } from './lib/lazy-page'
 import PageLoadBoundary, { PageLoading } from './components/PageLoadBoundary'
 import { RouterProvider, usePath } from './lib/router'
@@ -8,7 +8,8 @@ import PageEntrance from './components/PageEntrance'
 import BackToTop from './components/BackToTop'
 import VisitorCursor from './components/VisitorCursor'
 import SectionNavigation from './components/SectionNavigation'
-import { publicPages } from './lib/routes'
+import OllieChatProvider from './components/OllieChatProvider'
+import { normalizePath, publicPages } from './lib/routes'
 
 const Home = lazyPage(() => import('./pages/Home'), 'src/pages/Home.tsx')
 const Portfolio = lazyPage(() => import('./pages/Portfolio'), 'src/pages/Portfolio.tsx')
@@ -30,6 +31,8 @@ const Toolkit = lazyPage(() => import('./pages/Toolkit'), 'src/pages/Toolkit.tsx
 const requirePortfolioPassword = false
 
 const cases: Record<string, ReturnType<typeof lazyPage>> = {
+  'my-garage': lazyPage(() => import('./pages/cases/MyGarage'), 'src/pages/cases/MyGarage.tsx'),
+  'portfolio-platform': lazyPage(() => import('./pages/cases/PortfolioPlatform'), 'src/pages/cases/PortfolioPlatform.tsx'),
   'sf-standard': lazyPage(() => import('./pages/gen/SfStandard'), 'src/pages/gen/SfStandard.tsx'),
   'webmd-search': lazyPage(() => import('./pages/WebmdSearchPage'), 'src/pages/WebmdSearchPage.tsx'),
   'webmd-classroom': lazyPage(() => import('./pages/gen/WebmdClassroom'), 'src/pages/gen/WebmdClassroom.tsx'),
@@ -47,7 +50,7 @@ function pageForPath(path: string) {
   const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
   let Page: ReturnType<typeof lazyPage> = NotFound
   if (path === '/') Page = Home
-  else if (['/portfolio', '/portfolio/product', '/portfolio/figma', '/portfolio/brand'].includes(path)) Page = Portfolio
+  else if (['/portfolio', '/portfolio/product', '/portfolio/figma', '/portfolio/brand', '/portfolio/development'].includes(path)) Page = Portfolio
   else if (path === '/guide') Page = Guide
   else if (path === '/recruiters') Page = Recruiters
   else if (path === '/about') Page = About
@@ -71,13 +74,13 @@ function preloadPage(path: string) {
   return pageForPath(path).preload()
 }
 
-function Routes() {
+function Routes({ serverPage }: { serverPage?: ComponentType }) {
   const path = usePath()
   const unlocked = useUnlocked()
   const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
   const isPortfolio = path.startsWith('/portfolio') || path === '/password'
   const needsPassword = requirePortfolioPassword && !unlocked && (isPortfolio || isCaseStudy)
-  let Page = pageForPath(path)
+  let Page: ComponentType = serverPage ?? pageForPath(path)
 
   if (needsPassword) Page = Password
 
@@ -96,12 +99,18 @@ function Routes() {
   )
 }
 
-export default function App({ initialPath = '/' }: { initialPath?: string }) {
+export async function resolveServerPage(path: string) { return (await pageForPath(normalizePath(path)).preload()).default }
+
+export default function App({ initialPath = '/', serverPage }: { initialPath?: string; serverPage?: ComponentType }) {
   return (
     <RouterProvider initialPath={initialPath} preloadPage={preloadPage}>
-      <Routes />
-      <BackToTop />
-      <VisitorCursor />
+      <OllieChatProvider>
+        <div id="ollie-page-content">
+          <Routes serverPage={serverPage} />
+          <BackToTop />
+          <VisitorCursor />
+        </div>
+      </OllieChatProvider>
     </RouterProvider>
   )
 }

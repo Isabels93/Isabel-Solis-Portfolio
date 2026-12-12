@@ -1,0 +1,45 @@
+{
+  "project": "my-garage",
+  "role": "Product design and front-end prototyping",
+  "status": "Independent portfolio demonstration",
+  "overview": "A vehicle dashboard needs to remain useful after the first vehicle has been added. Details change, another vehicle joins the household, and a protection decision may need a closer look. My Garage explores how those tasks can stay connected in a working interface.",
+  "goal": "Give someone a clear route from identifying a vehicle to managing its details, with enough feedback to understand what has happened and what to do next.",
+  "challenge": "A vehicle record and a protection product can look related on a screen without meaning the same thing. The demonstration needed to show that relationship clearly while making it possible to explore the flow with fictional data.",
+  "focus": [
+    {"title":"Vehicle management","text":"Keep the route from the dashboard into a vehicle’s details easy to follow. Adding or editing information should leave the person with a clear understanding of what was saved."},
+    {"title":"Protection decisions","text":"Show protection in the context of the selected vehicle. A missing product is an opportunity to review, rather than a reason to make the whole vehicle record appear invalid."}
+  ],
+  "sections": [
+    {
+      "id":"understanding-the-workflow",
+      "title":"Working through the vehicle journey",
+      "paragraphs":["I followed the task from the dashboard into a single vehicle. The first decision is which vehicle needs attention. From there, someone may want to change a detail or understand its protection. Keeping those actions close to the record avoids making them reconstruct the context elsewhere.","The add flow begins with a vehicle type before asking for identification. A VIN lookup and manual entry provide different routes into the same review step. That shared destination matters: the way information arrives should not determine whether someone gets a chance to check it."],
+      "images":[{"src":"garage-add","alt":"My Garage asks someone to select a car or RV before entering vehicle details.","caption":"The add flow starts with the type of vehicle, then moves into identification."}]
+    },
+    {
+      "id":"designing-the-vehicle-flow",
+      "title":"Keeping progress clear through the form",
+      "paragraphs":["An incomplete field needs a useful explanation beside it. In the VIN flow, the interface shows the expected length and gives some context about where the number can be found. An unsuccessful attempt should keep the person’s entry available so they can correct it.","The lookup then moves through a visible waiting state into a result. In this demonstration the service response is simulated. A found result is still something to review, rather than a reason to skip straight to a completed record."],
+      "images":[{"src":"garage-validation","alt":"The vehicle identification form shows a validation message beside an empty VIN field.","caption":"Validation appears within the task, alongside the information needed to continue."},{"src":"garage-identify","alt":"The My Garage VIN form displays a vehicle found message after a simulated lookup.","caption":"A simulated response makes the waiting and found states available to explore."}]
+    },
+    {
+      "id":"building-the-demo",
+      "title":"Make the behavior concrete without pretending the service is live",
+      "paragraphs":["React and TypeScript turn the screens into a connected demonstration. The vehicle type describes the information the interface expects, while the service module keeps the lookup and enrollment simulations separate from the components using them. That boundary gives a future implementation a specific agreement to review.","Vehicle changes persist in browser-local storage. This makes returning to a record part of the prototype, instead of resetting the experience after every refresh. The demonstration uses fictional records and does not connect to Good Sam customer accounts or protection systems."],
+      "walkthrough":true,
+      "sources":[{"label":"Vehicle types and shared data","href":"https://github.com/Isabels93/My-Garage---Good-Sam/blob/main/src/types.ts"},{"label":"Simulated lookup and enrollment services","href":"https://github.com/Isabels93/My-Garage---Good-Sam/blob/main/src/services.ts"}]
+    },
+    {
+      "id":"reviewing-the-journey",
+      "title":"Look at what happens between the screens",
+      "paragraphs":["The dashboard offers filtered and empty views as well as the populated example. Those states help expose questions that a finished vehicle card cannot answer: what someone sees before adding anything, and what a filter should explain when it finds nothing.","A detail view keeps vehicle information together with the protection and service-record areas. Removing a record also calls attention to a distinction the interface must preserve: removing a vehicle from the demonstration is not the same as canceling a protection product. That is a product rule worth making explicit."],
+      "images":[{"src":"garage-details","alt":"A My Garage vehicle detail page keeps vehicle information alongside protection options.","caption":"The detail view maintains the selected vehicle’s context while the person explores the next task."}],
+      "sources":[{"label":"Connected interface behavior","href":"https://github.com/Isabels93/My-Garage---Good-Sam/blob/main/src/App.tsx"}]
+    },
+    {
+      "id":"reflection",
+      "title":"Reflection",
+      "paragraphs":["The useful result is a prototype someone can question by using it. A review can move beyond whether a screen looks complete and into what happens when an entry is missing or a person returns to a saved record.","Taking this into a production service would require confirmed product rules and a real integration contract. The working demonstration gives that discussion a concrete starting point. It does not establish customer outcomes or validate a live protection service."]
+    }
+  ]
+}

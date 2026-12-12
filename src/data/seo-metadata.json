@@ -186,5 +186,17 @@
   "/skills/front-end-development": {
     "title": "Front-end Development & React Projects | Isabel Solis",
     "description": "Explore Isabel Solis’s front-end development through React and TypeScript projects, working UI states, and thoughtful choices across modern web frameworks."
+  },
+  "/portfolio/development": {
+    "title": "Development Projects & Working Prototypes | Isabel Solis",
+    "description": "Explore Isabel Solis’s React and TypeScript projects, including a vehicle dashboard and this portfolio. See working interfaces, case studies, and source code."
+  },
+  "/portfolio/my-garage": {
+    "title": "My Garage: Vehicle Dashboard Case Study | Isabel Solis",
+    "description": "Follow a vehicle dashboard from adding a vehicle to managing its details. Explore Isabel Solis’s React and TypeScript demonstration with simulated services."
+  },
+  "/portfolio/portfolio-platform": {
+    "title": "Building This Portfolio: Front-end Case Study | Isabel Solis",
+    "description": "How Isabel Solis built a portfolio around readable case studies, dependable navigation, and interactive details, with public source code and browser checks."
   }
 }
