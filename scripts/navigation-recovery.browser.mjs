@@ -29,6 +29,9 @@ after(async () => {
 async function session(t, options = {}) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', ...options })
   t.after(() => context.close())
+  // Keep automated browsing out of the production Analytics property.
+  await context.route('https://www.googletagmanager.com/**', route => route.fulfill({ contentType: 'application/javascript', body: 'window.__googleTagLoadCount = (window.__googleTagLoadCount || 0) + 1;' }))
+  await context.route(/https:\/\/(?:[^/]+\.)?(?:google-analytics\.com|analytics\.google\.com)\//, route => route.fulfill({ status: 204, body: '' }))
   const page = await context.newPage()
   const errors = []
   page.on('pageerror', error => errors.push(error.message))
@@ -1076,5 +1079,25 @@ test('home skills connect all twelve guides to practical examples with accessibl
   }
   await skills.getByRole('tabpanel').getByRole('link', { name: 'Explore My Garage', exact: true }).click()
   await page.waitForURL('**/portfolio/my-garage/')
+  assert.deepEqual(errors, [])
+})
+
+
+test('the shared Google tag initializes once and stays mounted across client navigation', { timeout: 30_000 }, async t => {
+  const { page, errors } = await session(t)
+  await home(page)
+  await page.waitForFunction(() => window.__googleTagLoadCount === 1)
+  const installed = await page.evaluate(() => ({
+    scripts: [...document.head.querySelectorAll('script[src*="googletagmanager.com/"]')].map(script => ({ src: script.src, async: script.async })),
+    commands: window.dataLayer.map(command => [...command].map(value => value instanceof Date ? 'date' : value)),
+    gtag: typeof window.gtag,
+  }))
+  assert.deepEqual(installed.scripts, [{ src: 'https://www.googletagmanager.com/gtm.js?id=G-349XQ67EK5', async: true }])
+  assert.equal(installed.gtag, 'function')
+  assert.deepEqual(installed.commands, [['js', 'date']])
+  await aboutLink(page).evaluate(link => link.click())
+  await expectAbout(page)
+  assert.equal(await page.evaluate(() => window.__googleTagLoadCount), 1)
+  assert.equal(await page.evaluate(() => window.dataLayer.filter(command => command[0] === 'js').length), 1)
   assert.deepEqual(errors, [])
 })

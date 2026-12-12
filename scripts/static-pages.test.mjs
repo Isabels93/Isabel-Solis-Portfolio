@@ -898,3 +898,16 @@ test('the shared chat launcher is crawl-safe and static documents never include 
     assert.ok(!/<link[^>]+rel="modulepreload"[^>]+OllieChatPanel/.test(html), `${url}: chat loads on demand`)
   }
 })
+
+
+test('every published page installs the supplied asynchronous Google tag once', async () => {
+  const documents = await publicDocuments()
+  for (const html of [...documents.map(page => page.html), await readFile('dist/404.html', 'utf8'), await readFile('dist/ai/index.html', 'utf8')]) {
+    const head = html.match(/<head[^>]*>([\s\S]*?)<\/head>/)?.[1] ?? ''
+    assert.equal((head.match(/src="https:\/\/www\.googletagmanager\.com\/gtm\.js\?id=G-349XQ67EK5"/g) ?? []).length, 1)
+    assert.ok(/<script[^>]*async[^>]*src="https:\/\/www\.googletagmanager\.com\/gtm\.js/.test(head))
+    assert.equal((head.match(/gtag\('js', new Date\(\)\)/g) ?? []).length, 1)
+    assert.ok(head.includes('window.dataLayer = window.dataLayer || []'))
+    assert.ok(!head.includes("gtag('config'"))
+  }
+})

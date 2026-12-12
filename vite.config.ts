@@ -163,15 +163,17 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, base: string): P
           )
         }
 
+        // Current Google tag installation: the tag ID supplies its configured destinations.
+        // History-based enhanced measurement handles SPA navigation without a second tracker.
         if (googleAnalyticsId) {
           tags.push(
             {
               tag: 'script',
               attrs: {
                 async: true,
-                src: `https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`,
+                src: `https://www.googletagmanager.com/gtm.js?id=${googleAnalyticsId}`,
               },
-              injectTo: 'head',
+              injectTo: 'head-prepend',
             },
             {
               tag: 'script',
@@ -179,9 +181,8 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration, base: string): P
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', ${JSON.stringify(googleAnalyticsId)});
 `,
-              injectTo: 'head',
+              injectTo: 'head-prepend',
             },
           )
         }
