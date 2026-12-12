@@ -919,6 +919,8 @@ test('Ollie ambience eases from active motion into a quiet drift without restart
   assert.ok(quiet.opacity <= .22)
   assert.equal(quiet.filter, 'none')
   await page.emulateMedia({ reducedMotion: 'reduce' })
+  // MediaQueryList change events arrive asynchronously in Chromium.
+  await page.waitForFunction(() => [...document.querySelectorAll('.ollie-color-field')].every(field => field.getAnimations().length === 0))
   assert.equal(await ambience.evaluate(el => [...el.children].flatMap(field => field.getAnimations()).length), 0)
   await page.emulateMedia({ reducedMotion: 'no-preference', forcedColors: 'active' })
   assert.equal(await ambience.evaluate(el => getComputedStyle(el).display), 'none')
