@@ -58,7 +58,7 @@ export async function replyToOllie(question: string, path: string, previousProje
     if (project.live) links.push({ to: project.live, label: 'Open the working project' })
   } else if (/\b(claude|chatgpt|copilot|code|coding|frameworks?|engineers?|developers?|development|prototypes?|prototyping|ai)\b/.test(q)) {
     text = 'Isabel uses Claude and ChatGPT to prototype in the actual product codebase. That lets her explore an interaction with the existing framework in mind and gives engineers a working starting point. The front-end development page includes running projects and links to the implementation.'
-    links.push({ to: '/skills/front-end-development', label: 'Front-end development' }, { to: '/portfolio/development', label: 'Explore development projects' }, { to: '/skills/ai-native-sdlc', label: 'AI-native product workflow' })
+    links.push({ to: '/skills/front-end-development', label: 'Front-end development' }, { to: '/portfolio/engineering', label: 'Explore engineering projects' }, { to: '/skills/ai-native-sdlc', label: 'AI-native product workflow' })
   } else if (/\b(research|testing|usability)\b/.test(q)) {
     text = answerQuestion(question); links.push({ to: '/portfolio/webmd-search', label: 'WebMD Search case study' }, { to: '/about/ux-research', label: 'How Isabel approaches research' })
   } else if (/\b(start|recommend|which|case|projects|portfolio)\b/.test(q)) {

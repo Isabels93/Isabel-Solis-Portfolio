@@ -9,8 +9,8 @@ import { caseStudies, categories, type CaseCategory } from '../data/caseStudies'
 import PortfolioProjectCard from '../components/PortfolioProjectCard'
 import './portfolio-cards.css'
 
-const slugToCategory: Record<string, CaseCategory> = { '': 'ux', ux: 'ux', product: 'product', figma: 'figma', brand: 'brand', development: 'development' }
-const categoryToSlug: Record<CaseCategory, string> = { ux: '/portfolio', product: '/portfolio/product', figma: '/portfolio/figma', brand: '/portfolio/brand', development: '/portfolio/development' }
+const slugToCategory: Record<string, CaseCategory> = { '': 'ux', ux: 'ux', product: 'product', brand: 'brand', engineering: 'engineering' }
+const categoryToSlug: Record<CaseCategory, string> = { ux: '/portfolio', product: '/portfolio/product', brand: '/portfolio/brand', engineering: '/portfolio/engineering' }
 
 export default function Portfolio() {
   const path = usePath()

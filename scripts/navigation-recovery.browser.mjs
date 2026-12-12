@@ -423,11 +423,11 @@ test('touch, reduced motion, and forced colors keep the decorative visitor label
 
 test('portfolio cards open their case studies while development controls stay independent', async t => {
   const { page, errors } = await session(t)
-  await page.goto(base + '/portfolio/development/', { waitUntil: 'networkidle' })
+  await page.goto(base + '/portfolio/engineering/', { waitUntil: 'networkidle' })
   const card = page.locator('[data-portfolio-project="my-garage"]')
   await card.locator('summary').click()
   assert.equal(await card.locator('details').evaluate(el => el.open), true)
-  assert.ok(page.url().endsWith('/portfolio/development/'))
+  assert.ok(page.url().endsWith('/portfolio/engineering/'))
   assert.equal(await card.getByRole('link', { name: /Open live project/ }).getAttribute('href'), 'https://my-garage-good-sam.vercel.app')
   const heading = await card.locator('.portfolio-project-heading').boundingBox()
   await page.mouse.click(heading.x + heading.width / 2, heading.y + heading.height / 2)
@@ -443,7 +443,7 @@ test('portfolio cards open their case studies while development controls stay in
   assert.ok((await page.getByRole('dialog').locator('img').getAttribute('src')).endsWith('garage-add-1280.webp'))
   await page.keyboard.press('Escape')
   await page.goBack()
-  await page.waitForURL('**/portfolio/development/')
+  await page.waitForURL('**/portfolio/engineering/')
   await page.getByRole('link', { name: 'View Case Study: Isabel Solis Portfolio', exact: true }).click()
   await page.waitForURL('**/portfolio/portfolio-platform/')
   await page.locator('#reviewing-navigation').waitFor()
@@ -454,7 +454,7 @@ test('portfolio layouts and new case studies fit mobile through wide desktop wit
   const { page, errors } = await session(t)
   for (const width of [320, 390, 768, 1024, 1440, 1920, 2560, 5120]) {
     await page.setViewportSize({ width, height: 1000 })
-    for (const path of ['/portfolio/', '/portfolio/development/', '/portfolio/my-garage/', '/portfolio/portfolio-platform/']) {
+    for (const path of ['/portfolio/', '/portfolio/engineering/', '/portfolio/my-garage/', '/portfolio/portfolio-platform/']) {
       await page.goto(base + path, { waitUntil: 'networkidle' })
       const measure = await page.evaluate(() => ({ width: innerWidth, document: document.documentElement.scrollWidth, contentWidth: document.getElementById('ollie-page-content').getBoundingClientRect().width, columns: document.querySelector('.portfolio-project-grid') ? getComputedStyle(document.querySelector('.portfolio-project-grid')).gridTemplateColumns.split(' ').length : null }))
       assert.ok(measure.document <= measure.width + 1, `${path} at ${width}: ${JSON.stringify(measure)}`)
@@ -786,7 +786,7 @@ test('portfolio categories switch from complete tabs to a native picker without 
   await page.keyboard.press('End')
   await picker.waitFor()
   assert.equal(await tabs.isVisible(), false)
-  assert.equal(await picker.locator('option').count(), 5)
+  assert.equal(await picker.locator('option').count(), 4)
   await page.evaluate(() => window.scrollTo({ top: 80, behavior: 'instant' }))
   const before = await page.evaluate(() => scrollY)
   await picker.selectOption('product')
@@ -808,14 +808,14 @@ test('every portfolio category stays accessible on phones with no horizontal cat
   for (const [width, height] of [[320,568],[390,844],[844,390]]) {
     await page.setViewportSize({ width, height })
     await picker.waitFor()
-    assert.equal(await picker.locator('option').count(), 5)
+    assert.equal(await picker.locator('option').count(), 4)
     const layout = await picker.evaluate(el => ({ height: el.getBoundingClientRect().height, width: el.getBoundingClientRect().width, parentWidth: el.closest('.portfolio-category-controls').clientWidth, documentWidth: document.documentElement.scrollWidth, viewport: innerWidth }))
     assert.ok(layout.height >= 44)
     assert.ok(layout.width <= layout.parentWidth)
     assert.ok(layout.documentWidth <= layout.viewport)
     assert.equal(await page.getByRole('navigation', { name: 'Portfolio categories', exact: true }).isVisible(), false)
   }
-  for (const [category, route] of [['development','/portfolio/development/'],['brand','/portfolio/brand/'],['figma','/portfolio/figma/'],['product','/portfolio/product/'],['ux','/portfolio/']]) {
+  for (const [category, route] of [['engineering','/portfolio/engineering/'],['brand','/portfolio/brand/'],['product','/portfolio/product/'],['ux','/portfolio/']]) {
     await picker.selectOption(category)
     await page.waitForURL(base + route)
     // The URL updates before React commits the controlled selection.
@@ -1128,6 +1128,35 @@ test('shared video previews and posters cover their frames across case studies a
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path)
     }
+  }
+  assert.deepEqual(errors, [])
+})
+
+test('Engineering combines development and Figma projects and preserves old category bookmarks', { timeout: 30_000 }, async t => {
+  const { page, errors } = await session(t, { viewport: { width: 1920, height: 1000 } })
+  await page.goto(base + '/portfolio/engineering/', { waitUntil: 'domcontentloaded' })
+  await page.waitForFunction(() => typeof document.querySelector('.site-nav-links a')?.onclick === 'function')
+  const categories = page.getByRole('navigation', { name: 'Portfolio categories', exact: true })
+  assert.deepEqual(await categories.getByRole('link').allTextContents(), ['User Experience', 'Product Design', 'Brand Identity', 'Engineering'])
+  assert.equal(await categories.getByRole('link', { name: 'Engineering', exact: true }).getAttribute('aria-current'), 'page')
+  assert.deepEqual(await page.locator('[data-portfolio-project]').evaluateAll(cards => cards.map(card => card.dataset.portfolioProject)), ['my-garage', 'portfolio-platform', 'digi', 'crazy-8s', 'atomic'])
+  assert.equal(await page.locator('[data-portfolio-project="crazy-8s"]').getByRole('link').getAttribute('href'), 'https://www.figma.com/community')
+  await minimizeOllie(page)
+  await page.setViewportSize({ width: 390, height: 844 })
+  const picker = page.getByRole('combobox', { name: 'Project category', exact: true })
+  await picker.waitFor()
+  assert.equal(await picker.locator('option').count(), 4)
+  await picker.selectOption('product')
+  await page.waitForURL('**/portfolio/product/')
+  await page.waitForFunction(() => document.getElementById('portfolio-category')?.value === 'product')
+  await picker.selectOption('engineering')
+  await page.waitForURL('**/portfolio/engineering/')
+  await page.waitForFunction(() => document.querySelectorAll('[data-portfolio-project]').length === 5)
+  for (const old of ['figma', 'development']) {
+    await page.goto(base + `/portfolio/${old}/?source=legacy#projects`, { waitUntil: 'domcontentloaded' })
+    await page.waitForURL(base + '/portfolio/engineering/?source=legacy#projects')
+    await page.locator('[data-portfolio-project="digi"]').waitFor()
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://isabelcsolis.com/portfolio/engineering/')
   }
   assert.deepEqual(errors, [])
 })

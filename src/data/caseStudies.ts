@@ -1,6 +1,6 @@
 import type { CompanyLogoKey } from './companyLogos'
 
-export type CaseCategory = 'ux' | 'product' | 'figma' | 'brand' | 'development'
+export type CaseCategory = 'ux' | 'product' | 'brand' | 'engineering'
 
 export type CaseStudy = {
   slug: string
@@ -25,9 +25,8 @@ export type CaseStudy = {
 export const categories: { id: CaseCategory; label: string }[] = [
   { id: 'ux', label: 'User Experience' },
   { id: 'product', label: 'Product Design' },
-  { id: 'figma', label: 'Figma Community' },
   { id: 'brand', label: 'Brand Identity' },
-  { id: 'development', label: 'Development' },
+  { id: 'engineering', label: 'Engineering' },
 ]
 
 export const caseStudies: CaseStudy[] = [
@@ -40,7 +39,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/front-end-development/garage-1440.webp',
     video: './assets/development-cases/my-garage-preview.mp4',
     previewAspectRatio: '1280 / 800',
-    category: 'development',
+    category: 'engineering',
     to: '/portfolio/my-garage',
     cta: 'View Case Study',
     stack: ['React', 'TypeScript', 'Vite', 'CSS'],
@@ -56,7 +55,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/front-end-development/portfolio-1440.webp',
     video: './assets/development-cases/portfolio-platform-preview.mp4',
     previewAspectRatio: '1280 / 800',
-    category: 'development',
+    category: 'engineering',
     to: '/portfolio/portfolio-platform',
     cta: 'View Case Study',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Playwright'],
@@ -196,7 +195,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/thumbs/digi.jpg',
     video: './assets/video/digi.mp4',
     previewAspectRatio: '1058 / 720',
-    category: 'figma',
+    category: 'engineering',
     to: '/portfolio/digi',
     cta: 'View In Figma',
   },
@@ -209,7 +208,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/thumbs/crazy8.jpg',
     video: './assets/video/crazy8.mp4',
     previewAspectRatio: '1280 / 662',
-    category: 'figma',
+    category: 'engineering',
     to: 'https://www.figma.com/community',
     cta: 'View In Figma',
   },
@@ -222,7 +221,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/thumbs/atomic.jpg',
     video: './assets/video/atomic.mp4',
     previewAspectRatio: '1280 / 662',
-    category: 'figma',
+    category: 'engineering',
     to: '/portfolio/atomic',
     cta: 'View In Figma',
   },

@@ -50,7 +50,7 @@ function pageForPath(path: string) {
   const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
   let Page: ReturnType<typeof lazyPage> = NotFound
   if (path === '/') Page = Home
-  else if (['/portfolio', '/portfolio/product', '/portfolio/figma', '/portfolio/brand', '/portfolio/development'].includes(path)) Page = Portfolio
+  else if (['/portfolio', '/portfolio/product', '/portfolio/brand', '/portfolio/engineering'].includes(path)) Page = Portfolio
   else if (path === '/guide') Page = Guide
   else if (path === '/recruiters') Page = Recruiters
   else if (path === '/about') Page = About
