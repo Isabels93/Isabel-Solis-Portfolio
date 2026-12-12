@@ -3,11 +3,12 @@ import { ArrowLink, PrimaryButton } from '../ui'
 import { layoutPixels } from '../../lib/layout'
 import { companyLogos } from '../../data/companyLogos'
 
-type Job = { company: string; role: string; blurb: string; domain: string; url: string; logo: string; contain?: boolean }
+type Job = { company: string; role: string; badges: string[]; blurb: string; domain: string; url: string; logo: string; contain?: boolean }
 
 const jobs: Job[] = [
   {
     company: 'Good Sam',
+    badges: ['Automotive', 'B2C'],
     role: 'Sr. Product Designer',
     blurb: "I work with product teams to turn complicated requirements into an experience a customer can follow. Getting engineers involved early helps us work through the difficult decisions while the direction is still open.",
     domain: 'Goodsam.com',
@@ -16,6 +17,7 @@ const jobs: Job[] = [
   },
   {
     company: 'Homegenius',
+    badges: ['Real Estate', 'B2C', 'B2B'],
     role: 'Sr. Product Designer',
     blurb: "I designed real estate experiences that help people work through consequential property decisions. The work connected UX strategy to the details of the product.",
     domain: 'Homegenius.com',
@@ -24,6 +26,7 @@ const jobs: Job[] = [
   },
   {
     company: 'WebMD',
+    badges: ['Healthcare', 'B2C', 'SaaS'],
     role: 'Lead Product Designer',
     blurb: 'Led research and product design for search and health education tools, making it easier for people to find and understand reliable health information.',
     domain: 'Webmd.com',
@@ -32,6 +35,7 @@ const jobs: Job[] = [
   },
   {
     company: 'Associa',
+    badges: ['Real Estate', 'HOA', 'B2B', 'B2C'],
     role: 'Product Design Leader',
     blurb: "I led the research that shaped our product direction and stayed involved as the designs developed. Mentoring designers was also part of the role, with an emphasis on helping people explain and question their decisions.",
     domain: 'associaonline.com',
@@ -137,6 +141,9 @@ export default function ExperienceStack() {
                   <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1.125rem] leading-[normal] font-normal text-[#444] md:text-[1.5rem]">{job.role}</p>
                 </div>
               </div>
+              <ul className="flex w-full flex-wrap items-start gap-2" aria-label={`${job.company} industry and audience`} data-experience-badges>
+                {job.badges.map(badge => <li key={badge} className="rounded-detail border border-solid border-[#757575] px-[0.625rem] py-[0.25rem] font-['Montserrat:Regular'] text-[0.75rem] leading-[1rem] font-normal tracking-[0.1rem] text-black uppercase">{badge}</li>)}
+              </ul>
               <div className="flex w-full flex-col items-start gap-[1.125rem]">
                 <p className="w-full font-['Manrope:Regular'] text-[1.125rem] leading-[1.6] font-normal text-[#444] [word-break:break-word]">{job.blurb}</p>
                 <ArrowLink to={job.url}>{job.domain}</ArrowLink>

@@ -114,7 +114,6 @@
 
 .ollie-message [data-ollie-typed-text] { min-height: 1.7em; }
 .ollie-typing-caret { display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.1em; border-radius: 2px; background: #8b7bea; }
-.ollie-show-message { display: block; margin-top: 10px; padding: 4px 0; color: #584899; font-size: .75em; text-decoration: underline; text-underline-offset: 3px; }
 .ollie-dog-activity { display: flex; align-items: center; gap: 10px; min-height: 32px; color: #62517d; }
 .ollie-thought-paw { flex-shrink: 0; color: #8b7bea; }
 .ollie-activity-dots { display: inline-flex; gap: 3px; }
@@ -126,7 +125,6 @@
   .ollie-activity-dots i:nth-child(2) { animation-delay: 150ms; }
   .ollie-activity-dots i:nth-child(3) { animation-delay: 300ms; }
 }
-@media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) { .ollie-show-message { min-height: 44px; } }
 
 /* Keep the destination mounted so minimizing visibly returns the chat to its launcher. */
 .ollie-launcher { transition: opacity 160ms ease, visibility 0s, box-shadow 160ms ease, transform 200ms ease; }

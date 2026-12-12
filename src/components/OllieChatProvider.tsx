@@ -1,15 +1,21 @@
-import { createContext, useContext, useEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
 import { usePath } from '../lib/router'
 import { basePath } from '../lib/routes'
+import { olliePageStarter } from '../lib/ollie-page-starters'
 import './ollie-chat.css'
 
-export type OllieMessage = { id?: number; revealed?: number; role: 'user' | 'assistant'; text: string; links?: { to: string; label: string }[] }
+export type OllieMessage = { id?: number; revealed?: number; contextPath?: string; role: 'user' | 'assistant'; text: string; links?: { to: string; label: string }[] }
 export type OllieChatState = {
   open: boolean; closing: boolean; focusOnOpen: boolean; setOpen: (open: boolean) => void; width: number; setWidth: (width: number) => void
   messages: OllieMessage[]; draft: string; setDraft: (draft: string) => void
-  pending: boolean; busy: boolean; activity: string; completeMessage: (id: number) => void; ask: (question: string) => void; reset: () => void; error: string
+  pending: boolean; busy: boolean; activity: string; ask: (question: string) => void; reset: () => void; error: string
 }
 const welcome: OllieMessage = { id: 0, revealed: 0, role: 'assistant', text: 'Hi, I’m Ollie. Curious about Isabel’s work? Ask me about a project or tell me what you’re looking for, and I’ll help you find your way.' }
+const greetingFor = (path: string): OllieMessage => ({
+  ...welcome,
+  contextPath: path,
+  text: path === '/' ? welcome.text : `Hi, I’m Ollie. ${olliePageStarter(path) ?? 'I can help you find your way back into Isabel’s work. What would you like to explore?'}`,
+})
 const activities = ['Sniffing for clues…', 'Fetching the details…', 'Pawing through notes…', 'Following the scent…', 'Digging a little deeper…', 'Wagging thoughtfully…', 'Chasing a good lead…', 'Perking up my ears…']
 const OllieContext = createContext<OllieChatState | null>(null)
 export function useOllieChat() {
@@ -25,7 +31,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
   const [closing, setClosing] = useState(false)
   const [focusOnOpen, setFocusOnOpen] = useState(false)
   const [width, setWidth] = useState(440)
-  const [messages, setMessages] = useState<OllieMessage[]>([welcome])
+  const [messages, setMessages] = useState<OllieMessage[]>(() => [greetingFor(path)])
   const [draft, setDraft] = useState('')
   const [pending, setPending] = useState(false)
   const [activityIndex, setActivityIndex] = useState(0)
@@ -35,6 +41,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
   const [Panel, setPanel] = useState<ComponentType | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const conversationStarted = useRef(false)
   const generation = useRef(0)
   const pendingRef = useRef(false)
   const conversationProject = useRef<string | undefined>(undefined)
@@ -44,6 +51,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
   const closeRun = useRef(0)
   const closeTimer = useRef<number | undefined>(undefined)
   const closeAnimations = useRef<Animation[]>([])
+  const restoreLauncherFocus = useRef(false)
   const stopCloseAnimations = () => {
     window.clearTimeout(closeTimer.current)
     closeAnimations.current.forEach(animation => animation.cancel())
@@ -55,6 +63,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     const page = document.getElementById('ollie-page-content')
     const backToTop = document.querySelector<HTMLElement>('.back-to-top')
     if (next) {
+      restoreLauncherFocus.current = false
       closeRun.current++
       if (closingRef.current && panel && page) {
         const from = { transform: getComputedStyle(panel).transform, opacity: getComputedStyle(panel).opacity, width: page.getBoundingClientRect().width, right: backToTop ? getComputedStyle(backToTop).right : null }
@@ -78,10 +87,11 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
       window.clearTimeout(closeTimer.current)
       closingRef.current = false
       openRef.current = false
+      restoreLauncherFocus.current = true
       setOpen(false)
       setClosing(false)
-      const finishedRun = closeRun.current
-      requestAnimationFrame(() => { if (finishedRun !== closeRun.current) return; stopCloseAnimations(); launcher.current?.focus({ preventScroll: true }) })
+      // Keep the final invisible frame until React removes the panel. Canceling
+      // in requestAnimationFrame can expose its base styles before that commit.
     }
     if (!panel || !page || !launcher.current || typeof panel.animate !== 'function') { finish(); return }
     const current = { transform: getComputedStyle(panel).transform, opacity: getComputedStyle(panel).opacity, pageWidth: page.getBoundingClientRect().width, right: backToTop ? getComputedStyle(backToTop).right : null }
@@ -104,6 +114,14 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     void closeAnimations.current[0].finished.then(finish).catch(() => {})
     closeTimer.current = window.setTimeout(finish, duration + 100)
   }
+
+  useLayoutEffect(() => {
+    if (open || !restoreLauncherFocus.current) return
+    // The closed layout is now committed and the panel has been detached.
+    stopCloseAnimations()
+    restoreLauncherFocus.current = false
+    launcher.current?.focus({ preventScroll: true })
+  }, [open])
 
   // Decide once after hydration: desktop starts ready; mobile keeps the page visible.
   // A manual minimize remains in effect across client-side navigation.
@@ -139,7 +157,23 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
 
   const typingIndex = messages.findIndex(message => message.role === 'assistant' && (message.revealed ?? message.text.length) < message.text.length)
   const typingMessage = messages[typingIndex]
-  const busy = pending || typingIndex > 0
+  const busy = pending || (typingIndex > 0 && !typingMessage?.contextPath)
+
+  const hasConversation = messages.some(message => message.role === 'user')
+  const openerPath = messages[0]?.contextPath
+  useEffect(() => {
+    if (!open || closing || pending || draft.trim() || conversationStarted.current || hasConversation || openerPath === path) return
+    const text = olliePageStarter(path)
+    if (!text) return
+    // Before a conversation starts, one welcome follows the visitor's page.
+    // Once they send a message, navigation never inserts unsolicited turns.
+    const timer = window.setTimeout(() => {
+      if (conversationStarted.current) return
+      const id = nextMessageId.current++
+      setMessages(previous => previous.some(message => message.role === 'user') ? previous : [{ id, role: 'assistant', text, revealed: 0, contextPath: path }])
+    }, 650)
+    return () => window.clearTimeout(timer)
+  }, [path, open, closing, pending, draft, hasConversation, openerPath])
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -173,15 +207,10 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     return () => window.clearInterval(interval)
   }, [Panel, typingMessage?.id, typingMessage?.text, reducedMotion])
 
-  const completeMessage = (id: number) => {
-    const index = messages.findIndex(message => message.id === id)
-    if (index > 0) pendingRef.current = false
-    setMessages(previous => previous.map(message => message.id === id ? { ...message, revealed: message.text.length } : message))
-  }
-
   const ask = async (question: string) => {
     const text = question.trim().slice(0, 1500)
     if (!text || pendingRef.current) return
+    conversationStarted.current = true
     pendingRef.current = true
     setPending(true)
     setActivityIndex(index => (index + 1 + Math.floor(Math.random() * (activities.length - 1))) % activities.length)
@@ -214,9 +243,10 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     generation.current++
     pendingRef.current = false
     conversationProject.current = undefined
-    setMessages([{ ...welcome, id: nextMessageId.current++ }]); setDraft(''); setPending(false); setError('')
+    conversationStarted.current = false
+    setMessages([{ ...greetingFor(path), id: nextMessageId.current++ }]); setDraft(''); setPending(false); setError('')
   }
-  const value: OllieChatState = { open, closing, focusOnOpen, setOpen: changeOpen, width, setWidth, messages, draft, setDraft, pending, busy, activity: activities[activityIndex], completeMessage, ask, reset, error }
+  const value: OllieChatState = { open, closing, focusOnOpen, setOpen: changeOpen, width, setWidth, messages, draft, setDraft, pending, busy, activity: activities[activityIndex], ask, reset, error }
   return <OllieContext.Provider value={value}>
     <div className={`ollie-layout ${open ? 'ollie-layout--open' : ''} ${closing ? 'ollie-layout--closing' : ''}`} style={{ '--ollie-requested-width': `${width}px` } as CSSProperties}>
     {children}
