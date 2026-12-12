@@ -11,7 +11,8 @@
 .ollie-panel button,.ollie-panel a,.ollie-launcher { touch-action: manipulation; }
 .ollie-panel :where(button,a,textarea,[role="separator"]):focus-visible,.ollie-launcher:focus-visible { outline: 2px solid #4a3aff; outline-offset: 3px; }
 .ollie-panel-header { display: flex; flex-shrink: 0; align-items: center; gap: 12px; padding: max(20px,env(safe-area-inset-top)) 24px 20px; border-bottom: 1px solid #e7e4ee; }
-.ollie-panel-avatar { display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 50%; background: #000; flex-shrink: 0; }
+.ollie-panel-avatar { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #000; flex-shrink: 0; }
+.ollie-panel-avatar picture { display: grid; place-items: center; width: 100%; height: 100%; border-radius: inherit; overflow: hidden; }
 .ollie-panel-avatar img { width: 74.7%; height: 74.7%; object-fit: contain; }
 @media (prefers-reduced-motion: reduce) { .ollie-panel-avatar img { width: 100%; height: 100%; object-fit: cover; } }
 .ollie-panel-header > div { min-width: 0; flex: 1; }
@@ -150,3 +151,15 @@
   .ollie-ambience,.ollie-ambience[data-ollie-ambience='active'] { opacity: .20; transition: none; }
 }
 @media (forced-colors: active) { .ollie-ambience { display: none; } }
+
+/* A flowing silver rim, confined to the edge so the launcher stays readable. */
+.ollie-launcher { border-color: transparent; isolation: isolate; box-shadow: 0 4px 24px #27203d20, inset 0 0 0 1px #e6e8ed; }
+.ollie-launcher-chrome,.ollie-avatar-chrome { position: absolute; inset: -2px; padding: 2px; border-radius: inherit; overflow: hidden; pointer-events: none; background: #b9bec9; mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0); }
+.ollie-launcher-chrome > span,.ollie-avatar-chrome > span { position: absolute; inset: -140%; background: radial-gradient(ellipse at 32% 36%, #fff 0 6%, #bec3ce 10%, #333b4c 13%, #f9fbff 16%, transparent 24%), radial-gradient(ellipse at 68% 65%, #fff 0 8%, #788396 13%, #222b3e 16%, #eef3ff 18%, transparent 27%), repeating-conic-gradient(from 18deg at 48% 53%, #f9fbff 0deg, #a4adbc 22deg, #30384a 38deg, #fcfdff 46deg, #8e98ab 66deg, #e8edfa 82deg, #fff 100deg); transform: rotate(-14deg) scale(1.03); animation: ollie-chrome-flow 14s ease-in-out infinite; animation-play-state: paused; }
+.ollie-layout:not(.ollie-layout--open) .ollie-launcher-chrome > span,.ollie-avatar-chrome > span { animation-play-state: running; }
+@keyframes ollie-chrome-flow {
+  0%,100% { transform: rotate(-14deg) scale(1.03) translate3d(-2%, -1%, 0); }
+  48% { transform: rotate(28deg) scale(1.14) translate3d(2%, 3%, 0); }
+}
+@media (prefers-reduced-motion: reduce) { .ollie-layout .ollie-launcher-chrome > span,.ollie-layout .ollie-avatar-chrome > span { animation: none; } }
+@media (forced-colors: active) { .ollie-launcher { border: 2px solid ButtonText; } .ollie-launcher-chrome,.ollie-avatar-chrome { display: none; } .ollie-panel-avatar { outline: 2px solid CanvasText; } }
