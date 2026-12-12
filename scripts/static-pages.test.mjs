@@ -98,7 +98,7 @@ test('robots and sitemap agree with the explicit build policy', async () => {
     const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
     const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
     const states = JSON.parse(await readFile('src/data/remote-state-index.json', 'utf8'))
-    assert.equal(urls.length, 23 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
+    assert.equal(urls.length, 25 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -335,7 +335,7 @@ test('canonical child URLs, visible breadcrumbs, schema, and selected parent nav
   const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
   const baseline = JSON.parse(await readFile('docs/baseline.json', 'utf8'))
   const cases = baseline.routes.filter(route => route.startsWith('/case/')).map(route => route.replace('/case/', '/portfolio/'))
-  const routes = [...approaches.map(item => `/about/${item.slug}`), ...toolkit.map(item => `/about/${item.slug}`), ...cases, '/portfolio/product', '/portfolio/engineering', '/portfolio/brand']
+  const routes = [...approaches.map(item => `/about/${item.slug}`), ...toolkit.map(item => `/about/${item.slug}`), ...cases, '/portfolio/product', '/portfolio/engineering', '/portfolio/brand', '/portfolio/design-systems', '/portfolio/design-systems-in-practice']
   for (const route of routes) {
     const html = await readFile(`dist${route}/index.html`, 'utf8')
     const parent = route.startsWith('/about/') ? '/about/' : '/portfolio/'
@@ -493,7 +493,7 @@ test('all public pages have one semantic main heading and case-study schema iden
 test('every case study explains domain transfer with distinct examples, working evidence links, and readable markup', async () => {
   const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))
   const examples = new Set()
-  assert.equal(Object.keys(sections).length, 13)
+  assert.equal(Object.keys(sections).length, 14)
   for (const slug of Object.keys(sections)) {
     const content = JSON.parse(await readFile(`src/data/case-domain-transfer/${slug}.json`, 'utf8'))
     const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
@@ -523,7 +523,7 @@ test('every case study explains domain transfer with distinct examples, working 
     const work = graph.find(item => item['@type'] === 'CreativeWork')
     assert.ok(work.hasPart.some(item => item.url === `https://isabelcsolis.com/portfolio/${slug}/#across-domains`), slug)
   }
-  assert.equal(examples.size, 65)
+  assert.equal(examples.size, 70)
 })
 
 test('portfolio guide routes readers to real case-study evidence and remains in the public sitemap', async () => {
@@ -927,4 +927,38 @@ test('Engineering merges Figma resources with code projects and retires the old 
   assert.ok(xml.includes('https://isabelcsolis.com/portfolio/engineering/'))
   assert.ok(!xml.includes('/portfolio/figma/'))
   assert.ok(!xml.includes('/portfolio/development/'))
+})
+
+test('the expanded design systems guide exposes its technical content, sources, and workflow in static and readable output', async () => {
+  const html = await readFile('dist/about/design-systems/index.html', 'utf8')
+  for (const id of ['design-tokens', 'coded-components', 'ai-sdlc', 'in-my-work']) assert.ok(html.includes(`id="${id}"`), id)
+  for (const source of ['https://www.designtokens.org/TR/2025.10/format/', 'https://react-spectrum.adobe.com/ai.html', 'https://atlassian.design/get-started/develop/with-ai', 'https://storybook.js.org/blog/storybook-mcp-for-react/']) assert.ok(html.includes(source), source)
+  assert.equal((html.match(/data-design-system-example=/g) ?? []).length, 4)
+  assert.equal((html.match(/Image source:/g) ?? []).length, 4)
+  assert.ok(html.includes('data-token-workbench'))
+  assert.ok(html.includes('Prototype in the actual codebase'))
+  assert.ok(!html.includes('—'))
+  const markdown = await readFile('dist/about/design-systems/index.md', 'utf8')
+  for (const phrase of ['Prototype in the actual codebase', 'Give the agent the system', 'Release the learning back']) assert.ok(markdown.includes(phrase), phrase)
+})
+
+test('Design Systems precedes Engineering and Brand Identity with a crawlable case study', async () => {
+  const listing = await readFile('dist/portfolio/design-systems/index.html', 'utf8')
+  assert.ok(listing.includes('data-portfolio-project="design-systems-in-practice"'))
+  assert.ok(listing.indexOf('>Design Systems</a>') < listing.indexOf('>Engineering</a>'))
+  assert.ok(listing.indexOf('>Engineering</a>') < listing.indexOf('>Brand Identity</a>'))
+  const html = await readFile('dist/portfolio/design-systems-in-practice/index.html', 'utf8')
+  const markdown = await readFile('dist/portfolio/design-systems-in-practice/index.md', 'utf8')
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1)
+  assert.ok(html.includes('data-token-evidence'))
+  assert.ok(html.includes('AI-native software development lifecycle'))
+  assert.ok(html.includes('--panel-radius: var(--site-radius)'))
+  assert.ok(!html.includes('—'))
+  const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))['design-systems-in-practice']
+  for (const id of Object.keys(sections)) assert.equal(html.split(`id="${id}"`).length - 1, 1, id)
+  for (const text of ['Read the system before extending it', 'My Garage / source excerpt', '--green: #23410a', 'October 2025 DTCG']) assert.ok(markdown.includes(text), text)
+  for (const href of ['/portfolio/design-systems/', '/portfolio/design-systems-in-practice/']) {
+    assert.ok((await publicDocuments()).some(page => new URL(page.url).pathname === href), href)
+  }
+  assert.ok(html.includes('rel="canonical" href="https://isabelcsolis.com/portfolio/design-systems-in-practice/"'))
 })

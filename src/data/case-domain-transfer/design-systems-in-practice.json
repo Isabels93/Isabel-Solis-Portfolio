@@ -1,0 +1,17 @@
+{
+  "project": "design-systems-in-practice",
+  "premise": "The work here is about keeping shared decisions useful as a product changes. A portfolio and a vehicle dashboard have different audiences, but the need for coherent behavior carries into other domains. These are possible applications of that approach, rather than additional client engagements.",
+  "evidence": { "id": "coded-patterns", "label": "Revisit how the shared patterns work" },
+  "applications": [
+    { "domain": "Finance", "text": "A transfer flow needs amounts and account details to remain understandable when a service is slow or a submission fails. I would use shared form behavior to preserve that context, then review the complete transaction with the domain’s security requirements in mind." },
+    { "domain": "SaaS", "text": "A workspace product may let teams configure the same feature in different contexts. Semantic tokens and stable component APIs can support that variation while keeping permissions and feedback consistent. I would test the composed workflow rather than judge adoption by component usage alone." },
+    { "domain": "Automotive", "text": "My Garage provides a concrete starting point: a vehicle’s details need to stay connected to the choices around it. In a production owner portal, I would extend those patterns to real service responses and review how coverage language affects the decision." },
+    { "domain": "Food", "text": "An ordering interface can reuse a control while still needing very specific handling for availability or allergens. I would keep the visual foundation shared and make the consequential states explicit, including what happens when an item changes after it enters the basket." },
+    { "domain": "Retail", "text": "A retailer with several brands could share interaction behavior while varying its visual language through tokens. I would start with the purchasing task, then test whether the themed implementations preserve clear feedback around stock and payment." }
+  ],
+  "perspective": {
+    "title": "Carry the reasoning, then learn the domain",
+    "text": "A reusable pattern is valuable because the reasoning can be inspected and adapted. Experience in another domain can expose an assumption that has become invisible through repetition.",
+    "adaptation": "The domain still sets real constraints. I would learn the task’s risks and operating context with the team before deciding which parts of an existing system should carry over."
+  }
+}

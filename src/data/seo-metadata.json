@@ -156,8 +156,8 @@
     "description": "How Isabel Solis prototypes with Claude and ChatGPT in a product’s codebase, using the existing frameworks to explore design and support development."
   },
   "/about/design-systems": {
-    "title": "Design Systems in My Workflow | Isabel Solis",
-    "description": "A practical look at how Isabel Solis uses design systems, with Atomic examples that show how shared components support the person building the next screen."
+    "title": "Design Systems, Tokens & AI-Native Workflows | Isabel Solis",
+    "description": "Explore how Isabel Solis approaches design systems, from tokens and coded components to AI-native delivery, with Adobe, Atlassian, and Storybook examples."
   },
   "/about/webflow": {
     "title": "Webflow Design Workflow & Associa Case Study | Isabel Solis",
@@ -194,5 +194,13 @@
   "/portfolio/engineering": {
     "title": "Engineering Projects & Figma Tools | Isabel Solis",
     "description": "Explore Isabel Solis’s working React projects alongside Figma plugins and reusable design resources. Follow the case studies and inspect the code behind the interfaces."
+  },
+  "/portfolio/design-systems": {
+    "title": "Design Systems Case Studies & AI-SDLC | Isabel Solis",
+    "description": "Explore Isabel Solis’s design systems work through recent projects, connecting design tokens and React components with AI-assisted prototyping and delivery."
+  },
+  "/portfolio/design-systems-in-practice": {
+    "title": "Design Systems in Practice: Tokens & AI-SDLC | Isabel Solis",
+    "description": "A case study of Isabel Solis’s recent projects: shared CSS tokens, reusable React components, and an AI-native workflow from prototype to tested release."
   }
 }

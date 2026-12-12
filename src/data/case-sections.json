@@ -74,5 +74,17 @@
     "reviewing-navigation": "Keep a failed download from becoming a dead end",
     "reflection": "Reflection",
     "across-domains": "How this work applies across domains"
+  },
+  "design-systems-in-practice": {
+    "the-system-problem": "The project: decisions that needed to travel",
+    "shared-foundations": "Make a decision reusable",
+    "tokens-in-practice": "Follow the tokens into the interface",
+    "coded-patterns": "Build behavior into the shared pattern",
+    "ai-assisted-delivery": "Bring the system into an AI-native workflow",
+    "review-and-release": "Review the change in context",
+    "what-changed": "What the work made possible",
+    "next-system-step": "The next step for the system",
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
   }
 }

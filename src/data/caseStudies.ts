@@ -1,6 +1,6 @@
 import type { CompanyLogoKey } from './companyLogos'
 
-export type CaseCategory = 'ux' | 'product' | 'brand' | 'engineering'
+export type CaseCategory = 'ux' | 'product' | 'brand' | 'engineering' | 'design-systems'
 
 export type CaseStudy = {
   slug: string
@@ -25,11 +25,26 @@ export type CaseStudy = {
 export const categories: { id: CaseCategory; label: string }[] = [
   { id: 'ux', label: 'User Experience' },
   { id: 'product', label: 'Product Design' },
-  { id: 'brand', label: 'Brand Identity' },
+  { id: 'design-systems', label: 'Design Systems' },
   { id: 'engineering', label: 'Engineering' },
+  { id: 'brand', label: 'Brand Identity' },
 ]
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'design-systems-in-practice',
+    title: 'Design Systems in Practice',
+    headline: 'Keeping design decisions connected as a product evolves',
+    eyebrow: 'Design Systems + AI-native Delivery',
+    blurb: 'How I carried shared foundations into my recent codebase prototypes, from reusable React patterns and CSS tokens to the review process around an AI-assisted change.',
+    thumb: './assets/front-end-development/portfolio-1440.webp',
+    video: './assets/development-cases/design-systems-preview.mp4',
+    previewAspectRatio: '1280 / 800',
+    category: 'design-systems',
+    to: '/portfolio/design-systems-in-practice',
+    cta: 'View Case Study',
+    stack: ['Design Tokens', 'React', 'AI-SDLC', 'Accessibility'],
+  },
   {
     slug: 'my-garage',
     title: 'My Garage',

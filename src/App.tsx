@@ -26,11 +26,13 @@ const FrontEndDevelopment = lazyPage(() => import('./pages/FrontEndDevelopment')
 const Locations = lazyPage(() => import('./pages/Locations'), 'src/pages/Locations.tsx')
 const RemoteState = lazyPage(() => import('./pages/RemoteState'), 'src/pages/RemoteState.tsx')
 const Approach = lazyPage(() => import('./pages/Approach'), 'src/pages/Approach.tsx')
+const DesignSystems = lazyPage(() => import('./pages/DesignSystems'), 'src/pages/DesignSystems.tsx')
 const Toolkit = lazyPage(() => import('./pages/Toolkit'), 'src/pages/Toolkit.tsx')
 
 const requirePortfolioPassword = false
 
 const cases: Record<string, ReturnType<typeof lazyPage>> = {
+  'design-systems-in-practice': lazyPage(() => import('./pages/cases/DesignSystemsInPractice'), 'src/pages/cases/DesignSystemsInPractice.tsx'),
   'my-garage': lazyPage(() => import('./pages/cases/MyGarage'), 'src/pages/cases/MyGarage.tsx'),
   'portfolio-platform': lazyPage(() => import('./pages/cases/PortfolioPlatform'), 'src/pages/cases/PortfolioPlatform.tsx'),
   'sf-standard': lazyPage(() => import('./pages/gen/SfStandard'), 'src/pages/gen/SfStandard.tsx'),
@@ -50,7 +52,7 @@ function pageForPath(path: string) {
   const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
   let Page: ReturnType<typeof lazyPage> = NotFound
   if (path === '/') Page = Home
-  else if (['/portfolio', '/portfolio/product', '/portfolio/brand', '/portfolio/engineering'].includes(path)) Page = Portfolio
+  else if (['/portfolio', '/portfolio/product', '/portfolio/brand', '/portfolio/engineering', '/portfolio/design-systems'].includes(path)) Page = Portfolio
   else if (path === '/guide') Page = Guide
   else if (path === '/recruiters') Page = Recruiters
   else if (path === '/about') Page = About
@@ -62,6 +64,7 @@ function pageForPath(path: string) {
   else if (path.startsWith('/areas/remote/') && publicPages.some(page => page.path === path)) Page = RemoteState
   else if (path.startsWith('/areas') && publicPages.some(page => page.path === path)) Page = Locations
   else if (publicPages.some(page => page.path === path && page.group === 'approach')) Page = Approach
+  else if (path === '/about/design-systems') Page = DesignSystems
   else if (publicPages.some(page => page.path === path && page.group === 'toolkit')) Page = Toolkit
   else if (isCaseStudy) Page = cases[path.slice('/portfolio/'.length)] ?? NotFound
 
