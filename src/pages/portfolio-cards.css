@@ -12,7 +12,7 @@
 .portfolio-project-tags li { padding: .25rem .5rem; border: 1px solid #dfdbe9; border-radius: .375rem; font-size: .75rem; line-height: 1.5; }
 .portfolio-project-description { line-height: 1.75; text-wrap: pretty; }
 .portfolio-project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-block-start: auto; padding-block-start: .5rem; }
-.portfolio-project-actions a { font-size: .9375rem; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.portfolio-project-actions a { display: inline-flex; align-items: center; gap: .75rem; font-size: .9375rem; font-weight: 600; text-decoration: none; }
 .portfolio-project-primary { display: inline-flex; align-items: center; gap: .75rem; }
 .portfolio-project-primary::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
 .portfolio-project-primary:focus-visible { outline: none; }
@@ -20,7 +20,7 @@
 .portfolio-project-actions a:not(.portfolio-project-primary),.portfolio-project-source { position: relative; z-index: 2; }
 .portfolio-project-source { inline-size: 100%; border-block-start: 1px solid #eee; padding-block-start: .875rem; font-size: .875rem; }
 .portfolio-project-source ul { display: flex; flex-direction: column; gap: .75rem; margin-block-start: 1rem; }
-.portfolio-project-source a { text-decoration: underline; text-underline-offset: .25em; }
+.portfolio-project-source a { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; }
 .portfolio-project-note { font-size: .8125rem; line-height: 1.7; color: #646464; }
 .portfolio-project-arrow { transition: translate 180ms ease; }
 .portfolio-project-card:hover .portfolio-project-arrow { translate: .25rem 0; }

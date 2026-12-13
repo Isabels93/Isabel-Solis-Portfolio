@@ -1,6 +1,6 @@
 import AutoplayVideo from './AutoplayVideo'
 import AskOllieAbout from './AskOllieAbout'
-import { LinkArrow } from './ui'
+import ActionArrow from './ActionArrow'
 import { Link } from '../lib/router'
 import { companyLogos } from '../data/companyLogos'
 import type { CaseStudy } from '../data/caseStudies'
@@ -26,13 +26,13 @@ export default function PortfolioProjectCard({ project }: { project: CaseStudy }
       <p className="portfolio-project-description">{project.blurb}</p>
       <div className="portfolio-project-actions">
         <Link to={project.to} aria-label={`${external ? project.cta : 'View Case Study'}: ${project.title}`} className="portfolio-project-primary">
-          <span>{external ? project.cta : 'View case study'}</span><span className="portfolio-project-arrow" aria-hidden="true"><LinkArrow /></span>
+          <span>{external ? project.cta : 'View case study'}</span><span className="portfolio-project-arrow" aria-hidden="true"><ActionArrow external={external} /></span>
         </Link>
         {!external && <AskOllieAbout projectId={project.slug} />}
-        {project.live && <a href={project.live} target="_blank" rel="noreferrer">Open live project ↗</a>}
-        {project.repository && <a href={project.repository} target="_blank" rel="noreferrer">GitHub repository ↗</a>}
+        {project.live && <a href={project.live} target="_blank" rel="noreferrer">Open live project <ActionArrow external /></a>}
+        {project.repository && <a href={project.repository} target="_blank" rel="noreferrer">GitHub repository <ActionArrow external /></a>}
       </div>
-      {implementation && <details className="portfolio-project-source"><summary>Look inside the implementation</summary><ul>{implementation.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} ↗</a></li>)}</ul></details>}
+      {implementation && <details className="portfolio-project-source"><summary>Look inside the implementation</summary><ul>{implementation.sources.map(source => <li key={source.href}><a href={source.href} target="_blank" rel="noreferrer">{source.label} <ActionArrow external /></a></li>)}</ul></details>}
       {project.slug === 'my-garage' && <p className="portfolio-project-note">Independent demonstration with fictional data and simulated services.</p>}
     </div>
   </article>

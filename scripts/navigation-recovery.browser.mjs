@@ -1326,7 +1326,7 @@ test('the Design Systems category opens its case study with usable source compar
   }
   const jump = page.getByRole('navigation', { name: 'In this case study' }).getByRole('link', { name: 'Inside the AI-SDLC' })
   await jump.click()
-  await page.waitForFunction(() => location.hash === '#ai-assisted-delivery' && document.querySelector('.ds-workflow').getBoundingClientRect().top < innerHeight)
+  await page.waitForFunction(() => location.hash === '#ai-assisted-delivery' && document.activeElement?.id === 'ai-assisted-delivery' && document.querySelector('.ds-workflow').getBoundingClientRect().top < innerHeight)
   const step = page.locator('.ds-workflow details').nth(1)
   await step.locator('summary').focus(); await page.keyboard.press('Enter')
   assert.equal(await step.getAttribute('open'), '')

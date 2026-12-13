@@ -53,3 +53,5 @@ The About page's Quick facts panel is authored as an introduction from Ollie in 
 On desktop, the Quick facts panel uses a compact three-column fact layout and shorter starter labels. Its height follows the adjacent design-mindset text, with matching top and bottom edges. Below the shared 1024px page-container breakpoint it returns to natural height in the stacked layout. Full question text is still sent when a starter is selected.
 
 Arrow direction communicates destination: Ollie actions and suggested questions use → to continue within the experience. Source links use → for portfolio pages and ↗ for external websites. The composer’s upward Send icon retains its message-submission meaning.
+
+Portfolio-card actions and in-page Ollie actions share `ActionArrow.tsx` so arrow geometry and sizing remain consistent. Portfolio action and source links have no text underline; their existing focus outlines and hover feedback remain available.
