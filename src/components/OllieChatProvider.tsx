@@ -64,16 +64,14 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
   const changeOpen = (next: boolean) => {
     const panel = document.getElementById('ollie-chat-panel')
     const page = document.getElementById('ollie-page-content')
-    const backToTop = document.querySelector<HTMLElement>('.back-to-top')
     if (next) {
       restoreLauncherFocus.current = false
       closeRun.current++
       if (closingRef.current && panel && page) {
-        const from = { transform: getComputedStyle(panel).transform, opacity: getComputedStyle(panel).opacity, width: page.getBoundingClientRect().width, right: backToTop ? getComputedStyle(backToTop).right : null }
+        const from = { transform: getComputedStyle(panel).transform, opacity: getComputedStyle(panel).opacity, width: page.getBoundingClientRect().width }
         stopCloseAnimations()
         const options: KeyframeAnimationOptions = { duration: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 240, easing: 'cubic-bezier(.22,1,.36,1)' }
         closeAnimations.current = [panel.animate([{ transform: from.transform, opacity: from.opacity }, { transform: 'none', opacity: 1 }], options), page.animate([{ width: `${from.width}px` }, { width: getComputedStyle(page).width }], options)]
-        if (backToTop && from.right) closeAnimations.current.push(backToTop.animate([{ right: from.right }, { right: getComputedStyle(backToTop).right }], options))
       } else stopCloseAnimations()
       closingRef.current = false
       setClosing(false)
@@ -97,7 +95,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
       // in requestAnimationFrame can expose its base styles before that commit.
     }
     if (!panel || !page || !launcher.current || typeof panel.animate !== 'function') { finish(); return }
-    const current = { transform: getComputedStyle(panel).transform, opacity: getComputedStyle(panel).opacity, pageWidth: page.getBoundingClientRect().width, right: backToTop ? getComputedStyle(backToTop).right : null }
+    const current = { transform: getComputedStyle(panel).transform, opacity: getComputedStyle(panel).opacity, pageWidth: page.getBoundingClientRect().width }
     stopCloseAnimations()
     panel.style.animation = 'none'
     const box = panel.getBoundingClientRect()
@@ -112,7 +110,6 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     closeAnimations.current = [panel.animate([{ transform: current.transform, opacity: current.opacity }, { transform: reduced ? 'none' : `translate(${x}px, ${y}px) scale(${target.width / box.width}, ${target.height / box.height})`, opacity: 0 }], options)]
     if (!reduced) {
       closeAnimations.current.push(page.animate([{ width: `${current.pageWidth}px` }, { width: '100%' }], options))
-      if (backToTop && current.right) closeAnimations.current.push(backToTop.animate([{ right: current.right }, { right: `${Math.max(0, parseFloat(current.right) - panel.offsetWidth)}px` }], options))
     }
     void closeAnimations.current[0].finished.then(finish).catch(() => {})
     closeTimer.current = window.setTimeout(finish, duration + 100)

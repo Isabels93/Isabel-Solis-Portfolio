@@ -28,8 +28,9 @@
 .ollie-layout--open { --ollie-docked-width: clamp(340px,var(--ollie-requested-width),min(760px,52vw,calc(100vw - 420px))); }
 #ollie-page-content { container: site-page / inline-size; width: calc(100% - var(--ollie-docked-width)); min-width: 0; }
 @media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) { .ollie-layout--open { --ollie-docked-width: 0px; } }
-.ollie-launcher { position: fixed; z-index: 45; right: max(1rem,env(safe-area-inset-right)); bottom: calc(5rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; border: 1px solid #77618f; border-radius: 999px; background: #281d3b; color: #f8f2ff; box-shadow: 0 4px 24px #27203d20; padding: 10px 16px 10px 10px; font-size: 16px; font-weight: 600; transition: box-shadow var(--control-duration) var(--control-easing); }
+.ollie-launcher { position: fixed; z-index: 45; right: max(1rem,env(safe-area-inset-right)); bottom: max(1rem,env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; border: 1px solid #77618f; border-radius: 999px; background: #281d3b; color: #f8f2ff; box-shadow: 0 4px 24px #27203d20; padding: 10px 16px 10px 10px; font-size: 16px; font-weight: 600; transition: box-shadow var(--control-duration) var(--control-easing); }
 .ollie-launcher:hover { box-shadow: 0 6px 28px #4a3aff30; }
+@media (min-width: 768px) { .ollie-launcher { right: max(1.5rem,env(safe-area-inset-right)); bottom: max(1.5rem,env(safe-area-inset-bottom)); } }
 .ollie-launcher img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 .ollie-panel { position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 80; display: flex; flex-direction: column; height: 100dvh; max-height: 100dvh; max-width: 100vw; min-width: 0; font-size: 16px; line-height: 1.5; color: var(--ollie-ink); background-color: var(--ollie-base); background-image: linear-gradient(155deg, #302044 0%, #211a35 52%, #19213a 100%); border-inline-start: 1px solid var(--ollie-border); box-shadow: -12px 0 48px #170f3438; color-scheme: dark; isolation: isolate; }
 .ollie-panel--loading { width: var(--ollie-docked-width); padding: 24px; gap: 24px; }

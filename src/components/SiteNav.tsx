@@ -80,7 +80,7 @@ export default function SiteNav(_props: SiteNavProps) {
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
           window.location.reload()
         }}
-        className="site-nav-control group flex h-[3.1875rem] w-[3.3125rem] shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] p-3"
+        className="site-home-logo site-nav-control group flex h-[3.1875rem] w-[3.3125rem] shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] p-3"
       >
         <img alt="" src="./assets/c4a6c.svg" className="block h-[1.534125rem] w-[1.5rem]" />
       </Link>
