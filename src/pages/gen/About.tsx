@@ -11,7 +11,7 @@ import approaches from '../../data/approach-index.json'
 import toolkit from '../../data/toolkit-index.json'
 
 const assetPathPrefix = "./assets";
-const imgPortrait = `${assetPathPrefix}/isabel-graduation-portrait.jpeg`;
+const imgPortrait = `${assetPathPrefix}/optimized/isabel-graduation-bench-640.webp`;
 const imgRectangle548 = `${assetPathPrefix}/optimized/29abb.webp`;
 
 export default function AboutMe() {
@@ -49,14 +49,14 @@ export default function AboutMe() {
                   <div className="overflow-hidden rounded-panel border-[0.625rem] border-solid border-white bg-white shadow-[0_0.375rem_0.875rem_rgba(0,0,0,0.14)]">
                   <img
                     src={imgPortrait}
-                    srcSet="./assets/optimized/isabel-graduation-320.webp 320w, ./assets/optimized/isabel-graduation-640.webp 640w, ./assets/optimized/isabel-graduation-960.webp 960w, ./assets/optimized/isabel-graduation-1440.webp 1440w, ./assets/optimized/isabel-graduation-1877.webp 1877w"
+                    srcSet="./assets/optimized/isabel-graduation-bench-320.webp 320w, ./assets/optimized/isabel-graduation-bench-640.webp 640w, ./assets/optimized/isabel-graduation-bench-960.webp 960w, ./assets/optimized/isabel-graduation-bench-1206.webp 1206w"
                     sizes="(min-width: 1440px) clamp(384px, calc(233.74px + 10.435vw), 768px), (min-width: 1024px) 384px, (min-width: 768px) 288px, 224px"
-                    alt="Isabel Solis in her graduation cap and gown"
-                    width="1877"
-                    height="2736"
+                    alt="Isabel Solis in her graduation cap and gown, seated on a green bench"
+                    width="1206"
+                    height="1451"
                     fetchPriority="high"
                     decoding="async"
-                    className="block h-auto w-full origin-[67%_60%] scale-[1.15]"
+                    className="block h-auto w-full"
                   />
                   </div>
                   <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none" data-about-portrait-stickers>

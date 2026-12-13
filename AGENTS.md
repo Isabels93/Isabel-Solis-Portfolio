@@ -73,6 +73,7 @@ The current knowledge builder needs public Markdown exports, so use the explicit
 
 - Pushing or merging to `main` triggers `.github/workflows/pages.yml` and can publish production. Local preview and documentation work should not deploy as a side effect.
 - When publishing is requested, complete the scoped release, wait for successful CI/deployment, and verify the changed behavior at `https://isabelcsolis.com/`. Do not report a push alone as a verified deployment.
+- Keep deployment monitoring economical. If GitHub publishing stalls or needs repeated checks or retries, pause, explain the blocker, and ask Michael whether to continue before spending more Codex usage. Do not automatically keep polling or restart the release.
 - CI checks the local-guide build, runs the mocked AI integration check, then builds production with Ollie connected. Preserve that separation so automated checks stay deterministic and do not consume API credits.
 - Local site work requires no OpenAI key: an empty `VITE_OLLIE_API_URL` uses the local guide. The production Worker intentionally rejects localhost origins. For local AI testing, follow `docs/ollie-cloudflare-setup.md` and the local Worker configuration.
 - Keep credentials in ignored local configuration or the service’s encrypted secrets. Never put model keys in `VITE_` variables, browser code, committed files, command output, or chat. A public Worker URL is not a credential.

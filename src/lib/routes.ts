@@ -50,7 +50,7 @@ export const publicPages: PageMetadata[] = [
   })),
   { path: '/guide', title: 'Portfolio Guide', description: "Explore Isabel Solis’s research, product judgment, collaboration, systems thinking, and implementation through direct links to portfolio evidence.", image: portrait, modifiedOn: '2026-12-13' },
   { path: '/recruiters', title: 'For recruiters', description: 'Meet Isabel Solis, a Product Design Lead available for US remote work. Review evidence for five design responsibilities, then find her résumé and contact details.', image: './assets/isabel-ollie-home-1086.webp', modifiedOn: '2026-12-13' },
-  { path: '/about', title: 'About Me', description: "Meet Isabel Solis, a Product Design Leader who helps teams understand where people get stuck and work out which design changes are worth making.", image: './assets/isabel-graduation-portrait.jpeg', modifiedOn: '2026-12-07' },
+  { path: '/about', title: 'About Me', description: "Meet Isabel Solis, a Product Design Leader who helps teams understand where people get stuck and work out which design changes are worth making.", image: './assets/isabel-graduation-bench.jpg', modifiedOn: '2026-12-13' },
   { path: '/journal', title: 'Journal', description: 'Ideas, Experiments & Things Worth Sharing', image: './assets/journal/brain.jpg', modifiedOn: '2026-12-07' },
   { path: '/contact', title: 'Contact', description: "Let's work together.", image: portrait, modifiedOn: '2026-12-07' },
   { path: '/ai', title: 'Ask Ollie', description: 'Ask Ollie which of Isabel’s projects would be a useful place to start and how she approached the work.', image: './assets/optimized/about-ollie-avatar.webp', restricted: true },
