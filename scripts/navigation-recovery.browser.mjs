@@ -1470,3 +1470,64 @@ test('Back to top stays bottom left while Ollie uses the bottom right', async t 
   assert.ok(mobileLauncher.x > mobile.x + mobile.width)
   assert.deepEqual(errors, [])
 })
+
+
+test('hiring evidence stays readable beside Ollie and its jump links reach focusable priorities', async t => {
+  const { page, errors } = await session(t)
+  for (const width of [320, 390, 768, 1440]) {
+    await page.setViewportSize({ width, height: 1000 })
+    for (const route of ['/recruiters/', '/guide/']) {
+      await page.goto(base + route, { waitUntil: 'domcontentloaded' })
+      await page.waitForFunction(() => typeof document.querySelector('.site-nav-links a')?.onclick === 'function')
+      const evidence = page.locator('[data-hiring-evidence]')
+      assert.equal(await evidence.locator('article').count(), 5)
+      assert.equal(await evidence.getByRole('link').count(), 10)
+      await page.getByRole('navigation', { name: 'Hiring priorities' }).getByRole('link', { name: 'Systems thinking', exact: true }).click()
+      await page.waitForFunction(() => location.hash === '#hiring-systems-thinking' && document.activeElement?.id === 'hiring-systems-thinking')
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${route}: ${width}px`)
+      assert.ok(await evidence.locator('article').evaluateAll(articles => {
+        const parent = document.getElementById('ollie-page-content').getBoundingClientRect()
+        return articles.every(el => { const b = el.getBoundingClientRect(); return b.left >= parent.left - 1 && b.right <= parent.right + 1 })
+      }), `${route}: cards fit the page column`)
+    }
+  }
+  await page.goto(base + '/recruiters/', { waitUntil: 'domcontentloaded' })
+  await page.locator('#hiring-research').getByRole('link', { name: 'WebMD Search: findings that shaped the design', exact: true }).click()
+  await page.waitForFunction(() => location.pathname === '/portfolio/webmd-search/' && location.hash === '#turning-research-into-direction' && document.activeElement?.id === 'turning-research-into-direction')
+  assert.deepEqual(errors, [])
+})
+
+test('hiring summaries and case-study links are available without JavaScript', async t => {
+  const { page } = await session(t, { javaScriptEnabled: false })
+  for (const route of ['/recruiters/', '/guide/']) {
+    await page.goto(base + route, { waitUntil: 'domcontentloaded' })
+    const evidence = page.locator('[data-hiring-evidence]')
+    assert.equal(await evidence.locator('article').count(), 5)
+    assert.equal(await evidence.getByRole('link').count(), 10)
+    assert.match(await evidence.innerText(), /fictional records and simulated services/)
+  }
+  await page.locator('#hiring-implementation').getByRole('link', { name: 'Ask Ollie: the live assistant’s architecture and stack', exact: true }).click()
+  assert.match(page.url(), /\/portfolio\/ask-ollie\/#architecture-and-stack$/)
+  assert.equal(await page.getByRole('heading', { name: 'Connect a static portfolio to a bounded AI service', exact: true }).count(), 1)
+})
+
+test('homepage Ollie prompts explore product value and open grounded local-guide conversations', async t => {
+  const { readFile } = await import('node:fs/promises')
+  const homeCopy = JSON.parse(await readFile('src/data/ollie-home.json', 'utf8'))
+  const { page, errors } = await session(t)
+  await home(page)
+  await openOllie(page)
+  const panel = page.locator('#ollie-chat-panel')
+  assert.match(await panel.locator('.ollie-message').innerText(), /Health tech, SaaS, and data-heavy products/)
+  assert.equal(await panel.locator('.ollie-suggestions button').count(), 3)
+  assert.equal(await panel.getByRole('button', { name: 'How does Isabel work with engineers?', exact: true }).count(), 0)
+  assert.equal(await panel.getByRole('button', { name: 'Is Isabel available for remote work?', exact: true }).count(), 0)
+  for (const suggestion of homeCopy.suggestions) {
+    await panel.getByRole('button', { name: suggestion.question, exact: true }).click()
+    await panel.getByRole('link', { name: suggestion.links[0].label, exact: true }).waitFor()
+    const reply = panel.locator('.ollie-message--assistant').last()
+    assert.ok((await reply.innerText()).includes(suggestion.localAnswer))
+    await panel.getByRole('button', { name: 'New chat', exact: true }).click()
+  }
+  assert.deepEqual(errors, [])
+})

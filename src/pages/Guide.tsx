@@ -5,6 +5,7 @@ import { DotBackground, PageTag } from '../components/ui'
 import { Link } from '../lib/router'
 import { publicPages } from '../lib/routes'
 import guide from '../data/portfolio-guide.json'
+import HiringEvidence, { HiringPriorityLinks } from '../components/HiringEvidence'
 
 const groups = [
   { label: 'Portfolio case studies', matches: (path: string) => path.startsWith('/portfolio/') && !['product', 'figma', 'brand'].includes(path.split('/').at(-1)!) },
@@ -27,9 +28,15 @@ export default function Guide() {
         </div>
       </div>
     </DotBackground>
-    <main className="section-shell flex w-full flex-col gap-12">
+    <main id="content" className="section-shell flex w-full flex-col gap-12">
+      <section aria-labelledby="hiring-priorities">
+        <h2 id="hiring-priorities" className="mb-4 text-[1.75rem] font-semibold md:text-[2.25rem]">Find evidence for a design role</h2>
+        <p className="mb-6 max-w-[70ch] text-pretty leading-[1.8]">Choose the responsibility you need to assess, then follow the linked decisions in the work. For availability, a résumé, and contact details, visit the <Link to="/recruiters" className="text-[#4a3aff] underline underline-offset-4">recruiter introduction</Link>.</p>
+        <HiringPriorityLinks />
+        <HiringEvidence />
+      </section>
       <section aria-labelledby="reading-paths">
-        <h2 id="reading-paths" className="mb-6 text-[1.75rem] font-semibold md:text-[2.25rem]">Find the work behind the skills</h2>
+        <h2 id="reading-paths" className="mb-6 text-[1.75rem] font-semibold md:text-[2.25rem]">More ways to explore the work</h2>
         <div className="grid gap-6 md:grid-cols-2">{guide.readingPaths.map((path, index) => <article key={path.title} className="flex min-w-0 flex-col gap-4 rounded-panel border border-[#e5e5e5] p-6 md:p-8">
           <p className="text-[0.875rem] font-semibold text-[#4a3aff]">{String(index + 1).padStart(2, '0')}</p>
           <h3 className="text-[1.375rem] font-semibold">{path.title}</h3>

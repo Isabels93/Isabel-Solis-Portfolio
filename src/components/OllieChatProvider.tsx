@@ -3,6 +3,7 @@ import { usePath } from '../lib/router'
 import { basePath } from '../lib/routes'
 import { hasOllieAPI } from '../lib/ollie-api'
 import { olliePageStarter } from '../lib/ollie-page-starters'
+import homeConversation from '../data/ollie-home.json'
 import './ollie-chat.css'
 
 export type OllieMessage = { id?: number; revealed?: number; contextPath?: string; role: 'user' | 'assistant'; text: string; links?: { to: string; label: string }[] }
@@ -11,7 +12,7 @@ export type OllieChatState = {
   messages: OllieMessage[]; draft: string; setDraft: (draft: string) => void
   pending: boolean; busy: boolean; activity: string; ask: (question: string) => void; reset: () => void; error: string
 }
-const welcome: OllieMessage = { id: 0, revealed: 0, role: 'assistant', text: 'Hi, I’m Ollie. Curious about Isabel’s work? Ask me about a project or tell me what you’re looking for, and I’ll help you find your way.' }
+const welcome: OllieMessage = { id: 0, revealed: 0, role: 'assistant', text: homeConversation.greeting }
 const greetingFor = (path: string): OllieMessage => ({
   ...welcome,
   contextPath: path,

@@ -159,5 +159,92 @@
       ]
     }
   ],
-  "context": "The case studies explain the reasoning behind my design work. The approach and toolkit pages take a closer look at practices used in that work, with links back to the relevant sections. Service-area pages provide local business context for working together; a company’s inclusion there describes the area and does not imply a client relationship."
+  "context": "The case studies explain the reasoning behind my design work. The approach and toolkit pages take a closer look at practices used in that work, with links back to the relevant sections. Service-area pages provide local business context for working together; a company’s inclusion there describes the area and does not imply a client relationship.",
+  "hiringPriorities": [
+    {
+      "id": "research",
+      "title": "Research",
+      "question": "What did the research change?",
+      "summary": "In WebMD Search, unmoderated usability testing with 15 participants helped me examine how people recognized a useful result. Follow the observations into the design direction, including clearer content types and a more legible results experience.",
+      "links": [
+        {
+          "path": "/portfolio/webmd-search#research-and-early-thinking",
+          "label": "WebMD Search: research approach and observations"
+        },
+        {
+          "path": "/portfolio/webmd-search#turning-research-into-direction",
+          "label": "WebMD Search: findings that shaped the design"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "product-judgment",
+      "title": "Product judgment",
+      "question": "How do I decide what to ask, show, or defer?",
+      "summary": "Homegenius explores how much a buyer needs to specify before a guided search becomes useful. Associa examines a different tradeoff: making a printed resource available online while preserving an organization readers already understood. Look at the reasoning behind the sequence and what I would revisit.",
+      "links": [
+        {
+          "path": "/portfolio/homegenius#designing-a-more-guided-search",
+          "label": "Homegenius: questions, sequence, and the agent handoff"
+        },
+        {
+          "path": "/portfolio/associa#reflection",
+          "label": "Associa: familiarity, PDF access, and the next iteration"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "collaboration",
+      "title": "Collaboration",
+      "question": "How do other perspectives change the work?",
+      "summary": "At Associa, conversations with the people who produced and used the printed book informed the digital resource, and reviews took place before the Webflow build. My collaboration guide also explains how I work with Engineering and Editorial to connect content decisions with interface behavior in WebMD Search.",
+      "links": [
+        {
+          "path": "/portfolio/associa#research-and-early-thinking",
+          "label": "Associa: stakeholder context and early direction"
+        },
+        {
+          "path": "/about/collaboration",
+          "label": "Collaboration: reviews, Engineering, and Editorial"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "systems-thinking",
+      "title": "Systems thinking",
+      "question": "How do shared decisions stay useful across the product?",
+      "summary": "Atomic shows how I organize a reusable Figma foundation and explain how its parts fit together. Design Systems in Practice follows shared values into working interface patterns, making the connection between a design decision and its implementation available to inspect.",
+      "links": [
+        {
+          "path": "/portfolio/atomic#designing-the-system",
+          "label": "Atomic: components, patterns, and documentation"
+        },
+        {
+          "path": "/portfolio/design-systems-in-practice#tokens-in-practice",
+          "label": "Design Systems in Practice: tokens in the interface"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "id": "implementation",
+      "title": "Implementation",
+      "question": "What can someone inspect and try beyond the screens?",
+      "summary": "My Garage turns a vehicle journey into connected React and TypeScript behavior, including validation and simulated lookup states. Ask Ollie connects conversation design to a live portfolio assistant with a separate Cloudflare backend. Both cases explain the implementation and its boundaries.",
+      "links": [
+        {
+          "path": "/portfolio/my-garage#building-the-demo",
+          "label": "My Garage: the working demonstration and service boundaries"
+        },
+        {
+          "path": "/portfolio/ask-ollie#architecture-and-stack",
+          "label": "Ask Ollie: the live assistant’s architecture and stack"
+        }
+      ],
+      "note": "My Garage is an independent demonstration with fictional records and simulated services. It does not connect to Good Sam customer accounts or protection systems."
+    }
+  ]
 }

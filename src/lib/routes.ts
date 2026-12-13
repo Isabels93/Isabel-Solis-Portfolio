@@ -40,7 +40,7 @@ export function publicHref(path: string): string {
 const portrait = './assets/fbf7e.png'
 export const portfolioDescription = "These case studies walk through how the work took shape. I share what I learned along the way and how it influenced the design decisions we made as a team."
 export const publicPages: PageMetadata[] = [
-  { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Lead. I’m inspired by what’s possible and love helping complex experiences take shape.', image: portrait, modifiedOn: '2026-12-12' },
+  { path: '/', title: site.title, description: 'I’m Isabel, a Product Design Lead. I’m inspired by what’s possible and love building complex experiences.', image: portrait, modifiedOn: '2026-12-13' },
   ...categories.map(category => ({
     path: category.id === 'ux' ? '/portfolio' : `/portfolio/${category.id}`,
     title: category.id === 'ux' ? 'Portfolio' : category.label,
@@ -48,8 +48,8 @@ export const publicPages: PageMetadata[] = [
     modifiedOn: '2026-12-12',
     image: caseStudies.find(project => project.category === category.id)!.thumb,
   })),
-  { path: '/guide', title: 'Portfolio Guide', description: "Find a starting point in Isabel Solis’s portfolio, then follow the reasoning behind the work into the full case studies.", image: portrait, modifiedOn: '2026-12-07' },
-  { path: '/recruiters', title: 'For recruiters', description: 'Meet Isabel Solis, a Product Design Lead in Dallas–Fort Worth available for US remote work. Explore selected UX projects, her résumé, and contact details.', image: './assets/isabel-ollie-home-1086.webp', modifiedOn: '2026-12-08' },
+  { path: '/guide', title: 'Portfolio Guide', description: "Explore Isabel Solis’s research, product judgment, collaboration, systems thinking, and implementation through direct links to portfolio evidence.", image: portrait, modifiedOn: '2026-12-13' },
+  { path: '/recruiters', title: 'For recruiters', description: 'Meet Isabel Solis, a Product Design Lead available for US remote work. Review evidence for five design responsibilities, then find her résumé and contact details.', image: './assets/isabel-ollie-home-1086.webp', modifiedOn: '2026-12-13' },
   { path: '/about', title: 'About Me', description: "Meet Isabel Solis, a Product Design Leader who helps teams understand where people get stuck and work out which design changes are worth making.", image: './assets/isabel-graduation-portrait.jpeg', modifiedOn: '2026-12-07' },
   { path: '/journal', title: 'Journal', description: 'Ideas, Experiments & Things Worth Sharing', image: './assets/journal/brain.jpg', modifiedOn: '2026-12-07' },
   { path: '/contact', title: 'Contact', description: "Let's work together.", image: portrait, modifiedOn: '2026-12-07' },

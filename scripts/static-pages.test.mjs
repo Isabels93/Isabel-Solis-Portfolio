@@ -684,7 +684,7 @@ test('the dead search result redirects home and stays out of canonical sitemaps'
   const html = await readFile(`dist${path}index.html`, 'utf8')
   assert.ok(html.includes('location.replace("/"+location.search+location.hash)'))
   assert.ok(html.includes('rel="canonical" href="https://isabelcsolis.com/"'))
-  assert.ok(html.includes('I’m inspired by what’s possible and love helping complex experiences'))
+  assert.ok(html.includes('I’m inspired by what’s possible and love building complex experiences.'))
   for (const file of ['pages', 'skills', 'locations', 'approach', 'toolkit']) {
     const xml = await readFile(`dist/sitemaps/${file}.xml`, 'utf8')
     assert.ok(!xml.includes(path))
@@ -784,7 +784,7 @@ test('recruiter introduction is crawlable with contact options and direct case-s
     assert.ok(html.includes(`href="${route}#${fragment}"`))
   }
   const caseLinks = [...html.matchAll(/href="(\/portfolio\/[^"#]+\/#([^"#]+))"/g)]
-  assert.equal(caseLinks.length, 3)
+  assert.equal(caseLinks.length, 9)
   for (const [, href, fragment] of caseLinks) {
     const destination = await readFile(`dist${href.split('#')[0]}index.html`, 'utf8')
     assert.ok(destination.includes(`id="${fragment}"`), href)
@@ -1005,5 +1005,43 @@ test('patterned page heroes use the shared interactive grid instead of the decor
     assert.equal((html.match(/class="interactive-dot-pattern /g) ?? []).length, 1, path)
     assert.ok(html.includes('class="interactive-dot-canvas '), path)
     assert.ok(html.includes('aria-hidden="true" class="interactive-dot-pattern'), path)
+  }
+})
+
+
+test('five hiring priorities expose the same grounded evidence in both entry points and AI reading output', async () => {
+  const guide = JSON.parse(await readFile('src/data/portfolio-guide.json', 'utf8'))
+  assert.deepEqual(guide.hiringPriorities.map(item => item.id), ['research', 'product-judgment', 'collaboration', 'systems-thinking', 'implementation'])
+  const index = await readFile('dist/llms.txt', 'utf8')
+  for (const route of ['/recruiters/', '/guide/']) {
+    const html = await readFile(`dist${route}index.html`, 'utf8')
+    const markdown = await readFile(`dist${route}index.md`, 'utf8')
+    for (const item of guide.hiringPriorities) {
+      assert.equal(html.split(`id="hiring-${item.id}"`).length - 1, 1, `${route}: ${item.id}`)
+      for (const copy of [item.question, item.summary, item.note].filter(Boolean)) {
+        assert.ok(markdown.includes(copy), `${route}: readable ${item.id}`)
+        assert.ok(index.includes(copy), `reading index: ${item.id}`)
+      }
+      for (const link of item.links) {
+        const [path, fragment] = link.path.split('#')
+        const href = `${path}/${fragment ? '#' + fragment : ''}`
+        assert.ok(html.includes(`href="${href}"`), `${route}: ${href}`)
+        assert.ok(markdown.includes(`https://isabelcsolis.com${href}`), `${route}: readable link`)
+        assert.ok(index.includes(`https://isabelcsolis.com${href}`), 'index evidence link')
+        const destination = await readFile(`dist${path}/index.html`, 'utf8')
+        if (fragment) assert.ok(destination.includes(`id="${fragment}"`), href)
+      }
+    }
+  }
+})
+
+test('homepage conversation sources resolve to public evidence sections', async () => {
+  const home = JSON.parse(await readFile('src/data/ollie-home.json', 'utf8'))
+  assert.equal(home.suggestions.length, 3)
+  for (const suggestion of home.suggestions) for (const link of suggestion.links) {
+    const [path, fragment] = link.to.split('#')
+    const html = await readFile(`dist${path}/index.html`, 'utf8')
+    assert.ok(html.includes('content="index, follow"'), link.to)
+    if (fragment) assert.ok(html.includes(`id="${fragment}"`), link.to)
   }
 })

@@ -2,6 +2,7 @@ import { askOllieAPI, hasOllieAPI } from './ollie-api'
 import { caseStudies } from '../data/caseStudies'
 import { basePath, publicPages } from './routes'
 import { answerQuestion } from './ollie-answers'
+import homeConversation from '../data/ollie-home.json'
 import type { OllieMessage } from '../components/OllieChatProvider'
 
 const clean = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
@@ -42,6 +43,8 @@ async function projectExcerpt(path: string, question: string) {
 export async function replyToOllie(question: string, path: string, previousProject?: string, history: OllieMessage[] = [], signal?: AbortSignal): Promise<{ message: OllieMessage; project?: string }> {
   if (hasOllieAPI) return askOllieAPI(question, path, history, signal)
   const q = clean(question)
+  const homeSuggestion = homeConversation.suggestions.find(item => clean(item.question) === q)
+  if (homeSuggestion) return { message: { role: 'assistant', text: homeSuggestion.localAnswer, links: homeSuggestion.links }, project: homeSuggestion.project }
   const general = /\b(where|based|location|remote|available|availability|hire|hiring|contact|email|resume|education|degree|school|background|career)\b/.test(q)
   const explicit = Object.entries(aliases).find(([, terms]) => terms.some(term => ` ${q} `.includes(` ${term} `)))?.[0]
   const contextual = !general && /\b(this|that|it|project|work|challenge|goal|research|result|design|built|engineer|code)\b/.test(q)

@@ -38,3 +38,11 @@ Sources checked December 6, 2026:
 - [llms.txt proposal](https://llmstxt.org/)
 
 Ollie access update: `/ai/` is now a public chat with no password gate. Its noindex status and reading-export exclusion remain; those are discovery settings, not access controls.
+
+## Hiring evidence entry points
+
+The recruiter page and portfolio guide share five hiring priorities from `src/data/portfolio-guide.json`: research, product judgment, collaboration, systems thinking, and implementation. `src/components/HiringEvidence.tsx` renders the same summaries and direct evidence links on both pages, with normal anchors and focusable priority targets. The recruiter page replaces the earlier three project cards with these five responsibility-based paths; its introduction, availability, résumé, and contact options remain available.
+
+The same priorities and evidence links appear in `llms.txt`, and both pages include them in their generated Markdown. This is shared, visible portfolio content rather than a separate account for AI readers. The implementation path explicitly identifies My Garage as an independent demonstration with fictional records and simulated services. Existing project narratives, metrics, crawler rules, and the reviewer greeting are unchanged.
+
+When editing these summaries, verify the facts against the linked case study or approach guide. Keep paths and fragment IDs aligned with the source sections. Public builds refresh the bundled Ollie knowledge; publishing these content updates also requires refreshing the deployed Worker's knowledge using the documented release workflow.

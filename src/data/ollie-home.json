@@ -1,0 +1,50 @@
+{
+  "greeting": "Hi, I’m Ollie. Health tech, SaaS, and data-heavy products put complex decisions in front of people. Isabel’s work focuses on helping them find what matters and understand what to do next. Tell me what your product needs to make easier, and I’ll connect you with the research and design decisions behind her approach.",
+  "suggestions": [
+    {
+      "question": "How does Isabel make data-heavy products easier to use?",
+      "project": "webmd-pharma",
+      "localAnswer": "In WebMD’s medication database, Isabel focused on helping someone reach the right detail within dense reference material while preserving the depth they might need. That is a useful starting point for a data-heavy interface: organize the information around the person’s task and give them a clear way into the detail. The case study follows that design into the live product.",
+      "links": [
+        {
+          "to": "/portfolio/webmd-pharma#from-design-to-live-product",
+          "label": "WebMD medication database: design into the live product"
+        },
+        {
+          "to": "/about/systems-thinking",
+          "label": "How Isabel approaches systems thinking"
+        }
+      ]
+    },
+    {
+      "question": "How could her healthcare work translate to SaaS?",
+      "project": "webmd-search",
+      "localAnswer": "Her WebMD Search work examined how people decide whether a result is useful. A SaaS workspace can face a similar problem when documents have similar names but different owners or versions. The transferable question is what context someone needs before choosing a result.\n\nThe SaaS example is a proposed application of her healthcare work. Its filters and result details would need research with that product’s users. The case study explains both the original design and how that thinking could transfer.",
+      "links": [
+        {
+          "to": "/portfolio/webmd-search#across-domains",
+          "label": "WebMD Search: applying the work across domains"
+        },
+        {
+          "to": "/portfolio/webmd-pharma#across-domains",
+          "label": "WebMD medication database: finding the right detail"
+        }
+      ]
+    },
+    {
+      "question": "How does research shape her product decisions?",
+      "project": "webmd-search",
+      "localAnswer": "In WebMD Search, Isabel tested the experience with 15 participants on desktop and mobile. Observations about recognizing useful results and distinguishing content types informed how the results were presented and how someone could narrow a search.\n\nThe useful evidence is the connection between what people struggled with and a specific interface decision. Follow the findings into the design direction to see how she worked through that connection.",
+      "links": [
+        {
+          "to": "/portfolio/webmd-search#turning-research-into-direction",
+          "label": "WebMD Search: findings that shaped the design"
+        },
+        {
+          "to": "/about/ux-research",
+          "label": "How Isabel approaches research"
+        }
+      ]
+    }
+  ]
+}

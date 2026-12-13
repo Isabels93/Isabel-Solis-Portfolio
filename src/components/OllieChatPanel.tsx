@@ -4,6 +4,7 @@ import { Link, usePath } from '../lib/router'
 import { basePath, publicPages } from '../lib/routes'
 import { useOllieChat } from './OllieChatProvider'
 import OllieAmbience from './OllieAmbience'
+import homeConversation from '../data/ollie-home.json'
 
 const desktopBounds = () => ({ min: 340, max: Math.min(760, Math.floor(window.innerWidth * .52), window.innerWidth - 420) })
 const clamp = (value: number) => { const { min, max } = desktopBounds(); return Math.round(Math.max(min, Math.min(max, value))) }
@@ -87,7 +88,7 @@ export default function OllieChatPanel() {
     if (next !== null) { event.preventDefault(); chat.setWidth(clamp(next)) }
   }
   const ask = (question: string) => { followLog.current = true; chat.ask(question) }
-  const suggestions = path.startsWith('/portfolio/') && page && !['/portfolio/brand', '/portfolio/engineering', '/portfolio/design-systems', '/portfolio/artificial-intelligence'].includes(path)
+  const suggestions = path === '/' ? homeConversation.suggestions.map(item => item.question) : path.startsWith('/portfolio/') && page && !['/portfolio/brand', '/portfolio/engineering', '/portfolio/design-systems', '/portfolio/artificial-intelligence'].includes(path)
     ? ['Tell me about this project', 'What was the challenge?', 'How does this apply to other industries?']
     : ['Where should I start?', 'How does Isabel work with engineers?', 'Is Isabel available for remote work?']
 

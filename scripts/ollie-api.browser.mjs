@@ -35,3 +35,25 @@ test('Ollie sends conversation context, explains in chat, and displays a budget 
  assert.equal(await page.locator('h1').count(),1)
  assert.equal(requests.length,3)
 })
+
+test('each homepage suggestion uses the AI backend when configured and excludes the greeting from history', async t=>{
+ const {readFile}=await import('node:fs/promises')
+ const home=JSON.parse(await readFile('src/data/ollie-home.json','utf8'))
+ const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'});t.after(()=>context.close())
+ await context.route('https://www.googletagmanager.com/**',r=>r.fulfill({contentType:'application/javascript',body:''}))
+ const requests=[]
+ await context.route('https://ollie.test/chat',r=>{
+  requests.push(r.request().postDataJSON())
+  return r.fulfill({contentType:'application/json',body:JSON.stringify({text:'This controlled response comes from the AI backend integration test.',links:[]})})
+ })
+ const page=await context.newPage();await page.goto(origin+'/',{waitUntil:'domcontentloaded'})
+ const panel=page.locator('#ollie-chat-panel');await panel.waitFor()
+ for(const suggestion of home.suggestions){
+  await panel.getByRole('button',{name:suggestion.question,exact:true}).click()
+  await panel.getByText('This controlled response comes from the AI backend integration test.').first().waitFor()
+  assert.deepEqual(requests.at(-1),{path:'/',messages:[{role:'user',content:suggestion.question}]})
+  assert.ok(!(await panel.innerText()).includes(suggestion.localAnswer))
+  await panel.getByRole('button',{name:'New chat',exact:true}).click()
+ }
+ assert.equal(requests.length,3)
+})

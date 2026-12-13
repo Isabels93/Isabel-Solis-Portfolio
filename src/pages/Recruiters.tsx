@@ -4,36 +4,13 @@ import SiteFooter, { SOCIAL } from '../components/SiteFooter'
 import { DotBackground, LinkArrow, PageTag } from '../components/ui'
 import { Link } from '../lib/router'
 import { basePath } from '../lib/routes'
-import { caseStudies } from '../data/caseStudies'
+import HiringEvidence, { HiringPriorityLinks } from '../components/HiringEvidence'
 
 const email = 'mailto:isabelcsolisdesign@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20design%20role'
 const resume = `${basePath}assets/IsabelSolis-Resume.pdf`
 const linkStyle = 'font-medium text-[#4a3aff] underline underline-offset-4'
 const headingStyle = 'text-balance text-[1.75rem] leading-[1.15] font-semibold md:text-[2.25rem]'
 
-const evidence = [
-  {
-    slug: 'webmd-search',
-    title: 'Knowing which problem deserves the next iteration.',
-    text: 'In WebMD Search, usability work with 15 participants helped me examine how people recognized a useful result. Follow the observations into the design direction to see how I move from a research finding to a specific interface decision.',
-    section: 'turning-research-into-direction',
-    label: 'Follow the research into the design',
-  },
-  {
-    slug: 'homegenius',
-    title: 'Designing for the conversation after the screen.',
-    text: 'A homebuyer’s answers had to be useful when an agent entered the picture. The Homegenius flow shows how I think about the experience on both sides of a handoff.',
-    section: 'designing-a-more-guided-search',
-    label: 'Explore the buyer journey',
-  },
-  {
-    slug: 'atomic',
-    title: 'Helping the next designer start further ahead.',
-    text: 'Atomic turns recurring interface decisions into a reusable Figma foundation. It offers a closer look at how I make consistency practical for someone doing the next piece of work.',
-    section: 'designing-the-system',
-    label: 'Look inside the system',
-  },
-]
 
 export default function Recruiters() {
   return <div className="flex w-full flex-col bg-white">
@@ -66,6 +43,19 @@ export default function Recruiters() {
     </DotBackground>
 
     <main id="content" className="flex w-full flex-col">
+      <section id="selected-work" tabIndex={-1} aria-labelledby="selected-work-title" className="section-shell bg-[#f3f5fd]">
+        <div className="mb-8 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
+          <div className="max-w-[45rem]">
+            <p className="mb-3 text-[0.875rem] tracking-[0.1em] text-[#646464] uppercase">Evidence for the role</p>
+            <h2 id="selected-work-title" className={headingStyle}>Choose the responsibility you want to look closer at.</h2>
+          </div>
+          <Link to="/portfolio" className={`${linkStyle} shrink-0`}>View the full portfolio</Link>
+        </div>
+        <p className="mb-6 max-w-[70ch] text-pretty leading-[1.8] text-[#444]">Start with a question from the role. These five paths connect research, product judgment, collaboration, systems thinking, and implementation to specific decisions in the work.</p>
+        <HiringPriorityLinks />
+        <HiringEvidence />
+      </section>
+
       <section aria-labelledby="what-i-bring" className="section-shell">
         <h2 id="what-i-bring" className="mb-6 text-[0.875rem] tracking-[0.1em] text-[#646464] uppercase">Beyond the job title</h2>
         <div className="grid gap-8 md:grid-cols-3 lg:gap-10">
@@ -84,34 +74,6 @@ export default function Recruiters() {
             <p className="text-pretty leading-[1.8] text-[#444]">I work with engineering while decisions are still taking shape. A prototype or a browser experiment gives us something concrete to examine together. My familiarity with implementation helps me explain the behavior that matters and work through a constraint without losing the purpose of the design.</p>
             <Link to="/about/collaboration" className={`${linkStyle} mt-auto`}>How I work across a team</Link>
           </article>
-        </div>
-      </section>
-
-      <section id="selected-work" tabIndex={-1} aria-labelledby="selected-work-title" className="section-shell bg-[#f3f5fd]">
-        <div className="mb-8 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
-          <div className="max-w-[45rem]">
-            <p className="mb-3 text-[0.875rem] tracking-[0.1em] text-[#646464] uppercase">A few places to look closer</p>
-            <h2 id="selected-work-title" className={headingStyle}>Follow the reasoning into the work.</h2>
-          </div>
-          <Link to="/portfolio" className={`${linkStyle} shrink-0`}>View the full portfolio</Link>
-        </div>
-        <div className="recruiter-evidence">
-        <div className="recruiter-evidence-grid">
-          {evidence.map((item, index) => {
-            const project = caseStudies.find(project => project.slug === item.slug)!
-            return <article key={item.slug} className={index === 0 ? 'recruiter-evidence-feature' : ''}>
-              <Link to={`${project.to}#${item.section}`} className="recruiter-evidence-card group flex h-full min-w-0 overflow-hidden rounded-panel border border-[#e5e5e5] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[var(--site-hover-shadow)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]">
-                <img src={project.thumb} width="400" height="300" alt={`${project.title}: ${project.headline}`} loading="lazy" decoding="async" />
-                <div className={`flex min-w-0 flex-1 flex-col items-start gap-3 ${index === 0 ? 'p-6 md:p-8' : 'p-6'}`}>
-                  <p className="text-[0.8125rem] font-semibold text-[#646464]">{project.title}</p>
-                  <h3 className="text-balance text-[1.375rem] leading-tight font-semibold">{item.title}</h3>
-                  <p className="text-pretty text-[0.9375rem] leading-[1.8] text-[#444]">{item.text}</p>
-                  <span className="mt-auto flex items-center gap-3 pt-2 text-[0.9375rem] font-semibold"><span className="underline underline-offset-4">{item.label}</span><LinkArrow /></span>
-                </div>
-              </Link>
-            </article>
-          })}
-        </div>
         </div>
       </section>
 
