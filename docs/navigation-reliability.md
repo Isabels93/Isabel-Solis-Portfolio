@@ -39,3 +39,10 @@ The production workflow runs the browser suite before publishing. Playwright is 
 ## Limits
 
 No session replay or production error telemetry was added, so the historical incident cannot be attributed to an individual network request. Recovery cannot make an unavailable network deliver a page. The application now keeps useful content or recovery navigation visible during the tested failures, and bounds automatic refreshes rather than repeatedly reloading.
+
+
+## Production bundle consistency
+
+GitHub Actions builds stamp every generated JavaScript filename with the release commit, in addition to its bundler hash. Shared data chunks therefore get new URLs for a new release even when their source text is unchanged. This prevents a cached shared module from being combined with import aliases from another build. The SSR build keeps its standard server entry filename for prerendering.
+
+After building with the production Ollie endpoint, CI runs `node --test scripts/production-hydration.browser.mjs`. This opens the actual production output, checks hydration on representative routes, and exercises an in-page Ollie starter with a mocked API response. It makes no paid model calls. Keep this check after the AI-enabled build; the local-guide browser checks exercise a different configuration.

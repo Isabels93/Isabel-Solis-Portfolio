@@ -65,6 +65,9 @@ jobs:
       - name: Check production static pages
         run: pnpm check
 
+      - name: Check AI-enabled production hydration
+        run: node --test scripts/production-hydration.browser.mjs
+
       - name: Save Worker knowledge
         uses: actions/upload-artifact@v4
         with:

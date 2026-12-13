@@ -8,13 +8,14 @@ import siteConfiguration from './.figma/make/site.json'
 
 
 // Vite config — https://vitejs.dev/config/
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, isSsrBuild }) => {
   // .figma/make/deploy-preview passes `--mode development` for cached-preview builds.
   const emitSourcemaps = mode === 'development'
   const discovery = process.env.PORTFOLIO_DISCOVERY ?? 'draft'
   if (!['draft', 'public'].includes(discovery)) throw new Error('PORTFOLIO_DISCOVERY must be draft or public')
   const indexable = mode === 'production' && discovery === 'public'
   const base = process.env.FIGMA_PUBLIC_URL ? `${process.env.FIGMA_PUBLIC_URL.replace(/\/$/, '')}/` : '/'
+  const release = process.env.GITHUB_SHA?.match(/^[a-f0-9]{40}$/i)?.[0].slice(0, 12)
 
   return {
     base,
@@ -22,6 +23,11 @@ export default defineConfig(({ mode }) => {
       manifest: true,
       sourcemap: emitSourcemaps ? 'inline' : false,
       minify: !emitSourcemaps,
+      // Keep shared-module URLs unique between releases, including unchanged data chunks.
+      rolldownOptions: release && !isSsrBuild ? { output: {
+        entryFileNames: `assets/[name]-[hash]-${release}.js`,
+        chunkFileNames: `assets/[name]-[hash]-${release}.js`,
+      } } : undefined,
     },
     plugins: [
 react(),
