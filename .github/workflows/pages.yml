@@ -35,10 +35,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build portfolio
+      - name: Build portfolio for deterministic navigation checks
         env:
           PORTFOLIO_DISCOVERY: public
+          VITE_OLLIE_API_URL: ''
         run: pnpm build
+
+      - name: Check Ollie spending controls
+        run: pnpm check:ollie
 
       - name: Check static pages and sitemap
         run: pnpm check
@@ -48,6 +52,25 @@ jobs:
 
       - name: Check navigation recovery
         run: pnpm check:navigation
+
+      - name: Check AI conversation integration
+        run: node --test scripts/ollie-api.browser.mjs
+
+      - name: Build production portfolio with Ollie connected
+        env:
+          PORTFOLIO_DISCOVERY: public
+          VITE_OLLIE_API_URL: ${{ vars.OLLIE_API_URL || 'https://isabel-ollie.isabel-solis-portfolio.workers.dev' }}
+        run: pnpm build
+
+      - name: Check production static pages
+        run: pnpm check
+
+      - name: Save Worker knowledge
+        uses: actions/upload-artifact@v4
+        with:
+          name: ollie-knowledge
+          path: cloudflare/ollie/knowledge.json
+          retention-days: 2
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -67,3 +90,28 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  deploy-ollie:
+    if: vars.OLLIE_WORKER_DEPLOY_ENABLED == 'true'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: ollie-knowledge
+          path: cloudflare/ollie
+      - name: Deploy Ollie Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec wrangler deploy --config cloudflare/ollie/wrangler.jsonc

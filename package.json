@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/prerender.mjs",
+    "build": "vite build && node scripts/prerender.mjs && node scripts/build-ollie-knowledge.mjs",
     "check": "tsc --noEmit && node --test scripts/static-pages.test.mjs",
     "preview": "vite preview",
     "format": "oxfmt",
-    "check:navigation": "node --test scripts/navigation-recovery.browser.mjs"
+    "check:navigation": "node --test scripts/navigation-recovery.browser.mjs",
+    "check:ollie": "node --test cloudflare/ollie/*.test.mjs"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -26,6 +27,7 @@
     "playwright-core": "1.65.2",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.7.0",
-    "vite": "^8.0.5"
+    "vite": "^8.0.5",
+    "wrangler": "4.173.1"
   }
 }

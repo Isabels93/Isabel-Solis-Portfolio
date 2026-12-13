@@ -1,6 +1,6 @@
 # Site-wide Ask Ollie
 
-The chat provider sits outside the route tree. Messages, an unfinished draft, and the chosen width survive client-side navigation and minimizing. A new chat clears them. Reloading the browser starts a new conversation; messages are not written to local storage or sent to an external AI service.
+The chat provider sits outside the route tree. Messages, an unfinished draft, and the chosen width survive client-side navigation and minimizing. A new chat clears them. Reloading the browser starts a new conversation; messages are not written to local storage. Once the Cloudflare AI integration is enabled, submitted questions and bounded conversation history are sent through its backend to OpenAI.
 
 Desktop visits open the panel automatically after hydration without taking keyboard focus away from the page. Phones and smaller touch tablets show the page first with the launcher available. A manually minimized panel stays closed during client-side navigation; a fresh page load uses the device default again.
 
@@ -10,7 +10,7 @@ On desktop the chat reserves a bounded right-hand column. The page reflows into 
 
 Below 768 pixels, and on touch devices below 1024 pixels, the panel becomes a full-width dialog. This includes phones in landscape and smaller tablets. Touch controls have a minimum 44-pixel target, and side padding respects device safe areas. On very short viewports the introduction prompts and supporting footer text give way to the conversation and composer. Background content becomes inert, focus stays inside, and minimizing restores access and focus to the page. The panel follows the visual viewport so the composer stays available when a mobile keyboard opens. Escape minimizes the panel on a keyboard. Desktop remains nonmodal so visitors can continue browsing beside their conversation.
 
-Chat UI and answer code load only when needed. If the panel download fails, its error state leaves the page available. Existing portfolio answers are supplemented by page context, project follow-ups, actual case-study excerpts from the site's Markdown documents, and source links. Unknown details receive a fallback rather than invented claims. This remains a portfolio content guide, not an open-ended generative AI integration.
+Chat UI and answer code load only when needed. If the panel download fails, its error state leaves the page available. The configured Cloudflare AI backend answers from portfolio evidence, page context, and bounded conversation history, with verified source links. The local portfolio guide remains available for builds without a backend URL. See the Cloudflare AI integration notes below.
 
 Static generation resolves the route module before rendering to a string. This prevents streamed loading placeholders from leaking into public HTML or Markdown after adding the shared provider. Browser route imports retain their existing lazy loading and recovery behavior.
 
@@ -26,3 +26,8 @@ The conversation has two softly feathered lavender and blue color fields behind 
 
 
 Page-aware conversation starters use curated, grounded copy in `src/lib/ollie-page-starters.ts`. Ollie speaks as a guide in first person, naming a specific design decision or question rather than reading metadata back to the visitor. A direct visit gets a relevant greeting. Until the visitor sends a message, navigation replaces the single welcome after a 650ms settling pause, including when the previous welcome is still typing. No opener history accumulates. Drafts are left alone and a minimized panel stays minimized. Sending a question or choosing a suggested question immediately ends automatic openers for that conversation, including during a pending answer and across navigation or minimizing. Existing messages remain intact. New chat explicitly starts over with a welcome for the current page and re-enables the single contextual opener. Context openers use the existing typing effect but never disable sending a question.
+
+
+## Cloudflare AI integration
+
+See [Ollie setup and spending controls](ollie-cloudflare-setup.md). Until `VITE_OLLIE_API_URL` is configured, the existing local guide remains active. Once configured, submitted questions use the backend, portfolio evidence, and recent conversation history. Page greetings remain local and incur no model calls. Provider failures, rate limits, and budget cutoffs are explicitly reported; they do not silently substitute an apparently generated canned answer. New chat aborts the browser request and prevents stale replies from appearing. A backend reservation remains counted if provider usage is uncertain. The existing progressive text reveal remains in the panel after the backend finishes generating an answer.

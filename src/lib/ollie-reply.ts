@@ -1,3 +1,4 @@
+import { askOllieAPI, hasOllieAPI } from './ollie-api'
 import { caseStudies } from '../data/caseStudies'
 import { basePath, publicPages } from './routes'
 import { answerQuestion } from './ollie-answers'
@@ -37,8 +38,9 @@ async function projectExcerpt(path: string, question: string) {
   return result && result.length < 1600 ? result : undefined
 }
 
-/** A grounded portfolio guide. No visitor text is sent to an external model. */
-export async function replyToOllie(question: string, path: string, previousProject?: string): Promise<{ message: OllieMessage; project?: string }> {
+/** Use the configured AI backend; keep the local guide until setup is complete. */
+export async function replyToOllie(question: string, path: string, previousProject?: string, history: OllieMessage[] = [], signal?: AbortSignal): Promise<{ message: OllieMessage; project?: string }> {
+  if (hasOllieAPI) return askOllieAPI(question, path, history, signal)
   const q = clean(question)
   const general = /\b(where|based|location|remote|available|availability|hire|hiring|contact|email|resume|education|degree|school|background|career)\b/.test(q)
   const explicit = Object.entries(aliases).find(([, terms]) => terms.some(term => ` ${q} `.includes(` ${term} `)))?.[0]

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "isabel-ollie",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "durable_objects": { "bindings": [{ "name": "BUDGET", "class_name": "OllieBudget" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["OllieBudget"] }],
+  "observability": { "enabled": false },
+  "vars": {
+    "AI_ENABLED": "true",
+    "OPENAI_KEY_SECRET": "Isabels-Portfolio",
+    "ALLOWED_ORIGINS": "https://isabelcsolis.com,https://www.isabelcsolis.com",
+    "MONTHLY_BUDGET_USD": "5",
+    "DAILY_BUDGET_USD": "0.50",
+    "MAX_REQUESTS_PER_MONTH": "1000",
+    "MAX_REQUESTS_PER_DAY": "200",
+    "MAX_REQUESTS_PER_MINUTE": "10",
+    "MAX_REQUESTS_PER_VISITOR_HOUR": "12",
+    "MAX_OUTPUT_TOKENS": "800"
+  }
+}

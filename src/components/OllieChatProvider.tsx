@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react'
 import { usePath } from '../lib/router'
 import { basePath } from '../lib/routes'
+import { hasOllieAPI } from '../lib/ollie-api'
 import { olliePageStarter } from '../lib/ollie-page-starters'
 import './ollie-chat.css'
 
@@ -43,6 +44,8 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
   const [attempt, setAttempt] = useState(0)
   const conversationStarted = useRef(false)
   const generation = useRef(0)
+  const answerRequest = useRef<AbortController | null>(null)
+  useEffect(() => () => answerRequest.current?.abort(), [])
   const pendingRef = useRef(false)
   const conversationProject = useRef<string | undefined>(undefined)
   const launcher = useRef<HTMLButtonElement>(null)
@@ -218,13 +221,16 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     setDraft('')
     const userId = nextMessageId.current++
     setMessages(previous => [...previous.map(message => ({ ...message, revealed: message.text.length })), { id: userId, role: 'user', text }])
+    answerRequest.current?.abort()
+    const controller = new AbortController()
+    answerRequest.current = controller
     const request = ++generation.current
     const context = path
     let posted = false
     try {
-      const minimumBeat = new Promise(resolve => window.setTimeout(resolve, reducedMotion ? 250 : 1350))
+      const minimumBeat = new Promise(resolve => window.setTimeout(resolve, hasOllieAPI ? 0 : reducedMotion ? 250 : 1350))
       const { replyToOllie } = await import('../lib/ollie-reply')
-      const [response] = await Promise.all([replyToOllie(text, context, conversationProject.current), minimumBeat])
+      const [response] = await Promise.all([replyToOllie(text, context, conversationProject.current, messages, controller.signal), minimumBeat])
       if (request !== generation.current) return
       conversationProject.current = response.project
       posted = true
@@ -232,7 +238,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
       setMessages(previous => [...previous, { ...response.message, id, revealed: 0 }])
     } catch {
       if (request === generation.current) {
-        setError('I couldn’t open the portfolio content just now. Your question is still here. Please try again.')
+        setError('I couldn’t finish that reply just now. Your question is still here. Please try again.')
         setDraft(text)
       }
     } finally {
@@ -240,6 +246,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     }
   }
   const reset = () => {
+    answerRequest.current?.abort()
     generation.current++
     pendingRef.current = false
     conversationProject.current = undefined

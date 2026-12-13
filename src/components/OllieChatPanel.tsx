@@ -1,3 +1,4 @@
+import { hasOllieAPI } from '../lib/ollie-api'
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react'
 import { Link, usePath } from '../lib/router'
 import { basePath, publicPages } from '../lib/routes'
@@ -112,7 +113,7 @@ export default function OllieChatPanel() {
     <div className="ollie-composer-area">
       {chat.error && <p role="alert" className="ollie-error">{chat.error}</p>}
       <form className="ollie-composer" onSubmit={event => { event.preventDefault(); ask(chat.draft); inputRef.current?.focus({ preventScroll: true }) }}><label htmlFor="ollie-message" className="sr-only">Message Ollie</label><textarea ref={inputRef} id="ollie-message" value={chat.draft} maxLength={1500} rows={2} placeholder="Ask about Isabel or a project…" onChange={event => chat.setDraft(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing && !mobile) { event.preventDefault(); if (!chat.busy) ask(chat.draft) } }} /><button type="submit" className="ollie-send" aria-label="Send message" disabled={chat.busy || !chat.draft.trim()}><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m5 12 7-7 7 7M12 5v14" /></svg></button></form>
-      <p className="ollie-footnote">Answers drawn from this portfolio. Follow the source links for the full story.</p>
+      <p className="ollie-footnote">{hasOllieAPI ? 'AI answers based on this portfolio. Confirm important details with Isabel.' : 'Answers drawn from this portfolio. Follow the source links for the full story.'}</p>
     </div>
   </aside>
 }

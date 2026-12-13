@@ -1,0 +1,7 @@
+# Local development only. Copy to .dev.vars (ignored by git).
+OPENAI_API_KEY=
+# Optional: enables the authenticated /admin/budget endpoint.
+ADMIN_TOKEN=
+
+# These origins apply only to local Wrangler development, not deployment.
+ALLOWED_ORIGINS=http://localhost:8443,http://127.0.0.1:8443

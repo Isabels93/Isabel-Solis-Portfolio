@@ -7,3 +7,9 @@ dist/
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+cloudflare/ollie/knowledge.json
+
+!.dev.vars.example
