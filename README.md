@@ -6,6 +6,8 @@ Isabel Solis’s product design portfolio, featuring case studies, professional 
 
 The site uses React, TypeScript, Vite, and Tailwind CSS. Production builds generate readable HTML for each page, then hydrate it for interactive navigation, media, and the homepage board.
 
+Shared development and coding-agent guidance lives in [AGENTS.md](AGENTS.md), covering collaboration, source files, interface conventions, validation, and publishing.
+
 ## Features
 
 - Portfolio categories and case studies, with images, video, and an image viewer.
