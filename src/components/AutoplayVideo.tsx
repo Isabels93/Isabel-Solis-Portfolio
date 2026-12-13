@@ -125,7 +125,10 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
   }, [playWhenVisible, src])
 
   if (isAnimatedImage) {
-    return <img loading="lazy" decoding="async" src={src} alt={label} className={`${className} video-preview-fill`.trim()} />
+    return <picture>
+      {poster && <source media="(prefers-reduced-motion: reduce)" srcSet={poster} />}
+      <img loading="lazy" decoding="async" src={src} alt={label} className={`${className} video-preview-fill`.trim()} />
+    </picture>
   }
 
   return (

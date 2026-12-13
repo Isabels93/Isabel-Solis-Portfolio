@@ -86,5 +86,31 @@
     "next-system-step": "The next step for the system",
     "reflection": "Reflection",
     "across-domains": "How this work applies across domains"
+  },
+  "ai-native-delivery": {
+    "framing-the-work": "Start with a design question, then define the change",
+    "the-delivery-loop": "Use AI across a connected SDLC",
+    "working-in-the-codebase": "Prototype with the product’s real constraints",
+    "my-garage-example": "My Garage: make the states between screens reviewable",
+    "ollie-example": "Ask Ollie: connect conversation decisions with system behavior",
+    "reviewing-ai-work": "Use checks for invariants and judgment for the experience",
+    "keeping-context": "Leave useful context for the next person",
+    "outcomes-and-limits": "What this work established, and what it has not measured",
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
+  },
+  "ask-ollie": {
+    "conversation-intent": "Design around the visitor’s question",
+    "voice-and-boundaries": "Give Ollie a voice and a useful boundary",
+    "a-connected-conversation": "Keep the follow-up connected to the answer",
+    "interaction-states": "Design what happens while the answer is being made",
+    "architecture-and-stack": "Connect a static portfolio to a bounded AI service",
+    "grounding-the-answer": "Build the evidence before asking the model",
+    "request-and-history": "Bound the conversation before it leaves the browser",
+    "cost-and-failure-design": "Treat the allowance and failure states as product behavior",
+    "privacy-and-operations": "Keep credentials and maintenance out of the browser",
+    "verification-and-next-steps": "Verify the request path, then evaluate the conversation",
+    "reflection": "Reflection",
+    "across-domains": "How this work applies across domains"
   }
 }

@@ -1,0 +1,35 @@
+{
+  "project": "ai-native-delivery",
+  "premise": "The examples below describe possible applications of this approach, rather than additional shipped client projects. The transferable work is connecting a clear task with inspectable behavior, evidence, and an explicit operating boundary.",
+  "evidence": {
+    "id": "reviewing-ai-work",
+    "label": "Revisit the review decisions"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "For an internal reporting workflow, I would use AI to prototype an existing review task with fictional data and the product’s actual table components. Domain experts would still define the authoritative calculation and approval rules before production use."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A code-backed prototype could show how a workspace task moves from editing into saving, conflict, and recovery. I would inspect those transitions with engineering before treating a generated success state as a complete feature."
+    },
+    {
+      "domain": "Automotive",
+      "text": "My Garage provides a starting point for reviewing vehicle entry and lookup behavior. Applying the approach to a real owner portal would require verified vehicle data, access rules, and service contracts beyond the demonstration."
+    },
+    {
+      "domain": "Food",
+      "text": "For an internal recipe tool, I would prototype a narrow editing question against the existing form and version-history patterns. AI-generated text would remain a proposal; the team would review ingredient and publishing rules separately."
+    },
+    {
+      "domain": "Retail",
+      "text": "A comparison-flow prototype could expose where a shopper loses the relationship between selected items. I would use fictional catalog data to test the interaction, then involve engineering in authoritative price and inventory behavior."
+    }
+  ],
+  "perspective": {
+    "title": "Carry the decision, then adapt the implementation",
+    "text": "The reusable idea is to make the role, evidence, and limits clear enough to review in the working experience.",
+    "adaptation": "A different domain would require its own research, access controls, source freshness policy, and evaluation. The portfolio’s public-content approach should not be assumed to fit private records or consequential decisions."
+  }
+}

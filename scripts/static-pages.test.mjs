@@ -98,7 +98,7 @@ test('robots and sitemap agree with the explicit build policy', async () => {
     const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
     const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
     const states = JSON.parse(await readFile('src/data/remote-state-index.json', 'utf8'))
-    assert.equal(urls.length, 24 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
+    assert.equal(urls.length, 27 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -493,7 +493,7 @@ test('all public pages have one semantic main heading and case-study schema iden
 test('every case study explains domain transfer with distinct examples, working evidence links, and readable markup', async () => {
   const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))
   const examples = new Set()
-  assert.equal(Object.keys(sections).length, 14)
+  assert.equal(Object.keys(sections).length, 16)
   for (const slug of Object.keys(sections)) {
     const content = JSON.parse(await readFile(`src/data/case-domain-transfer/${slug}.json`, 'utf8'))
     const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
@@ -523,7 +523,7 @@ test('every case study explains domain transfer with distinct examples, working 
     const work = graph.find(item => item['@type'] === 'CreativeWork')
     assert.ok(work.hasPart.some(item => item.url === `https://isabelcsolis.com/portfolio/${slug}/#across-domains`), slug)
   }
-  assert.equal(examples.size, 70)
+  assert.equal(examples.size, 80)
 })
 
 test('portfolio guide routes readers to real case-study evidence and remains in the public sitemap', async () => {
@@ -882,9 +882,9 @@ test('development projects have full case studies and portfolio cards preserve e
     const video = await readFile(`public/assets/development-cases/${slug}-preview.mp4`)
     assert.ok(video.length > 10000 && video.length < 2_000_000)
   }
-  const html = (await Promise.all(['', '/design-systems', '/engineering', '/brand'].map(category => readFile(`dist/portfolio${category}/index.html`, 'utf8')))).join('')
+  const html = (await Promise.all(['', '/design-systems', '/engineering', '/brand', '/artificial-intelligence'].map(category => readFile(`dist/portfolio${category}/index.html`, 'utf8')))).join('')
   const videos = [...source.matchAll(/video:\s*['"]([^'"]+)['"]/g)].map(match => match[1]).filter(path => !path.includes('development-cases'))
-  assert.equal(videos.length, 13)
+  assert.equal(videos.length, 14)
   for (const video of videos) assert.ok(html.includes(video.replace(/^\.\//, '/')), video)
 })
 
@@ -974,4 +974,23 @@ test('User Experience includes the former Product Design projects and the retire
   assert.ok(redirect.includes('location.replace("/portfolio/"+location.search+location.hash)'))
   assert.ok(redirect.includes('rel="canonical" href="https://isabelcsolis.com/portfolio/"'))
   assert.ok(!(await publicDocuments()).some(page => new URL(page.url).pathname === '/portfolio/product/'))
+})
+
+test('AI collection publishes both grounded case studies with readable code, section links, and conversation evidence', async () => {
+  const listing = await readFile('dist/portfolio/artificial-intelligence/index.html', 'utf8')
+  assert.ok(listing.includes('data-portfolio-project="ai-native-delivery"'))
+  assert.ok(listing.includes('data-portfolio-project="ask-ollie"'))
+  const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))
+  for (const slug of ['ai-native-delivery', 'ask-ollie']) {
+    const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
+    const markdown = await readFile(`dist/portfolio/${slug}/index.md`, 'utf8')
+    assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1)
+    for (const id of Object.keys(sections[slug])) assert.ok(html.includes(`id="${id}"`), `${slug} ${id}`)
+    assert.ok(html.includes('development-case-code'))
+    assert.ok(markdown.includes('Reflection'))
+    assert.ok(html.includes(`data-domain-transfer="${slug}"`))
+  }
+  const ollie = await readFile('dist/portfolio/ask-ollie/index.md', 'utf8')
+  for (const phrase of ['store: false', 'credentials:', 'Durable Object', 'simulated service modules', 'not token streaming']) assert.ok(ollie.includes(phrase), phrase)
+  assert.ok(!ollie.includes('sk-proj-'))
 })

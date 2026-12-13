@@ -8,7 +8,8 @@ The site uses React, TypeScript, Vite, and Tailwind CSS. Production builds gener
 
 ## Features
 
-- Portfolio categories and 11 case studies, with images, video, and an image viewer.
+- Portfolio categories and case studies, with images, video, and an image viewer.
+- An Artificial Intelligence collection covering AI-native design and delivery and the design and implementation of Ask Ollie.
 - About, Journal, Contact, a recruiter introduction at `/recruiters/`, and Ollie’s public portfolio assistant.
 - Eleven skill pages connected to relevant portfolio examples.
 - A service-area gallery with 36 DFW city pages, a nationwide remote-work page, and a compact directory of 48 state-specific remote pages, accessible through the footer’s **Service Areas** link.
@@ -67,6 +68,8 @@ The development server supports interactive editing. Use the production preview 
 | `/portfolio/figma/` | Figma Community resources |
 | `/portfolio/brand/` | Brand Identity portfolio |
 | `/portfolio/:slug/` | Individual case study |
+| `/portfolio/artificial-intelligence/` | Artificial Intelligence collection |
+| `/portfolio/ai-native-delivery/`, `/portfolio/ask-ollie/` | AI delivery and chatbot case studies |
 | `/about/`, `/journal/`, `/contact/` | About, writing, and contact |
 | `/guide/` | Guided reading paths and complete portfolio directory |
 | `/skills/`, `/skills/:slug/` | Skills gallery and individual skill pages |

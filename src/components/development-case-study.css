@@ -18,5 +18,28 @@
 .development-case-section figcaption span { display: block; margin-block-start: .5rem; }
 .development-case-section figcaption a { text-decoration: underline; text-underline-offset: .25em; }
 .development-case-sources { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; font-size: .9375rem; line-height: 1.7; }
+.development-case-steps { display: grid; gap: 1rem; inline-size: 100%; counter-reset: process; }
+.development-case-steps li { counter-increment: process; min-inline-size: 0; border: 1px solid #ded9ed; border-radius: var(--detail-radius); padding: 1.5rem; background: #faf9ff; }
+.development-case-steps li::before { content: counter(process, decimal-leading-zero); display: block; margin-block-end: .75rem; color: #6541a5; font-size: .8125rem; font-weight: 600; }
+.development-case-steps h3 { font-size: 1.125rem; font-weight: 600; margin-block-end: .5rem; }
+.development-case-steps p { line-height: 1.75; }
+.development-case-table { inline-size: 100%; overflow-x: auto; border: 1px solid #ded9ed; border-radius: var(--detail-radius); }
+.development-case-table table { inline-size: 100%; min-inline-size: 36rem; border-collapse: collapse; font-size: .9375rem; line-height: 1.75; }
+.development-case-table th,.development-case-table td { text-align: start; vertical-align: top; padding: 1rem; border-block-end: 1px solid #e5e5e5; }
+.development-case-table thead { background: #f3f0fa; }
+.development-case-table tbody th { inline-size: 24%; font-weight: 600; }
+.development-case-code { border: 1px solid #d8d2e6; border-radius: var(--detail-radius); overflow: hidden; background: #faf9ff; }
+.development-case-code-label { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; padding: 1rem 1.25rem; font-size: .8125rem; font-weight: 600; border-block-end: 1px solid #d8d2e6; }
+.development-case-code pre { inline-size: 100%; overflow-x: auto; padding: 1.5rem; background: #211c32; color: #f2ecff; font-size: .8125rem; line-height: 1.85; tab-size: 2; }
+.development-case-code code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+.development-case-section .development-case-code figcaption { padding: 1rem 1.25rem; margin: 0; }
+.development-case-conversation { padding: 1.5rem; border: 1px solid #d8d2e6; border-radius: var(--detail-radius); background: #f8f6fc; }
+.development-case-section .development-case-conversation figcaption { margin: 0 0 1.5rem; color: #514466; }
+.development-case-conversation ol { display: flex; flex-direction: column; gap: 1rem; }
+.development-case-conversation li { max-inline-size: 90%; align-self: flex-start; padding: 1rem 1.25rem; background: white; border: 1px solid #e1dcec; border-radius: 1rem 1rem 1rem .25rem; }
+.development-case-conversation li[data-speaker="Visitor"] { align-self: flex-end; background: #eee7fa; border-radius: 1rem 1rem .25rem 1rem; }
+.development-case-conversation li > span { display: block; margin-block-end: .5rem; font-size: .75rem; font-weight: 600; color: #654579; }
+.development-case-conversation p { line-height: 1.8; }
+@container site-page (min-width: 768px) { .development-case-steps { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @container site-page (min-width: 768px) { .development-case-meta { grid-template-columns: repeat(2,minmax(0,1fr)); } .development-case-focus,.development-case-figures--pair { grid-template-columns: repeat(2,minmax(0,1fr)); } .development-case-section > h2 { font-size: 2rem; } }
 @container site-page (min-width: 1024px) { .development-case-meta { grid-template-columns: repeat(4,minmax(0,1fr)); } .development-case-meta > div:not(:last-child) { border-inline-end: 1px solid #c4c4c4; } .development-case-section > h2 { font-size: 2.25rem; } }

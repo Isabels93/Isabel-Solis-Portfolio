@@ -1,0 +1,301 @@
+{
+  "project": "ask-ollie",
+  "label": "Artificial intelligence case study",
+  "role": "Product design, conversation design, and AI-assisted implementation",
+  "status": "Live portfolio assistant with verified AI replies and follow-up history",
+  "overview": "Ask Ollie is a public AI guide to my portfolio, inspired by my dog. A visitor can ask about a project or how I work while continuing to browse. I designed the experience around the questions behind a portfolio visit, then connected the interface to public portfolio evidence through a Cloudflare backend. This case follows both sides of that work: how Ollie should speak and what the system must do to support the conversation.",
+  "goal": "Help a visitor understand relevant work in the conversation itself, follow a question across turns, and choose when to open the supporting case study.",
+  "challenge": "A chatbot can return fluent text without giving a useful answer. It can confuse its role with the person it represents, lose the previous question, or rely on a source link instead of explaining anything. Making Ollie useful required a bounded role, reliable context, readable interaction states, and an operating model that could support a small public portfolio.",
+  "focus": [
+    {
+      "title": "A guide with a clear role",
+      "text": "Ollie speaks as a friendly guide and refers to Isabel in the third person. Replies should explain the work directly, stay grounded in published evidence, and distinguish demonstrations from live services."
+    },
+    {
+      "title": "A conversation that fits browsing",
+      "text": "The desktop panel stays beside the page and keeps the conversation across navigation. Phones use a full-screen dialog. Greetings adapt before a conversation starts; submitted questions begin a history that browsing does not replace."
+    }
+  ],
+  "sections": [
+    {
+      "id": "conversation-intent",
+      "title": "Design around the visitor’s question",
+      "paragraphs": [
+        "I organized the conversation around a few recurring portfolio tasks: finding an appropriate project, understanding a decision, connecting experience with a role, and following implementation evidence. These are design scenarios drawn from the portfolio’s purpose, rather than findings from a formal chatbot user study.",
+        "An opener needs to make the next move easier. On a project page, it can introduce a concrete decision from that project. On the collection, it can help someone choose a starting point. The interface also provides suggested questions, but free text remains available. The visitor should be able to ask the question they arrived with.",
+        "Before the first submitted message, navigation replaces a single contextual welcome after a short settling pause. It does not accumulate a transcript of greetings. Once someone sends a question, automatic openers stop for that conversation. Navigating should help someone inspect the evidence without letting the page interrupt the discussion."
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/lib/ollie-page-starters.ts",
+          "label": "Curated page-aware opening messages"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/components/OllieChatProvider.tsx",
+          "label": "Conversation lifecycle across navigation"
+        }
+      ]
+    },
+    {
+      "id": "voice-and-boundaries",
+      "title": "Give Ollie a voice and a useful boundary",
+      "paragraphs": [
+        "Ollie speaks in first person as a guide and refers to me as Isabel or she. That separates the assistant from the person whose work it describes. The personality can include an occasional light dog reference, but it should not compete with the answer or turn every reply into a joke.",
+        "The instructions ask for direct, conversational paragraphs with enough explanation that opening a source is optional. A follow-up question is useful only when it advances the visitor’s goal; it is limited to one and should not appear at the end of every answer. The prompt also rejects generic sales language, invented metrics, private details, and claims that Ollie performed the work.",
+        "When the evidence does not support a detail, the right response is to explain what is known and acknowledge the gap. For example, My Garage uses simulated services. A reply must preserve that distinction instead of implying access to customer vehicles or a production enrollment system. Requests unrelated to the portfolio are guided back toward the work."
+      ],
+      "code": [
+        {
+          "label": "The role and response contract",
+          "language": "Prompt excerpt",
+          "body": "You are Ollie, Isabel Solis's friendly portfolio guide,\ninspired by her dog. Speak in first person as a guide;\nrefer to Isabel as she/her. Never speak as Isabel or\nclaim you performed her work.\n\nAnswer the actual question directly and conversationally,\nusing the supplied portfolio evidence.\n\nIf evidence is missing, say what you know and briefly\nacknowledge the gap.",
+          "caption": "Excerpts from the implemented system instructions, with line breaks added for reading. A prompt guides behavior; live answer review is still necessary."
+        }
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/prompt.mjs",
+          "label": "Full instructions and evidence selection"
+        }
+      ]
+    },
+    {
+      "id": "a-connected-conversation",
+      "title": "Keep the follow-up connected to the answer",
+      "paragraphs": [
+        "The first AI version needed to do more than match a question with a canned portfolio excerpt. A follow-up such as “Can you give a specific example from My Garage?” depends on what the assistant just explained. The frontend sends the current question with a bounded recent conversation, including previous assistant replies. That gives the model the relationship between the two turns.",
+        "The example below is excerpted from a verified live conversation during release. The wording is an observed example, not a fixed script or a guarantee of the same answer on every visit. Notice that the follow-up moves from an engineering practice into a concrete implementation, then makes the simulation boundary explicit."
+      ],
+      "conversation": {
+        "label": "Excerpt from a verified live conversation. Replies are shortened here for readability.",
+        "messages": [
+          {
+            "speaker": "Visitor",
+            "text": "How does Isabel work with engineers?"
+          },
+          {
+            "speaker": "Ollie",
+            "text": "She also prototypes with Claude and ChatGPT in the product’s actual codebase, using its existing framework and components. That lets her test ideas in context and gives engineers working behavior to inspect and build on, rather than just a visual handoff."
+          },
+          {
+            "speaker": "Visitor",
+            "text": "Can you give a specific example from My Garage?"
+          },
+          {
+            "speaker": "Ollie",
+            "text": "In My Garage, Isabel made the “add a vehicle” flow concrete as a working React and TypeScript demonstration. Vehicle information has a defined type, while lookup and enrollment are kept in separate simulated service modules. That gives engineers a clear boundary to review when connecting the experience to real services. The records and service responses are fictional, though: it does not connect to Good Sam customer accounts or protection systems."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/lib/ollie-api.ts",
+          "label": "Bounded history and request construction"
+        }
+      ]
+    },
+    {
+      "id": "interaction-states",
+      "title": "Design what happens while the answer is being made",
+      "paragraphs": [
+        "On desktop, the chat reserves a resizable column beside the page. Container queries let the page respond to the remaining space, so a wide viewport is not mistaken for a wide content area. The conversation stays mounted across navigation and minimizing. On phones and smaller touch tablets, it becomes a full-screen dialog with background content made inert, contained keyboard focus, and a composer that follows the visual viewport.",
+        "During a request, dog-themed activity phrases acknowledge that Ollie is working without claiming to reveal model reasoning. The response arrives as a completed API result and is then progressively revealed by the interface. This is a presentation effect, not token streaming from the provider. Reduced-motion preferences show complete text directly, and screen readers receive the complete answer once.",
+        "Scrolling up pauses automatic following so a new line does not pull someone away from earlier content. New chat cancels the browser request and increments a generation marker; a reply from an older request cannot appear in the new conversation. That cancellation does not promise to stop a model call that the server has already admitted."
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/components/OllieChatPanel.tsx",
+          "label": "Composer, resize controls, and responsive dialog"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/components/OllieChatProvider.tsx",
+          "label": "Typing, focus, cancellation, and stale-response protection"
+        }
+      ]
+    },
+    {
+      "id": "architecture-and-stack",
+      "title": "Connect a static portfolio to a bounded AI service",
+      "paragraphs": [
+        "The website stays on GitHub Pages. Its React interface calls an HTTPS endpoint on a separate Cloudflare Worker; no model credential is shipped in the site bundle. Cloudflare holds the encrypted project key, while a SQLite-backed Durable Object coordinates shared spending reservations. The backend makes a single OpenAI Responses API call for an admitted question.",
+        "This is a retrieval-assisted system with local keyword selection over bundled public text. It does not use a vector database, embeddings, web browsing, or paid retrieval tools. That keeps the architecture small enough to inspect and maintain for this portfolio. The animated preview shows the conversation interface in use; the table explains what each part of the system owns."
+      ],
+      "table": {
+        "headers": [
+          "Layer",
+          "Current setup",
+          "Responsibility"
+        ],
+        "rows": [
+          [
+            "Interface",
+            "React 19, TypeScript, Vite, Tailwind CSS, authored CSS",
+            "Render the conversation, keep bounded history, manage focus and responsive layout."
+          ],
+          [
+            "Website hosting",
+            "GitHub Pages with prerendered HTML",
+            "Deliver readable portfolio pages and hydrate interactive features."
+          ],
+          [
+            "API",
+            "Cloudflare Worker, deployed with Wrangler",
+            "Validate input and origin, select evidence, call the model, return text and verified source links."
+          ],
+          [
+            "Shared accounting",
+            "SQLite-backed Cloudflare Durable Object",
+            "Reserve conservative usage before a model request; enforce global and visitor limits."
+          ],
+          [
+            "Generation",
+            "OpenAI Responses API; gpt-6-luna",
+            "Generate one text reply from the supplied instructions, evidence, and conversation."
+          ],
+          [
+            "Knowledge",
+            "Generated public Markdown and a bundled keyword index",
+            "Keep answers tied to the portfolio without fetching arbitrary pages at request time."
+          ],
+          [
+            "Verification",
+            "Node test runner, TypeScript, Playwright, GitHub Actions",
+            "Check budgets, request handling, conversation context, navigation, and release output."
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/worker.mjs",
+          "label": "Worker and Durable Object entry points"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/wrangler.jsonc",
+          "label": "Deployed bindings and limits"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/package.json",
+          "label": "Project dependencies and commands"
+        }
+      ]
+    },
+    {
+      "id": "grounding-the-answer",
+      "title": "Build the evidence before asking the model",
+      "paragraphs": [
+        "The production build prerenders the public site and exports Markdown companions from the same HTML visitors read. A knowledge-build script selects relevant public portfolio, About, recruiter, and skill content, splits it into excerpts, and builds a keyword index. Repetitive service-area pages and the separate AI-reviewer welcome are excluded from the assistant’s evidence.",
+        "For each question, retrieval considers the latest user message, a bounded recent history, and the current page. Title and heading matches receive additional weight. Selection is capped at seven excerpts and a 10,000-byte excerpt budget, with at most three excerpts from the same path. A short background-facts block supplies general context.",
+        "The backend attaches up to two source destinations drawn from those selected excerpts. The frontend checks each returned path against the public route inventory. This means sources are verified portfolio destinations rather than URLs invented inside the generated answer. A source link supports the explanation, but does not prove every generated sentence is correct. Keyword selection can still miss a relevant passage when a visitor uses different language."
+      ],
+      "code": [
+        {
+          "label": "One grounded request to the model",
+          "language": "JavaScript",
+          "body": "const evidence = evidenceFor(knowledge, data.messages, data.path)\nconst payload = {\n  model: MODEL,\n  instructions: `${instructions}\\n\\n${evidence.text}`,\n  input: data.messages,\n  max_output_tokens: limits.output,\n  reasoning: { effort: 'none' },\n  store: false,\n  service_tier: 'default',\n}",
+          "caption": "The request payload from handler.mjs, formatted for reading. Portfolio evidence and conversation history are supplied together; no external tools or automatic fallback models are added."
+        }
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/scripts/build-ollie-knowledge.mjs",
+          "label": "Build-time knowledge preparation"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/prompt.mjs",
+          "label": "Keyword ranking and excerpt limits"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/handler.mjs",
+          "label": "Grounded request payload"
+        }
+      ]
+    },
+    {
+      "id": "request-and-history",
+      "title": "Bound the conversation before it leaves the browser",
+      "paragraphs": [
+        "The request format includes the page path and user/assistant messages. Curated welcome messages are excluded from history, because they are interface context rather than a visitor’s conversation. The client keeps the most recent eligible messages, trims individual message lengths, and removes older turns until the request fits its limits. The Worker validates the body independently and accepts only user and assistant roles.",
+        "The frontend uses a 30-second request timeout and the model call uses a 25-second timeout. Starting a new chat aborts the browser request. The frontend does not quietly replace a provider error with an apparently generated local answer: configured AI builds show a failure state, while builds without an API URL use the existing local portfolio guide. Local browsing itself needs no model key."
+      ],
+      "code": [
+        {
+          "label": "Send a bounded conversation to the Worker",
+          "language": "TypeScript",
+          "body": "const response = await fetch(`${ollieApiURL}/chat`, {\n  method: 'POST',\n  headers: { 'Content-Type': 'application/json' },\n  body: JSON.stringify({\n    path,\n    messages: conversationInput(history, question),\n  }),\n  signal: signal ? AbortSignal.any([signal, timeout]) : timeout,\n  credentials: 'omit',\n  cache: 'no-store',\n})",
+          "caption": "The browser request from ollie-api.ts, formatted for reading. The public backend URL is configuration; the encrypted OpenAI key remains on Cloudflare."
+        }
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/lib/ollie-api.ts",
+          "label": "Frontend history limits and response validation"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/handler.mjs",
+          "label": "Independent server-side input validation"
+        }
+      ]
+    },
+    {
+      "id": "cost-and-failure-design",
+      "title": "Treat the allowance and failure states as product behavior",
+      "paragraphs": [
+        "A public chat needs an operating boundary. The current Worker has a $5 monthly conservative allowance and a $0.50 daily allowance, alongside request ceilings and visitor rate limits. Every request reaches the same named Durable Object. A storage transaction reserves the maximum estimated usage before the provider is contacted, so concurrent visitors do not each assume the full allowance is still available.",
+        "When the provider returns valid usage, the ledger settles the reservation using the same conservative accounting rates. A timeout, network failure, or uncertain usage keeps the reservation. There is one model call per admitted question and no automatic retry. The ledger remains across deployments; changing the configuration does not erase existing usage.",
+        "The allowance message explains that AI conversation is temporarily unavailable and offers portfolio/contact links. A burst limit has a different message asking the visitor to try again later. A provider failure has a temporary-failure response. These states should tell someone what they can do next without exposing infrastructure details in the conversation.",
+        "These are application admission controls, not a guarantee about the provider’s invoice or unrelated account spending. The public endpoint can still attract unwanted traffic, and origin restrictions are not authentication. The global ledger limits admitted usage even when a visitor-specific limit is evaded."
+      ],
+      "conversation": {
+        "label": "Implemented allowance response shown without making another model call.",
+        "messages": [
+          {
+            "speaker": "Ollie",
+            "text": "I’ve reached my AI conversation allowance for now. You can still explore Isabel’s work or contact her directly, and I’ll be available again when the allowance renews."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/budget.mjs",
+          "label": "Persistent reservation and settlement ledger"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/budget.test.mjs",
+          "label": "Concurrency, restarts, quotas, and uncertain usage tests"
+        }
+      ]
+    },
+    {
+      "id": "privacy-and-operations",
+      "title": "Keep credentials and maintenance out of the browser",
+      "paragraphs": [
+        "The model key is an encrypted Worker secret. The website receives only a public backend URL. The request sets store:false; that is not a promise of zero provider retention. Submitted messages and bounded recent history still go to Cloudflare and OpenAI. Greetings, browsing, and minimizing do not create model calls.",
+        "Conversation text is not written into the budget ledger or intentionally logged by application code. Visitor rate tracking uses a daily-rotating salted hash derived from the Cloudflare-provided IP rather than storing the raw address in the ledger. Failed provider requests log only an HTTP status and an allowlisted diagnostic code, never the provider body or key.",
+        "Knowledge is bundled into the Worker, so publishing a new page does not automatically refresh a manually deployed backend. After a public build, I redeploy the Worker with the updated knowledge. The repository also includes an optional deployment job that can be enabled with appropriately scoped Cloudflare credentials. A working deployment is part of maintaining the answer quality, because stale evidence can produce an outdated explanation."
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/docs/ollie-cloudflare-setup.md",
+          "label": "Secret setup, knowledge refreshes, and operational controls"
+        }
+      ]
+    },
+    {
+      "id": "verification-and-next-steps",
+      "title": "Verify the request path, then evaluate the conversation",
+      "paragraphs": [
+        "The backend suite checks concurrent budget reservations, restarts, settlement, disabled or missing configuration, invalid input, source grounding, and the single-call boundary. The browser integration check uses controlled replies to verify three-turn history, source filtering, and a budget cutoff without losing the page. These automated scenarios do not spend API credits.",
+        "For release, I separately verified a real answer and a connected follow-up on the live website. The second request carried three messages: the first question, Ollie’s reply, and the follow-up. That confirmed the hosted interface, cross-origin request, model access, and conversation history worked together. It was a functional trial, not a formal measure of accuracy or usability.",
+        "Next I would build a reviewed evaluation set covering project selection, pronoun-based follow-ups, unsupported metrics, misspelled names, and instructions hidden in quoted text. I would score whether the answer resolves the question, preserves evidence boundaries, and chooses useful sources. I would also test with representative visitors to learn whether the panel’s suggestions and answer length help them choose their next step. No measured improvement in recruiter conversion or answer accuracy is claimed here."
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "paragraphs": [
+        "The most important design decision was giving Ollie a limited job that could be explained clearly. It should help someone understand my work, preserve the conversation while they inspect evidence, and be honest about the limits of the service.",
+        "The conversation design and the technical design are connected. A local opener avoids an unnecessary model call. Bounded history makes a follow-up possible. A source filter supports trustworthy navigation. A cancellation marker protects the meaning of New chat. Those small agreements matter more to the experience than adding a conversational surface alone."
+      ]
+    }
+  ]
+}

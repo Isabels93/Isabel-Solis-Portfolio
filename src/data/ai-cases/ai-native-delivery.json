@@ -1,0 +1,227 @@
+{
+  "project": "ai-native-delivery",
+  "label": "Artificial intelligence case study",
+  "role": "Product design, codebase prototyping, and AI-assisted delivery",
+  "status": "Applied in this portfolio and independent demonstrations; workflow continues to evolve",
+  "overview": "I use Claude and ChatGPT to explore designs in the application where they will run. This case study follows that practice through my portfolio, the My Garage demonstration, and Ask Ollie. The work is about connecting a design question to an implementation someone can inspect, then carrying the decision through review and release. AI helps produce and examine the work; I remain responsible for the intent and the experience.",
+  "goal": "Give engineering a working starting point that respects the existing product, makes unresolved decisions visible, and can be checked against the original design question.",
+  "challenge": "A generated interface can look complete while leaving the important relationships unresolved. A category may render without a direct URL. A chat can answer without handling a failed request. A vehicle form can show a successful state while hiding its validation and service assumptions. Faster generation only helps when those gaps become visible soon enough to change the design.",
+  "focus": [
+    {
+      "title": "Design inside the existing system",
+      "text": "Read the framework, shared components, route structure, and styles before extending them. A useful prototype belongs to the product’s conventions and gives engineers behavior they can inspect."
+    },
+    {
+      "title": "Carry a decision through the lifecycle",
+      "text": "Keep the reason for the change close to the implementation. Review the interaction in a browser, use checks for repeatable requirements, and verify the deployed experience."
+    }
+  ],
+  "sections": [
+    {
+      "id": "framing-the-work",
+      "title": "Start with a design question, then define the change",
+      "paragraphs": [
+        "I begin with what a person needs to do and the uncertainty I want to resolve. For the portfolio, adding a category means more than introducing a new tab. Someone needs to recognize the kind of work, switch collections without losing their place, and share a link that opens the same collection. That gives a build request a concrete purpose and makes it possible to judge the result.",
+        "I describe the existing behavior worth preserving alongside the new behavior. The portfolio already uses real paths, shared cards, a mobile category picker, and a chat panel that reduces the page’s available width. An AI-assisted change needs to account for those relationships. I can explore several implementations, but the brief and the browser review decide which one fits."
+      ],
+      "code": [
+        {
+          "label": "An example brief for a category change",
+          "language": "Design brief",
+          "body": "Goal: help visitors find the two AI case studies.\nUse the existing portfolio category and card patterns.\nKeep category changes from resetting the visitor’s scroll.\nProvide a direct URL and a readable generated document.\nCheck the full row beside Ask Ollie and on a phone.\nDo not turn historical project work into an AI claim.",
+          "caption": "An illustrative brief for this addition. It records the intended behavior and review conditions, rather than prescribing every implementation detail."
+        }
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/pages/Portfolio.tsx",
+          "label": "Category navigation and scroll preservation"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/data/caseStudies.ts",
+          "label": "Shared category and project data"
+        }
+      ]
+    },
+    {
+      "id": "the-delivery-loop",
+      "title": "Use AI across a connected SDLC",
+      "paragraphs": [
+        "An AI-native software development lifecycle, or SDLC, brings AI into the work from framing through maintenance. In my current practice, it connects the brief, the code-backed prototype, the checks, and the release. It is an iterative loop: a browser finding can change the brief, and an implementation constraint can reopen a design decision.",
+        "I do not treat an agent’s confident explanation as evidence that an interaction works. Each stage produces something another person can inspect. The loop below describes how I approach this work; it is not a claim that every part of the process is automated or that a team’s engineering review can be removed."
+      ],
+      "steps": [
+        {
+          "title": "Frame the question",
+          "text": "Identify the task, existing evidence, constraints, and open decisions. Keep an AI suggestion separate from a research finding."
+        },
+        {
+          "title": "Read the application",
+          "text": "Find the framework, shared controls, data shapes, and instructions. Inspect how a similar interaction already works."
+        },
+        {
+          "title": "Prototype the behavior",
+          "text": "Use Claude or ChatGPT to develop a focused change in the actual codebase. Make loading, validation, and failure states part of the exploration."
+        },
+        {
+          "title": "Review the journey",
+          "text": "Try the task with realistic content, narrow layouts, keyboard input, and interrupted requests. Compare it with the purpose of the brief."
+        },
+        {
+          "title": "Verify and release",
+          "text": "Run the relevant build and automated checks. Publish through the established release path, then verify the changed behavior live."
+        },
+        {
+          "title": "Keep the next change understandable",
+          "text": "Record important decisions and limitations with the code. Update shared instructions or checks when a repeated failure reveals a gap."
+        }
+      ]
+    },
+    {
+      "id": "working-in-the-codebase",
+      "title": "Prototype with the product’s real constraints",
+      "paragraphs": [
+        "The portfolio uses React, TypeScript, Vite, and Tailwind CSS with authored styles. Shared components such as SiteNav, PortfolioProjectCard, and AutoplayVideo already contain decisions about navigation, card behavior, visibility, and motion. I use those foundations while exploring a new page. Recreating them inside the new page would make a convincing screenshot easier to produce, but it would leave future maintenance with a second version of the same responsibility.",
+        "This AI collection is a concrete example. Its entries use the existing project data and case-study shell. The new writing has the same project, contribution, challenge, implementation, reflection, and cross-domain structure as the development cases. The reusable shell gains code and conversation examples, so later case studies can explain behavior without inventing a separate page system."
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/components/DevelopmentCaseStudy.tsx",
+          "label": "Reusable case-study structure"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/components/PortfolioProjectCard.tsx",
+          "label": "Shared project-card behavior"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/src/components/AutoplayVideo.tsx",
+          "label": "Media visibility and motion behavior"
+        }
+      ]
+    },
+    {
+      "id": "my-garage-example",
+      "title": "My Garage: make the states between screens reviewable",
+      "paragraphs": [
+        "My Garage is an independent React and TypeScript demonstration with fictional vehicle data and simulated services. It is useful because the design question crosses several states: entering a vehicle, validating the form, waiting for a lookup, seeing a result, and returning to a saved vehicle. Working in code makes those transitions available to try while the design is still open.",
+        "The implementation separates the vehicle data shape from the simulated lookup and enrollment services. That creates a clearer engineering conversation: which fields define a vehicle, where a service response enters the flow, and what the interface does while it is waiting. Browser-local storage lets the demonstration retain records after a refresh; it does not establish an integration with customer accounts or a live protection service.",
+        "AI helps me turn a flow into something testable, but it does not supply the business rules for a real service. Before adopting that code in a production product, I would work with engineering and product owners to establish authoritative validation, account access, persistence, and failure handling. The prototype makes those questions concrete enough to discuss."
+      ],
+      "images": [
+        {
+          "src": "garage-validation",
+          "alt": "My Garage vehicle-entry demonstration showing form validation.",
+          "caption": "The working My Garage demonstration makes validation part of the flow. Sample vehicle data and service responses are simulated.",
+          "sourceHref": "https://my-garage-good-sam.vercel.app",
+          "sourceLabel": "My Garage running demonstration"
+        }
+      ],
+      "sources": [
+        {
+          "label": "My Garage case study and implementation evidence",
+          "href": "/portfolio/my-garage/#building-the-demo"
+        }
+      ]
+    },
+    {
+      "id": "ollie-example",
+      "title": "Ask Ollie: connect conversation decisions with system behavior",
+      "paragraphs": [
+        "For Ollie, the design question was how a visitor could ask about Isabel’s work without leaving the page or reconstructing the same context at every turn. The answer needed to explain the work in the conversation, support follow-up questions, and point to evidence. A successful API request alone would not settle whether the experience felt useful.",
+        "The implemented system keeps page greetings local and sends only submitted questions with bounded recent history to a Cloudflare Worker. Portfolio excerpts are selected locally before a single OpenAI call. A persistent budget ledger admits the request before model usage begins. Those implementation choices express product decisions: browsing should not trigger paid calls, an allowance failure should be honest, and starting a new chat should prevent an older response from appearing in the new conversation.",
+        "Live verification exposed a configuration gap that a mocked test could not: the backend could read the encrypted key, but the provider initially rejected requests until API credits were available. I kept the website release behind a successful real answer, then checked a live follow-up. Configuration readiness, automated integration checks, and a working end-to-end conversation answer different questions."
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/cloudflare/ollie/handler.mjs",
+          "label": "Grounding, model request, and failure handling"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/scripts/ollie-api.browser.mjs",
+          "label": "Conversation and allowance browser checks"
+        },
+        {
+          "label": "Read the full Ask Ollie case study",
+          "href": "/portfolio/ask-ollie/"
+        }
+      ]
+    },
+    {
+      "id": "reviewing-ai-work",
+      "title": "Use checks for invariants and judgment for the experience",
+      "paragraphs": [
+        "The portfolio’s checks cover TypeScript, generated documents, source links, route recovery, and browser interaction. The Ollie tests add conversation history, source filtering, budget admission, and cancellation behavior. These are useful because they protect requirements that should hold across repeated changes. They do not decide whether an explanation is convincing or whether the next suggested question helps a visitor.",
+        "The release workflow tests the local guide with deterministic navigation scenarios and checks the AI interface with mocked responses. It then builds the production site with the configured backend. That keeps routine tests from spending API credits or depending on an unpredictable answer. Supervised live checks remain a separate release activity for the part a mock cannot prove."
+      ],
+      "table": {
+        "headers": [
+          "Question",
+          "Evidence I use",
+          "What remains a judgment"
+        ],
+        "rows": [
+          [
+            "Does the change work?",
+            "Build, type checks, route documents, and browser interaction checks.",
+            "Whether the resulting behavior solves the intended problem."
+          ],
+          [
+            "Does the conversation stay connected?",
+            "Inspect the actual request history and test a follow-up in the live interface.",
+            "Whether the reply uses that history naturally and answers the question."
+          ],
+          [
+            "Is the design accessible?",
+            "Keyboard, focus, reduced-motion, and narrow-screen checks.",
+            "A broader review with assistive technology and representative users."
+          ],
+          [
+            "Did AI improve the workflow?",
+            "An inspectable prototype and documented decisions carried into release.",
+            "No measured cycle-time or productivity claim has been established."
+          ]
+        ]
+      },
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/.github/workflows/pages.yml",
+          "label": "Build, checks, and release workflow"
+        },
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/scripts/navigation-recovery.browser.mjs",
+          "label": "Browser checks for the assembled experience"
+        }
+      ]
+    },
+    {
+      "id": "keeping-context",
+      "title": "Leave useful context for the next person",
+      "paragraphs": [
+        "A long chat transcript is difficult to maintain as the source of truth. I put important setup details and decisions alongside the implementation. For Ollie, the setup document explains how the encrypted key is bound, how to refresh portfolio knowledge, how reservations are counted, and how to stop new AI calls. Someone should be able to maintain the feature without repeating the session that produced it.",
+        "The same principle applies to reusable patterns. If AI repeatedly invents a new control where one already exists, I would improve the project guidance and point to the actual shared implementation. Where a requirement must always hold, I pair the guidance with a check. Instructions communicate intent; they do not enforce it by themselves."
+      ],
+      "sources": [
+        {
+          "href": "https://github.com/Isabels93/Isabel-Solis-Portfolio/blob/main/docs/ollie-cloudflare-setup.md",
+          "label": "Operational context kept with the feature"
+        }
+      ]
+    },
+    {
+      "id": "outcomes-and-limits",
+      "title": "What this work established, and what it has not measured",
+      "paragraphs": [
+        "The outcome is a set of inspectable implementations: a published portfolio, a vehicle-flow demonstration with explicit simulation boundaries, and a live AI portfolio assistant with a bounded request path. They show how I carry a design beyond an isolated frame and stay involved as it becomes behavior people can try.",
+        "I have not established a controlled measurement of delivery speed, cost savings, or team productivity. I would evaluate a wider adoption by tracking how long design questions remain unresolved, how often they reopen after implementation, and which defects escape review. Counting generated code would tell me little about whether the workflow helped the team make a better decision."
+      ]
+    },
+    {
+      "id": "reflection",
+      "title": "Reflection",
+      "paragraphs": [
+        "Working with AI moves more implementation decisions into the design conversation. That is useful when it exposes a constraint early enough to improve the experience. It is less useful when the speed of generation makes a prototype appear more certain than the evidence behind it.",
+        "My contribution is to keep the question, the interface, and the code connected. I use the working product to learn what needs to change, make the limits visible, and leave engineering a starting point that respects the product they will maintain."
+      ]
+    }
+  ]
+}

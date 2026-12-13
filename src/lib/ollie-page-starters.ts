@@ -2,6 +2,9 @@ import { normalizePath, publicPages } from './routes'
 
 /** Ollie speaks as a guide to Isabel's work, never as its author. */
 const starters: Record<string, string> = {
+  '/portfolio/artificial-intelligence': 'I’d start with the design question behind the code. You can follow Isabel’s AI-assisted delivery practice, or look inside how my conversation and Cloudflare backend work.',
+  '/portfolio/ai-native-delivery': 'This case follows a design decision from a focused brief into a working prototype and a checked release. I can explain the My Garage example or how Isabel keeps AI-generated work grounded in the existing product.',
+  '/portfolio/ask-ollie': 'You’re looking at the story behind our conversation. I can explain how I use portfolio evidence, how follow-ups stay connected, or why my greetings and submitted questions work differently.',
   '/': 'I’m always happy to help someone find their way into Isabel’s work. Tell me what caught your eye, and I’ll find a useful place to start.',
   '/about': 'I’ve had a front-row seat to a lot of Isabel’s design work. What stands out to me is how often she follows a problem beyond the screen. Want to explore how that shapes her approach?',
   '/portfolio': 'I’d start with WebMD Search if you’re curious about how Isabel uses research. She tested the experience with 15 people before rethinking the results. Or tell me what kind of work you’re looking for, and I’ll help you choose.',

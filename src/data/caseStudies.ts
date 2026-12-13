@@ -1,6 +1,6 @@
 import type { CompanyLogoKey } from './companyLogos'
 
-export type CaseCategory = 'ux' | 'brand' | 'engineering' | 'design-systems'
+export type CaseCategory = 'ux' | 'brand' | 'engineering' | 'design-systems' | 'artificial-intelligence'
 
 export type CaseStudy = {
   slug: string
@@ -24,12 +24,45 @@ export type CaseStudy = {
 
 export const categories: { id: CaseCategory; label: string }[] = [
   { id: 'ux', label: 'User Experience' },
+  { id: 'artificial-intelligence', label: 'Artificial Intelligence' },
   { id: 'design-systems', label: 'Design Systems' },
   { id: 'engineering', label: 'Engineering' },
   { id: 'brand', label: 'Brand Identity' },
 ]
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'ask-ollie',
+    title: 'Ask Ollie',
+    headline: 'Helping visitors understand the work through conversation',
+    eyebrow: 'Artificial Intelligence + Conversation Design',
+    blurb: 'The design and implementation of my portfolio’s AI guide, connecting a clear conversational role with public evidence, follow-up context, and a bounded Cloudflare backend.',
+    thumb: './assets/ai-cases/ask-ollie-poster.webp',
+    video: './assets/ai-cases/ask-ollie-conversation.gif',
+    previewAspectRatio: '1280 / 800',
+    category: 'artificial-intelligence',
+    to: '/portfolio/ask-ollie',
+    cta: 'View Case Study',
+    stack: ['Conversation Design', 'React', 'Cloudflare', 'OpenAI'],
+    live: 'https://isabelcsolis.com/ai/',
+    repository: 'https://github.com/Isabels93/Isabel-Solis-Portfolio',
+  },
+  {
+    slug: 'ai-native-delivery',
+    title: 'AI-native Design & Delivery',
+    headline: 'Carrying a design question into working software with AI',
+    eyebrow: 'Artificial Intelligence + AI-native SDLC',
+    blurb: 'How I use Claude and ChatGPT in real project codebases, from a focused design brief and working prototype to review, release, and the context a team needs next.',
+    thumb: './assets/ai-cases/ai-native-delivery.svg',
+    video: '',
+    previewAspectRatio: '1280 / 800',
+    category: 'artificial-intelligence',
+    to: '/portfolio/ai-native-delivery',
+    cta: 'View Case Study',
+    stack: ['Claude', 'ChatGPT', 'AI-native SDLC', 'Codebase Prototyping'],
+    live: 'https://isabelcsolis.com/',
+    repository: 'https://github.com/Isabels93/Isabel-Solis-Portfolio',
+  },
   {
     slug: 'design-systems-in-practice',
     title: 'Design Systems in Practice',

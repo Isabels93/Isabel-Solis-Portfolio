@@ -139,6 +139,24 @@
           "label": "Contact Isabel"
         }
       ]
+    },
+    {
+      "title": "Explore AI in the working product",
+      "description": "Follow Isabel’s AI-native delivery practice, then look inside the conversation design and implementation of Ask Ollie. Both cases connect design decisions with working code and explicit limitations.",
+      "links": [
+        {
+          "path": "/portfolio/artificial-intelligence",
+          "label": "Artificial Intelligence collection"
+        },
+        {
+          "path": "/portfolio/ai-native-delivery",
+          "label": "AI-native Design & Delivery"
+        },
+        {
+          "path": "/portfolio/ask-ollie",
+          "label": "Ask Ollie: conversation and implementation"
+        }
+      ]
     }
   ],
   "context": "The case studies explain the reasoning behind my design work. The approach and toolkit pages take a closer look at practices used in that work, with links back to the relevant sections. Service-area pages provide local business context for working together; a company’s inclusion there describes the area and does not imply a client relationship."

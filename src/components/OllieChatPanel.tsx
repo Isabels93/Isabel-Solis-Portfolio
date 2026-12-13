@@ -87,7 +87,7 @@ export default function OllieChatPanel() {
     if (next !== null) { event.preventDefault(); chat.setWidth(clamp(next)) }
   }
   const ask = (question: string) => { followLog.current = true; chat.ask(question) }
-  const suggestions = path.startsWith('/portfolio/') && page && !['/portfolio/brand', '/portfolio/engineering', '/portfolio/design-systems'].includes(path)
+  const suggestions = path.startsWith('/portfolio/') && page && !['/portfolio/brand', '/portfolio/engineering', '/portfolio/design-systems', '/portfolio/artificial-intelligence'].includes(path)
     ? ['Tell me about this project', 'What was the challenge?', 'How does this apply to other industries?']
     : ['Where should I start?', 'How does Isabel work with engineers?', 'Is Isabel available for remote work?']
 

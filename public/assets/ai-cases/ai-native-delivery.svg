@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title desc">
+<title id="title">AI-native design and delivery</title><desc id="desc">A design question moves through context, prototype, review, and release. Browser evidence feeds the next decision.</desc>
+<defs><pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#975aff"/></pattern></defs>
+<rect width="1280" height="800" fill="#6225dc"/><rect width="1280" height="800" fill="url(#dots)"/>
+<rect x="64" y="56" width="1152" height="688" rx="28" fill="#fff" stroke="#b99af4"/>
+<g font-family="Arial, sans-serif" fill="#261147">
+<text x="112" y="120" font-size="17" letter-spacing="3" fill="#6421c8">AI-NATIVE DESIGN &amp; DELIVERY</text>
+<text x="112" y="192" font-size="48" font-weight="700">Start with the question.</text><text x="112" y="250" font-size="48" font-weight="700">Stay with the work.</text>
+<text x="112" y="300" font-size="22" fill="#573c76">Claude + ChatGPT inside the product’s actual codebase</text>
+<path d="M300 455H370M576 455H646M852 455H922" stroke="#8b42e6" stroke-width="3"/>
+<g fill="#e8d8ff" stroke="#c79fff"><rect x="112" y="376" width="206" height="160" rx="16"/><rect x="386" y="376" width="206" height="160" rx="16" fill="#c8f4df" stroke="#83d9b2"/><rect x="660" y="376" width="206" height="160" rx="16" fill="#ffe4b4" stroke="#f3c16f"/><rect x="934" y="376" width="234" height="160" rx="16" fill="#ffdbdf" stroke="#f5a3b0"/></g>
+<g font-size="15" fill="#6d27b6"><text x="136" y="413">01 / CONTEXT</text><text x="410" y="413">02 / PROTOTYPE</text><text x="684" y="413">03 / REVIEW</text><text x="958" y="413">04 / RELEASE</text></g>
+<g font-size="25" font-weight="700"><text x="136" y="459">Read the</text><text x="136" y="490">product</text><text x="410" y="459">Build the</text><text x="410" y="490">behavior</text><text x="684" y="459">Try the</text><text x="684" y="490">journey</text><text x="958" y="459">Verify it</text><text x="958" y="490">live</text></g>
+<path d="M1051 554V599H215V554" fill="none" stroke="#a83be6" stroke-width="2.5" stroke-dasharray="7 6"/>
+<rect x="366" y="578" width="520" height="40" rx="20" fill="#fff"/><text x="405" y="605" font-size="18" fill="#6421c8">What we learn changes the next decision.</text>
+<text x="112" y="685" font-size="17" fill="#775296">PORTFOLIO / MY GARAGE / ASK OLLIE</text><circle cx="1139" cy="676" r="15" fill="#ff7456"/>
+</g></svg>

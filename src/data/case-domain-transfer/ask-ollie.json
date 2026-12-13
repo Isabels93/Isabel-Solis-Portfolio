@@ -1,0 +1,35 @@
+{
+  "project": "ask-ollie",
+  "premise": "The examples below describe possible applications of this approach, rather than additional shipped client projects. The transferable work is connecting a clear task with inspectable behavior, evidence, and an explicit operating boundary.",
+  "evidence": {
+    "id": "cost-and-failure-design",
+    "label": "Revisit the allowance and failure design"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "A guide to public financial education could explain approved material and attach reviewed source destinations. It would need a clearly bounded educational role, source freshness checks, and a separate review before handling personal records or recommendations."
+    },
+    {
+      "domain": "SaaS",
+      "text": "A workspace assistant could explain a product task and retain the previous question while someone opens documentation. Taking actions in an account would require authorization and a transaction model that Ollie’s public portfolio role does not have."
+    },
+    {
+      "domain": "Automotive",
+      "text": "An ownership guide could connect a follow-up with approved vehicle information. I would separate general guidance from account-specific records and define what the assistant should do when the vehicle or source is uncertain."
+    },
+    {
+      "domain": "Food",
+      "text": "A recipe-library assistant could help someone locate an approved preparation method, then point back to its source. Dietary or allergy questions would require different evidence, explicit boundaries, and specialist review rather than copying this portfolio prompt."
+    },
+    {
+      "domain": "Retail",
+      "text": "A catalog guide could help someone compare product attributes across turns. Prices and stock would need current authoritative services; a bundled static knowledge file would be insufficient for those answers."
+    }
+  ],
+  "perspective": {
+    "title": "Carry the decision, then adapt the implementation",
+    "text": "The reusable idea is to make the role, evidence, and limits clear enough to review in the working experience.",
+    "adaptation": "A different domain would require its own research, access controls, source freshness policy, and evaluation. The portfolio’s public-content approach should not be assumed to fit private records or consequential decisions."
+  }
+}

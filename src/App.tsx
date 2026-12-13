@@ -32,6 +32,8 @@ const Toolkit = lazyPage(() => import('./pages/Toolkit'), 'src/pages/Toolkit.tsx
 const requirePortfolioPassword = false
 
 const cases: Record<string, ReturnType<typeof lazyPage>> = {
+  'ai-native-delivery': lazyPage(() => import('./pages/cases/AINativeDelivery'), 'src/pages/cases/AINativeDelivery.tsx'),
+  'ask-ollie': lazyPage(() => import('./pages/cases/AskOllie'), 'src/pages/cases/AskOllie.tsx'),
   'design-systems-in-practice': lazyPage(() => import('./pages/cases/DesignSystemsInPractice'), 'src/pages/cases/DesignSystemsInPractice.tsx'),
   'my-garage': lazyPage(() => import('./pages/cases/MyGarage'), 'src/pages/cases/MyGarage.tsx'),
   'portfolio-platform': lazyPage(() => import('./pages/cases/PortfolioPlatform'), 'src/pages/cases/PortfolioPlatform.tsx'),
@@ -52,7 +54,7 @@ function pageForPath(path: string) {
   const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
   let Page: ReturnType<typeof lazyPage> = NotFound
   if (path === '/') Page = Home
-  else if (['/portfolio', '/portfolio/brand', '/portfolio/engineering', '/portfolio/design-systems'].includes(path)) Page = Portfolio
+  else if (['/portfolio', '/portfolio/brand', '/portfolio/engineering', '/portfolio/design-systems', '/portfolio/artificial-intelligence'].includes(path)) Page = Portfolio
   else if (path === '/guide') Page = Guide
   else if (path === '/recruiters') Page = Recruiters
   else if (path === '/about') Page = About
