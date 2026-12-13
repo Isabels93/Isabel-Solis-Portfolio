@@ -1,6 +1,6 @@
 import type { CompanyLogoKey } from './companyLogos'
 
-export type CaseCategory = 'ux' | 'product' | 'brand' | 'engineering' | 'design-systems'
+export type CaseCategory = 'ux' | 'brand' | 'engineering' | 'design-systems'
 
 export type CaseStudy = {
   slug: string
@@ -24,7 +24,6 @@ export type CaseStudy = {
 
 export const categories: { id: CaseCategory; label: string }[] = [
   { id: 'ux', label: 'User Experience' },
-  { id: 'product', label: 'Product Design' },
   { id: 'design-systems', label: 'Design Systems' },
   { id: 'engineering', label: 'Engineering' },
   { id: 'brand', label: 'Brand Identity' },
@@ -170,7 +169,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/thumbs/webmd-care.jpg',
     video: './assets/video/webmd-care.mp4',
     previewAspectRatio: '962 / 720',
-    category: 'product',
+    category: 'ux',
     to: '/portfolio/webmd-care',
     cta: 'View Case Study',
   },
@@ -184,7 +183,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/thumbs/webmd-pharma-app.jpg',
     video: './assets/video/pharma-app.mp4',
     previewAspectRatio: '962 / 720',
-    category: 'product',
+    category: 'ux',
     to: '/portfolio/webmd-pharma',
     cta: 'View Case Study',
   },
@@ -197,7 +196,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/thumbs/tmt.jpg',
     video: './assets/optimized/tmt-motion.mp4',
     previewAspectRatio: '500 / 400',
-    category: 'product',
+    category: 'ux',
     to: '/portfolio/tmt',
     cta: 'View Case Study',
   },
@@ -236,7 +235,7 @@ export const caseStudies: CaseStudy[] = [
     thumb: './assets/thumbs/atomic.jpg',
     video: './assets/video/atomic.mp4',
     previewAspectRatio: '1280 / 662',
-    category: 'engineering',
+    category: 'design-systems',
     to: '/portfolio/atomic',
     cta: 'View In Figma',
   },

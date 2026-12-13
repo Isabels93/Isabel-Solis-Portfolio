@@ -13,6 +13,7 @@ export type PageMetadata = { path: string; title: string; description: string; i
 export const siteOrigin = 'https://isabelcsolis.com'
 export const basePath = new URL(import.meta.env.BASE_URL, siteOrigin).pathname.replace(/\/*$/, '/')
 export const aliases: Record<string, string> = {
+  '/portfolio/product': '/portfolio',
   '/skills/html-css': '/skills/front-end-development',
   '/portfolio/webmd-search-experience': '/',
   '/archive/about': '/about',

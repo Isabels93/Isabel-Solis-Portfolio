@@ -13,11 +13,7 @@
   },
   "/portfolio": {
     "title": "UX Design Portfolio & Case Studies | Isabel Solis",
-    "description": "Explore Isabel Solis’s UX portfolio through real project case studies, with research findings and the reasoning behind key design decisions."
-  },
-  "/portfolio/product": {
-    "title": "Product Design Case Studies | Isabel Solis",
-    "description": "See Isabel Solis’s product design work on tools people return to over time, with case studies about medication information and therapy support."
+    "description": "Explore Isabel Solis’s UX and product design case studies, from health search and care platforms to mobile therapy tools, with the reasoning behind the work."
   },
   "/portfolio/brand": {
     "title": "Brand Identity Portfolio | Isabel Solis",

@@ -98,7 +98,7 @@ test('robots and sitemap agree with the explicit build policy', async () => {
     const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
     const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
     const states = JSON.parse(await readFile('src/data/remote-state-index.json', 'utf8'))
-    assert.equal(urls.length, 25 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
+    assert.equal(urls.length, 24 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -335,7 +335,7 @@ test('canonical child URLs, visible breadcrumbs, schema, and selected parent nav
   const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
   const baseline = JSON.parse(await readFile('docs/baseline.json', 'utf8'))
   const cases = baseline.routes.filter(route => route.startsWith('/case/')).map(route => route.replace('/case/', '/portfolio/'))
-  const routes = [...approaches.map(item => `/about/${item.slug}`), ...toolkit.map(item => `/about/${item.slug}`), ...cases, '/portfolio/product', '/portfolio/engineering', '/portfolio/brand', '/portfolio/design-systems', '/portfolio/design-systems-in-practice']
+  const routes = [...approaches.map(item => `/about/${item.slug}`), ...toolkit.map(item => `/about/${item.slug}`), ...cases, '/portfolio/engineering', '/portfolio/brand', '/portfolio/design-systems', '/portfolio/design-systems-in-practice']
   for (const route of routes) {
     const html = await readFile(`dist${route}/index.html`, 'utf8')
     const parent = route.startsWith('/about/') ? '/about/' : '/portfolio/'
@@ -866,7 +866,7 @@ test('48 contiguous-state remote pages have distinct content, honest coverage, a
 test('development projects have full case studies and portfolio cards preserve every animated preview', async () => {
   const source = await readFile('src/data/caseStudies.ts', 'utf8')
   const development = await readFile('dist/portfolio/engineering/index.html', 'utf8')
-  assert.equal((development.match(/data-portfolio-project=/g) ?? []).length, 5)
+  assert.equal((development.match(/data-portfolio-project=/g) ?? []).length, 4)
   for (const slug of ['my-garage', 'portfolio-platform']) {
     assert.ok(development.includes(`href="/portfolio/${slug}/"`))
     const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
@@ -882,7 +882,7 @@ test('development projects have full case studies and portfolio cards preserve e
     const video = await readFile(`public/assets/development-cases/${slug}-preview.mp4`)
     assert.ok(video.length > 10000 && video.length < 2_000_000)
   }
-  const html = (await Promise.all(['', '/product', '/engineering', '/brand'].map(category => readFile(`dist/portfolio${category}/index.html`, 'utf8')))).join('')
+  const html = (await Promise.all(['', '/design-systems', '/engineering', '/brand'].map(category => readFile(`dist/portfolio${category}/index.html`, 'utf8')))).join('')
   const videos = [...source.matchAll(/video:\s*['"]([^'"]+)['"]/g)].map(match => match[1]).filter(path => !path.includes('development-cases'))
   assert.equal(videos.length, 13)
   for (const video of videos) assert.ok(html.includes(video.replace(/^\.\//, '/')), video)
@@ -915,7 +915,7 @@ test('every published page installs the supplied asynchronous Google tag once', 
 test('Engineering merges Figma resources with code projects and retires the old category URLs', async () => {
   const html = await readFile('dist/portfolio/engineering/index.html', 'utf8')
   assert.ok(html.includes('<title>Engineering Projects &amp; Figma Tools | Isabel Solis</title>'))
-  for (const slug of ['my-garage', 'portfolio-platform', 'digi', 'crazy-8s', 'atomic']) assert.ok(html.includes(`data-portfolio-project="${slug}"`))
+  for (const slug of ['my-garage', 'portfolio-platform', 'digi', 'crazy-8s']) assert.ok(html.includes(`data-portfolio-project="${slug}"`))
   assert.ok(!html.includes('href="/portfolio/figma/"'))
   assert.ok(!html.includes('href="/portfolio/development/"'))
   for (const old of ['figma', 'development']) {
@@ -945,6 +945,8 @@ test('the expanded design systems guide exposes its technical content, sources, 
 test('Design Systems precedes Engineering and Brand Identity with a crawlable case study', async () => {
   const listing = await readFile('dist/portfolio/design-systems/index.html', 'utf8')
   assert.ok(listing.includes('data-portfolio-project="design-systems-in-practice"'))
+  assert.ok(listing.includes('data-portfolio-project="atomic"'))
+  assert.ok(!(await readFile('dist/portfolio/engineering/index.html', 'utf8')).includes('data-portfolio-project="atomic"'))
   assert.ok(listing.indexOf('>Design Systems</a>') < listing.indexOf('>Engineering</a>'))
   assert.ok(listing.indexOf('>Engineering</a>') < listing.indexOf('>Brand Identity</a>'))
   const html = await readFile('dist/portfolio/design-systems-in-practice/index.html', 'utf8')
@@ -961,4 +963,15 @@ test('Design Systems precedes Engineering and Brand Identity with a crawlable ca
     assert.ok((await publicDocuments()).some(page => new URL(page.url).pathname === href), href)
   }
   assert.ok(html.includes('rel="canonical" href="https://isabelcsolis.com/portfolio/design-systems-in-practice/"'))
+})
+
+test('User Experience includes the former Product Design projects and the retired category redirects to the combined collection', async () => {
+  const html = await readFile('dist/portfolio/index.html', 'utf8')
+  for (const slug of ['webmd-search', 'sf-standard', 'webmd-care', 'webmd-pharma-app', 'tmt']) assert.ok(html.includes(`data-portfolio-project="${slug}"`), slug)
+  assert.ok(!html.includes('>Product Design</option>'))
+  assert.ok(!html.includes('href="/portfolio/product/"'))
+  const redirect = await readFile('dist/portfolio/product/index.html', 'utf8')
+  assert.ok(redirect.includes('location.replace("/portfolio/"+location.search+location.hash)'))
+  assert.ok(redirect.includes('rel="canonical" href="https://isabelcsolis.com/portfolio/"'))
+  assert.ok(!(await publicDocuments()).some(page => new URL(page.url).pathname === '/portfolio/product/'))
 })
