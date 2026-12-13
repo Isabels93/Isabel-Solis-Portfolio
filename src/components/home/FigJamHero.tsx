@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointer
 import SiteNav from '../SiteNav'
 import AutoplayVideo from '../AutoplayVideo'
 import CollaboratorCursors from './CollaboratorCursors'
+import InteractiveDotPattern from './InteractiveDotPattern'
 import LogoSticker from '../LogoSticker'
 import { SocialButtons } from '../SiteFooter'
 import { PrimaryButton } from '../ui'
@@ -247,8 +248,7 @@ export default function FigJamHero() {
       onDoubleClick={onDouble}
       className="home-canvas-hero relative flex w-full flex-col items-center justify-center section-gap overflow-clip bg-white section-shell"
     >
-      <img alt="" src="./assets/optimized/8459f.webp" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
-
+      <InteractiveDotPattern />
       <div className="relative z-30 w-full">
         <SiteNav />
       </div>

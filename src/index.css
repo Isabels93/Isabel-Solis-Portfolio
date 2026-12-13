@@ -113,6 +113,24 @@
   margin-inline: auto;
 }
 
+/* Procedural fallback matches the interactive grid before hydration. */
+.home-canvas-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --dot-scale: max(.0732064vw, .1416431vh);
+  background-color: #f7f7f7;
+  background-image: radial-gradient(circle, #bcbcbc 0, #c5c5c5 calc(.48 * var(--dot-scale)), transparent calc(1.7 * var(--dot-scale)));
+  background-position: calc(50vw - 683.8875 * var(--dot-scale)) calc(-4.3125 * var(--dot-scale));
+  background-size: calc(18.375 * var(--dot-scale)) calc(18.375 * var(--dot-scale));
+  background-attachment: fixed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-canvas-hero::before { background-attachment: scroll; }
+}
+
 @container site-page (min-width: 640px) {
   .home-hero-copy {
     container-type: inline-size;
