@@ -1,3 +1,4 @@
+import sectionRegistry from '../../src/data/case-sections.json' with { type: 'json' }
 import knowledge from './knowledge.json' with { type: 'json' }
 import { OllieBudget, MODEL, settings, reservation, charged } from './budget.mjs'
 import { instructions, evidenceFor } from './prompt.mjs'
@@ -20,7 +21,14 @@ export function validateInput(data) {
   })
   if (messages.at(-1).role !== 'user' || messages.at(-1).content.length > 1500 || bytes(JSON.stringify(messages)) > 8000) throw new Error('size')
   const path = typeof data.path === 'string' && knowledge.paths.includes(data.path) ? data.path : '/'
-  return { messages, path }
+  let context
+  if (data.context !== undefined) {
+    if (!data.context || typeof data.context.path !== 'string' || !knowledge.paths.includes(data.context.path)) throw new Error('context')
+    const registered = sectionRegistry[data.context.path.split('/').at(-1)]
+    if (data.context.section !== undefined && (typeof data.context.section !== 'string' || typeof registered?.[data.context.section] !== 'string')) throw new Error('context')
+    context = {path:data.context.path,...(data.context.section ? {section:data.context.section,heading:registered[data.context.section]} : {})}
+  }
+  return { messages, path, ...(context ? {context} : {}) }
 }
 async function digest(value) { return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value)))].map(value=>value.toString(16).padStart(2,'0')).join('') }
 async function verifyAdmin(provided, expected) {
@@ -49,7 +57,7 @@ export async function handle(request, env, fetchModel = fetch) {
   if (env.AI_ENABLED !== 'true' || !apiKey) return respond({code:'unavailable',text:'I’m not connected to my AI service yet. You can still explore Isabel’s work or contact her directly.',links:fallbackLinks},503)
   let data, limits
   try { data = validateInput(await readJSON(request)); limits = settings(env) } catch { return respond({error:'invalid_request'},400) }
-  const evidence = evidenceFor(knowledge,data.messages,data.path)
+  const evidence = evidenceFor(knowledge,data.messages,data.path,data.context)
   const payload = { model:MODEL, instructions:`${instructions}\n\n${evidence.text}`, input:data.messages, max_output_tokens:limits.output, reasoning:{effort:'none'}, store:false, service_tier:'default' }
   let hold
   try { hold = reservation(payload,limits.output) } catch { return respond({error:'context_too_large'},413) }
@@ -78,6 +86,6 @@ export async function handle(request, env, fetchModel = fetch) {
     if (cost !== undefined && cost > hold.amount) return respond({code:'unavailable',text:timeoutMessage,links:fallbackLinks},503)
     const text = result.output?.filter(item=>item.type==='message').flatMap(item=>item.content??[]).filter(item=>item.type==='output_text').map(item=>item.text).join('\n').trim()
     if (!text || text.length > 9000) return respond({code:'unavailable',text:timeoutMessage,links:fallbackLinks},503)
-    return respond({text:text.replace(/\u2014/g, ';'),links:evidence.sources})
+    return respond({text:text.replace(/\u2014/g, ';'),links:evidence.sources,recommendations:evidence.recommendations})
   } catch { return respond({code:'unavailable',text:timeoutMessage,links:fallbackLinks},503) }
 }

@@ -1,5 +1,5 @@
 /* Deep plum surfaces keep the panel distinct while retaining the site's violet accents. */
-.ollie-panel {
+.ollie-panel,.ollie-inline {
   --ollie-base: #21182f;
   --ollie-surface: #302440;
   --ollie-elevated: #423057;

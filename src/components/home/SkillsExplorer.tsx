@@ -47,7 +47,7 @@ export default function SkillsExplorer() {
   return <section id="skills" aria-labelledby="home-skills-title" className="home-skills section-shell">
     <Reveal className="home-skills-shell">
       <header className="home-skills-header">
-        <div><p className="home-skills-eyebrow">Skills in practice</p><h2 id="home-skills-title">How I move a product forward.</h2></div>
+        <div><p className="home-skills-eyebrow">Skills in practice</p><h2 id="home-skills-title" className="site-display-title">How I move a product forward.</h2></div>
         <p>Each project calls for a different mix of skills. Here’s how I put them to work.</p>
       </header>
       <div className="home-skills-tabs" role="tablist" aria-label="Explore how I work">
@@ -61,7 +61,7 @@ export default function SkillsExplorer() {
           <div className="home-skill-copy">
             <h3>{group.title}</h3><p>{group.description}</p>
             <ul className="home-skill-links" aria-label={`${group.label} skills`}>
-              {group.skills.map(slug => { const skill = skills.find(item => item.slug === slug)!; return <li key={slug}><Link to={`/skills/${slug}`}>{skill.label}<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 10h12m-5-5 5 5-5 5" /></svg></Link></li> })}
+              {group.skills.map(slug => { const skill = skills.find(item => item.slug === slug)!; return <li key={slug}><Link to={`/skills/${slug}`} className="site-context-link">{skill.label}<svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 10h12m-5-5 5 5-5 5" /></svg></Link></li> })}
             </ul>
           </div>
           <div className="home-skill-proof"><span className="home-skills-eyebrow">Case study</span><p>{group.example}</p><Link to={group.to} className="home-skill-case-link">View {group.project} case study<svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M4 10h12m-5-5 5 5-5 5" /></svg></Link></div>

@@ -45,7 +45,7 @@ export default function Locations() {
       <SiteNav />
       <div className="hero-frame mx-auto mt-8 flex flex-col items-start gap-6">
         <Breadcrumbs />
-        <h1 className="hero-card hero-card--padded w-full rounded-panel border border-[#e5e5e5] bg-white font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-tight font-medium md:text-[2.75rem] lg:text-[3.4375rem]">{city ? `Product design and UX research in ${city.name}, Texas` : 'Product design in DFW and remotely across the United States'}</h1>
+        <h1 className="site-display-title hero-card hero-card--padded w-full rounded-panel border border-[#e5e5e5] bg-white font-['Hanken_Grotesk:Medium'] leading-tight font-medium">{city ? `Product design and UX research in ${city.name}, Texas` : 'Product design in DFW and remotely across the United States'}</h1>
         <p className="max-w-3xl text-[1.125rem] leading-[1.7] text-[#444]">{city
           ? `I’m Isabel Solis, a Dallas–Fort Worth-based Product Design Leader. I offer design services for teams in ${city.name}, with remote collaboration and a willingness to commute for agreed on-site work.`
           : "I work with teams across Dallas–Fort Worth and remotely throughout the United States. Explore your local business context, or see how we could work together from different places."}</p>
@@ -54,12 +54,12 @@ export default function Locations() {
     <main id="content" className="section-shell mx-auto flex w-full flex-col gap-12">
       {city ? <>
         <section className="max-w-4xl">
-          <h2 className="mb-4 text-[1.625rem] font-semibold md:text-[2rem]">The {city.name === 'Irving' ? 'Irving–Las Colinas' : city.name} business landscape</h2>
+          <h2 className="site-display-title mb-4 font-semibold">The {city.name === 'Irving' ? 'Irving–Las Colinas' : city.name} business landscape</h2>
           <p className="text-[1.0625rem] leading-[1.8] text-[#444]"><LinkedContext text={city.context} links={city.contextLinks} /></p>
           <p className="mt-4 text-[0.875rem] leading-[1.7] text-[#646464]">Employer references describe the local economy. The portfolio examples below show my own design work.</p>
         </section>
         <section className="max-w-4xl">
-          <h2 className="mb-4 text-[1.625rem] font-semibold md:text-[2rem]">{city.focus}</h2>
+          <h2 className="site-display-title mb-4 font-semibold">{city.focus}</h2>
           <p className="text-[1.0625rem] leading-[1.8] text-[#444]">{city.brief}</p>
           <div className="mt-6 rounded-panel border border-[#e5e5e5] bg-white p-6">
             <h3 className="mb-3 text-[1.25rem] font-semibold">A starting question for your team</h3>
@@ -67,7 +67,7 @@ export default function Locations() {
           </div>
         </section>
         <section>
-          <h2 className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">Relevant portfolio work</h2>
+          <h2 className="site-display-title mb-6 font-semibold">Relevant portfolio work</h2>
           <div className="grid gap-6 md:grid-cols-2">{city.projects.map(slug => {
             const project = caseStudies.find(item => item.slug === slug)!
             return <article key={slug} className="overflow-hidden rounded-panel border border-[#e5e5e5]">
@@ -81,11 +81,11 @@ export default function Locations() {
           })}</div>
         </section>
         <section>
-          <h2 className="mb-4 text-[1.625rem] font-semibold">Skills for this kind of work</h2>
+          <h2 className="site-display-title mb-4 font-semibold">Skills for this kind of work</h2>
           <ul className="flex flex-wrap gap-4">{city.skills.map(slug => <li key={slug}><Link to={`/skills/${slug}`} className="inline-block rounded-detail border border-[#757575] px-4 py-3 hover:underline underline-offset-4">{skills.find(item => item.slug === slug)!.label}</Link></li>)}</ul>
         </section>
         <section className="max-w-4xl">
-          <h2 className="mb-4 text-[1.625rem] font-semibold">Working together in {city.name}</h2>
+          <h2 className="site-display-title mb-4 font-semibold">Working together in {city.name}</h2>
           <p className="leading-[1.8] text-[#444]">I’m willing to commute for agreed on-site work. We can talk through how often it would be useful to meet in person and decide on an arrangement that suits the project.</p>
           <p className="mt-4 leading-[1.8] text-[#444]">{city.name} is approximately {city.milesFromAirport.toFixed(1)} miles from DFW International Airport by straight-line measurement. This places it within the 50-mile coverage radius used for these pages; actual road distance and travel time vary.</p>
         </section>
@@ -101,12 +101,12 @@ export default function Locations() {
         </section>
       </> : <>
         <section className="max-w-4xl">
-          <h2 className="mb-4 text-[1.625rem] font-semibold">A local base, with flexibility to collaborate</h2>
+          <h2 className="site-display-title mb-4 font-semibold">A local base, with flexibility to collaborate</h2>
           <p className="leading-[1.8] text-[#444]">I’m based in Dallas–Fort Worth and willing to commute for agreed on-site collaboration. This first collection focuses on corporate campuses and active business centers within 50 straight-line miles of DFW International Airport. Work location and schedule are discussed directly; the radius is not a travel-time estimate.</p>
           <p className="mt-4 leading-[1.8] text-[#444]">Choose a location to see the business context and an example of the kind of design question we could work through together. The Irving page also covers Las Colinas.</p>
         </section>
         <section aria-labelledby="remote-service-area">
-          <h2 id="remote-service-area" className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">Working beyond DFW</h2>
+          <h2 id="remote-service-area" className="site-display-title mb-6 font-semibold">Working beyond DFW</h2>
           <Link to="/areas/remote" className="flex flex-col items-start gap-4 rounded-panel border border-[#e5e5e5] bg-white p-6 transition-[border-color,box-shadow] hover:border-[#4a3aff] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]">
             <h3 className="text-[1.5rem] font-semibold">Remote work across the United States</h3>
             <p className="max-w-3xl leading-[1.8] text-[#444]">Available to work remotely with companies nationwide, including teams in Austin, San Francisco, and New York. See how I approach collaboration when we do not share an office.</p>
@@ -115,17 +115,17 @@ export default function Locations() {
         </section>
         <RemoteStateDirectory />
         {regions.map(region => <section key={region}>
-          <h2 className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">{region}</h2>
+          <h2 className="site-display-title mb-6 font-semibold">{region}</h2>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{locations.filter(item => item.region === region).map(item => <article key={item.slug} className="flex flex-col items-start gap-4 rounded-panel border border-[#e5e5e5] p-6">
             <h3 className="text-[1.5rem] font-semibold"><Link to={`/areas/${item.slug}`}>{item.name === 'Irving' ? 'Irving & Las Colinas' : item.name}</Link></h3>
             <p className="leading-[1.7] text-[#444]">{item.focus}</p>
             <Link to={`/areas/${item.slug}`} className="mt-auto underline underline-offset-4">Explore design services in {item.name}</Link>
           </article>)}</div>
         </section>)}
-        <section><h2 className="mb-4 text-[1.625rem] font-semibold">Explore the skills behind the services</h2><Link to="/skills" className="underline underline-offset-4">Design skills and portfolio examples</Link></section>
+        <section><h2 className="site-display-title mb-4 font-semibold">Explore the skills behind the services</h2><Link to="/skills" className="underline underline-offset-4">Design skills and portfolio examples</Link></section>
       </>}
       <section className="flex flex-col items-start gap-4 rounded-panel bg-[#e9dbec] p-6 md:p-10">
-        <h2 className="text-[1.625rem] font-semibold">Let’s discuss the work</h2>
+        <h2 className="site-display-title font-semibold">Let’s discuss the work</h2>
         <p className="max-w-3xl leading-[1.7] text-[#444]">Tell me what you’re working on and where your team is based. We can discuss the design question and how we might work together.</p>
         <Link to="/contact" className="site-button">Contact Isabel</Link>
       </section>

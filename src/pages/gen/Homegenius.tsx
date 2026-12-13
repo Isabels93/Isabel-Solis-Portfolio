@@ -135,7 +135,7 @@ export default function Homegenius() {
           </div>
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
-          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
+          <h2 className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">The project</h2>
           <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">The Homegenius Wizard collects preferences before a buyer meets a local agent. I designed the question sequence around what would make that conversation useful, with enough guidance for someone who was still working out what they wanted.</p>
           <div className="case-study-project-cards">
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
@@ -170,7 +170,7 @@ export default function Homegenius() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
-            <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
+            <h2 className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">{`The Challenge `}</h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
               A buyer can have a location in mind without knowing which details they are ready to specify. Asking for everything too early risks making a guided search feel like a long form. I needed to decide what was useful to ask now and what could wait until the conversation had developed.
             </p>
@@ -198,7 +198,7 @@ export default function Homegenius() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[0.875rem] items-start relative shrink-0 w-full">
-            <h2 id="research-and-early-thinking" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="research-and-early-thinking" data-case-section="" tabIndex={-1} className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">
               Research and Early Thinking
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full">
@@ -266,7 +266,7 @@ export default function Homegenius() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start leading-[normal] relative shrink-0 w-full">
-            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] w-full">
               Turning Research Into Direction
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"The opportunity was to give buyers a more guided way to express their preferences. Repeating the structure of a property search engine would not have served that purpose."}</p>
@@ -335,7 +335,7 @@ export default function Homegenius() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
-            <h2 id="designing-a-more-guided-search" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="designing-a-more-guided-search" data-case-section="" tabIndex={-1} className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">
               Designing a More Guided Search
             </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
@@ -361,7 +361,7 @@ export default function Homegenius() {
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[1rem] items-start justify-center leading-[normal] relative shrink-0 w-full">
-            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] text-black w-full">
+            <h2 className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-black w-full">
               Turning Research Into Direction
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">
@@ -417,7 +417,7 @@ export default function Homegenius() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex section-gap items-center case-study-section relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
           <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[2rem] items-start leading-[normal] min-w-px relative">
-            <h2 id="reflection" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="reflection" data-case-section="" tabIndex={-1} className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] w-full">
               Reflection
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{"The familiar wizard pattern still needed a reason for each step. Working through that question helped me decide when to ask for more information and when to use what the product already knew. The later agent conversation kept those decisions tied to a purpose beyond completing the form."}</p>

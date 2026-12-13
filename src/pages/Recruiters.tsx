@@ -9,7 +9,7 @@ import HiringEvidence, { HiringPriorityLinks } from '../components/HiringEvidenc
 const email = 'mailto:isabelcsolisdesign@gmail.com?subject=Let%E2%80%99s%20talk%20about%20a%20design%20role'
 const resume = `${basePath}assets/IsabelSolis-Resume.pdf`
 const linkStyle = 'font-medium text-[#4a3aff] underline underline-offset-4'
-const headingStyle = 'text-balance text-[1.75rem] leading-[1.15] font-semibold md:text-[2.25rem]'
+const headingStyle = 'site-display-title text-balance font-semibold'
 
 
 export default function Recruiters() {
@@ -23,7 +23,7 @@ export default function Recruiters() {
           <div className="recruiter-hero-copy">
             <div className="recruiter-hero-heading">
               <p className="recruiter-hero-eyebrow font-semibold tracking-[0.06em] text-[#4a3aff] uppercase"><span className="inline-block">Isabel Solis</span> · <span className="inline-block">Product Design Lead</span></p>
-              <h1 className="recruiter-hero-title font-semibold">A strong design hire changes the conversation.</h1>
+              <h1 className="site-display-title recruiter-hero-title font-semibold">A strong design hire changes the conversation.</h1>
             </div>
             <p className="recruiter-hero-summary text-pretty text-[#444]">I’m a Product Design Lead with more than 10 years of experience. Some of the most useful design work begins when a team realizes the problem is different from the one it started with. I help make sense of that discovery and carry it into a product people can use.</p>
             <div className="recruiter-hero-actions">

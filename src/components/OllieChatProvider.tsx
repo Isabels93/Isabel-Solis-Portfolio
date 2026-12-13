@@ -6,11 +6,12 @@ import { olliePageStarter } from '../lib/ollie-page-starters'
 import homeConversation from '../data/ollie-home.json'
 import './ollie-chat.css'
 
-export type OllieMessage = { id?: number; revealed?: number; contextPath?: string; role: 'user' | 'assistant'; text: string; links?: { to: string; label: string }[] }
+export type OllieSource = { path: string; section?: string; title: string }
+export type OllieMessage = { id?: number; revealed?: number; contextPath?: string; role: 'user' | 'assistant'; text: string; source?: OllieSource; recommendations?: { to: string; label: string }[]; links?: { to: string; label: string }[] }
 export type OllieChatState = {
   open: boolean; closing: boolean; focusOnOpen: boolean; setOpen: (open: boolean) => void; width: number; setWidth: (width: number) => void
   messages: OllieMessage[]; draft: string; setDraft: (draft: string) => void
-  pending: boolean; busy: boolean; activity: string; ask: (question: string) => void; reset: () => void; error: string
+  pending: boolean; busy: boolean; activity: string; ask: (question: string) => void; askAbout: (question: string, source: OllieSource) => void; activeSource?: OllieSource; clearSource: () => void; reset: () => void; error: string
 }
 const welcome: OllieMessage = { id: 0, revealed: 0, role: 'assistant', text: homeConversation.greeting }
 const greetingFor = (path: string): OllieMessage => ({
@@ -35,6 +36,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
   const [width, setWidth] = useState(440)
   const [messages, setMessages] = useState<OllieMessage[]>(() => [greetingFor(path)])
   const [draft, setDraft] = useState('')
+  const [activeSource, setActiveSource] = useState<OllieSource>()
   const [pending, setPending] = useState(false)
   const [activityIndex, setActivityIndex] = useState(0)
   const [reducedMotion, setReducedMotion] = useState(false)
@@ -208,7 +210,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     return () => window.clearInterval(interval)
   }, [Panel, typingMessage?.id, typingMessage?.text, reducedMotion])
 
-  const ask = async (question: string) => {
+  const ask = async (question: string, source = activeSource, preserveDraft = false) => {
     const text = question.trim().slice(0, 1500)
     if (!text || pendingRef.current) return
     conversationStarted.current = true
@@ -216,9 +218,9 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     setPending(true)
     setActivityIndex(index => (index + 1 + Math.floor(Math.random() * (activities.length - 1))) % activities.length)
     setError('')
-    setDraft('')
+    if (!preserveDraft) setDraft('')
     const userId = nextMessageId.current++
-    setMessages(previous => [...previous.map(message => ({ ...message, revealed: message.text.length })), { id: userId, role: 'user', text }])
+    setMessages(previous => [...previous.map(message => ({ ...message, revealed: message.text.length })), { id: userId, role: 'user', text, source }])
     answerRequest.current?.abort()
     const controller = new AbortController()
     answerRequest.current = controller
@@ -228,7 +230,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     try {
       const minimumBeat = new Promise(resolve => window.setTimeout(resolve, hasOllieAPI ? 0 : reducedMotion ? 250 : 1350))
       const { replyToOllie } = await import('../lib/ollie-reply')
-      const [response] = await Promise.all([replyToOllie(text, context, conversationProject.current, messages, controller.signal), minimumBeat])
+      const [response] = await Promise.all([replyToOllie(text, context, conversationProject.current, messages, controller.signal, source), minimumBeat])
       if (request !== generation.current) return
       conversationProject.current = response.project
       posted = true
@@ -237,13 +239,20 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     } catch {
       if (request === generation.current) {
         setError('I couldn’t finish that reply just now. Your question is still here. Please try again.')
-        setDraft(text)
+        if (!preserveDraft) setDraft(text)
       }
     } finally {
       if (request === generation.current) { if (!posted) pendingRef.current = false; setPending(false) }
     }
   }
+  const askAbout = (question: string, source: OllieSource) => {
+    if (pendingRef.current) return
+    setActiveSource(source)
+    changeOpen(true)
+    void ask(question, source, true)
+  }
   const reset = () => {
+    setActiveSource(undefined)
     answerRequest.current?.abort()
     generation.current++
     pendingRef.current = false
@@ -251,7 +260,7 @@ export default function OllieChatProvider({ children }: { children: ReactNode })
     conversationStarted.current = false
     setMessages([{ ...greetingFor(path), id: nextMessageId.current++ }]); setDraft(''); setPending(false); setError('')
   }
-  const value: OllieChatState = { open, closing, focusOnOpen, setOpen: changeOpen, width, setWidth, messages, draft, setDraft, pending, busy, activity: activities[activityIndex], ask, reset, error }
+  const value: OllieChatState = { open, closing, focusOnOpen, setOpen: changeOpen, width, setWidth, messages, draft, setDraft, pending, busy, activity: activities[activityIndex], ask, askAbout, activeSource, clearSource: () => setActiveSource(undefined), reset, error }
   return <OllieContext.Provider value={value}>
     <div className={`ollie-layout ${open ? 'ollie-layout--open' : ''} ${closing ? 'ollie-layout--closing' : ''}`} style={{ '--ollie-requested-width': `${width}px` } as CSSProperties}>
     {children}

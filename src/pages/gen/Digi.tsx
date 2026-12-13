@@ -130,7 +130,7 @@ export default function Digi() {
           </div>
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
-          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
+          <h2 className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">The project</h2>
           <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">
             <p className="leading-[normal] mb-0">Digi brings illustration browsing into Figma. I designed the interaction from choosing an asset to placing it in the file, then used a prototype to examine how it would fit into an active design session.</p>
             <p className="leading-[normal] mb-0">​</p>
@@ -154,7 +154,7 @@ export default function Digi() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[0.875rem] items-start relative shrink-0 text-black w-full">
-            <h2 id="understanding-the-workflow" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="understanding-the-workflow" data-case-section="" tabIndex={-1} className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 w-full">
               Understanding the Workflow
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">{"Designers already had places to find illustrations. The interruption came from leaving the file to use them. I followed that small task through its steps:"}</p>
@@ -178,7 +178,7 @@ export default function Digi() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start leading-[normal] relative shrink-0 w-full">
-            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] w-full">
               Reduce the Distance Between Discovery and Use
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"I kept illustration browsing inside Figma so the designer could judge an option in the context of the file they were working on. That decision also gave me a reason to keep the plugin’s scope narrow."}</p>
@@ -237,7 +237,7 @@ export default function Digi() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start leading-[normal] relative shrink-0 w-full">
-            <h2 id="designing-the-experience" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="designing-the-experience" data-case-section="" tabIndex={-1} className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] w-full">
               Designing the Experience
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"The plugin window left little room for anything that competed with the illustrations. I gave the assets most of the space and made the supporting controls visually secondary. Familiar Figma conventions helped me avoid introducing another set of interactions for someone to learn before completing a small task."}</p>
@@ -257,7 +257,7 @@ export default function Digi() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col items-start justify-center relative shrink-0 w-full">
-            <h2 id="key-design-decisions" data-case-section="" tabIndex={-1} className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] text-black w-full">
+            <h2 id="key-design-decisions" data-case-section="" tabIndex={-1} className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-black w-full">
               Key Design Decisions
             </h2>
           </div>
@@ -325,7 +325,7 @@ export default function Digi() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
-            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">
               Reflection
             </h2>
             <div className="font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[1rem] text-black w-full whitespace-pre-wrap">

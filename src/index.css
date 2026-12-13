@@ -141,16 +141,17 @@
   .interactive-dot-pattern::before { background-attachment: scroll; }
 }
 
+/* Resolve this length once in the page container so nested hero/card containers
+   cannot give equivalent display headings different sizes. */
+@property --site-display-size {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 30px;
+}
+.page-enter { --site-display-size: 1.875rem; }
+.site-display-title { font-size: var(--site-display-size); line-height: 1.18; text-wrap: balance; }
 @container site-page (min-width: 640px) {
-  .home-hero-copy {
-    container-type: inline-size;
-  }
-
-  .home-hero-title {
-    font-size: clamp(1.875rem, 3.6cqi, 3.4375rem);
-    line-height: 1.18;
-    text-wrap: balance;
-  }
+  .page-enter { --site-display-size: clamp(1.875rem, calc(min(calc(100cqi - 2 * var(--section-inline)), var(--site-content-width)) * .036), 3.4375rem); }
 }
 
 .logo-sticker {
@@ -163,6 +164,18 @@
 .site-nav--unified .site-nav-toggle,
 .site-nav--unified #mobile-menu a {
   background-color: #f3f5fd;
+  color: var(--site-body-text) !important;
+}
+
+/* The shared interactive area uses the Home logo's pale inset and white frame. */
+.site-nav--shared-panel #mobile-menu {
+  border: 4px solid #fff;
+  background-color: #f3f5fd;
+}
+.site-nav--shared-panel .site-nav-links a,
+.site-nav--shared-panel #mobile-menu a {
+  border: 0;
+  background-color: transparent;
   color: var(--site-body-text) !important;
 }
 
@@ -258,9 +271,7 @@
   }
 
   @media (height < 740px) {
-    .home-canvas-hero h1 {
-      font-size: 1.625rem;
-    }
+    .page-enter { --site-display-size: 1.625rem; }
   }
 
   @media (height < 600px) {
@@ -272,9 +283,7 @@
       margin-bottom: 0.5rem;
     }
 
-    .home-canvas-hero h1 {
-      font-size: 1.5rem;
-    }
+    .page-enter { --site-display-size: 1.5rem; }
 
     .home-hero-copy,
     .home-hero-actions {
@@ -368,7 +377,7 @@
 }
 
 .about-hero-title {
-  font-size: clamp(1.625rem, 3.8cqi, 2.75rem);
+  font-size: var(--site-display-size);
   line-height: 1.18;
 }
 
@@ -411,7 +420,7 @@
 }
 
 .recruiter-hero-title {
-  font-size: clamp(1.625rem, 8.5cqi, 3.25rem);
+  font-size: var(--site-display-size);
   line-height: 1.12;
   text-wrap: balance;
 }
@@ -1124,6 +1133,7 @@
 }
 
 .page-enter :where(
+    .site-display-title,
     h1,
     h2,
     h3,
@@ -1447,3 +1457,12 @@
     transform: translateX(0.375rem);
   }
 }
+
+/* Shared quiet links for skills and employer websites. */
+.site-context-link { display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid #ded8ec; border-radius: var(--control-radius); color: #55467c; font-size: .8125rem; line-height: 1.5; transition: border-color var(--control-duration) var(--control-easing), background-color var(--control-duration) var(--control-easing); }
+.site-context-link:hover { border-color: #a79ad3; background: #f5f2ff; }
+.site-context-link svg { flex-shrink: 0; }
+.site-context-link:focus-visible { outline: var(--control-focus); outline-offset: var(--control-focus-offset); }
+.site-context-link:active { box-shadow: inset 0 0 0 2px currentColor; }
+.site-context-link > span[aria-hidden] { flex-shrink: 0; }
+@media (prefers-reduced-motion: reduce) { .site-context-link { transition: none; } }

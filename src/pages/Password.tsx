@@ -25,7 +25,7 @@ export default function Password() {
             <form onSubmit={submit} className="hero-card hero-card--padded flex w-full flex-col items-center justify-center gap-6 overflow-clip rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0_0.0625rem_0.1875rem_0_rgba(0,0,0,0.1),0_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
               <div className="flex w-full flex-col items-start gap-3 [word-break:break-word]">
                 <p className="w-full font-['Montserrat:Regular'] text-[0.75rem] leading-[1rem] tracking-[0.1rem] text-[#646464] uppercase">Portfolio access</p>
-                <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[normal] font-semibold text-[#16150f] md:text-[2rem] lg:text-[2.25rem]">Enter password</p>
+                <p className="site-display-title w-full font-['Hanken_Grotesk:SemiBold'] leading-[normal] font-semibold text-[#16150f]">Enter password</p>
                 <p className="w-full font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[1.5rem] font-normal text-[#646464]">Use the password that was shared with you.</p>
               </div>
               <div className="flex w-full flex-col items-start gap-4">

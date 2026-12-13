@@ -41,6 +41,7 @@ The site uses React, TypeScript, Vite, Tailwind CSS, and authored CSS. GitHub Pa
 
 - Use shared navigation, cards, media, case-study headings, and layout components. Preserve the requested category and card order across desktop tabs and the mobile picker.
 - Use `.section-shell`, `.hero-frame`, and the shared width/gutter variables in `src/index.css`. Avoid independent page widths that break alignment. Use `rem` for design dimensions; use `src/lib/layout.ts` when JavaScript must match the scaled layout.
+- Major page and section headings use `.site-display-title` and the shared responsive size in `src/index.css`; see `docs/typography.md`. Keep card, demo, toolbar, and Ask Ollie headings at their intentional smaller sizes.
 - Account for the space remaining beside an open Ollie panel, not just the viewport width. Review narrow layouts and keyboard focus as well as wide screenshots.
 - Preserve readable prerendered content, visible focus states, reduced-motion behavior, and usable error states. Keep media dimensions reserved and use established visibility-aware loading patterns.
 - Decorative hero layers must not intercept links, controls, or homepage board dragging, drawing, and text entry. Keep dot movement bounded by its shared source constant, retain its viewport anchor, and stop animation when settled, offscreen, or hidden. Respect reduced-motion and touch input.

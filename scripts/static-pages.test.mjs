@@ -9,6 +9,15 @@ import { parse } from 'parse5'
 const metadata = { title: 'Existing title & identity', description: 'Existing "summary" <verbatim>', canonical: 'https://isabelcsolis.com/portfolio/example/', image: 'https://isabelcsolis.com/assets/example.jpg' }
 const shell = '<html><head><title>Old</title><meta name="robots" content="noindex"><meta property="og:title" content="Old"></head><body><div id="root"></div></body></html>'
 
+test('About Ollie quick facts stay readable in the public document before JavaScript loads',async()=>{
+  const html=await readFile('dist/about/index.html','utf8')
+  const panel=html.match(/<aside[^>]*data-ollie-quick-facts=""[\s\S]*?<\/aside>/)?.[0]
+  assert.ok(panel)
+  for(const fact of ['Dallas-Fort Worth, TX','BFA Graphic Design','Masters UX Experience Design','10+ years']) assert.ok(panel.includes(fact),fact)
+  assert.equal((panel.match(/<dt>/g)??[]).length,3)
+  assert.equal((panel.match(/aria-controls="ollie-chat-panel"/g)??[]).length,3)
+})
+
 test('initial document escapes metadata, replaces old values once, and preserves narrative verbatim', () => {
   const content = '<h1>Authored $& content</h1>'
   const html = pageDocument(shell, content, metadata, true)

@@ -1,3 +1,4 @@
+import OllieQuickFacts from '../../components/OllieQuickFacts'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter, { SocialButtons } from '../../components/SiteFooter'
@@ -28,7 +29,7 @@ export default function AboutMe() {
             </div>
             <div className="hero-card hero-card--padded about-hero-card grid w-full grid-cols-1 items-center gap-8 rounded-panel border border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
               <div className="flex w-full min-w-0 flex-col items-start gap-[1.125rem] md:gap-6">
-                <h1 className="about-hero-title w-full text-balance font-['Hanken_Grotesk:SemiBold'] font-semibold">
+                <h1 className="site-display-title about-hero-title w-full text-balance font-['Hanken_Grotesk:SemiBold'] font-semibold">
                   Good design questions the problem before shaping{' '}
                   <span className="whitespace-nowrap">the solution.</span>
                 </h1>
@@ -70,10 +71,10 @@ export default function AboutMe() {
           </div>
         </div>
       </div>
-      <div id="design-mindset" tabIndex={-1} className="bg-white content-stretch flex section-gap items-center section-shell relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
+      <div id="design-mindset" tabIndex={-1} className="about-mindset bg-white content-stretch flex section-gap items-center section-shell relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
         <div className="content-stretch flex flex-[1_0_0] flex-col gap-6 md:gap-[2rem] items-start min-w-px relative">
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[normal] relative shrink-0 text-[2rem] text-black w-full whitespace-pre-wrap">
+            <p className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:Medium'] font-medium leading-[normal] relative shrink-0 text-black w-full whitespace-pre-wrap">
               {`Designing with intention, `}
               <br aria-hidden />
               not just intuition.
@@ -85,57 +86,12 @@ export default function AboutMe() {
           </p>
           <PrimaryButton to="/portfolio">View Work</PrimaryButton>
         </div>
-        <div className="[word-break:break-word] bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-[213.664_0_0] flex-col gap-6 md:gap-[2rem] items-start max-w-[31.25rem] min-w-px px-6 py-8 md:p-8 lg:p-[2.5rem] relative rounded-panel">
-          <p className="font-['Hanken_Grotesk:Medium'] font-medium leading-[2rem] relative shrink-0 text-[1.5rem] text-black w-full">
-            Quick facts
-          </p>
-          <div className="content-stretch flex gap-[0.75rem] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black whitespace-nowrap">
-              📍
-            </p>
-            <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] min-w-full relative shrink-0 text-[#444] text-[0.875rem] w-[min-content]">
-                Based in
-              </p>
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black">
-                Dallas-Fort Worth, TX
-              </p>
-            </div>
-          </div>
-          <div className="content-stretch flex gap-[0.75rem] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black whitespace-nowrap">
-              🎓
-            </p>
-            <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[0.875rem] w-full">
-                Education
-              </p>
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                BFA Graphic Design
-                <br aria-hidden />
-                Masters UX Experience Design
-              </p>
-            </div>
-          </div>
-          <div className="content-stretch flex gap-[0.75rem] items-start relative shrink-0 w-full">
-            <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black whitespace-nowrap">
-              ⏱️
-            </p>
-            <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-w-px relative">
-              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[0.875rem] w-full">
-                Experience
-              </p>
-              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">
-                10+ years
-              </p>
-            </div>
-          </div>
-        </div>
+        <OllieQuickFacts />
       </div>
       <div id="design-approach" tabIndex={-1} className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="[word-break:break-word] content-stretch flex flex-col section-gap items-start relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[0.875rem] items-start relative shrink-0 text-black w-full">
-            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 w-full">
               What I Bring to the Table
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">
@@ -160,7 +116,7 @@ export default function AboutMe() {
             <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[0.75rem] tracking-[0.1rem] uppercase w-full">
               Design Philosophy
             </p>
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] text-white md:text-[2rem] lg:text-[2.25rem] w-full">
+            <p className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-white w-full">
               How I think about design
             </p>
           </div>
@@ -213,7 +169,7 @@ export default function AboutMe() {
             <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[0.75rem] tracking-[0.1rem] uppercase w-full">
               Toolkit
             </p>
-            <h2 className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 w-full">
               Tools change. The way I solve problems doesn’t.
             </h2>
           </div>
@@ -255,7 +211,7 @@ export default function AboutMe() {
               </div>
             </div>
             <div className="content-stretch flex flex-[1_0_0] flex-col gap-[1.5rem] items-start min-w-px relative">
-              <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#16150f] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-[min-content]">
+              <p className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] min-w-full relative shrink-0 text-[#16150f] w-[min-content]">
                 Outside of work
               </p>
               <p className="[word-break:break-word] font-['Inter'] font-normal leading-[1.9125rem] min-w-full not-italic relative shrink-0 text-[#444] text-[1.125rem] w-[min-content]">{"When I’m not designing, I’m often reading over coffee or taking a long walk with my dog. Time away from work helps me return with a different perspective and keep challenging myself to think outside the box."}</p>

@@ -243,7 +243,7 @@ export default function Journal() {
       <div className="bg-white content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[0.75rem] items-start relative shrink-0 w-full">
-            <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
+            <p className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-black w-full">{`Ideas, Experiments & Things Worth Sharing`}</p>
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[2rem] md:grid-cols-3">
             <a href={articleLinks.discovery} target="_blank" rel="noreferrer" aria-label="Read Teresa Torres’ Continuous Discovery Habits on Medium" className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
@@ -575,7 +575,7 @@ export default function Journal() {
             <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[0.75rem] tracking-[0.1rem] uppercase w-full">
               Topics
             </p>
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <p className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 w-full">
               Things I Tend to Think and Write About
             </p>
           </div>
@@ -631,7 +631,7 @@ export default function Journal() {
             <p className="font-['Montserrat:Regular'] font-normal leading-[1rem] relative shrink-0 text-[#6b6a62] text-[0.75rem] tracking-[0.1rem] uppercase w-full">
               MORE FROM ME
             </p>
-            <p className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] text-black w-full">
+            <p className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-black w-full">
               Find more of my work
             </p>
           </div>
@@ -683,7 +683,7 @@ export default function Journal() {
               </p>
             </div>
             <div className="bg-white border border-[#e5e5e5] border-solid content-stretch flex flex-col gap-[1.5rem] items-center justify-center overflow-clip p-6 md:p-10 lg:p-[3.75rem] relative rounded-panel shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)] shrink-0 w-full">
-              <p className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#16150f] text-[2rem] md:text-[2.5rem] lg:text-[3rem] text-center w-full">
+              <p className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#16150f] text-center w-full">
                 Design in practice
               </p>
               <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[2rem] relative shrink-0 text-[#2a2a28] text-[1.5rem] text-center w-full">

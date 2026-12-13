@@ -7,6 +7,8 @@ import { DotBackground } from '../components/ui'
 import { Link, navigate, usePath } from '../lib/router'
 import { caseStudies, categories, type CaseCategory } from '../data/caseStudies'
 import PortfolioProjectCard from '../components/PortfolioProjectCard'
+import OlliePortfolioCard from '../components/OlliePortfolioCard'
+import { portfolioConversations } from '../data/ollie-portfolio'
 import './portfolio-cards.css'
 
 const slugToCategory: Record<string, CaseCategory> = { '': 'ux', ux: 'ux', brand: 'brand', engineering: 'engineering', 'design-systems': 'design-systems', 'artificial-intelligence': 'artificial-intelligence' }
@@ -16,6 +18,8 @@ export default function Portfolio() {
   const path = usePath()
   const active = slugToCategory[path.replace(/^\/portfolio\/?/, '')] ?? 'ux'
   const items = useMemo(() => caseStudies.filter((c) => c.category === active), [active])
+  const conversationPosition = Math.min(portfolioConversations[active].insertAfter, items.length)
+  const gridItems = [...items.slice(0, conversationPosition), null, ...items.slice(conversationPosition)]
   const categoryControls = useRef<HTMLDivElement>(null)
   const results = useRef<HTMLDivElement>(null)
 
@@ -84,9 +88,9 @@ export default function Portfolio() {
         </nav>
         </div>
         <div ref={results} className="portfolio-project-grid">
-          {items.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 70} className="w-full">
-              <PortfolioProjectCard project={c} />
+          {gridItems.map((c, i) => (
+            <Reveal key={c?.slug ?? `ollie-${active}`} delay={i * 70} className="w-full">
+              {c ? <PortfolioProjectCard project={c} /> : <OlliePortfolioCard category={active} />}
             </Reveal>
           ))}
         </div>

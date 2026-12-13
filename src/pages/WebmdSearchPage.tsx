@@ -1,3 +1,4 @@
+import AskOllieAbout from '../components/AskOllieAbout'
 import InteractiveDotPattern from '../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../components/CaseDomainTransfer'
 import domainTransfer from '../data/case-domain-transfer/webmd-search.json'
@@ -124,7 +125,7 @@ export default function WebMdSearch() {
           </div>
         </div>
         <div className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
-          <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">The project</h2>
+          <h2 className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">The project</h2>
           <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] text-black w-full">I worked on how WebMD presents a search result before someone opens it. Research into the way people looked for health information helped me decide what the page needed to make more obvious.</p>
           <div className="case-study-project-cards">
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">
@@ -161,7 +162,7 @@ export default function WebMdSearch() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
-            <h2 className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">{`The Challenge `}</h2>
+            <h2 className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">{`The Challenge `}</h2>
             <div className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[0] relative shrink-0 text-[#444] text-[1rem] w-full whitespace-pre-wrap">
               <p className="leading-[normal] mb-0">People often came to WebMD via external search engines rather than using the WebMD Search feature to begin with.</p>
               <p className="leading-[normal] mb-0">​</p>
@@ -191,7 +192,7 @@ export default function WebMdSearch() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[1.5rem] items-start relative shrink-0 w-full">
-            <h2 id="research-and-early-thinking" data-case-section="" tabIndex={-1} className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="research-and-early-thinking" data-case-section="" tabIndex={-1} className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">
               Research and Early Thinking
             </h2>
             <p className="[word-break:break-word] font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
@@ -245,9 +246,10 @@ export default function WebMdSearch() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-6 md:gap-[2rem] items-start leading-[normal] relative shrink-0 w-full">
-            <h2 id="turning-research-into-direction" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="turning-research-into-direction" data-case-section="" tabIndex={-1} className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[#0a0a0a] w-full">
               Turning Research Into Direction
             </h2>
+            <AskOllieAbout projectId="webmd-search" sectionId="turning-research-into-direction" />
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">{"WebMD already had the information people needed. The study gave me a reason to reconsider how that information appeared in search. I focused on making the type of result easier to recognize and giving people a useful way to narrow what they saw. The distinction between editorial content and advertising also needed to remain clear."}</p>
           </div>
           <div className="case-study-image-pair content-stretch flex section-gap items-start relative shrink-0 w-full max-lg:flex-col max-lg:items-stretch">
@@ -322,7 +324,7 @@ export default function WebMdSearch() {
         </div>
         <div className="bg-white border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-center justify-center case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[0.875rem] items-start relative shrink-0 text-black w-full">
-            <h2 id="designing-a-clearer-search-experience" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="designing-a-clearer-search-experience" data-case-section="" tabIndex={-1} className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 w-full">
               Designing a Clearer Search Experience
             </h2>
             <p className="font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] w-full">
@@ -333,7 +335,7 @@ export default function WebMdSearch() {
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[1rem] items-start justify-center leading-[normal] relative shrink-0 w-full">
-            <h2 id="key-design-decisions" data-case-section="" tabIndex={-1} className="font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] text-black w-full">
+            <h2 id="key-design-decisions" data-case-section="" tabIndex={-1} className="site-display-title font-['Hanken_Grotesk:SemiBold'] font-semibold relative shrink-0 text-black w-full">
               Key Design Decisions
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[#444] text-[1rem] w-full">
@@ -393,7 +395,7 @@ export default function WebMdSearch() {
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col items-start justify-center pt-[5rem] relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-6 md:gap-[2rem] items-start relative shrink-0 w-full">
-            <h2 id="reflection" data-case-section="" tabIndex={-1} className="[word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] text-[1.625rem] md:text-[2rem] lg:text-[2.25rem] w-full">
+            <h2 id="reflection" data-case-section="" tabIndex={-1} className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">
               Reflection
             </h2>
             <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-start p-[2rem] relative rounded-detail shrink-0 w-full flex-wrap">

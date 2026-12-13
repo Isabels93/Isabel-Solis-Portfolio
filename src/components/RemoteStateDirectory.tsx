@@ -3,7 +3,7 @@ import states from '../data/remote-state-index.json'
 
 export default function RemoteStateDirectory() {
   return <section id="remote-states" aria-labelledby="remote-states-heading" className="flex w-full flex-col gap-4">
-    <h2 id="remote-states-heading" className="text-[1.625rem] font-semibold md:text-[2rem]">Remote work, by state</h2>
+    <h2 id="remote-states-heading" className="site-display-title font-semibold">Remote work, by state</h2>
     <p className="max-w-3xl leading-[1.8] text-[#444]">I’m based in Dallas–Fort Worth and available to join teams remotely. Find a starting point for your state, with relevant work from my portfolio.</p>
     <details className="group rounded-panel border border-[#e5e5e5] bg-white">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-panel p-5 font-semibold transition-colors hover:bg-[#f3f5fd] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff] [&::-webkit-details-marker]:hidden">

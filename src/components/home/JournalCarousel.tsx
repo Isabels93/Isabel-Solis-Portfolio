@@ -40,7 +40,7 @@ export default function JournalCarousel() {
         <div className="flex w-full items-center justify-between gap-6 max-sm:flex-col max-sm:items-start">
           <div className="flex min-w-px flex-1 flex-col items-start gap-3 text-left [word-break:break-word]">
             <p className="w-full font-['Montserrat:Regular'] text-[0.75rem] leading-[1rem] tracking-[0.1rem] text-[#444] uppercase">FROM My JOURNAL</p>
-            <p className="w-full font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[normal] font-semibold text-black md:text-[2rem] lg:text-[2.25rem]">Things I’m thinking about lately.</p>
+            <p className="site-display-title w-full font-['Hanken_Grotesk:SemiBold'] font-semibold text-black">Things I’m thinking about lately.</p>
           </div>
           <PrimaryButton to="/journal">View Journal</PrimaryButton>
         </div>

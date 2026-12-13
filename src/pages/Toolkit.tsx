@@ -19,7 +19,7 @@ export default function Toolkit() {
         <Breadcrumbs />
         <PageTag>Toolkit</PageTag>
         <div className="hero-card hero-card--padded flex w-full flex-col gap-6 rounded-panel border border-[#e5e5e5] bg-white shadow-sm">
-          <h1 className="font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-tight font-medium md:text-[2.75rem] lg:text-[3.4375rem]">{tool.title}</h1>
+          <h1 className="site-display-title font-['Hanken_Grotesk:Medium'] leading-tight font-medium">{tool.title}</h1>
           <p className="max-w-[70ch] text-[1.125rem] leading-[1.7]">{tool.intro}</p>
         </div>
       </div>
@@ -27,7 +27,7 @@ export default function Toolkit() {
 
     <main className="section-shell flex w-full flex-col gap-12">
       <section className="max-w-4xl">
-        <h2 className="mb-4 text-[1.625rem] font-semibold md:text-[2rem]">Where it fits in my workflow</h2>
+        <h2 className="site-display-title mb-4 font-semibold">Where it fits in my workflow</h2>
         <p className="text-[1.0625rem] leading-[1.8]">{tool.workflow}</p>
       </section>
 
@@ -41,7 +41,7 @@ export default function Toolkit() {
           return <li key={use.title} className="grid items-start gap-6 border-b border-[#e5e5e5] pb-10 last:border-b-0 last:pb-0 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-10">
             <div className="min-w-0">
               <p aria-hidden="true" className="mb-3 text-[0.875rem] font-semibold tracking-widest text-[#4a3aff]">{String(index + 1).padStart(2, '0')}</p>
-              <h2 className="mb-4 text-[1.625rem] leading-tight font-semibold md:text-[2rem]">{use.title}</h2>
+              <h2 className="site-display-title mb-4 leading-tight font-semibold">{use.title}</h2>
               <p className="max-w-[68ch] text-[1.0625rem] leading-[1.8]">{use.text}</p>
             </div>
             <aside className="min-w-0 rounded-panel border border-[#e5e5e5] bg-white p-6 md:p-8" aria-label={`Project example: ${project.title}`}>
@@ -56,12 +56,12 @@ export default function Toolkit() {
       </section>
 
       {tool.reading && <section className="max-w-4xl">
-        <h2 className="mb-4 text-[1.625rem] font-semibold md:text-[2rem]">Related writing</h2>
+        <h2 className="site-display-title mb-4 font-semibold">Related writing</h2>
         <a href={tool.reading.href} className="text-[1.0625rem] underline underline-offset-4">{tool.reading.title}</a>
       </section>}
 
       <section>
-        <h2 className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">Tools I use alongside {tool.label}</h2>
+        <h2 className="site-display-title mb-6 font-semibold">Tools I use alongside {tool.label}</h2>
         <div className="grid gap-6 md:grid-cols-3">{tool.related.map(slug => {
           const related = tools.find(item => item.slug === slug)!
           return <Link key={slug} to={`/about/${slug}`} className="flex flex-col gap-3 rounded-panel border border-[#e5e5e5] p-6 transition-colors hover:border-[#4a3aff] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4a3aff]">
@@ -72,7 +72,7 @@ export default function Toolkit() {
       </section>
 
       <section className="flex flex-col items-start gap-5 rounded-panel border border-[#e5e5e5] p-6 md:p-10">
-        <h2 className="text-[1.625rem] font-semibold md:text-[2rem]">Bring the right tools to the design problem</h2>
+        <h2 className="site-display-title font-semibold">Bring the right tools to the design problem</h2>
         <p className="max-w-[68ch] text-[1.0625rem] leading-[1.7]">Tell me what your team is building and what you’re trying to work out. We can discuss where I could help.</p>
         <Link to="/contact" className="site-button">Contact Isabel</Link>
       </section>

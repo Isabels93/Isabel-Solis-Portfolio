@@ -64,6 +64,27 @@ const expectAbout = async page => {
 }
 const expectRecovery = page => page.getByRole('heading', { name: 'This page couldn’t finish loading.' }).waitFor()
 
+test('large titles share the homepage scale across routes while Ollie titles retain their smaller sizes',async t=>{
+  for(const width of [390,1440]){
+    const {page}=await session(t,{viewport:{width,height:1000}})
+    await page.goto(base+'/',{waitUntil:'networkidle'})
+    const expected=await page.locator('.home-hero-title').evaluate(el=>getComputedStyle(el).fontSize)
+    const rootSize=await page.evaluate(()=>parseFloat(getComputedStyle(document.documentElement).fontSize))
+    for(const path of ['/','/about/','/contact/','/recruiters/','/journal/','/portfolio/webmd-search/','/portfolio/ask-ollie/','/portfolio/design-systems-in-practice/','/about/design-systems/','/skills/front-end-development/','/skills/','/guide/','/areas/dallas/','/areas/remote/texas/']){
+      await page.goto(base+path,{waitUntil:'networkidle'})
+      const sizes=await page.locator('.site-display-title').evaluateAll(elements=>elements.map(el=>({title:el.textContent.trim(),size:getComputedStyle(el).fontSize})))
+      assert.ok(sizes.length>0,path)
+      for(const item of sizes)assert.equal(item.size,expected,`${width} ${path}: ${item.title}`)
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width} ${path}`)
+      const ollie=page.locator('[data-ollie-discovery] h2,[data-ollie-quick-facts] h2')
+      for(const heading of await ollie.all())assert.equal(await heading.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)),rootSize*1.5)
+    }
+    await page.goto(base+'/portfolio/',{waitUntil:'networkidle'})
+    assert.equal(await page.locator('[data-ollie-category] h2').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)),rootSize*1.75)
+    assert.equal(await page.locator('[data-ollie-category] .site-display-title').count(),0)
+  }
+})
+
 test('the retired HTML/CSS URL opens the front-end guide and the state study handles recovery without stale updates', async t => {
   const { page, errors } = await session(t)
   await page.goto(base + '/skills/html-css/?review=1#development-work', { waitUntil: 'domcontentloaded' })

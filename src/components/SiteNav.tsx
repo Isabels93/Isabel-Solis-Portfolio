@@ -3,6 +3,8 @@ import { Link, usePath } from '../lib/router'
 
 // Set to false to restore the original palette. See docs/navigation-colors.md.
 const useUnifiedMenuBackgrounds = true
+// Preview all text links on one white surface, without changing the Home logo.
+const useSharedMenuPanel = true
 
 const pills = [
   { to: '/about', label: 'About Me', cls: 'bg-[#ffecbd] text-black', match: '/about' },
@@ -13,7 +15,7 @@ const pills = [
 
 /**
  * Top navigation shared by every page.
- * Wide desktop shows the four pills inline; narrower screens collapse them into a hamburger menu.
+ * Wide desktop groups the four text links in one panel; narrower screens collapse them into a hamburger menu.
  */
 type SiteNavProps = {
   variant?: 'hero'
@@ -67,7 +69,7 @@ export default function SiteNav(_props: SiteNavProps) {
     <nav
       ref={navRef}
       aria-label="Primary"
-      className={`site-nav ${useUnifiedMenuBackgrounds ? 'site-nav--unified' : ''} relative z-40 flex w-full items-center justify-between gap-4 `}
+      className={`site-nav ${useUnifiedMenuBackgrounds ? 'site-nav--unified' : ''} ${useSharedMenuPanel ? 'site-nav--shared-panel' : ''} relative z-40 flex w-full items-center justify-between gap-4 `}
     >
       <Link
         to="/"
@@ -85,8 +87,8 @@ export default function SiteNav(_props: SiteNavProps) {
         <img alt="" src="./assets/c4a6c.svg" className="block h-[1.534125rem] w-[1.5rem]" />
       </Link>
 
-      {/* Desktop pills */}
-      <div className="site-nav-links hidden w-[39.5rem] shrink-0 items-center gap-6 page-nav:flex">
+      {/* Desktop text links share one surface in the panel preview. */}
+      <div className={`site-nav-links hidden w-[39.5rem] shrink-0 items-center page-nav:flex ${useSharedMenuPanel ? 'gap-1 rounded-panel border-4 border-white bg-[#f3f5fd]' : 'gap-6'}`}>
         {pills.map((p) => {
           const active = path === p.match || path.startsWith(`${p.match}/`)
           return (
@@ -94,7 +96,7 @@ export default function SiteNav(_props: SiteNavProps) {
               key={p.to}
               to={p.to}
               aria-current={active ? 'page' : undefined}
-              className={`${pillBase} w-[8.75rem] max-w-[8.75rem] ${p.cls}`}
+              className={`${pillBase} ${useSharedMenuPanel ? 'min-w-0 flex-1' : 'w-[8.75rem] max-w-[8.75rem]'} ${p.cls}`}
             >
               {p.label}
             </Link>

@@ -20,7 +20,7 @@ export default function CaseDomainTransfer({ content }: { content: DomainTransfe
       className="case-study-section flex w-full min-w-0 flex-col gap-8 border-t border-[#c4c4c4] md:gap-10"
     >
       <div className="flex w-full min-w-0 flex-col items-start gap-4">
-        <h2 id="across-domains-heading" className="w-full text-balance font-['Hanken_Grotesk:SemiBold'] text-[1.625rem] leading-[1.25] font-semibold text-[#16150f] md:text-[2rem] lg:text-[2.25rem]">
+        <h2 id="across-domains-heading" className="site-display-title w-full text-balance font-['Hanken_Grotesk:SemiBold'] leading-[1.25] font-semibold text-[#16150f]">
           How this work applies <span className="whitespace-nowrap">across domains</span>
         </h2>
         <p className="w-full text-pretty font-['Hanken_Grotesk:Regular'] text-[1.0625rem] leading-[1.65] text-[#444]">{content.premise}</p>

@@ -17,7 +17,7 @@ export default function Skills() {
       <SiteNav />
       <div className="hero-frame mx-auto mt-8 flex flex-col items-start gap-6">
         <p className="text-[0.875rem] text-[#444]"><Link to="/">Home</Link> / <Link to="/skills">Skills</Link>{skill ? ` / ${skill.label}` : ''}</p>
-        <h1 className="hero-card hero-card--padded w-full rounded-panel border border-[#e5e5e5] bg-white font-['Hanken_Grotesk:Medium'] text-[2.125rem] leading-tight font-medium md:text-[2.75rem] lg:text-[3.4375rem]">{skill?.title ?? 'How I approach the work'}</h1>
+        <h1 className="site-display-title hero-card hero-card--padded w-full rounded-panel border border-[#e5e5e5] bg-white font-['Hanken_Grotesk:Medium'] leading-tight font-medium">{skill?.title ?? 'How I approach the work'}</h1>
         <p className="max-w-3xl text-[1.125rem] leading-[1.7] text-[#444]">{skill?.intro ?? 'Here’s how I approach the work, from understanding a problem to figuring out the details of an interface. Pick a skill to see how it shows up in my projects.'}</p>
         {skill?.slug === 'ai-native-sdlc' && <div className="flex flex-wrap gap-3">
           <Link to="/skills/ai-native-sdlc#project-examples" className="site-button site-button--secondary">See project examples</Link>
@@ -31,7 +31,7 @@ export default function Skills() {
           const example = media.find(item => item.section === section.title)
           const split = example?.layout.startsWith('split')
           const copy = <>
-            <h2 className="mb-4 text-[1.625rem] leading-tight font-semibold md:text-[2rem]">{section.title}</h2>
+            <h2 className="site-display-title mb-4 leading-tight font-semibold">{section.title}</h2>
             <div className="flex flex-col gap-4">{section.text.split('\n\n').map((paragraph, index) => <p key={index} className="text-[1.0625rem] leading-[1.8] text-[#444]">{paragraph}</p>)}</div>
             {section.references && <ul className="mt-4 flex flex-col gap-3">{section.references.map(reference => <li key={reference.href}><a href={reference.href} className="text-[0.9375rem] underline underline-offset-4">{reference.title}</a></li>)}</ul>}
           </>
@@ -45,7 +45,7 @@ export default function Skills() {
           </section>
         })}
         <section id="project-examples" tabIndex={-1}>
-          <h2 className="mb-6 text-[1.625rem] font-semibold md:text-[2rem]">See this in my work</h2>
+          <h2 className="site-display-title mb-6 font-semibold">See this in my work</h2>
           <div className={`grid gap-6 md:grid-cols-2 ${skill.projects.length === 3 ? 'lg:grid-cols-3' : ''}`}>{skill.projects.map(example => {
             const project = caseStudies.find(item => item.slug === example.slug)!
             const destination = project.to + (example.section ? `#${example.section}` : '')
@@ -60,15 +60,15 @@ export default function Skills() {
           })}</div>
         </section>
         {skill.references && <section className="max-w-4xl rounded-panel border border-[#e5e5e5] p-6">
-          <h2 className="mb-4 text-[1.625rem] font-semibold">Examples from the wider practice</h2>
+          <h2 className="site-display-title mb-4 font-semibold">Examples from the wider practice</h2>
           <ul className="flex flex-col gap-4">{skill.references.map(reference => <li key={reference.href} className="flex flex-col gap-2"><a href={reference.href} className="font-semibold underline underline-offset-4">{reference.title}</a>{reference.note && <p className="leading-[1.8] text-[#444]">{reference.note}</p>}</li>)}</ul>
         </section>}
         {skill.reading && <section className="rounded-panel border border-[#e5e5e5] p-6">
-          <h2 className="mb-3 text-[1.625rem] font-semibold">Related writing</h2>
+          <h2 className="site-display-title mb-3 font-semibold">Related writing</h2>
           <a href={skill.reading.href} className="underline underline-offset-4">{skill.reading.title}</a>
         </section>}
         <section>
-          <h2 className="mb-4 text-[1.625rem] font-semibold">Related skills</h2>
+          <h2 className="site-display-title mb-4 font-semibold">Related skills</h2>
           <ul className="flex flex-wrap gap-4">{skill.related.map(slug => <li key={slug}><Link to={`/skills/${slug}`} className="inline-block rounded-detail border border-[#757575] px-4 py-3 underline-offset-4 hover:underline">{skills.find(item => item.slug === slug)!.label}</Link></li>)}</ul>
         </section>
       </> : <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{skills.map(item => <article key={item.slug} className="flex flex-col items-start gap-4 rounded-panel border border-[#e5e5e5] p-6">
@@ -77,11 +77,11 @@ export default function Skills() {
         <Link to={`/skills/${item.slug}`} className="mt-auto underline underline-offset-4">Explore {item.label}</Link>
       </article>)}</div>}
       <section className="flex flex-col items-start gap-4 rounded-panel bg-[#e9dbec] p-6 md:p-10">
-        <h2 className="text-[1.625rem] font-semibold">Tell me what you’re working on</h2>
+        <h2 className="site-display-title font-semibold">Tell me what you’re working on</h2>
         <p className="max-w-3xl leading-[1.7] text-[#444]">Tell me what you’d like to improve and what your team has tried so far. We can work out whether I could help.</p>
         <Link to="/contact" className="site-button">Contact Isabel</Link>
       </section>
-      <section><h2 className="mb-3 text-[1.625rem] font-semibold">Design services across Dallas–Fort Worth</h2><p className="leading-[1.7] text-[#444]">I’m based in Dallas–Fort Worth and can join teams across the area for agreed on-site work. Find your city to learn more about working together.</p><Link to="/areas" className="mt-3 inline-block underline underline-offset-4">Explore DFW service areas</Link></section>
+      <section><h2 className="site-display-title mb-3 font-semibold">Design services across Dallas–Fort Worth</h2><p className="leading-[1.7] text-[#444]">I’m based in Dallas–Fort Worth and can join teams across the area for agreed on-site work. Find your city to learn more about working together.</p><Link to="/areas" className="mt-3 inline-block underline underline-offset-4">Explore DFW service areas</Link></section>
     </main>
     <SiteFooter />
   </div>

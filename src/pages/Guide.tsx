@@ -22,7 +22,7 @@ export default function Guide() {
         <Breadcrumbs />
         <PageTag>Portfolio guide</PageTag>
         <div className="hero-card hero-card--padded flex w-full flex-col gap-6 rounded-panel border border-[#e5e5e5] bg-white">
-          <h1 className="text-[2.125rem] leading-tight font-semibold md:text-[2.75rem] lg:text-[3.4375rem]">A guide to my portfolio</h1>
+          <h1 className="site-display-title leading-tight font-semibold">A guide to my portfolio</h1>
           <p className="max-w-[70ch] text-[1.125rem] leading-[1.7]">{guide.summary}</p>
           <p className="max-w-[70ch] leading-[1.8]">{guide.positioning}</p>
         </div>
@@ -30,13 +30,13 @@ export default function Guide() {
     </DotBackground>
     <main id="content" className="section-shell flex w-full flex-col gap-12">
       <section aria-labelledby="hiring-priorities">
-        <h2 id="hiring-priorities" className="mb-4 text-[1.75rem] font-semibold md:text-[2.25rem]">Find evidence for a design role</h2>
+        <h2 id="hiring-priorities" className="site-display-title mb-4 font-semibold">Find evidence for a design role</h2>
         <p className="mb-6 max-w-[70ch] text-pretty leading-[1.8]">Choose the responsibility you need to assess, then follow the linked decisions in the work. For availability, a résumé, and contact details, visit the <Link to="/recruiters" className="text-[#4a3aff] underline underline-offset-4">recruiter introduction</Link>.</p>
         <HiringPriorityLinks />
         <HiringEvidence />
       </section>
       <section aria-labelledby="reading-paths">
-        <h2 id="reading-paths" className="mb-6 text-[1.75rem] font-semibold md:text-[2.25rem]">More ways to explore the work</h2>
+        <h2 id="reading-paths" className="site-display-title mb-6 font-semibold">More ways to explore the work</h2>
         <div className="grid gap-6 md:grid-cols-2">{guide.readingPaths.map((path, index) => <article key={path.title} className="flex min-w-0 flex-col gap-4 rounded-panel border border-[#e5e5e5] p-6 md:p-8">
           <p className="text-[0.875rem] font-semibold text-[#4a3aff]">{String(index + 1).padStart(2, '0')}</p>
           <h3 className="text-[1.375rem] font-semibold">{path.title}</h3>
@@ -45,11 +45,11 @@ export default function Guide() {
         </article>)}</div>
       </section>
       <section className="max-w-[75ch]">
-        <h2 className="mb-4 text-[1.75rem] font-semibold">Reading the work in context</h2>
+        <h2 className="site-display-title mb-4 font-semibold">Reading the work in context</h2>
         <p className="leading-[1.8]">{guide.context}</p>
       </section>
       <section aria-labelledby="page-directory">
-        <h2 id="page-directory" className="mb-6 text-[1.75rem] font-semibold md:text-[2.25rem]">Explore the full portfolio</h2>
+        <h2 id="page-directory" className="site-display-title mb-6 font-semibold">Explore the full portfolio</h2>
         <ul className="mb-8 flex flex-wrap gap-5">{publicPages.filter(page => !page.restricted && page.path !== '/guide' && page.path.split('/').length <= 2).map(page => <li key={page.path}><Link to={page.path} className="underline underline-offset-4">{page.path === '/' ? 'Home' : page.title}</Link></li>)}</ul>
         <div className="grid gap-8 md:grid-cols-2">{groups.map(group => <section key={group.label}>
           <h3 className="mb-4 text-[1.375rem] font-semibold">{group.label}</h3>

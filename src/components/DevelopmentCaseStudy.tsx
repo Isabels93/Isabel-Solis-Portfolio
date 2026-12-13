@@ -1,4 +1,5 @@
 import SiteNav from './SiteNav'
+import AskOllieAbout from './AskOllieAbout'
 import SiteFooter from './SiteFooter'
 import CaseHeroFrame from './CaseHeroFrame'
 import CaseStudyHeading from './CaseStudyHeading'
@@ -31,10 +32,11 @@ export default function DevelopmentCaseStudy({ content, domains }: { content: Co
     </header>
     <main id="content" className="section-shell">
       <dl className="development-case-meta"><div><dt>Project</dt><dd>{project.title}</dd></div><div><dt>Contribution</dt><dd>{content.role}</dd></div><div><dt>Status</dt><dd>{content.status}</dd></div><div><dt>Explore</dt><dd><a href={project.live} target="_blank" rel="noreferrer">Open live project ↗</a><a href={project.repository} target="_blank" rel="noreferrer">View GitHub repository ↗</a></dd></div></dl>
-      <section className="case-study-section development-case-section"><h2>The project</h2><p>{content.overview}</p><div className="development-case-callout"><h3>The goal</h3><p>{content.goal}</p></div><div className="development-case-focus">{content.focus.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
-      <section className="case-study-section development-case-section"><h2>The challenge</h2><p>{content.challenge}</p></section>
+      <section className="case-study-section development-case-section"><h2 className="site-display-title">The project</h2><p>{content.overview}</p><div className="development-case-callout"><h3>The goal</h3><p>{content.goal}</p></div><div className="development-case-focus">{content.focus.map(item => <article key={item.title}><h3>{item.title}</h3><p>{item.text}</p></article>)}</div></section>
+      <section className="case-study-section development-case-section"><h2 className="site-display-title">The challenge</h2><p>{content.challenge}</p></section>
       {content.sections.map(section => <section key={section.id} className="case-study-section development-case-section">
-        <h2 id={section.id} data-case-section="" tabIndex={-1}>{section.title}</h2>
+        <h2 className="site-display-title" id={section.id} data-case-section="" tabIndex={-1}>{section.title}</h2>
+        {['building-the-demo','architecture-and-stack','building-for-the-browser'].includes(section.id) && <AskOllieAbout projectId={content.project} sectionId={section.id} />}
         {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
         {section.steps && <ol className="development-case-steps">{section.steps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>}
         {section.table && <div className="development-case-table" tabIndex={0} role="region" aria-label={`${section.title}: comparison`}><table><thead><tr>{section.table.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead><tbody>{section.table.rows.map(row => <tr key={row[0]}>{row.map((cell,index) => index === 0 ? <th key={index} scope="row">{cell}</th> : <td key={index}>{cell}</td>)}</tr>)}</tbody></table></div>}

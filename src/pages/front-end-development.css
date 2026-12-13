@@ -8,7 +8,7 @@
 .fe-hero-grid { display: grid; gap: 2.5rem; align-items: center; }
 .fe-hero-copy { min-inline-size: 0; }
 .fe-kicker { margin-block-end: .8rem; font-size: .75rem; font-weight: 600; letter-spacing: .11em; text-transform: uppercase; }
-.fe-hero-copy h1 { font-size: clamp(2.25rem,4.3vw,3.75rem); line-height: 1.1; letter-spacing: -.025em; }
+.fe-hero-copy h1 { font-size: var(--site-display-size); line-height: 1.1; letter-spacing: -.025em; }
 .fe-intro { margin-block: 1.5rem; max-inline-size: 56ch; font-size: 1.125rem; line-height: 1.75; }
 .fe-ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
 .fe-hero-footnote { margin-block-start: 1.5rem; font-size: .875rem; line-height: 1.7; }
@@ -34,7 +34,7 @@
 .fe-progress span { display: block; inline-size: 60%; block-size: 100%; border-radius: inherit; background: #8070ee; }
 .fe-section { display: flex; flex-direction: column; gap: 2rem; }
 .fe-section-intro { max-inline-size: 52rem; }
-.fe-section h2 { font-size: clamp(1.75rem,2.7vw,2.625rem); line-height: 1.18; }
+.fe-section h2 { font-size: var(--site-display-size); line-height: 1.18; }
 .fe-section-intro > p:not(.fe-kicker) { margin-block-start: 1.25rem; font-size: 1.0625rem; line-height: 1.8; }
 .fe-capabilities { display: grid; gap: 1.25rem; }
 .fe-capabilities article { padding: 1.5rem; border: 1px solid #e5e5e5; border-radius: var(--panel-radius); }

@@ -1,4 +1,5 @@
 import AutoplayVideo from './AutoplayVideo'
+import AskOllieAbout from './AskOllieAbout'
 import { LinkArrow } from './ui'
 import { Link } from '../lib/router'
 import { companyLogos } from '../data/companyLogos'
@@ -27,6 +28,7 @@ export default function PortfolioProjectCard({ project }: { project: CaseStudy }
         <Link to={project.to} aria-label={`${external ? project.cta : 'View Case Study'}: ${project.title}`} className="portfolio-project-primary">
           <span>{external ? project.cta : 'View case study'}</span><span className="portfolio-project-arrow" aria-hidden="true"><LinkArrow /></span>
         </Link>
+        {!external && <AskOllieAbout projectId={project.slug} />}
         {project.live && <a href={project.live} target="_blank" rel="noreferrer">Open live project ↗</a>}
         {project.repository && <a href={project.repository} target="_blank" rel="noreferrer">GitHub repository ↗</a>}
       </div>
