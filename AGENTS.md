@@ -44,6 +44,7 @@ The site uses React, TypeScript, Vite, Tailwind CSS, and authored CSS. GitHub Pa
 - Major page and section headings use `.site-display-title` and the shared responsive size in `src/index.css`; see `docs/typography.md`. Keep card, demo, toolbar, and Ask Ollie headings at their intentional smaller sizes.
 - Account for the space remaining beside an open Ollie panel, not just the viewport width. Review narrow layouts and keyboard focus as well as wide screenshots.
 - Preserve readable prerendered content, visible focus states, reduced-motion behavior, and usable error states. Keep media dimensions reserved and use established visibility-aware loading patterns.
+- Prioritize image clarity over transfer savings. Review optimized screenshots and animations at their displayed size and high pixel density; preserve readable text, sharp details, and larger case-study assets. Do not accept visibly blurry media just to reduce file size.
 - Decorative hero layers must not intercept links, controls, or homepage board dragging, drawing, and text entry. Keep dot movement bounded by its shared source constant, retain its viewport anchor, and stop animation when settled, offscreen, or hidden. Respect reduced-motion and touch input.
 
 - The Home logo artwork intentionally spins on hover as a special brand interaction. Preserve that exception while honoring reduced motion; keep the surrounding button and other navigation items stable.

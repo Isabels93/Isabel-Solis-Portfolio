@@ -10,6 +10,8 @@ export type CaseStudy = {
   blurb: string
   thumb: string
   video: string
+  /** Smaller animated WebP for browsers that support it; GIF remains a fallback. */
+  previewWebp?: string
   /** Larger animation for case-study media; cards keep the lighter preview. */
   caseStudyVideo?: string
   /** Native video ratio reserves the correct frame before playback starts. */
@@ -41,6 +43,7 @@ export const caseStudies: CaseStudy[] = [
     blurb: 'The design and implementation of my portfolio’s AI guide, connecting a clear conversational role with public evidence, follow-up context, and a bounded Cloudflare backend.',
     thumb: './assets/ai-cases/ask-ollie-poster.webp',
     video: './assets/ai-cases/ask-ollie-conversation.gif',
+    previewWebp: './assets/ai-cases/ask-ollie-card-1280.webp',
     caseStudyVideo: './assets/ai-cases/ask-ollie-conversation.webp',
     previewAspectRatio: '1280 / 800',
     category: 'artificial-intelligence',

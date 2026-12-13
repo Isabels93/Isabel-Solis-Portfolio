@@ -1160,6 +1160,29 @@ test('the shared Google tag initializes once and stays mounted across client nav
   assert.deepEqual(errors, [])
 })
 
+test('Ollie animations use smaller WebP downloads and respect reduced motion', { timeout: 30_000 }, async t => {
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const { page, errors } = await session(t, { reducedMotion })
+    const requests = new Set()
+    page.on('request', request => requests.add(new URL(request.url()).pathname))
+    await page.goto(base + '/portfolio/artificial-intelligence/', { waitUntil: 'networkidle' })
+    const preview = page.locator('[data-portfolio-project="ask-ollie"] picture img')
+    await preview.evaluate(image => image.decode())
+    assert.ok((await preview.evaluate(image => image.currentSrc)).endsWith(reducedMotion === 'reduce' ? 'ask-ollie-poster.webp' : 'ask-ollie-card-1280.webp'))
+    assert.equal(requests.has('/assets/ai-cases/ask-ollie-conversation.gif'), false)
+    await openOllie(page)
+    const avatar = page.locator('.ollie-panel-avatar img')
+    await avatar.evaluate(image => image.decode())
+    assert.ok((await avatar.evaluate(image => image.currentSrc)).endsWith(reducedMotion === 'reduce' ? 'ollie-nav.webp' : 'ollie-ai-avatar-192.webp'))
+    assert.equal(requests.has('/assets/ollie-ai-avatar.gif'), false)
+    await page.goto(base + '/portfolio/', { waitUntil: 'networkidle' })
+    const offscreen = page.locator('[data-portfolio-project="webmd-pharma-app"] video')
+    assert.equal(await offscreen.getAttribute('poster'), null)
+    assert.equal(await offscreen.locator('source').getAttribute('src'), null)
+    assert.deepEqual(errors, [])
+  }
+})
+
 test('shared video previews and posters cover their frames across case studies and listings', { timeout: 60_000 }, async t => {
   const { page, errors } = await session(t)
   const paths = ['/portfolio/', '/portfolio/design-systems/', '/portfolio/webmd-search/', '/portfolio/sf-standard/', '/portfolio/webmd-care/', '/portfolio/my-garage/', '/journal/', '/about/']

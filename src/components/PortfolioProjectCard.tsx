@@ -12,7 +12,10 @@ export default function PortfolioProjectCard({ project }: { project: CaseStudy }
   const external = /^https?:/.test(project.to)
   return <article className="portfolio-project-card group" data-portfolio-project={project.slug}>
     <div className="portfolio-project-media" style={{ aspectRatio: project.previewAspectRatio }}>
-      {project.video ? <AutoplayVideo src={project.video} poster={project.thumb} label={`${project.title} preview`} className="absolute inset-0 size-full object-cover" /> : <img src={project.thumb} alt={`${project.title}: overview of the approach`} width="1280" height="800" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
+      {project.video ? <>
+        {!project.previewWebp && <img src={project.thumb} alt="" width="1280" height="800" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
+        <AutoplayVideo deferPoster src={project.video} animatedImageWebp={project.previewWebp} poster={project.thumb} label={`${project.title} preview`} className="absolute inset-0 size-full object-cover" />
+      </> : <img src={project.thumb} alt={`${project.title}: overview of the approach`} width="1280" height="800" loading="lazy" decoding="async" className="absolute inset-0 size-full object-cover" />}
     </div>
     <div className="portfolio-project-copy">
       <p className="portfolio-project-eyebrow">{project.title}</p>

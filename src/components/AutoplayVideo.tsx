@@ -7,13 +7,14 @@ type AutoplayVideoProps = {
   label: string
   playWhenVisible?: boolean
   deferPoster?: boolean
+  animatedImageWebp?: string
 }
 
 /**
  * Muted inline playback is required by browsers for reliable autoplay.
  * Calling play again after mount also covers pages restored from the browser cache.
  */
-export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = true, deferPoster = false }: AutoplayVideoProps) {
+export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = true, deferPoster = false, animatedImageWebp }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [posterReady, setPosterReady] = useState(!deferPoster)
   const isAnimatedImage = /\.(?:gif|webp)(?:$|\?)/i.test(src)
@@ -127,6 +128,7 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
   if (isAnimatedImage) {
     return <picture>
       {poster && <source media="(prefers-reduced-motion: reduce)" srcSet={poster} />}
+      {animatedImageWebp && <source type="image/webp" srcSet={animatedImageWebp} />}
       <img loading="lazy" decoding="async" src={src} alt={label} className={`${className} video-preview-fill`.trim()} />
     </picture>
   }
