@@ -64,8 +64,8 @@ export function Tag({ children }: { children: ReactNode }) {
 
 export function CircleArrow({ className = '' }: { className?: string }) {
   return (
-    <span className={`flex size-[2.625rem] shrink-0 items-center justify-center rounded-detail bg-[#e9dbec] p-[0.8125rem] transition-all duration-300 group-hover:rotate-[45deg] group-hover:bg-[#4a3aff] ${className}`}>
-      <img alt="" src="./assets/42be1.svg" className="block size-[1rem] transition-[filter] duration-300 group-hover:invert" />
+    <span className={`site-card-arrow flex size-11 shrink-0 items-center justify-center rounded-detail border border-[#d6d2e0] bg-[#f3f5fd] p-3 group-hover:bg-[#4a3aff] ${className}`}>
+      <img alt="" src="./assets/42be1.svg" className="block size-[1rem] transition-[filter] duration-[180ms] group-hover:invert" />
     </span>
   )
 }

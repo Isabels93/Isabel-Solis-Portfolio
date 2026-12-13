@@ -45,6 +45,11 @@ The site uses React, TypeScript, Vite, Tailwind CSS, and authored CSS. GitHub Pa
 - Preserve readable prerendered content, visible focus states, reduced-motion behavior, and usable error states. Keep media dimensions reserved and use established visibility-aware loading patterns.
 - Decorative hero layers must not intercept links, controls, or homepage board dragging, drawing, and text entry. Keep dot movement bounded by its shared source constant, retain its viewport anchor, and stop animation when settled, offscreen, or hidden. Respect reduced-motion and touch input.
 
+- Preserve the original top-navigation selected states: the surrounding outline on desktop and surrounding shadow on mobile. Do not introduce a selected underline or bottom border. Back to top and the homepage quote chevrons use the primary filled icon style.
+- Shared site controls opt into `.site-button`, `.site-icon-control`, `.site-nav-control`, `.site-pagination-button`, or `.site-choice`, using the `--control-*` tokens in `src/index.css`. Scope new control rules explicitly; see `docs/button-consistency-audit.md`.
+- The homepage drawing/post-it toolbar is an intentional FigJam-style interface. Preserve its appearance, sizing, colors, interaction states, and behavior during UI consistency work; exclude it from shared button rules and broad overrides.
+- Ask Ollie intentionally has a distinct UI. Preserve its current plum surfaces, lavender accents, purple user messages, text colors, chrome avatar, and pulse colors. Sizing, spacing, and interaction-state refinements may be made within that design; keep New chat container-free.
+
 ## Validation
 
 Use checks appropriate to the change. For code, routes, or content, build public output before running static checks:

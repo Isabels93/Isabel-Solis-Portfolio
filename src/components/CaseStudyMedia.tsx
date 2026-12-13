@@ -126,7 +126,7 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
         type="button"
         aria-label="Close image viewer"
         onClick={onClose}
-        className="site-button site-button--icon site-button--large-icon absolute top-4 right-4 z-[102] size-12 shadow-lg md:top-6 md:right-6"
+        className="site-icon-control site-button--large-icon absolute top-4 right-4 z-[102] size-12 shadow-lg md:top-6 md:right-6"
       >
         ×
       </button>
@@ -162,7 +162,7 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
           aria-label="Zoom out"
           disabled={zoom <= MIN_ZOOM}
           onClick={() => changeZoom(zoom - ZOOM_STEP)}
-          className="site-button site-button--icon site-button--large-icon size-11"
+          className="site-icon-control site-button--large-icon size-11"
         >
           −
         </button>
@@ -170,7 +170,7 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
           type="button"
           aria-label="Reset zoom"
           onClick={() => changeZoom(1)}
-          className="site-button site-button--compact h-11 min-w-[4.5rem]"
+          className="site-button site-button--secondary site-button--compact h-11 min-w-[4.5rem]"
         >
           {Math.round(zoom * 100)}%
         </button>
@@ -179,7 +179,7 @@ function ImageLightbox({ image, onClose }: { image: ActiveImage; onClose: () => 
           aria-label="Zoom in"
           disabled={zoom >= MAX_ZOOM}
           onClick={() => changeZoom(zoom + ZOOM_STEP)}
-          className="site-button site-button--icon site-button--large-icon size-11"
+          className="site-icon-control site-button--large-icon size-11"
         >
           +
         </button>

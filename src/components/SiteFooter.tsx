@@ -9,7 +9,7 @@ export const SOCIAL = {
 
 export function SocialButtons({ className = '' }: { className?: string }) {
   const base =
-    'flex size-[2.625rem] shrink-0 items-center justify-center rounded-detail border border-solid border-[#ebebeb] bg-white p-3 transition-all duration-300 hover:-translate-y-1 hover:scale-110 hover:shadow-[0_0.5rem_1rem_rgba(0,0,0,0.18)]'
+    'site-icon-control'
   return (
     <div className={`flex items-center gap-[0.875rem] ${className}`}>
       <a href={SOCIAL.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className={base}>

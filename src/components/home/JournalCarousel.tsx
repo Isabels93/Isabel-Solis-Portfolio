@@ -32,7 +32,7 @@ export default function JournalCarousel() {
   }
 
   const arrowBtn =
-    'site-button site-button--icon size-[2.625rem]'
+    'site-icon-control'
 
   return (
     <section className="section-shell flex w-full flex-col items-start bg-white">

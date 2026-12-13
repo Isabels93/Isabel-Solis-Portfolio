@@ -61,7 +61,7 @@ export default function SiteNav(_props: SiteNavProps) {
     }
   }, [open])
 
-  const pillBase = "flex items-center justify-center rounded-detail border-4 border-solid border-white p-3 text-center font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[1rem] whitespace-nowrap capitalize transition-all duration-300"
+  const pillBase = "site-nav-control flex items-center justify-center rounded-detail border-4 border-solid border-white p-3 text-center font-['Hanken_Grotesk:Regular'] text-[1rem] leading-[1rem] whitespace-nowrap capitalize"
 
   return (
     <nav
@@ -80,9 +80,9 @@ export default function SiteNav(_props: SiteNavProps) {
           window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
           window.location.reload()
         }}
-        className="group flex h-[3.1875rem] w-[3.3125rem] shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] p-3 transition-transform duration-300 hover:rotate-[-6deg] hover:scale-105"
+        className="site-nav-control group flex h-[3.1875rem] w-[3.3125rem] shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] p-3"
       >
-        <img alt="" src="./assets/c4a6c.svg" className="block h-[1.534125rem] w-[1.5rem] transition-transform duration-500 group-hover:rotate-[360deg]" />
+        <img alt="" src="./assets/c4a6c.svg" className="block h-[1.534125rem] w-[1.5rem]" />
       </Link>
 
       {/* Desktop pills */}
@@ -94,7 +94,7 @@ export default function SiteNav(_props: SiteNavProps) {
               key={p.to}
               to={p.to}
               aria-current={active ? 'page' : undefined}
-              className={`${pillBase} w-[8.75rem] max-w-[8.75rem] hover:-translate-y-[0.1875rem] hover:scale-[1.04] hover:shadow-[0_0.5rem_1.125rem_rgba(0,0,0,0.12)] active:scale-95 ${p.cls}`}
+              className={`${pillBase} w-[8.75rem] max-w-[8.75rem] ${p.cls}`}
             >
               {p.label}
             </Link>
@@ -110,7 +110,7 @@ export default function SiteNav(_props: SiteNavProps) {
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((o) => !o)}
-        className="site-nav-toggle relative flex size-12 shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] transition-transform duration-300 active:scale-90 page-nav:hidden"
+        className="site-nav-toggle site-nav-control relative flex size-12 shrink-0 items-center justify-center rounded-detail border-4 border-solid border-white bg-[#f5f5f5] page-nav:hidden"
       >
         <span className="sr-only">Menu</span>
         <span aria-hidden className="relative block h-[0.875rem] w-[1.25rem]">

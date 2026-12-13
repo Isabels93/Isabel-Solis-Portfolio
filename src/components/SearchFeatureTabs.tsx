@@ -47,9 +47,7 @@ export default function SearchFeatureTabs() {
             aria-controls={`search-feature-panel-${t.id}`}
             type="button"
             onClick={() => setActive(i)}
-            className={`flex shrink-0 items-center justify-center gap-3 rounded-detail px-3 py-[0.375rem] transition-all duration-300 hover:-translate-y-0.5 ${
-              i === active ? 'bg-[#4a3aff] text-white shadow-[0_0.5rem_1.125rem_rgba(74,58,255,0.3)]' : 'bg-[#f5f5f5] text-black hover:bg-[#ebebeb]'
-            }`}
+            className="site-choice flex shrink-0 items-center justify-center gap-3"
           >
             <span>{t.emoji}</span>
             <span>{t.label}</span>
@@ -76,7 +74,8 @@ export default function SearchFeatureTabs() {
             type="button"
             aria-label={`Show ${t.label}`}
             onClick={() => setActive(i)}
-            className={`h-[0.5rem] rounded-detail transition-all duration-300 ${i === active ? 'w-[2rem] bg-[#4a3aff]' : 'w-[0.5rem] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
+            aria-current={i === active ? 'true' : undefined}
+            className="site-pagination-button"
           />
         ))}
       </div>

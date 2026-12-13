@@ -71,6 +71,14 @@
   --figjam-cursor: url('/assets/figjam-cursor.svg') 1 1;
   --control-border: 1px solid #757575;
   --action-color: #4a3aff;
+  --control-radius: 0.75rem;
+  --control-target: 2.75rem;
+  --control-duration: 180ms;
+  --control-easing: ease;
+  --control-focus: 0.125rem solid var(--action-color);
+  --control-focus-offset: 0.1875rem;
+  --control-tint: #f3f5fd;
+  --control-edge: #d6d2e0;
 }
 
 @container site-page (min-width: 768px) {
@@ -325,7 +333,7 @@
   font-size: 1rem;
   line-height: 1.5;
   white-space: nowrap;
-  transition: color 180ms, background-color 180ms;
+  transition: color var(--control-duration) var(--control-easing), background-color var(--control-duration) var(--control-easing), border-color var(--control-duration) var(--control-easing);
 }
 
 .portfolio-category-tab:hover {
@@ -343,7 +351,7 @@
 }
 
 .portfolio-category-tab:focus-visible {
-  outline: 0.125rem solid var(--action-color);
+  outline: var(--control-focus);
   outline-offset: -0.375rem;
 }
 
@@ -644,8 +652,8 @@
 }
 
 .site-nav-links a:focus-visible {
-  outline: 0.1875rem solid var(--action-color);
-  outline-offset: 0.25rem;
+  outline: var(--control-focus);
+  outline-offset: var(--control-focus-offset);
 }
 
 @media (any-pointer: fine) {
@@ -712,16 +720,20 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.875rem;
-  border-radius: var(--detail-radius);
+  min-height: 3rem;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--control-radius);
   background: var(--action-color);
   color: #fff;
-  font: 600 1rem / normal 'Hanken Grotesk:SemiBold', system-ui, sans-serif;
+  font: 600 1rem / 1.5 'Hanken Grotesk:SemiBold', system-ui, sans-serif;
   text-align: center;
-  transition: background-color 200ms ease, box-shadow 200ms ease;
+  transition: background-color var(--control-duration) var(--control-easing), color var(--control-duration) var(--control-easing), border-color var(--control-duration) var(--control-easing), box-shadow var(--control-duration) var(--control-easing);
 }
 
 .site-button--icon {
+  min-width: var(--control-target);
+  min-height: var(--control-target);
   padding: 0;
 }
 
@@ -736,8 +748,8 @@
   z-index: 30;
   right: calc(var(--ollie-docked-width, 0px) + max(1rem, env(safe-area-inset-right)));
   bottom: max(1rem, env(safe-area-inset-bottom));
-  width: 3.25rem;
-  height: 3.25rem;
+  width: var(--control-target);
+  height: var(--control-target);
   box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.18);
   animation: entrance-fade 180ms ease-out;
 }
@@ -761,6 +773,7 @@
 }
 
 .site-button--compact {
+  min-height: var(--control-target);
   padding: 0.5rem 0.75rem;
 }
 
@@ -792,8 +805,88 @@
 
 .site-button:focus-visible,
 .site-field:focus-visible {
-  outline: 2px solid var(--action-color);
-  outline-offset: 3px;
+  outline: var(--control-focus);
+  outline-offset: var(--control-focus-offset);
+}
+
+
+/* Site controls are opt-in. The FigJam toolbar has its own intentional UI. */
+.site-card-arrow,
+.site-icon-control,
+.site-nav-control,
+.site-pagination-button,
+.site-choice {
+  touch-action: manipulation;
+  transition: background-color var(--control-duration) var(--control-easing), color var(--control-duration) var(--control-easing), border-color var(--control-duration) var(--control-easing), box-shadow var(--control-duration) var(--control-easing);
+}
+.site-icon-control {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-target);
+  height: var(--control-target);
+  padding: 0.625rem;
+  border: 1px solid var(--control-edge);
+  border-radius: var(--control-radius);
+  background: #fff;
+  color: var(--action-color);
+}
+.site-icon-control :is(svg,img) { width: 1.25rem; height: 1.25rem; object-fit: contain; }
+.site-nav-control { min-height: var(--control-target); border-radius: var(--control-radius); }
+.testimonial-controls { display: flex; flex-wrap: wrap; width: 100%; align-items: center; justify-content: flex-end; gap: 0.5rem; }
+.testimonial-dots { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
+@container site-page (width < 640px) {
+  .testimonial-controls { justify-content: center; }
+  .testimonial-dots { order: -1; width: 100%; }
+}
+.site-pagination-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--control-target);
+  height: var(--control-target);
+  border-radius: var(--control-radius);
+  color: var(--action-color);
+  background: transparent;
+}
+.site-pagination-button::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #b8b5c3;
+  transition: width var(--control-duration) var(--control-easing), background-color var(--control-duration) var(--control-easing);
+}
+.site-pagination-button[aria-current='true']::before { width: 1.5rem; background: var(--action-color); }
+.site-choice { min-height: var(--control-target); border: 1px solid var(--control-edge); border-radius: var(--control-radius); padding: 0.5rem 0.75rem; background: var(--control-tint); color: var(--site-body-text); }
+.site-choice[aria-selected='true'] { border-color: var(--action-color); background: var(--action-color); color: #fff; }
+@media (hover: hover) {
+  .site-icon-control:not(:disabled):hover,
+  .site-pagination-button:hover,
+  .site-choice:not([aria-selected='true']):hover { background: var(--control-tint); border-color: var(--action-color); }
+  .site-nav--unified .site-nav-control:hover { background-color: #e6e4fa; }
+}
+.site-button:not(:disabled):active,
+.site-icon-control:not(:disabled):active,
+.site-nav-control:active,
+.site-choice:active,
+.site-pagination-button:active { box-shadow: inset 0 0 0 2px currentColor; }
+.site-icon-control:disabled { opacity: .45; cursor: not-allowed; }
+.site-icon-control:focus-visible,
+.site-nav-control:focus-visible,
+.site-pagination-button:focus-visible,
+.site-choice:focus-visible { outline: var(--control-focus); outline-offset: var(--control-focus-offset); }
+@media (prefers-reduced-motion: reduce) {
+  .site-button,.site-card-arrow,.site-card-arrow img,.site-icon-control,.site-nav-control,.site-pagination-button,.site-pagination-button::before,.site-choice,.journal-article-arrow,.journal-article-arrow img { transition: none; }
+}
+
+
+@media (forced-colors: active) {
+  .site-pagination-button::before { forced-color-adjust: none; background: GrayText; }
+  .site-pagination-button[aria-current='true']::before { background: Highlight; }
+  .site-choice[aria-selected='true'] { border-style: double; border-width: 3px; }
 }
 
 .site-field {
@@ -1065,9 +1158,8 @@
 
 .journal-article-arrow {
   transition:
-    transform 300ms ease,
-    background-color 300ms ease,
-    box-shadow 300ms ease;
+    background-color var(--control-duration) var(--control-easing),
+    box-shadow var(--control-duration) var(--control-easing);
 }
 
 @media (hover: hover) {
@@ -1084,7 +1176,6 @@
 
   .journal-article-card:hover .journal-article-arrow,
   .journal-article-arrow:hover {
-    transform: rotate(45deg);
     background: #4a3aff;
     box-shadow: var(--site-hover-shadow);
   }
@@ -1097,13 +1188,12 @@
 
 .journal-article-card:focus-visible,
 .journal-social-card:focus-visible {
-  outline: 3px solid rgba(74, 58, 255, 0.35);
-  outline-offset: 3px;
+  outline: var(--control-focus);
+  outline-offset: var(--control-focus-offset);
 }
 
 .journal-article-card:focus-visible .journal-article-arrow,
 .journal-article-arrow:focus-visible {
-  transform: rotate(45deg);
   background: #4a3aff;
   box-shadow: var(--site-hover-shadow);
 }

@@ -50,23 +50,24 @@ export default function Testimonials() {
             </div>
           </div>
         </div>
-        <div className="flex items-center justify-center gap-4">
+        <div className="testimonial-controls">
           <button
             type="button"
             aria-label="Previous testimonial"
             onClick={() => go(index - 1, -1)}
-            className="site-button site-button--icon size-[2.625rem]"
+            className="site-button site-button--icon size-11"
           >
-            <img alt="" src="./assets/fae32.svg" className="block h-[0.75rem] w-[0.9426875rem]" />
+            <img alt="" src="./assets/fae32.svg" className="block size-5 object-contain" />
           </button>
-          <div className="flex items-start gap-2">
+          <div className="testimonial-dots">
             {testimonials.map((p, i) => (
               <button
                 key={p.name}
                 type="button"
                 aria-label={`Show testimonial from ${p.name}`}
                 onClick={() => go(i)}
-                className={`h-[0.5rem] rounded-detail transition-all duration-500 ${i === index ? 'w-[2rem] bg-[#4a3aff]' : 'w-[0.5rem] bg-[rgba(0,0,0,0.2)] hover:bg-[rgba(0,0,0,0.4)]'}`}
+                aria-current={i === index ? 'true' : undefined}
+                className="site-pagination-button"
               />
             ))}
           </div>
@@ -74,9 +75,9 @@ export default function Testimonials() {
             type="button"
             aria-label="Next testimonial"
             onClick={() => go(index + 1, 1)}
-            className="site-button site-button--icon size-[2.625rem]"
+            className="site-button site-button--icon size-11"
           >
-            <img alt="" src="./assets/0515d.svg" className="block h-[0.75rem] w-[0.9426875rem]" />
+            <img alt="" src="./assets/0515d.svg" className="block size-5 object-contain" />
           </button>
         </div>
       </div>

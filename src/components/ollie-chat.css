@@ -28,8 +28,8 @@
 .ollie-layout--open { --ollie-docked-width: clamp(340px,var(--ollie-requested-width),min(760px,52vw,calc(100vw - 420px))); }
 #ollie-page-content { container: site-page / inline-size; width: calc(100% - var(--ollie-docked-width)); min-width: 0; }
 @media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) { .ollie-layout--open { --ollie-docked-width: 0px; } }
-.ollie-launcher { position: fixed; z-index: 45; right: max(1rem,env(safe-area-inset-right)); bottom: calc(5rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; border: 1px solid #77618f; border-radius: 999px; background: #281d3b; color: #f8f2ff; box-shadow: 0 4px 24px #27203d20; padding: 10px 16px 10px 10px; font-size: 16px; font-weight: 600; transition: box-shadow 160ms ease, transform 160ms ease; }
-.ollie-launcher:hover { transform: translateY(-2px); box-shadow: 0 6px 28px #4a3aff30; }
+.ollie-launcher { position: fixed; z-index: 45; right: max(1rem,env(safe-area-inset-right)); bottom: calc(5rem + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 10px; border: 1px solid #77618f; border-radius: 999px; background: #281d3b; color: #f8f2ff; box-shadow: 0 4px 24px #27203d20; padding: 10px 16px 10px 10px; font-size: 16px; font-weight: 600; transition: box-shadow var(--control-duration) var(--control-easing); }
+.ollie-launcher:hover { box-shadow: 0 6px 28px #4a3aff30; }
 .ollie-launcher img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
 .ollie-panel { position: fixed; inset-block: 0; inset-inline-end: 0; z-index: 80; display: flex; flex-direction: column; height: 100dvh; max-height: 100dvh; max-width: 100vw; min-width: 0; font-size: 16px; line-height: 1.5; color: var(--ollie-ink); background-color: var(--ollie-base); background-image: linear-gradient(155deg, #302044 0%, #211a35 52%, #19213a 100%); border-inline-start: 1px solid var(--ollie-border); box-shadow: -12px 0 48px #170f3438; color-scheme: dark; isolation: isolate; }
 .ollie-panel--loading { width: var(--ollie-docked-width); padding: 24px; gap: 24px; }
@@ -43,11 +43,11 @@
 .ollie-panel-header > div { min-width: 0; flex: 1; }
 .ollie-panel-header h2 { font-size: 1.25em; line-height: 1.3; font-weight: 600; }
 .ollie-panel-header p { margin-top: 3px; font-size: .8125em; color: var(--ollie-muted); }
-.ollie-icon-button { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--ollie-border); background: var(--ollie-surface); color: var(--ollie-ink); }
-.ollie-icon-button:hover { background: var(--ollie-elevated); }
+.ollie-icon-button { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--ollie-border); background: var(--ollie-surface); color: var(--ollie-ink); }
+.ollie-icon-button:hover:not(:disabled) { background: var(--ollie-elevated); }
 .ollie-context { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 24px; background: var(--ollie-context-surface); border-bottom: 1px solid var(--ollie-border); color: var(--ollie-muted); font-size: .75em; }
 .ollie-context > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ollie-new-chat { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--ollie-accent); cursor: pointer; transition: color 160ms ease; }
+.ollie-new-chat { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: var(--ollie-accent); cursor: pointer; transition: color var(--control-duration) var(--control-easing); }
 .ollie-new-chat svg { transition: transform 180ms ease, filter 180ms ease; }
 .ollie-new-chat:is(:hover,:focus-visible) { color: var(--ollie-ink); }
 .ollie-new-chat:is(:hover,:focus-visible) svg { transform: translateY(-2px) scale(1.08); filter: drop-shadow(0 0 5px rgb(212 189 255 / 45%)); }
@@ -63,7 +63,7 @@
 .ollie-thinking { color: var(--ollie-muted); font-size: .8125em; }
 .ollie-suggestions { display: flex; flex-direction: column; flex-shrink: 0; gap: 8px; padding: 0 24px 16px; }
 .ollie-suggestions button { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; text-align: start; background: var(--ollie-surface); color: var(--ollie-ink); border: 1px solid var(--ollie-border); border-radius: 10px; font-size: .8125em; }
-.ollie-suggestions button:hover { background: var(--ollie-elevated); border-color: var(--ollie-accent); }
+.ollie-suggestions button:hover:not(:disabled) { background: var(--ollie-elevated); border-color: var(--ollie-accent); }
 .ollie-composer-area { flex-shrink: 0; padding: 16px 24px max(16px,env(safe-area-inset-bottom)); border-top: 1px solid var(--ollie-border); }
 .ollie-composer { display: flex; align-items: flex-end; gap: 10px; padding: 10px; border: 2px solid #a58ac5; border-radius: 14px; background: var(--ollie-field); box-shadow: 0 3px 16px #0f092930; transition: border-color 160ms ease, box-shadow 160ms ease; }
 .ollie-composer:hover { border-color: var(--ollie-accent); }
@@ -71,7 +71,12 @@
 .ollie-composer textarea { min-width: 0; flex: 1; height: 64px; max-height: 120px; resize: none; padding: 4px; border: 0; background: transparent; color: var(--ollie-ink); font-size: 16px; line-height: 1.5; outline: none; }
 .ollie-composer textarea::placeholder { color: var(--ollie-placeholder); opacity: 1; }
 .ollie-composer textarea:focus-visible { outline: none; }
-.ollie-send { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; color: var(--ollie-action-ink); background: var(--ollie-action); }
+.ollie-send { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; color: var(--ollie-action-ink); background: var(--ollie-action); }
+/* Share feedback timing, while retaining Ollie's own surfaces and color tokens. */
+.ollie-icon-button,.ollie-send,.ollie-suggestions button { transition: background-color var(--control-duration) var(--control-easing), color var(--control-duration) var(--control-easing), border-color var(--control-duration) var(--control-easing), box-shadow var(--control-duration) var(--control-easing); }
+.ollie-suggestions button { min-height: 44px; }
+.ollie-icon-button:not(:disabled):active,.ollie-send:not(:disabled):active,.ollie-suggestions button:not(:disabled):active { box-shadow: inset 0 0 0 2px var(--ollie-accent); }
+.ollie-suggestions button:disabled,.ollie-icon-button:disabled { opacity: .45; cursor: not-allowed; }
 .ollie-send:disabled { background: var(--ollie-disabled); color: var(--ollie-disabled-ink); cursor: default; }
 .ollie-footnote { margin-top: 10px; font-size: .6875em; line-height: 1.6; color: var(--ollie-muted); }
 .ollie-error { font-size: .8125em; line-height: 1.6; margin-bottom: 12px; color: var(--ollie-error); }
@@ -92,7 +97,7 @@
   .ollie-suggestions { padding-inline: 20px; }
 }
 @media (max-height: 620px) { .ollie-suggestions { max-height: 100px; overflow-y: auto; } .ollie-panel-header { padding-block: 10px; } .ollie-context { padding-block: 4px; } .ollie-composer textarea { height: 44px; } .ollie-chat-log { padding-block: 12px; } }
-@media (prefers-reduced-motion: reduce) { .ollie-launcher,.ollie-resize-handle span,.ollie-composer { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .ollie-launcher,.ollie-resize-handle span,.ollie-composer,.ollie-icon-button,.ollie-send,.ollie-suggestions button { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .ollie-new-chat,.ollie-new-chat svg { transition: none; } .ollie-new-chat:is(:hover,:focus-visible,:active) svg { transform: none; } }
 
 .ollie-panel--compact .ollie-suggestions { max-height: 85px; overflow-y: auto; }
