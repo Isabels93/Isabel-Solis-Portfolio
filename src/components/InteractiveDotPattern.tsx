@@ -6,13 +6,13 @@ const MAX_SHIFT = 3.5 // CSS pixels, independent of display pixel density.
 const REACH = 160
 type Dot = { x: number; y: number; dx: number; dy: number; vx: number; vy: number; glass: number }
 
-/** Decorative viewport-anchored dots; pointer events stay with the whiteboard. */
+/** Shared decorative viewport-anchored dots; hero controls keep pointer events. */
 export default function InteractiveDotPattern() {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
     const canvas = ref.current
-    const board = canvas?.parentElement
+    const board = canvas?.parentElement?.parentElement
     const ctx = canvas?.getContext('2d')
     if (!canvas || !board || !ctx || typeof ResizeObserver === 'undefined' || typeof IntersectionObserver === 'undefined') return
 
@@ -177,5 +177,7 @@ export default function InteractiveDotPattern() {
     }
   }, [])
 
-  return <canvas ref={ref} aria-hidden="true" className="home-dot-pattern pointer-events-none absolute inset-0 size-full" />
+  return <div aria-hidden="true" className="interactive-dot-pattern pointer-events-none absolute inset-0 overflow-hidden" style={{ borderRadius: 'inherit' }}>
+    <canvas ref={ref} className="interactive-dot-canvas absolute inset-0 size-full" />
+  </div>
 }

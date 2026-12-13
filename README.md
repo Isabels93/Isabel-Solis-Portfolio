@@ -128,6 +128,8 @@ These examples assume the browser's default font size is 16px; user font prefere
 
 Entrance motion is shared by `PageEntrance`, `Reveal`, and `src/lib/entrance.ts`. Navigation fades in without moving; hero elements follow with a short stagger, and content groups reveal once on entering the viewport. Keep motion in `src/index.css` rather than adding page-specific effects. Content remains visible if JavaScript or observers are unavailable, and entrance effects are disabled for reduced motion and focused controls.
 
+Patterned page heroes share `src/components/InteractiveDotPattern.tsx`, including the homepage, `DotBackground` headers, and the older case-study headers. It preserves the gray grid and viewport anchor, with a bounded pointer response and a CSS fallback. Keep its motion settings shared across pages, preserve reduced-motion and touch behavior, and leave the layer transparent to pointer events so navigation and page controls remain usable.
+
 ## Editing content
 
 | Content | Source |

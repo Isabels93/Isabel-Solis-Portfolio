@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react'
 import { Link } from '../lib/router'
+import InteractiveDotPattern from './InteractiveDotPattern'
 
 /** Dot-grid hero background used behind every page header. */
 export function DotBackground({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`relative overflow-clip bg-white ${className}`}>
-      <img alt="" src="./assets/optimized/8459f.webp" className="pointer-events-none absolute inset-0 size-full object-cover opacity-80" />
+    <div className={`dot-pattern-hero relative overflow-clip bg-white ${className}`}>
+      <InteractiveDotPattern />
       {children}
     </div>
   )

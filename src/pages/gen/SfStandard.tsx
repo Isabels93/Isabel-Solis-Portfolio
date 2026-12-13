@@ -1,3 +1,4 @@
+import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
 import domainTransfer from '../../data/case-domain-transfer/sf-standard.json'
 import CaseStudyHeading from '../../components/CaseStudyHeading'
@@ -8,7 +9,6 @@ import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
-const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 const imgImages = `${assetPathPrefix}/268b2.png`;
 const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/optimized/e60d2.webp`;
 const imgImageWebMdSearchFinalExperience1 = `${assetPathPrefix}/b5441.png`;
@@ -16,11 +16,8 @@ const imgImageWebMdSearchFinalExperience1 = `${assetPathPrefix}/b5441.png`;
 export default function SfStandard() {
   return (
     <div className="bg-white content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
-        <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <div className="absolute bg-white inset-0" />
-          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
-        </div>
+      <div className="dot-pattern-hero content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
+        <InteractiveDotPattern />
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
           <div className="case-hero-copy flex min-w-0 flex-col items-start">

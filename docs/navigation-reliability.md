@@ -26,9 +26,13 @@ The changes follow React's guidance on [keeping existing content visible during 
 
 ## Validation
 
+Initial page loading also resolves the requested page module before attaching React to the existing document. Previously, a delayed initial module could expose the full-page Suspense fallback during startup, even though the HTML already contained the page. The browser now uses the same resolved initial component as prerendering and keeps the original document visible during the wait. Routes sharing that initial page template continue to reuse it, including portfolio category changes.
+
+Startup uses the shared bounded loader, so its timeout and one-refresh recovery still apply. If the initial module fails and automatic recovery is unavailable, the existing error boundary is mounted as a client-rendered recovery view rather than trying to hydrate mismatched error content over the original page. Browser regressions cover delayed cold loads for the homepage, About, and a portfolio category, preservation of the original heading node, and initial failure with blocked storage.
+
 Run a public build, then `pnpm check` and `pnpm check:navigation`. The browser suite starts a separate local production preview. Network interception reproduces slow and failed module requests without changing production or adding test-only application behavior.
 
-The ten scenarios cover delayed imports, missing deployment chunks with query/fragment preservation, persistent failures and manual recovery, blocked session storage, offline navigation, a stalled request reaching the loading deadline, a rendering exception, rapid changes of destination, failure of an abandoned request, and existing portfolio-scroll/About-anchor behavior.
+The scenarios cover delayed imports, missing deployment chunks with query/fragment preservation, persistent failures and manual recovery, blocked session storage, offline navigation, a stalled request reaching the loading deadline, a rendering exception, rapid changes of destination, failure of an abandoned request, and existing portfolio-scroll/About-anchor behavior.
 
 The production workflow runs the browser suite before publishing. Playwright is a development-only dependency; its browser automation code is not included in the public application bundle.
 

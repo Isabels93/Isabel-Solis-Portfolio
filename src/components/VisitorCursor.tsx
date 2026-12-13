@@ -91,5 +91,5 @@ export default function VisitorCursor() {
     }
   }, [])
 
-  return <span ref={ref} data-visitor-cursor="" aria-hidden="true" className="visitor-cursor-label">Visitor</span>
+  return <span ref={ref} data-visitor-cursor="" aria-hidden="true" className="visitor-cursor-label">Me</span>
 }

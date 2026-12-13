@@ -1,3 +1,4 @@
+import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import SiteNav from '../../components/SiteNav'
 import { Link } from '../../lib/router'
 import SiteFooter from '../../components/SiteFooter'
@@ -6,7 +7,6 @@ import { SiteCopyright } from '../../components/SiteFooter'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 const img = `${assetPathPrefix}/7e284.png`;
 const imgSocialIcons = `${assetPathPrefix}/71f35.svg`;
 const imgSocialIcons1 = `${assetPathPrefix}/af402.svg`;
@@ -46,11 +46,8 @@ function Button({ className, type = "Circle Button" }: ButtonProps) {
 export default function Contact() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
-        <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <div className="absolute bg-white inset-0" />
-          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
-        </div>
+      <div className="dot-pattern-hero content-stretch flex flex-col items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
+        <InteractiveDotPattern />
         <div className="content-stretch flex flex-col section-gap items-center justify-center relative shrink-0 w-full">
           <SiteNav variant="hero" />
           <div className="content-stretch flex flex-col gap-[0.875rem] items-start hero-frame relative shrink-0 w-full">

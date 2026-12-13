@@ -28,7 +28,7 @@ The site uses React, TypeScript, Vite, Tailwind CSS, and authored CSS. GitHub Pa
 | Portfolio categories, ordering, cards, and destinations | `src/data/caseStudies.ts`, `src/pages/Portfolio.tsx` |
 | Case-study section anchors and cross-domain examples | `src/data/case-sections.json`, `src/data/case-domain-transfer/` |
 | AI case narratives and shared case-study layout | `src/data/ai-cases/`, `src/components/DevelopmentCaseStudy.tsx` |
-| Homepage board and interactive dot pattern | `src/components/home/` |
+| Homepage board and shared hero patterns | `src/components/home/`, `src/components/InteractiveDotPattern.tsx`, `src/components/ui.tsx` |
 | Chat UI, conversation lifecycle, and browser API client | `src/components/OllieChatPanel.tsx`, `src/components/OllieChatProvider.tsx`, `src/lib/ollie-api.ts` |
 | Worker, prompt, and persistent budget ledger | `cloudflare/ollie/` |
 | Public HTML/Markdown and knowledge generation | `scripts/prerender.mjs`, `scripts/html.mjs`, `scripts/build-ollie-knowledge.mjs` |
@@ -43,7 +43,7 @@ The site uses React, TypeScript, Vite, Tailwind CSS, and authored CSS. GitHub Pa
 - Use `.section-shell`, `.hero-frame`, and the shared width/gutter variables in `src/index.css`. Avoid independent page widths that break alignment. Use `rem` for design dimensions; use `src/lib/layout.ts` when JavaScript must match the scaled layout.
 - Account for the space remaining beside an open Ollie panel, not just the viewport width. Review narrow layouts and keyboard focus as well as wide screenshots.
 - Preserve readable prerendered content, visible focus states, reduced-motion behavior, and usable error states. Keep media dimensions reserved and use established visibility-aware loading patterns.
-- Homepage decoration must not intercept board dragging, drawing, text entry, or links. Keep dot movement bounded by its source constant, retain its viewport anchor, and stop animation when settled, offscreen, or hidden. Respect reduced-motion and touch input.
+- Decorative hero layers must not intercept links, controls, or homepage board dragging, drawing, and text entry. Keep dot movement bounded by its shared source constant, retain its viewport anchor, and stop animation when settled, offscreen, or hidden. Respect reduced-motion and touch input.
 
 ## Validation
 

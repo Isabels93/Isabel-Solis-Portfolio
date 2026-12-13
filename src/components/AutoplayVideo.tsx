@@ -16,7 +16,7 @@ type AutoplayVideoProps = {
 export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = true, deferPoster = false }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [posterReady, setPosterReady] = useState(!deferPoster)
-  const isAnimatedImage = /\.gif(?:$|\?)/i.test(src)
+  const isAnimatedImage = /\.(?:gif|webp)(?:$|\?)/i.test(src)
   const videoType = /\.(?:mp4|m4v)(?:$|\?)/i.test(src) ? 'video/mp4' : /\.webm(?:$|\?)/i.test(src) ? 'video/webm' : undefined
 
   useEffect(() => {

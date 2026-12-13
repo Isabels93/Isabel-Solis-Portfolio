@@ -1,3 +1,4 @@
+import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter, { SocialButtons } from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
@@ -9,18 +10,14 @@ import approaches from '../../data/approach-index.json'
 import toolkit from '../../data/toolkit-index.json'
 
 const assetPathPrefix = "./assets";
-const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 const imgPortrait = `${assetPathPrefix}/isabel-graduation-portrait.jpeg`;
 const imgRectangle548 = `${assetPathPrefix}/optimized/29abb.webp`;
 
 export default function AboutMe() {
   return (
     <div className="content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="flex w-full flex-col items-center gap-6 overflow-clip section-shell relative md:gap-10 lg:gap-[3.75rem]">
-        <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <div className="absolute bg-white inset-0" />
-          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
-        </div>
+      <div className="dot-pattern-hero flex w-full flex-col items-center gap-6 overflow-clip section-shell relative md:gap-10 lg:gap-[3.75rem]">
+        <InteractiveDotPattern />
         <SiteNav variant="hero" ollieMode="ask" />
         <div className="content-stretch flex flex-col items-center justify-center relative shrink-0 w-full">
           <div className="hero-frame about-hero-frame flex w-full flex-col items-start gap-[0.875rem]">

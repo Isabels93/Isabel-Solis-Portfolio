@@ -120,6 +120,43 @@ function heldRequest() {
   return { promise, release }
 }
 
+test('cold loads preserve the prerendered page while its initial module is delayed', async t => {
+  for (const [path, chunk] of [['/', /\/assets\/Home-[^/]+\.js$/], ['/about/', aboutChunk], ['/portfolio/artificial-intelligence/', /\/assets\/Portfolio-[^/]+\.js$/]]) {
+    const { page, errors } = await session(t)
+    const gate = heldRequest()
+    t.after(gate.release)
+    await page.addInitScript(() => {
+      window.__initialLoadingFallback = false
+      new MutationObserver(() => {
+        if (document.getElementById('root')?.textContent.includes('Opening this page…')) window.__initialLoadingFallback = true
+      }).observe(document, { childList: true, subtree: true })
+    })
+    await page.route(chunk, async route => { await gate.promise; await route.continue().catch(() => {}) })
+    await page.goto(base + path, { waitUntil: 'domcontentloaded' })
+    await page.evaluate(() => { window.__originalHeading = document.querySelector('h1') })
+    await page.waitForTimeout(800)
+    assert.equal(await page.locator('h1').isVisible(), true, path)
+    assert.equal(await page.evaluate(() => window.__initialLoadingFallback), false, path)
+    gate.release()
+    await page.waitForFunction(() => typeof document.querySelector('.site-nav-links a')?.onclick === 'function')
+    assert.equal(await page.evaluate(() => document.querySelector('h1') === window.__originalHeading), true, `${path}: hydrate the existing heading`)
+    assert.equal(await page.evaluate(() => window.__initialLoadingFallback), false, path)
+    assert.deepEqual(errors, [])
+  }
+})
+
+test('an initial module failure still provides recovery when automatic refresh is unavailable', async t => {
+  const { page, errors } = await session(t)
+  await page.addInitScript(() => {
+    Object.defineProperty(window, 'sessionStorage', { get() { throw new Error('Storage blocked') } })
+  })
+  await page.route(aboutChunk, route => route.abort('failed'))
+  await page.goto(base + '/about/', { waitUntil: 'domcontentloaded' })
+  await expectRecovery(page)
+  assert.equal(await page.getByRole('navigation', { name: 'Recovery navigation' }).isVisible(), true)
+  assert.deepEqual(errors, [])
+})
+
 test('hovering a destination warms its code without navigating or repeating the request', async t => {
   const { page, errors } = await session(t)
   let requests = 0
@@ -330,7 +367,7 @@ test('the visitor label follows the mouse, keeps colored hand pointers, and neve
   assert.equal(await label.evaluate(el => getComputedStyle(el).pointerEvents), 'none')
   await page.mouse.move(900, 220)
   await label.waitFor({ state: 'visible' })
-  assert.equal(await label.innerText(), 'Visitor')
+  assert.equal(await label.innerText(), 'Me')
   assert.equal(await label.evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(13, 153, 255)')
   assert.match(await page.locator('body').evaluate(el => getComputedStyle(el).cursor), /visitor-arrow\.svg/)
   const product = page.getByRole('navigation', { name: 'Portfolio categories' }).getByRole('link', { name: 'Design Systems', exact: true })
@@ -1315,5 +1352,26 @@ test('Artificial Intelligence opens two detailed case studies and preserves usab
   await page.locator('#my-garage-example').waitFor()
   assert.equal(await page.locator('.development-case-steps li').count(), 6)
   assert.equal(await page.locator('h1').count(), 1)
+  assert.deepEqual(errors, [])
+})
+
+test('shared and legacy patterned heroes render their grid without blocking navigation or overflowing on mobile', async t => {
+  const { page, errors } = await session(t)
+  for (const path of ['/portfolio/', '/about/', '/portfolio/webmd-search/', '/contact/', '/journal/', '/ai/', '/about/figma/', '/areas/remote/texas/']) {
+    await page.goto(base + path, { waitUntil: 'domcontentloaded' })
+    const canvas = page.locator('.interactive-dot-canvas')
+    await canvas.waitFor()
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('.interactive-dot-canvas')
+      return canvas?.height > 150 && canvas.getContext('2d').getImageData(0, 0, 1, 1).data[3] === 255
+    })
+    assert.equal(await canvas.count(), 1, path)
+    assert.equal(await canvas.evaluate(element => getComputedStyle(element).pointerEvents), 'none', path)
+    assert.equal(await canvas.evaluate(element => getComputedStyle(element.parentElement).zIndex), '-1', path)
+    assert.equal(await canvas.evaluate(element => element.getContext('2d').getImageData(0, 0, 1, 1).data[3]), 255, path)
+    await page.setViewportSize({ width: 390, height: 844 })
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, path)
+    await page.setViewportSize({ width: 1440, height: 1000 })
+  }
   assert.deepEqual(errors, [])
 })

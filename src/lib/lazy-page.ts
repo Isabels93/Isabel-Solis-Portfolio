@@ -21,7 +21,7 @@ export function recoverPageLoad(): boolean {
 export function lazyPage(load: () => Promise<{ default: ComponentType }>, modulePath: string) {
   let pending: ReturnType<typeof load> | undefined
   const preload = () => pending ??= load().catch(error => { pending = undefined; throw error })
-  const Page = lazy(async () => {
+  const loadPage = async () => {
     if (typeof window === 'undefined') return preload()
     const requestedPath = window.location.pathname
     let timeout: ReturnType<typeof setTimeout> | undefined
@@ -42,6 +42,7 @@ export function lazyPage(load: () => Promise<{ default: ComponentType }>, module
     } finally {
       clearTimeout(timeout)
     }
-  })
-  return Object.assign(Page, { preload, modulePath })
+  }
+  const Page = lazy(loadPage)
+  return Object.assign(Page, { preload, load: loadPage, modulePath })
 }

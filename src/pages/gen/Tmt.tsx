@@ -1,3 +1,4 @@
+import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
 import domainTransfer from '../../data/case-domain-transfer/tmt.json'
 import CaseStudyHeading from '../../components/CaseStudyHeading'
@@ -10,7 +11,6 @@ import { CaseHeroVideo } from '../../components/AutoplayVideo'
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
 const imgIconLinkden = `${assetPathPrefix}/7f7c5.svg`;
-const imgHeroSection = `${assetPathPrefix}/optimized/8459f.webp`;
 const imgImages1 = `${assetPathPrefix}/268b2.png`;
 const imgImageWebMdSearchFinalExperience = `${assetPathPrefix}/optimized/0782c.webp`;
 
@@ -49,11 +49,8 @@ function Button({ className, type = "Circle Button" }: ButtonProps) {
 export default function Tmt() {
   return (
     <div className="bg-white content-stretch flex flex-col items-center justify-center relative size-full">
-      <div className="content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
-        <div aria-hidden className="absolute inset-0 pointer-events-none">
-          <div className="absolute bg-white inset-0" />
-          <img decoding="async" alt="" className="absolute max-w-none object-cover opacity-80 size-full" src={imgHeroSection} />
-        </div>
+      <div className="dot-pattern-hero content-stretch flex flex-col section-gap items-center justify-center overflow-clip section-shell relative shrink-0 w-full">
+        <InteractiveDotPattern />
         <SiteNav variant="hero" ollieMode="ask" />
         <CaseHeroFrame>
           <div className="case-hero-copy flex min-w-0 flex-col items-start">

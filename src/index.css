@@ -114,7 +114,9 @@
 }
 
 /* Procedural fallback matches the interactive grid before hydration. */
-.home-canvas-hero::before {
+.dot-pattern-hero { isolation: isolate; }
+.interactive-dot-pattern { z-index: -1; }
+.interactive-dot-pattern::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -128,7 +130,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-canvas-hero::before { background-attachment: scroll; }
+  .interactive-dot-pattern::before { background-attachment: scroll; }
 }
 
 @container site-page (min-width: 640px) {

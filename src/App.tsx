@@ -79,13 +79,15 @@ function preloadPage(path: string) {
   return pageForPath(path).preload()
 }
 
-function Routes({ serverPage }: { serverPage?: ComponentType }) {
+function Routes({ initialPage, initialPath }: { initialPage?: ComponentType; initialPath: string }) {
   const path = usePath()
   const unlocked = useUnlocked()
   const isCaseStudy = path.startsWith('/portfolio/') && Object.prototype.hasOwnProperty.call(cases, path.slice('/portfolio/'.length))
   const isPortfolio = path.startsWith('/portfolio') || path === '/password'
   const needsPassword = requirePortfolioPassword && !unlocked && (isPortfolio || isCaseStudy)
-  let Page: ComponentType = serverPage ?? pageForPath(path)
+  const route = pageForPath(path)
+  // Reuse the resolved initial module across routes that share a page template.
+  let Page: ComponentType = initialPage && route === pageForPath(initialPath) ? initialPage : route
 
   if (needsPassword) Page = Password
 
@@ -95,7 +97,7 @@ function Routes({ serverPage }: { serverPage?: ComponentType }) {
   return (
     <PageLoadBoundary path={path}>
       <Suspense fallback={<PageLoading />}>
-      <PageEntrance key={Page === Portfolio ? '/portfolio' : path}>
+      <PageEntrance key={route === Portfolio ? '/portfolio' : path}>
         {content}
         <SectionNavigation />
       </PageEntrance>
@@ -104,14 +106,14 @@ function Routes({ serverPage }: { serverPage?: ComponentType }) {
   )
 }
 
-export async function resolveServerPage(path: string) { return (await pageForPath(normalizePath(path)).preload()).default }
+export async function resolvePage(path: string) { return (await pageForPath(normalizePath(path)).load()).default }
 
-export default function App({ initialPath = '/', serverPage }: { initialPath?: string; serverPage?: ComponentType }) {
+export default function App({ initialPath = '/', initialPage }: { initialPath?: string; initialPage?: ComponentType }) {
   return (
     <RouterProvider initialPath={initialPath} preloadPage={preloadPage}>
       <OllieChatProvider>
         <div id="ollie-page-content">
-          <Routes serverPage={serverPage} />
+          <Routes initialPage={initialPage} initialPath={normalizePath(initialPath)} />
           <BackToTop />
           <VisitorCursor />
         </div>

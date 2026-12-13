@@ -994,3 +994,16 @@ test('AI collection publishes both grounded case studies with readable code, sec
   for (const phrase of ['store: false', 'credentials:', 'Durable Object', 'simulated service modules', 'not token streaming']) assert.ok(ollie.includes(phrase), phrase)
   assert.ok(!ollie.includes('sk-proj-'))
 })
+
+test('patterned page heroes use the shared interactive grid instead of the decorative image', async () => {
+  const paths = ['/', '/about', '/contact', '/portfolio', '/journal', '/guide', '/recruiters', '/ai', '/about/product-strategy', '/about/design-systems', '/about/figma', '/areas/remote', '/areas/remote/texas']
+  const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))
+  const solidHeroes = new Set(['my-garage', 'portfolio-platform', 'design-systems-in-practice', 'ask-ollie', 'ai-native-delivery'])
+  paths.push(...Object.keys(sections).filter(slug => !solidHeroes.has(slug)).map(slug => `/portfolio/${slug}`))
+  for (const path of paths) {
+    const html = await readFile(`dist${path === '/' ? '' : path}/index.html`, 'utf8')
+    assert.equal((html.match(/class="interactive-dot-pattern /g) ?? []).length, 1, path)
+    assert.ok(html.includes('class="interactive-dot-canvas '), path)
+    assert.ok(html.includes('aria-hidden="true" class="interactive-dot-pattern'), path)
+  }
+})
