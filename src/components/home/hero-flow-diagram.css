@@ -37,22 +37,22 @@
 @container (width < 600px) {
   .hero-flow-canvas {
     block-size: clamp(36rem, 180cqi, 42rem);
-    margin-block-end: calc(.5rem - var(--hero-flow-unused-tail, calc(clamp(36rem, 180cqi, 42rem) * .376 - 14.085cqi - .75rem)));
+    margin-block-end: calc(.5rem - var(--hero-flow-unused-tail, calc(clamp(36rem, 180cqi, 42rem) * .439 - 14.085cqi - .75rem)));
   }
   .hero-flow-step { inline-size: 24%; min-block-size: 3.5rem; padding: .5rem .375rem; gap: .5rem; }
   .hero-flow-glyph { inline-size: 1.125rem; block-size: 1.125rem; }.hero-flow-marks { inline-size: 35%; }
   .hero-flow-port { top: auto; left: 50%; transform: translateX(-50%); }
   .hero-flow-port--in { top: -.2rem; }.hero-flow-port--out { bottom: -.2rem; }
   .hero-flow-canvas [data-hero-piece='avatar'] { left: 52.2%; top: 7.7%; inline-size: min(39.6%, 9.9rem); }
-  .hero-flow-canvas [data-hero-piece='ux-schedule'] { left: 24.5%; top: 61.6%; inline-size: 23%; }
-  .hero-flow-canvas [data-hero-piece='ux-motion'] { left: 73.3%; top: 62.4%; inline-size: 23%; }
+  .hero-flow-canvas [data-hero-piece='ux-schedule'] { left: 20.6%; top: 55%; inline-size: 23%; }
+  .hero-flow-canvas [data-hero-piece='ux-motion'] { left: 72.9%; top: 56.1%; inline-size: 23%; }
   .hero-flow-canvas [data-piece-kind='sticker'] { inline-size: 1.5rem; }
-  .hero-flow-canvas [data-hero-piece='figma'] { left: 26.2%; top: 36.8%; }
-  .hero-flow-canvas [data-hero-piece='claude'] { left: 33.6%; top: 45.3%; }
-  .hero-flow-canvas [data-hero-piece='chatgpt'] { left: 74.4%; top: 34.5%; }
-  .hero-flow-canvas [data-hero-piece='github'] { left: 68.7%; top: 43.3%; }
-  .hero-flow-canvas [data-hero-piece='react'] { left: 45.2%; top: 58.6%; }
-  .hero-flow-canvas [data-hero-piece='angular'] { left: 53.6%; top: 50.1%; }
+  .hero-flow-canvas [data-hero-piece='figma'] { left: 25.1%; top: 35.9%; }
+  .hero-flow-canvas [data-hero-piece='claude'] { left: 33.7%; top: 45.1%; }
+  .hero-flow-canvas [data-hero-piece='chatgpt'] { left: 74.2%; top: 34.2%; }
+  .hero-flow-canvas [data-hero-piece='github'] { left: 66.5%; top: 41.2%; }
+  .hero-flow-canvas [data-hero-piece='react'] { left: 45.1%; top: 58.3%; }
+  .hero-flow-canvas [data-hero-piece='angular'] { left: 53.6%; top: 49.7%; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-flow-signal { animation: none; opacity: 0; }.hero-flow-step { transition: none; } }
 

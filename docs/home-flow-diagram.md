@@ -28,3 +28,5 @@ Browser checks cover screenshot-based defaults at wide and narrow widths, wordle
 On all widths, the unused tail of the diagram canvas is collapsed using measured artwork bounds. The coordinate space and saved arrangement remain intact, while the hero title sits closer to the visible devices. Dragging a node lower down expands that space as needed. The initial CSS estimate also avoids excessive blank space before hydration.
 
 The latest wide screenshot positions the three light squares across the middle, with tool chains above/below and the device previews closer in. The saved wide coordinates reflect that reference. Desktop artwork bottom margin/padding are reduced too, keeping a measured gap rather than a large reserved blank area before the title.
+
+The revised mobile reference spreads the upper squares farther apart, keeps the third square centered below them, and raises both prototype previews. The scheduling preview sits farther left and GitHub sits slightly higher/left within the tool chain. Narrow-layout defaults and the initial canvas-tail estimate reflect this arrangement; the wide layout is unchanged.

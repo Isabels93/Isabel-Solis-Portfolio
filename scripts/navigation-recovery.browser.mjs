@@ -474,10 +474,10 @@ test('flow wires follow pointer and keyboard moves on desktop and phones without
       }
 
       const saved = [
-        ['[data-flow-step="discover"]', .362, .251], ['[data-flow-step="visit"]', .702, .251], ['[data-flow-step="question"]', .490, .362],
-        ['[data-hero-piece="avatar"]', .522, .077], ['[data-hero-piece="figma"]', .262, .368], ['[data-hero-piece="claude"]', .336, .453],
-        ['[data-hero-piece="react"]', .452, .586], ['[data-hero-piece="chatgpt"]', .744, .345], ['[data-hero-piece="github"]', .687, .433],
-        ['[data-hero-piece="angular"]', .536, .501], ['[data-hero-piece="ux-schedule"]', .245, .616], ['[data-hero-piece="ux-motion"]', .733, .624],
+        ['[data-flow-step="discover"]', .295, .251], ['[data-flow-step="visit"]', .725, .242], ['[data-flow-step="question"]', .483, .361],
+        ['[data-hero-piece="avatar"]', .522, .077], ['[data-hero-piece="figma"]', .251, .359], ['[data-hero-piece="claude"]', .337, .451],
+        ['[data-hero-piece="react"]', .451, .583], ['[data-hero-piece="chatgpt"]', .742, .342], ['[data-hero-piece="github"]', .665, .412],
+        ['[data-hero-piece="angular"]', .536, .497], ['[data-hero-piece="ux-schedule"]', .206, .550], ['[data-hero-piece="ux-motion"]', .729, .561],
       ]
       return saved.every(([selector, x, y]) => { const box = canvas.querySelector(selector).getBoundingClientRect(); return Math.abs((box.x + box.width / 2 - bounds.x) / bounds.width - x) < .002 && Math.abs((box.y + box.height / 2 - bounds.y) / bounds.height - y) < .002 })
     }), true, `${width}px initial branches match the saved arrangement`)

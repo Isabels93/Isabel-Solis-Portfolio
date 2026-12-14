@@ -24,7 +24,7 @@ const INITIAL: Flow = {
     { from: 'angular', to: 'question' }, { from: 'question', to: 'ux-motion' },
   ],
   wide: { discover: { x: .349, y: .480 }, visit: { x: .708, y: .487 }, question: { x: .531, y: .475 } },
-  narrow: { discover: { x: .362, y: .251 }, visit: { x: .702, y: .251 }, question: { x: .490, y: .362 } },
+  narrow: { discover: { x: .295, y: .251 }, visit: { x: .725, y: .242 }, question: { x: .483, y: .361 } },
 }
 
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value))
