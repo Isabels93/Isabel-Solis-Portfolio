@@ -435,19 +435,17 @@ test('the homepage flow stays wordless while supporting connections and shared b
   assert.equal(await flow.locator('[data-flow-connection="figma-claude"]').count(), 0)
   await undo.click()
   assert.equal(await flow.locator('[data-flow-connection="figma-claude"]').count(), 1)
-  await flow.getByRole('button', { name: 'Add diagram node', exact: true }).click()
+  assert.equal(await flow.getByRole('group', { name: 'Diagram controls', exact: true }).count(), 0)
   await flow.locator('[data-flow-step="discover"]').click()
-  assert.equal(await flow.locator('[data-flow-connection="new-1-discover"]').count(), 1)
-  await flow.locator('[data-flow-step="discover"]').click()
-  assert.equal(await flow.locator('[data-flow-connection="new-1-discover"]').count(), 0)
+  await flow.locator('[data-flow-step="question"]').click()
+  assert.equal(await flow.locator('[data-flow-connection="discover-question"]').count(), 1)
+  await flow.locator('[data-flow-step="question"]').click()
+  assert.equal(await flow.locator('[data-flow-connection="discover-question"]').count(), 0)
   await undo.click()
-  assert.equal(await flow.locator('[data-flow-connection="new-1-discover"]').count(), 1)
-  await flow.locator('[data-flow-step="new-1"]').click()
-  await flow.getByRole('button', { name: 'Remove selected diagram node', exact: true }).click()
+  assert.equal(await flow.locator('[data-flow-connection="discover-question"]').count(), 1)
+  await flow.locator('[data-flow-step="question"]').focus()
+  await page.keyboard.press('Delete')
   assert.equal(await steps.count(), 3)
-  await undo.click()
-  assert.equal(await steps.count(), 4)
-  assert.equal(await flow.locator('[data-flow-connection="new-1-discover"]').count(), 1)
   await page.getByRole('button', { name: 'Reset board', exact: true }).click()
   assert.equal(await steps.count(), 3)
   assert.equal(await flow.locator('[data-flow-connection]').count(), 11)
@@ -467,10 +465,10 @@ test('flow wires follow pointer and keyboard moves on desktop and phones without
       const bounds = canvas.getBoundingClientRect(), narrow = canvas.dataset.flowLayout === 'narrow'
       if (!narrow) {
         const saved = [
-          ['[data-flow-step="discover"]', .337, .495], ['[data-flow-step="visit"]', .791, .26], ['[data-flow-step="question"]', .803, .715],
-          ['[data-hero-piece="avatar"]', .105, .495], ['[data-hero-piece="figma"]', .51, .27], ['[data-hero-piece="claude"]', .598, .27],
-          ['[data-hero-piece="react"]', .676, .27], ['[data-hero-piece="chatgpt"]', .51, .72], ['[data-hero-piece="github"]', .588, .72],
-          ['[data-hero-piece="angular"]', .675, .72], ['[data-hero-piece="ux-schedule"]', .963, .26], ['[data-hero-piece="ux-motion"]', .963, .72],
+          ['[data-flow-step="discover"]', .349, .480], ['[data-flow-step="visit"]', .708, .487], ['[data-flow-step="question"]', .531, .475],
+          ['[data-hero-piece="avatar"]', .134, .480], ['[data-hero-piece="figma"]', .528, .25], ['[data-hero-piece="claude"]', .610, .253],
+          ['[data-hero-piece="react"]', .703, .252], ['[data-hero-piece="chatgpt"]', .528, .701], ['[data-hero-piece="github"]', .609, .704],
+          ['[data-hero-piece="angular"]', .707, .691], ['[data-hero-piece="ux-schedule"]', .888, .242], ['[data-hero-piece="ux-motion"]', .888, .716],
         ]
         return saved.every(([selector, x, y]) => { const box = canvas.querySelector(selector).getBoundingClientRect(); return Math.abs((box.x + box.width / 2 - bounds.x) / bounds.width - x) < .002 && Math.abs((box.y + box.height / 2 - bounds.y) / bounds.height - y) < .002 })
       }
@@ -483,6 +481,13 @@ test('flow wires follow pointer and keyboard moves on desktop and phones without
       ]
       return saved.every(([selector, x, y]) => { const box = canvas.querySelector(selector).getBoundingClientRect(); return Math.abs((box.x + box.width / 2 - bounds.x) / bounds.width - x) < .002 && Math.abs((box.y + box.height / 2 - bounds.y) / bounds.height - y) < .002 })
     }), true, `${width}px initial branches match the saved arrangement`)
+    {
+      await page.waitForFunction(() => {
+        const root = document.querySelector('[data-hero-flow]')
+        const bottom = Math.max(...[...root.querySelectorAll('[data-flow-step], [data-hero-piece] > [data-interactive]')].map(node => node.getBoundingClientRect().bottom))
+        return document.querySelector('.home-hero-title').getBoundingClientRect().top - bottom <= 5 * parseFloat(getComputedStyle(document.documentElement).fontSize)
+      })
+    }
     const step = page.locator('[data-flow-step="discover"]')
     await step.scrollIntoViewIfNeeded()
     const wire = page.locator('[data-flow-connection="discover-figma"] path').first()

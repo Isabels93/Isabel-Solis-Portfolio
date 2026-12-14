@@ -267,7 +267,7 @@ export default function FigJamHero() {
 
       {/* hero copy */}
       <div className="hero-frame relative flex flex-col items-start">
-        <div className="home-hero-artwork relative mb-3 w-full py-1 sm:mb-8 sm:py-4" data-hero-artwork>
+        <div className="home-hero-artwork relative mb-3 w-full py-1 sm:mb-4 sm:py-2" data-hero-artwork>
           <HeroFlowDiagram ref={flowDiagram} interactive={tool === 'select'} onChange={() => pushHistory('flow', uid++)} artworkPositions={positions} artworkTilt={tilt} artwork={<>
           {/* draggable portrait and prototype previews */}
           {PIECES.map((p) => {

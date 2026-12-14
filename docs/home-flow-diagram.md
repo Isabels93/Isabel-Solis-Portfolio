@@ -12,8 +12,8 @@ New visits and Reset use these defaults. Individual edits remain in memory for t
 
 - Drag squares, logos, portrait, and prototypes. Connections follow their measured bounds and rotated frames.
 - Focus squares and use arrow keys to move them; Shift increases the distance.
-- Select a square or tool logo, then another node to toggle a directed connection. Escape or the clear-selection icon deselects it.
-- The plus icon adds an abstract node, up to ten. The trash icon removes the selected abstract node and its connections; existing logo artwork stays in the illustration.
+- Select a square or tool logo, then another node to toggle a directed connection. Escape or selecting the same node deselects it.
+- The three authored squares stay fixed in number. There are no add/delete controls or keyboard deletion, and no diagram toolbar occupying space below the artwork.
 - Shared board Undo includes diagram edits. Reset restores the authored flow and clears annotations.
 - No visible wording or numbers appear in the diagram. Accessible names, selection announcements, and a hidden connection list remain available to assistive technology.
 
@@ -24,3 +24,7 @@ New visits and Reset use these defaults. Individual edits remain in memory for t
 HTML nodes and SVG wires reuse existing media assets, with no graph library, generated imagery, backend request, paid AI call, or JavaScript animation loop. ResizeObserver measures bounds; drag/tilt changes and transition completion update artwork anchors. CSS signals pause offscreen or in hidden tabs and disappear with reduced motion.
 
 Browser checks cover screenshot-based defaults at wide and narrow widths, wordless content, connections, shared undo/reset, all nine draggable artwork pieces, keyboard movement, overflow, and reduced motion. Public builds and static checks validate the resulting pages and media references. Publishing requires an explicit production request and successful live verification.
+
+On all widths, the unused tail of the diagram canvas is collapsed using measured artwork bounds. The coordinate space and saved arrangement remain intact, while the hero title sits closer to the visible devices. Dragging a node lower down expands that space as needed. The initial CSS estimate also avoids excessive blank space before hydration.
+
+The latest wide screenshot positions the three light squares across the middle, with tool chains above/below and the device previews closer in. The saved wide coordinates reflect that reference. Desktop artwork bottom margin/padding are reduced too, keeping a measured gap rather than a large reserved blank area before the title.

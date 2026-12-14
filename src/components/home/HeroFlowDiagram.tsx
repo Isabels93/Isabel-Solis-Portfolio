@@ -23,7 +23,7 @@ const INITIAL: Flow = {
     { from: 'chatgpt', to: 'github' }, { from: 'github', to: 'angular' },
     { from: 'angular', to: 'question' }, { from: 'question', to: 'ux-motion' },
   ],
-  wide: { discover: { x: .337, y: .495 }, visit: { x: .791, y: .26 }, question: { x: .803, y: .715 } },
+  wide: { discover: { x: .349, y: .480 }, visit: { x: .708, y: .487 }, question: { x: .531, y: .475 } },
   narrow: { discover: { x: .362, y: .251 }, visit: { x: .702, y: .251 }, question: { x: .490, y: .362 } },
 }
 
@@ -36,7 +36,6 @@ export default forwardRef<HeroFlowHandle, { interactive: boolean; onChange: () =
   const [flow, setFlow] = useState<Flow>(INITIAL)
   const current = useRef(flow)
   const history = useRef<Flow[]>([])
-  const counter = useRef(0)
   const [size, setSize] = useState<{ width: number; height: number; nodes: Record<string, { width: number; height: number }>; anchors: Record<string, Point>; ports: Record<string, Ports> }>({ width: 900, height: 304, nodes: {}, anchors: {}, ports: {} })
   const measureArtwork = useRef<() => void>(() => {})
   const [selected, setSelected] = useState<string | null>(null)
@@ -70,6 +69,8 @@ export default forwardRef<HeroFlowHandle, { interactive: boolean; onChange: () =
         const point = (px: number, py: number) => ({ x: (x + px / box.width) * 1000, y: (y + py / box.height) * 1000 })
         ports[id] = { left: point(-dx * matrix.a, -dx * matrix.b), right: point(dx * matrix.a, dx * matrix.b), top: point(-dy * matrix.c, -dy * matrix.d), bottom: point(dy * matrix.c, dy * matrix.d) }
       })
+      const occupiedBottom = Math.max(0, ...[...element.querySelectorAll<HTMLElement>('[data-flow-step], [data-hero-piece] > [data-interactive]')].map(node => node.getBoundingClientRect().bottom - box.top))
+      element.style.setProperty('--hero-flow-unused-tail', `${box.height - occupiedBottom - 12}px`)
       const next = { width: box.width, height: box.height, nodes, anchors, ports }
       setSize(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next)
     }
@@ -81,7 +82,7 @@ export default forwardRef<HeroFlowHandle, { interactive: boolean; onChange: () =
     element.querySelectorAll('[data-hero-piece]').forEach(node => observer.observe(node))
     return () => observer.disconnect()
   }, [flow.steps.length])
-  useEffect(() => { measureArtwork.current() }, [artworkPositions, artworkTilt])
+  useEffect(() => { measureArtwork.current() }, [artworkPositions, artworkTilt, flow.wide, flow.narrow, layout])
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: .05 })
     observer.observe(root.current!)
@@ -98,11 +99,6 @@ export default forwardRef<HeroFlowHandle, { interactive: boolean; onChange: () =
     commit({ ...flow, edges: exists ? flow.edges.filter(edge => edge.from !== selected || edge.to !== step.id) : [...flow.edges, { from: selected, to: step.id }] })
   }
   useImperativeHandle(ref, () => ({ reset, undo, selectArtwork: id => select({ id, label: artworkLabels[id] ?? id }) }))
-  const remove = (id: string) => {
-    if (flow.steps.length <= 1) return
-    commit({ ...flow, steps: flow.steps.filter(step => step.id !== id), edges: flow.edges.filter(edge => edge.from !== id && edge.to !== id) })
-    setSelected(null)
-  }
   const bounded = (point: Point, id: string): Point => {
     const node = size.nodes[id] ?? { width: size.width * .28, height: 56 }
     const x = node.width / 2 / size.width + .02, y = node.height / 2 / size.height + .02
@@ -124,12 +120,6 @@ export default forwardRef<HeroFlowHandle, { interactive: boolean; onChange: () =
     if (action?.moved) remember(action.before)
     drag.current = null
     setMoving(null)
-  }
-  const addStep = () => {
-    const id = `new-${++counter.current}`
-    const step: Step = { id, label: `Added node ${counter.current}` }
-    commit({ ...flow, steps: [...flow.steps, step], wide: { ...flow.wide, [id]: { x: .5, y: .85 } }, narrow: { ...flow.narrow, [id]: { x: .82, y: .5 } } })
-    setSelected(step.id)
   }
   const connection = (edge: Edge) => {
     const a = positions[edge.from], b = positions[edge.to]
@@ -177,7 +167,6 @@ export default forwardRef<HeroFlowHandle, { interactive: boolean; onChange: () =
             const point = positions[step.id], amount = event.shiftKey ? .08 : .02
             commit({ ...flow, [layout]: { ...flow[layout], [step.id]: bounded({ x: point.x + vector.x * amount, y: point.y + vector.y * amount }, step.id) } })
           } else if (event.key === 'Escape') { event.stopPropagation(); setSelected(null) }
-          else if (event.key === 'Delete' || event.key === 'Backspace') { event.preventDefault(); event.stopPropagation(); remove(step.id) }
         }}>
         <svg className="hero-flow-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
           {(step.glyph ?? index % 3) === 0 ? <><circle cx="12" cy="12" r="8" /><circle cx="12" cy="12" r="3" /></> : (step.glyph ?? index % 3) === 1 ? <><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M8 9h8M8 15h5" /></> : <><path d="m12 3 9 9-9 9-9-9 9-9Z" /><path d="M8 12h8" /></>}
@@ -186,11 +175,6 @@ export default forwardRef<HeroFlowHandle, { interactive: boolean; onChange: () =
         <i className="hero-flow-port hero-flow-port--in" /><i className="hero-flow-port hero-flow-port--out" />
       </button>)}
     </div>
-    <div className="hero-flow-tools" role="group" aria-label="Diagram controls">
-      <p className="sr-only" role="status">{selected ? `Selected ${artworkLabels[selected] ?? flow.steps.find(step => step.id === selected)?.label}. Choose another node to change a connection.` : ''}</p>
-      <button type="button" onClick={addStep} disabled={flow.steps.length >= 10} aria-label="Add diagram node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
-      <button type="button" onClick={() => selected && remove(selected)} disabled={!selected || !flow.steps.some(step => step.id === selected) || flow.steps.length <= 1} aria-label="Remove selected diagram node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v7m4-7v7" /></svg></button>
-      <button type="button" onClick={() => setSelected(null)} disabled={!selected} aria-label="Clear diagram selection"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg></button>
-    </div>
+    <p className="sr-only" role="status">{selected ? `Selected ${artworkLabels[selected] ?? flow.steps.find(step => step.id === selected)?.label}. Choose another node to change a connection. Escape clears selection.` : ''}</p>
   </div>
 })
