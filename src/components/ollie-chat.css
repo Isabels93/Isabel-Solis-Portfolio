@@ -116,6 +116,28 @@
   .ollie-suggestions,.ollie-footnote,.ollie-panel-header p { display: none; }
 }
 
+/* On phones the conversation owns the screen, including while a keyboard pans it. */
+.ollie-mobile-backdrop { position: fixed; inset: 0; z-index: 79; background: #21182f; touch-action: none; }
+.ollie-layout--closing .ollie-mobile-backdrop { opacity: 0; transition: opacity 180ms ease; }
+@media (max-width: 767px), (max-width: 1023px) and (pointer: coarse) {
+  .ollie-panel { inset-block-end: auto; max-height: none; overflow: hidden; overscroll-behavior: none; }
+  .ollie-panel .ollie-panel-header { gap: 8px; padding: max(6px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left)); }
+  .ollie-panel-avatar { width: 32px; height: 32px; }
+  .ollie-panel-header h2 { font-size: 18px; }
+  .ollie-panel-header p { margin-top: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+  .ollie-panel .ollie-chat-log { padding: 16px max(12px,env(safe-area-inset-right)) 16px max(12px,env(safe-area-inset-left)); gap: 12px; }
+  .ollie-message { max-width: 96%; padding: 10px 12px; font-size: 1em; line-height: 1.55; }
+  .ollie-chat-log .ollie-active-source { padding: 0 8px; border: 1px solid var(--ollie-border); border-radius: 10px; }
+  .ollie-composer-area { padding: 8px max(12px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left)); }
+  .ollie-composer { padding: 4px; gap: 6px; }
+  .ollie-panel .ollie-composer textarea { height: 44px; min-height: 44px; max-height: 96px; padding: 10px 8px; }
+  .ollie-footnote { margin-top: 6px; }
+  .ollie-panel--composing .ollie-suggestions,.ollie-panel--composing .ollie-footnote,
+  .ollie-panel--compact .ollie-suggestions,.ollie-panel--compact .ollie-footnote { display: none; }
+  .ollie-panel--keyboard .ollie-composer-area { padding-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .ollie-mobile-backdrop { transition: none; } }
+
 /* A short welcome sequence, with no artificial delay before the chat can be used. */
 @keyframes ollie-panel-arrive {
   from { opacity: 0; transform: translateX(24px); }
