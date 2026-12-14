@@ -1,0 +1,63 @@
+.hero-flow { inline-size: 100%; min-inline-size: 0; color: #302c3a; container-type: inline-size; }
+.hero-flow-canvas { position: relative; block-size: clamp(19rem, 30cqi, 25rem); margin-block: .5rem; isolation: isolate; }
+.hero-flow-wires { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+.hero-flow-wire { fill: none; stroke: #bcb4cc; stroke-width: 1; }
+.hero-flow-signal { fill: none; stroke: #8e72ee; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 2 170; animation: hero-flow-transmit 6s linear infinite; }
+.hero-flow[data-animate='false'] .hero-flow-signal { animation-play-state: paused; }
+.hero-flow-step { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; gap: .625rem; inline-size: min(13%, 9rem); min-block-size: 3rem; padding: .625rem .75rem; border: 1px solid #e1dce9; border-radius: .625rem; color: #4e475b; background: #ffffffed; box-shadow: 0 .125rem .375rem #30203c06; cursor: grab; touch-action: none; transition: border-color .2s, box-shadow .2s, background-color .2s; }
+.hero-flow-step:hover { border-color: #ab95e7; background: #fbf9ff; box-shadow: 0 .25rem 1rem #5f3da313; }
+.hero-flow-step[aria-pressed='true'] { border-color: #8a6cdd; box-shadow: 0 0 0 .1875rem #9775e91a; }
+.hero-flow-step[data-moving='true'] { z-index: 3; cursor: grabbing; box-shadow: 0 .5rem 1.5rem #4f307329; }
+.hero-flow-step:focus-visible, .hero-flow-tools button:focus-visible { outline: .125rem solid #7053cf; outline-offset: .25rem; }
+.hero-flow-glyph { flex-shrink: 0; inline-size: 1.5rem; block-size: 1.5rem; color: #a08dbb; }
+.hero-flow-marks { display: flex; flex-direction: column; inline-size: 42%; gap: .375rem; }
+.hero-flow-marks i { display: block; block-size: .1875rem; border-radius: 1rem; background: #dbd4e7; }
+.hero-flow-marks i:last-child { inline-size: 60%; background: #e9e3ef; }
+.hero-flow-port { position: absolute; top: 50%; inline-size: .3rem; block-size: .3rem; border: 1px solid #a897c2; border-radius: 50%; background: #fff; transform: translateY(-50%); }
+.hero-flow-port--in { left: -.2rem; }.hero-flow-port--out { right: -.2rem; }
+.hero-flow-tools { display: flex; justify-content: end; gap: .25rem; }
+.hero-flow-tools button { display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; padding: .375rem; color: #8b77a7; border: 1px solid transparent; border-radius: .375rem; background: transparent; cursor: pointer; }
+.hero-flow-tools button:hover:not(:disabled) { color: #7255af; border-color: #e1d7ec; background: #faf7ff; }
+.hero-flow-tools button:disabled { opacity: .25; cursor: default; }
+.hero-flow-tools svg { inline-size: 1rem; block-size: 1rem; }
+.hero-flow-canvas [data-hero-piece] { position: absolute; min-inline-size: 0; transform: translate(-50%, -50%); }
+.hero-flow-canvas [data-hero-piece='avatar'] { left: 10.5%; top: 49.5%; inline-size: min(22%, 20rem); }
+.hero-flow-canvas [data-hero-piece='ux-schedule'] { left: 96.3%; top: 26%; inline-size: min(13%, 11rem); }
+.hero-flow-canvas [data-hero-piece='ux-motion'] { left: 96.3%; top: 72%; inline-size: min(13%, 11rem); }
+.hero-flow-canvas [data-piece-kind='sticker'] { inline-size: clamp(1.5rem, 3.8cqi, 2.25rem); }
+.hero-flow-canvas [data-hero-piece='figma'] { left: 51%; top: 27%; }
+.hero-flow-canvas [data-hero-piece='claude'] { left: 59.8%; top: 27%; }
+.hero-flow-canvas [data-hero-piece='chatgpt'] { left: 51%; top: 72%; }
+.hero-flow-canvas [data-hero-piece='github'] { left: 58.8%; top: 72%; }
+.hero-flow-canvas [data-hero-piece='react'] { left: 67.6%; top: 27%; }
+.hero-flow-canvas [data-hero-piece='angular'] { left: 67.5%; top: 72%; }
+.hero-flow[data-selected='figma'] [data-hero-piece='figma'] .logo-sticker,
+.hero-flow[data-selected='claude'] [data-hero-piece='claude'] .logo-sticker,
+.hero-flow[data-selected='chatgpt'] [data-hero-piece='chatgpt'] .logo-sticker,
+.hero-flow[data-selected='github'] [data-hero-piece='github'] .logo-sticker,
+.hero-flow[data-selected='react'] [data-hero-piece='react'] .logo-sticker,
+.hero-flow[data-selected='angular'] [data-hero-piece='angular'] .logo-sticker { filter: drop-shadow(0 0 .375rem #9470dba0); }
+.hero-flow-canvas [data-piece-kind='sticker'] > [data-interactive]:focus-visible { outline: .125rem solid #7053cf; outline-offset: .25rem; border-radius: .375rem; }
+@keyframes hero-flow-transmit { to { stroke-dashoffset: -344; } }
+@container (width < 600px) {
+  .hero-flow-canvas { block-size: clamp(36rem, 180cqi, 42rem); }
+  .hero-flow-step { inline-size: 24%; min-block-size: 3.5rem; padding: .5rem .375rem; gap: .5rem; }
+  .hero-flow-glyph { inline-size: 1.125rem; block-size: 1.125rem; }.hero-flow-marks { inline-size: 35%; }
+  .hero-flow-port { top: auto; left: 50%; transform: translateX(-50%); }
+  .hero-flow-port--in { top: -.2rem; }.hero-flow-port--out { bottom: -.2rem; }
+  .hero-flow-canvas [data-hero-piece='avatar'] { left: 52.2%; top: 7.7%; inline-size: min(36%, 9rem); }
+  .hero-flow-canvas [data-hero-piece='ux-schedule'] { left: 24.5%; top: 61.6%; inline-size: 23%; }
+  .hero-flow-canvas [data-hero-piece='ux-motion'] { left: 73.3%; top: 62.4%; inline-size: 23%; }
+  .hero-flow-canvas [data-piece-kind='sticker'] { inline-size: 1.5rem; }
+  .hero-flow-canvas [data-hero-piece='figma'] { left: 26.2%; top: 36.8%; }
+  .hero-flow-canvas [data-hero-piece='claude'] { left: 33.6%; top: 45.3%; }
+  .hero-flow-canvas [data-hero-piece='chatgpt'] { left: 74.4%; top: 34.5%; }
+  .hero-flow-canvas [data-hero-piece='github'] { left: 68.7%; top: 43.3%; }
+  .hero-flow-canvas [data-hero-piece='react'] { left: 45.2%; top: 58.6%; }
+  .hero-flow-canvas [data-hero-piece='angular'] { left: 53.6%; top: 50.1%; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-flow-signal { animation: none; opacity: 0; }.hero-flow-step { transition: none; } }
+
+
+.hero-flow-step { inline-size: min(11%, 8rem); }
+@container (width < 600px) { .hero-flow-step { inline-size: 24%; min-block-size: 3rem; } }

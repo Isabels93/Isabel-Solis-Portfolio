@@ -411,6 +411,160 @@ test('the visitor label follows the mouse, keeps colored hand pointers, and neve
   assert.deepEqual(errors, [])
 })
 
+test('the homepage flow stays wordless while supporting connections and shared board undo', async t => {
+  const { page, errors } = await session(t)
+  await home(page)
+  const flow = page.locator('[data-hero-flow]')
+  const steps = flow.locator('[data-flow-step]')
+  const undo = page.getByRole('button', { name: 'Undo (⌘Z)', exact: true })
+  assert.equal(await page.locator('[data-hero-piece]').count(), 9)
+  assert.equal(await flow.locator('[data-piece-kind="sticker"]').count(), 6)
+  assert.equal(await flow.locator('[data-piece-kind="sticker"]').evaluateAll(logos => {
+    const limit = parseFloat(getComputedStyle(document.documentElement).fontSize) * 2.25
+    return logos.every(logo => logo.getBoundingClientRect().width <= limit + 1)
+  }), true)
+  assert.equal(await steps.count(), 3)
+  assert.equal(await flow.evaluate(root => {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+    let node
+    while ((node = walker.nextNode())) if (node.textContent.trim() && !node.parentElement.closest('.sr-only')) return false
+    return true
+  }), true)
+  await flow.locator('[data-hero-piece="figma"] > [data-interactive]').click()
+  await flow.locator('[data-hero-piece="claude"] > [data-interactive]').click()
+  assert.equal(await flow.locator('[data-flow-connection="figma-claude"]').count(), 0)
+  await undo.click()
+  assert.equal(await flow.locator('[data-flow-connection="figma-claude"]').count(), 1)
+  await flow.getByRole('button', { name: 'Add diagram node', exact: true }).click()
+  await flow.locator('[data-flow-step="discover"]').click()
+  assert.equal(await flow.locator('[data-flow-connection="new-1-discover"]').count(), 1)
+  await flow.locator('[data-flow-step="discover"]').click()
+  assert.equal(await flow.locator('[data-flow-connection="new-1-discover"]').count(), 0)
+  await undo.click()
+  assert.equal(await flow.locator('[data-flow-connection="new-1-discover"]').count(), 1)
+  await flow.locator('[data-flow-step="new-1"]').click()
+  await flow.getByRole('button', { name: 'Remove selected diagram node', exact: true }).click()
+  assert.equal(await steps.count(), 3)
+  await undo.click()
+  assert.equal(await steps.count(), 4)
+  assert.equal(await flow.locator('[data-flow-connection="new-1-discover"]').count(), 1)
+  await page.getByRole('button', { name: 'Reset board', exact: true }).click()
+  assert.equal(await steps.count(), 3)
+  assert.equal(await flow.locator('[data-flow-connection]').count(), 11)
+  assert.equal(await undo.isDisabled(), true)
+  assert.deepEqual(errors, [])
+})
+
+test('flow wires follow pointer and keyboard moves on desktop and phones without overflow', async t => {
+  for (const width of [390, 1440]) {
+    const { page, errors } = await session(t, { viewport: { width, height: 1100 } })
+    await home(page)
+    await page.waitForFunction(() => {
+      const canvas = document.querySelector('.hero-flow-canvas')
+      return canvas?.dataset.flowLayout === (canvas.getBoundingClientRect().width < 600 ? 'narrow' : 'wide')
+    })
+    assert.equal(await page.locator('.hero-flow-canvas').evaluate(canvas => {
+      const bounds = canvas.getBoundingClientRect(), narrow = canvas.dataset.flowLayout === 'narrow'
+      if (!narrow) {
+        const saved = [
+          ['[data-flow-step="discover"]', .337, .495], ['[data-flow-step="visit"]', .791, .26], ['[data-flow-step="question"]', .803, .715],
+          ['[data-hero-piece="avatar"]', .105, .495], ['[data-hero-piece="figma"]', .51, .27], ['[data-hero-piece="claude"]', .598, .27],
+          ['[data-hero-piece="react"]', .676, .27], ['[data-hero-piece="chatgpt"]', .51, .72], ['[data-hero-piece="github"]', .588, .72],
+          ['[data-hero-piece="angular"]', .675, .72], ['[data-hero-piece="ux-schedule"]', .963, .26], ['[data-hero-piece="ux-motion"]', .963, .72],
+        ]
+        return saved.every(([selector, x, y]) => { const box = canvas.querySelector(selector).getBoundingClientRect(); return Math.abs((box.x + box.width / 2 - bounds.x) / bounds.width - x) < .002 && Math.abs((box.y + box.height / 2 - bounds.y) / bounds.height - y) < .002 })
+      }
+
+      const saved = [
+        ['[data-flow-step="discover"]', .362, .251], ['[data-flow-step="visit"]', .702, .251], ['[data-flow-step="question"]', .490, .362],
+        ['[data-hero-piece="avatar"]', .522, .077], ['[data-hero-piece="figma"]', .262, .368], ['[data-hero-piece="claude"]', .336, .453],
+        ['[data-hero-piece="react"]', .452, .586], ['[data-hero-piece="chatgpt"]', .744, .345], ['[data-hero-piece="github"]', .687, .433],
+        ['[data-hero-piece="angular"]', .536, .501], ['[data-hero-piece="ux-schedule"]', .245, .616], ['[data-hero-piece="ux-motion"]', .733, .624],
+      ]
+      return saved.every(([selector, x, y]) => { const box = canvas.querySelector(selector).getBoundingClientRect(); return Math.abs((box.x + box.width / 2 - bounds.x) / bounds.width - x) < .002 && Math.abs((box.y + box.height / 2 - bounds.y) / bounds.height - y) < .002 })
+    }), true, `${width}px initial branches match the saved arrangement`)
+    const step = page.locator('[data-flow-step="discover"]')
+    await step.scrollIntoViewIfNeeded()
+    const wire = page.locator('[data-flow-connection="discover-figma"] path').first()
+    const original = await wire.getAttribute('d')
+    const before = await step.boundingBox()
+    await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(before.x + before.width / 2 + 18, before.y + before.height / 2 + 15, { steps: 5 })
+    await page.mouse.up()
+    assert.notEqual(await wire.getAttribute('d'), original)
+    await step.focus()
+    const moved = await wire.getAttribute('d')
+    await page.keyboard.press('ArrowDown')
+    assert.notEqual(await wire.getAttribute('d'), moved)
+    const bounds = await page.locator('[data-hero-flow]').evaluate(root => {
+      const canvas = root.querySelector('.hero-flow-canvas').getBoundingClientRect()
+      return [...root.querySelectorAll('[data-flow-step]')].every(node => { const box = node.getBoundingClientRect(); return box.left >= canvas.left - 1 && box.right <= canvas.right + 1 })
+    })
+    assert.equal(bounds, true)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false)
+    assert.deepEqual(errors, [])
+  }
+})
+
+test('Isabel, tool logos and prototype outcomes stay connected when the artwork is dragged', async t => {
+  for (const width of [390, 1440]) {
+    const { page, errors } = await session(t, { viewport: { width, height: 1100 } })
+    await home(page)
+    // The desktop dock changes the canvas width during hydration. Aim the
+    // pointer only after its layout and fonts have settled.
+    if (width >= 1024) await openOllie(page)
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await new Promise(resolve => {
+        let previous = '', stable = 0
+        const measure = () => {
+          const boxes = [...document.querySelectorAll('[data-hero-piece]')].map(piece => {
+            const box = piece.getBoundingClientRect()
+            return [box.x, box.y, box.width, box.height].map(value => Math.round(value * 10))
+          })
+          const next = JSON.stringify(boxes)
+          stable = next === previous ? stable + 1 : 0
+          previous = next
+          if (stable >= 4) resolve()
+          else requestAnimationFrame(measure)
+        }
+        measure()
+      })
+    })
+    for (const id of ['avatar', 'ux-schedule', 'ux-motion', 'figma', 'claude', 'chatgpt', 'github', 'react', 'angular']) {
+      const wire = page.locator(id === 'avatar' ? '[data-flow-connection="avatar-discover"] path' : `[data-flow-connection$="-${id}"] path`).first()
+      await page.waitForFunction(selector => document.querySelector(selector)?.getAttribute('d')?.length > 0, id === 'avatar' ? '[data-flow-connection="avatar-discover"] path' : `[data-flow-connection$="-${id}"] path`)
+      const original = await wire.getAttribute('d')
+      const piece = page.locator(`[data-hero-piece="${id}"] > [data-interactive]`)
+      await piece.scrollIntoViewIfNeeded()
+      const box = await piece.boundingBox()
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+      await page.mouse.down()
+      await page.mouse.move(box.x + box.width / 2 + 18, box.y + box.height / 2 + 12, { steps: 5 })
+      await page.mouse.up()
+      assert.ok(Math.abs(await piece.evaluate(element => parseFloat(element.style.left)) - 18) <= 1, `${width}px: ${id} moved` )
+      await page.waitForFunction(({ id, original }) => document.querySelector(id === 'avatar' ? '[data-flow-connection="avatar-discover"] path' : `[data-flow-connection$="-${id}"] path`)?.getAttribute('d') !== original, { id, original })
+    }
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false)
+    assert.deepEqual(errors, [])
+  }
+})
+
+test('flow signals respect reduced motion and pause outside the viewport', async t => {
+  const { page, errors } = await session(t, { reducedMotion: 'no-preference' })
+  await home(page)
+  const flow = page.locator('[data-hero-flow]')
+  await page.waitForFunction(() => document.querySelector('[data-hero-flow]')?.dataset.animate === 'true')
+  assert.equal(await flow.locator('.hero-flow-signal').first().evaluate(el => getComputedStyle(el).animationPlayState), 'running')
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }))
+  await page.waitForFunction(() => document.querySelector('[data-hero-flow]')?.dataset.animate === 'false')
+  assert.equal(await flow.locator('.hero-flow-signal').first().evaluate(el => getComputedStyle(el).animationPlayState), 'paused')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  assert.equal(await flow.locator('.hero-flow-signal').first().evaluate(el => getComputedStyle(el).animationName), 'none')
+  assert.deepEqual(errors, [])
+})
+
 test('the visitor cursor preserves canvas dragging, text entry, and image-viewer controls', async t => {
   const { page, errors } = await session(t, { reducedMotion: 'no-preference' })
   await home(page)

@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react'
 import SiteNav from '../SiteNav'
 import AutoplayVideo from '../AutoplayVideo'
+import LogoSticker from '../LogoSticker'
 import CollaboratorCursors from './CollaboratorCursors'
 import InteractiveDotPattern from '../InteractiveDotPattern'
-import LogoSticker from '../LogoSticker'
+import HeroFlowDiagram, { type HeroFlowHandle } from './HeroFlowDiagram'
 import { SocialButtons } from '../SiteFooter'
 import { PrimaryButton } from '../ui'
 import { Link } from '../../lib/router'
@@ -11,7 +12,7 @@ import { layoutPixels } from '../../lib/layout'
 
 /* ------------------------------------------------------------------ */
 /* A small FigJam-style whiteboard that lives behind the hero copy.    */
-/* Drag the avatar, polaroids and stickers; add sticky notes, stamps,  */
+/* Drag the avatar, polaroids and flow steps; add sticky notes, stamps,  */
 /* marker strokes, and cursor chat; watch collaborators roam around.   */
 /* ------------------------------------------------------------------ */
 
@@ -28,11 +29,14 @@ type Piece = {
 
 const PIECES: Piece[] = [
   { id: 'avatar', kind: 'avatar', src: './assets/isabel-ollie-home-672.webp', rot: 0, alt: 'Isabel Solis with her dog, Ollie' },
-  { id: 'ux-schedule', kind: 'polaroid', src: './assets/hero/ux-schedule-loop.mp4', rot: -16.1, alt: 'Animated mobile scheduling prototype: choose a day, select a time, and confirm a booking' },
+  { id: 'ux-schedule', kind: 'polaroid', src: './assets/hero/ux-schedule-loop.mp4', rot: -15, alt: 'Animated mobile scheduling prototype: choose a day, select a time, and confirm a booking' },
+  { id: 'ux-motion', kind: 'polaroid', src: './assets/hero/ux-mobile-loop.mp4', rot: 15, alt: 'Animated mobile UI prototype: search, browse results, and save a selection' },
   { id: 'claude', kind: 'sticker', src: './assets/logos/claude.webp', rot: -8, alt: 'Claude logo sticker' },
   { id: 'figma', kind: 'sticker', src: './assets/logos/figma.webp', rot: 10, alt: 'Figma logo sticker' },
   { id: 'chatgpt', kind: 'sticker', src: './assets/logos/chatgpt.svg', rot: -10, alt: 'ChatGPT logo sticker' },
-  { id: 'ux-motion', kind: 'polaroid', src: './assets/hero/ux-mobile-loop.mp4', rot: 14.45, alt: 'Animated mobile UI prototype: search, browse results, and save a selection' },
+  { id: 'react', kind: 'sticker', src: './assets/logos/react.webp', rot: -8, alt: 'React logo sticker' },
+  { id: 'github', kind: 'sticker', src: './assets/logos/github.webp', rot: 8, alt: 'GitHub logo sticker' },
+  { id: 'angular', kind: 'sticker', src: './assets/logos/angular.webp', rot: 8, alt: 'Angular logo sticker' },
 ]
 
 const STICKY_COLORS = ['#ffe58a', '#ffc9de', '#bfe7ff', '#c8f2c2', '#e3d3ff']
@@ -75,6 +79,7 @@ const ToolIcon = {
 /* ------------------------------ component ------------------------------ */
 export default function FigJamHero() {
   const board = useRef<HTMLElement>(null)
+  const flowDiagram = useRef<HeroFlowHandle>(null)
   const [tool, setTool] = useState<Tool>('select')
   const [positions, setPositions] = useState<Record<string, Pt>>({})
   const [dragId, setDragId] = useState<string | null>(null)
@@ -84,7 +89,7 @@ export default function FigJamHero() {
   const [stamps, setStamps] = useState<Stamp[]>([])
   const [strokes, setStrokes] = useState<Stroke[]>([])
   const [bubbles, setBubbles] = useState<Bubble[]>([])
-  const [history, setHistory] = useState<{ type: 'sticky' | 'stamp' | 'stroke'; id: number }[]>([])
+  const [history, setHistory] = useState<{ type: 'sticky' | 'stamp' | 'stroke' | 'flow'; id: number }[]>([])
   const [pointer, setPointer] = useState<Pt | null>(null)
   const [chat, setChat] = useState<{ open: boolean; text: string }>({ open: false, text: '' })
   const [stampIdx, setStampIdx] = useState(0)
@@ -103,7 +108,7 @@ export default function FigJamHero() {
     return { x: e.clientX - r.left, y: e.clientY - r.top }
   }, [])
 
-  const pushHistory = (type: 'sticky' | 'stamp' | 'stroke', id: number) => setHistory((h) => [...h, { type, id }])
+  const pushHistory = (type: 'sticky' | 'stamp' | 'stroke' | 'flow', id: number) => setHistory((h) => [...h, { type, id }])
 
   const addSticky = useCallback((p: Pt) => {
     const id = uid++
@@ -130,18 +135,21 @@ export default function FigJamHero() {
     window.setTimeout(() => setBubbles((b) => b.filter((x) => x.id !== id)), 4200)
   }, [])
 
+  const historyRef = useRef(history)
+  historyRef.current = history
   const undo = useCallback(() => {
-    setHistory((h) => {
-      const last = h[h.length - 1]
-      if (!last) return h
-      if (last.type === 'sticky') setStickies((s) => s.filter((x) => x.id !== last.id))
-      if (last.type === 'stamp') setStamps((s) => s.filter((x) => x.id !== last.id))
-      if (last.type === 'stroke') setStrokes((s) => s.filter((x) => x.id !== last.id))
-      return h.slice(0, -1)
-    })
+    const entries = historyRef.current
+    const last = entries[entries.length - 1]
+    if (!last) return
+    if (last.type === 'sticky') setStickies(s => s.filter(x => x.id !== last.id))
+    if (last.type === 'stamp') setStamps(s => s.filter(x => x.id !== last.id))
+    if (last.type === 'stroke') setStrokes(s => s.filter(x => x.id !== last.id))
+    if (last.type === 'flow') flowDiagram.current?.undo()
+    setHistory(entries.slice(0, -1))
   }, [])
 
   const clearAll = () => {
+    flowDiagram.current?.reset()
     setStickies([])
     setStamps([])
     setStrokes([])
@@ -204,14 +212,16 @@ export default function FigJamHero() {
   }
 
   /* ---- dragging pieces ---- */
-  const drag = useRef<{ id: string; ox: number; oy: number; lastX: number } | null>(null)
+  const drag = useRef<{ id: string; ox: number; oy: number; lastX: number; start: Pt; moved: boolean } | null>(null)
+  const pieceWasDragged = useRef(false)
   const onPieceDown = (e: RPointerEvent, id: string) => {
     if (tool !== 'select') return
     e.preventDefault()
     ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
     const p = toLocal(e)
     const cur = positions[id] ?? { x: 0, y: 0 }
-    drag.current = { id, ox: p.x - cur.x, oy: p.y - cur.y, lastX: p.x }
+    pieceWasDragged.current = false
+    drag.current = { id, ox: p.x - cur.x, oy: p.y - cur.y, lastX: p.x, start: p, moved: false }
     setPositions((s) => ({ ...s, [id]: cur }))
     setDragId(id)
     setOrder((o) => [...o.filter((x) => x !== id), id])
@@ -221,11 +231,13 @@ export default function FigJamHero() {
     const d = drag.current
     if (!d) return
     const p = toLocal(e)
+    if (Math.hypot(p.x - d.start.x, p.y - d.start.y) > 4) d.moved = true
     setPositions((s) => ({ ...s, [d.id]: { x: p.x - d.ox, y: p.y - d.oy } }))
     setTilt(Math.max(-10, Math.min(10, (p.x - d.lastX) * 0.8)))
     d.lastX = p.x
   }
   const onPieceUp = () => {
+    pieceWasDragged.current = Boolean(drag.current?.moved)
     drag.current = null
     setDragId(null)
     setTilt(0)
@@ -255,17 +267,23 @@ export default function FigJamHero() {
 
       {/* hero copy */}
       <div className="hero-frame relative flex flex-col items-start">
-        <div className="home-hero-artwork relative mb-3 grid w-full items-center justify-items-center gap-x-4 px-2 py-1 sm:mb-8 sm:py-4 sm:flex sm:flex-nowrap sm:gap-y-6" data-hero-artwork>
-          {/* draggable pieces */}
+        <div className="home-hero-artwork relative mb-3 w-full py-1 sm:mb-8 sm:py-4" data-hero-artwork>
+          <HeroFlowDiagram ref={flowDiagram} interactive={tool === 'select'} onChange={() => pushHistory('flow', uid++)} artworkPositions={positions} artworkTilt={tilt} artwork={<>
+          {/* draggable portrait and prototype previews */}
           {PIECES.map((p) => {
             const at = positions[p.id] ?? { x: 0, y: 0 }
             const dragging = dragId === p.id
             const z = 12 + order.indexOf(p.id)
             const isPolaroid = p.kind === 'polaroid'
             return (
-              <div key={p.id} data-hero-piece={p.id}>
+              <div key={p.id} data-hero-piece={p.id} data-piece-kind={p.kind}>
                 <div
                   data-interactive
+                  role={p.kind === 'sticker' ? 'button' : undefined}
+                  tabIndex={p.kind === 'sticker' && tool === 'select' ? 0 : undefined}
+                  aria-label={p.kind === 'sticker' ? `${p.alt}. Select to connect to another node.` : undefined}
+                  onClick={() => { if (p.kind === 'sticker' && !pieceWasDragged.current) flowDiagram.current?.selectArtwork(p.id) }}
+                  onKeyDown={event => { if (p.kind === 'sticker' && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); flowDiagram.current?.selectArtwork(p.id) } }}
                   onPointerDown={(e) => onPieceDown(e, p.id)}
                   onPointerMove={onPieceMove}
                   onPointerUp={onPieceUp}
@@ -288,7 +306,9 @@ export default function FigJamHero() {
                         <AutoplayVideo src={p.src} poster={p.src.replace(/\.mp4$/, '.webp')} label={p.alt} className="block size-full rounded-detail object-cover motion-reduce:hidden" />
                       </div>
                     </div>
-                  ) : p.kind === 'avatar' ? (
+                  ) : p.kind === 'sticker' ? (
+                    <LogoSticker src={p.src} label={p.alt} className="block size-full" />
+                  ) : (
                     <div className="absolute inset-[4%] overflow-hidden rounded-full border-[clamp(0.375rem,0.6vw,0.75rem)] border-white bg-white shadow-[0_0.375rem_0.75rem_rgba(0,0,0,0.15)]">
                       <img
                         alt={p.alt}
@@ -302,14 +322,13 @@ export default function FigJamHero() {
                         className="block size-full object-cover object-[50%_65%]"
                       />
                     </div>
-                  ) : (
-                    <LogoSticker src={p.src} label={p.alt} className={`block size-full ${!dragging ? 'animate-[float-bob_3.6s_ease-in-out_infinite]' : ''}`} />
                   )}
                 </div>
               </div>
             )
           })}
 
+          </>} />
           <CollaboratorCursors />
         </div>
         <div className="home-hero-copy relative z-[5] flex w-full flex-col items-start gap-4 sm:gap-6">

@@ -181,96 +181,10 @@
   color: var(--site-body-text) !important;
 }
 
-@container site-page (min-width: 640px) {
-  .home-hero-artwork {
-    /* Grow a little beyond the site's shared scale, with a firm 12% ceiling. */
-    --hero-artwork-unit: clamp(1rem, calc(0.88rem + 0.15cqi), 1.12rem);
-    --hero-artwork-gap: clamp(0.75rem, 4cqi, 3.75rem);
-    container-type: inline-size;
-    justify-content: flex-start;
-    column-gap: var(--hero-artwork-gap);
-  }
-
-  .home-hero-artwork [data-hero-piece] {
-    min-width: 0;
-    width: calc(4.4375 * var(--hero-artwork-unit));
-    /* Match the arranged desktop composition without pushing past the frame. */
-    --hero-position-unit: clamp(0px, calc((100cqi - 43.4375 * var(--hero-artwork-unit) - 5 * var(--hero-artwork-gap)) / 10.75), var(--hero-artwork-unit));
-  }
-
-  .home-hero-artwork [data-hero-piece='avatar'] { width: calc(14 * var(--hero-artwork-unit)); }
-  .home-hero-artwork [data-hero-piece='ux-schedule'] { width: calc(7.5 * var(--hero-artwork-unit)); }
-  .home-hero-artwork [data-hero-piece='ux-motion'] { width: calc(8.625 * var(--hero-artwork-unit)); }
-  .home-hero-artwork .logo-sticker { scale: 0.9; }
-  .home-hero-artwork [data-hero-piece='avatar'] { translate: calc(-2% - 0.42 * var(--hero-position-unit)) -1.6%; }
-  .home-hero-artwork [data-hero-piece='ux-schedule'] { translate: calc(30% + 1.2 * var(--hero-position-unit)) -8.8%; }
-  .home-hero-artwork [data-hero-piece='claude'] { translate: calc(64% + 3.56 * var(--hero-position-unit)) -15.5%; }
-  .home-hero-artwork [data-hero-piece='figma'] { translate: calc(11% + 5.95 * var(--hero-position-unit)) -3%; }
-  .home-hero-artwork [data-hero-piece='chatgpt'] { translate: calc(-15% + 6.52 * var(--hero-position-unit)) -3.6%; }
-  .home-hero-artwork [data-hero-piece='ux-motion'] { translate: calc(10.73 * var(--hero-position-unit)) -2.6%; }
-}
+.home-hero-artwork { display: block; }
 
 @container site-page (width < 640px) {
-  .home-canvas-hero {
-    padding-block-start: 1rem;
-    gap: 0.75rem;
-  }
-
-  .home-hero-artwork {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.18fr) minmax(0, 0.34fr);
-    grid-template-rows: repeat(4, minmax(0, 1fr));
-    column-gap: clamp(0.5rem, 2vw, 1rem);
-  }
-
-  .home-hero-artwork [data-hero-piece='avatar'] {
-    grid-column: 1;
-    grid-row: 1 / 5;
-    width: 100%;
-    max-width: 14.3rem;
-    translate: -6% -2%;
-  }
-
-  .home-hero-artwork [data-hero-piece='ux-schedule'],
-  .home-hero-artwork [data-hero-piece='ux-motion'] {
-    grid-column: 3;
-    width: 128.9925%;
-    max-width: 5.1597rem;
-  }
-
-  .home-hero-artwork [data-hero-piece='ux-schedule'] {
-    grid-row: 1 / 3;
-    translate: -9% -6%;
-  }
-
-  .home-hero-artwork [data-hero-piece='ux-motion'] {
-    grid-row: 3 / 5;
-    width: 148.341375%;
-    max-width: 5.933655rem;
-    translate: -25% -8%;
-  }
-
-  .home-hero-artwork [data-hero-piece='figma'],
-  .home-hero-artwork [data-hero-piece='chatgpt'],
-  .home-hero-artwork [data-hero-piece='claude'] {
-    grid-column: 2;
-    width: 105%;
-    max-width: 2.625rem;
-  }
-
-  .home-hero-artwork [data-hero-piece='figma'] {
-    grid-row: 2;
-    translate: -93% -115%;
-  }
-
-  .home-hero-artwork [data-hero-piece='claude'] {
-    grid-row: 3;
-    translate: -149% 72%;
-  }
-
-  .home-hero-artwork [data-hero-piece='chatgpt'] {
-    grid-row: 2;
-    translate: -65% 58%;
-  }
+  .home-canvas-hero { padding-block-start: 1rem; gap: .75rem; }
 
   @media (height < 740px) {
     .page-enter { --site-display-size: 1.625rem; }
