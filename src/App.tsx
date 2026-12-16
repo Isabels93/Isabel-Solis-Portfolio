@@ -41,6 +41,7 @@ const cases: Record<string, ReturnType<typeof lazyPage>> = {
   'webmd-search': lazyPage(() => import('./pages/WebmdSearchPage'), 'src/pages/WebmdSearchPage.tsx'),
   'webmd-classroom': lazyPage(() => import('./pages/gen/WebmdClassroom'), 'src/pages/gen/WebmdClassroom.tsx'),
   'webmd-pharma': lazyPage(() => import('./pages/gen/WebmdPharma'), 'src/pages/gen/WebmdPharma.tsx'),
+  'webmd-pharma-app': lazyPage(() => import('./pages/cases/WebmdPharmaApp'), 'src/pages/cases/WebmdPharmaApp.tsx'),
   homegenius: lazyPage(() => import('./pages/gen/Homegenius'), 'src/pages/gen/Homegenius.tsx'),
   associa: lazyPage(() => import('./pages/gen/Associa'), 'src/pages/gen/Associa.tsx'),
   'webmd-care': lazyPage(() => import('./pages/gen/WebmdCare'), 'src/pages/gen/WebmdCare.tsx'),

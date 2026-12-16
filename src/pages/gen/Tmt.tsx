@@ -6,7 +6,6 @@ import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -87,7 +86,10 @@ export default function Tmt() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/optimized/tmt-motion.mp4" poster="./assets/hero/tmt.png" title="TMT" />
+          <div data-lightbox-exclude className="case-hero-media hero-card relative grid w-full min-w-0 overflow-hidden rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
+            <div aria-hidden className="aspect-video" />
+            <img src="./assets/hero/tmt.png" alt="Train My Tongue mobile app dashboard" width="1672" height="941" className="absolute inset-0 size-full object-cover" />
+          </div>
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">

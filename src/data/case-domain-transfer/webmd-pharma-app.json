@@ -1,0 +1,35 @@
+{
+  "project": "webmd-pharma-app",
+  "premise": "The mobile medication experience needed to help someone find a specific answer inside detailed reference material. The design problem was not to remove information, but to make the path to the relevant section clearer on a smaller screen.",
+  "evidence": {
+    "id": "solution",
+    "label": "Revisit the mobile medication experience"
+  },
+  "applications": [
+    {
+      "domain": "Finance",
+      "text": "A customer checking an account on a phone may need one fee or restriction quickly. I would explore navigation that brings the relevant detail into reach while preserving access to the full terms."
+    },
+    {
+      "domain": "SaaS",
+      "text": "An administrator using mobile documentation may need one setup answer among many technical sections. Clear hierarchy can help them reach that answer without hiding the deeper reference."
+    },
+    {
+      "domain": "Automotive",
+      "text": "A driver looking up a warning on a phone needs to move from a specific question to the right explanation. The interface can clarify that path while retaining the full manual when it is needed."
+    },
+    {
+      "domain": "Food",
+      "text": "A buyer checking ingredient or allergy information on a small screen needs the right detail without losing the surrounding context. Grouping and navigation can make the record easier to scan."
+    },
+    {
+      "domain": "Retail",
+      "text": "A shopper may open a specification page to answer one compatibility question. A clearer mobile hierarchy can make that answer recognizable while keeping the complete product information available."
+    }
+  ],
+  "perspective": {
+    "title": "Keep the detail, clarify the path",
+    "text": "This work reinforced that simplifying an interface does not have to mean removing content. When the details matter, the more useful question is how someone finds and understands the part they need.",
+    "adaptation": "The next step in another domain would be to learn which questions people bring to the reference and test the hierarchy with realistic mobile tasks."
+  }
+}

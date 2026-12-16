@@ -79,7 +79,7 @@ export default function WebMdClassroom() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo {...portfolioVideos.classroomMedicareLaptop} title="WebMD Classroom" />
+          <CaseHeroVideo {...portfolioVideos.classroomTreatmentLaptop} title="WebMD Classroom" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">

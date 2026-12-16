@@ -80,7 +80,7 @@ export default function WebMdSearch() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo {...portfolioVideos.searchDesktopApricot} title="WebMD Search" />
+          <CaseHeroVideo {...portfolioVideos.searchDesktopBlue} title="WebMD Search" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">

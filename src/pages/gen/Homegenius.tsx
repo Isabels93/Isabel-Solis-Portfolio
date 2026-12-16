@@ -88,7 +88,7 @@ export default function Homegenius() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo {...portfolioVideos.homegeniusDesktopPink} title="Homegenius Wizard" />
+          <CaseHeroVideo {...portfolioVideos.homegeniusLaptop} title="Homegenius Wizard" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
