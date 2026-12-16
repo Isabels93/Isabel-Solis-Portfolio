@@ -1,3 +1,4 @@
+import { portfolioVideos } from '../../data/portfolioVideos'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
 import domainTransfer from '../../data/case-domain-transfer/atomic.json'
@@ -77,7 +78,7 @@ export default function Atomic() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/atomic.mp4" poster="./assets/optimized/hero/atomic.webp" title="Atomic Design System" />
+          <CaseHeroVideo {...portfolioVideos.atomicLaptop} title="Atomic Design System" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">

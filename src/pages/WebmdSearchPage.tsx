@@ -1,3 +1,4 @@
+import { portfolioVideos } from '../data/portfolioVideos'
 import AskOllieAbout from '../components/AskOllieAbout'
 import InteractiveDotPattern from '../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../components/CaseDomainTransfer'
@@ -79,7 +80,7 @@ export default function WebMdSearch() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/webmd-search.mp4" poster="./assets/optimized/hero/search.webp" title="WebMD Search" />
+          <CaseHeroVideo {...portfolioVideos.searchDesktopApricot} title="WebMD Search" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">

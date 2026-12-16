@@ -639,8 +639,9 @@ test('touch, reduced motion, and forced colors keep the decorative visitor label
 })
 
 test('portfolio cards open their case studies while development controls stay independent', async t => {
-  const { page, errors } = await session(t)
-  await page.goto(base + '/portfolio/engineering/', { waitUntil: 'networkidle' })
+  const { page, errors } = await session(t, { reducedMotion: 'no-preference' })
+  await page.goto(base + '/portfolio/engineering/', { waitUntil: 'domcontentloaded' })
+  await page.waitForFunction(() => typeof document.querySelector('.site-nav-links a')?.onclick === 'function')
   const card = page.locator('[data-portfolio-project="my-garage"]')
   await card.locator('summary').click()
   assert.equal(await card.locator('details').evaluate(el => el.open), true)
@@ -651,7 +652,7 @@ test('portfolio cards open their case studies while development controls stay in
   await page.waitForURL('**/portfolio/my-garage/')
   await page.locator('#designing-the-vehicle-flow').waitFor()
   assert.equal(await page.locator('.development-case-focus article').count(), 2)
-  await page.waitForFunction(() => { const video = document.querySelector('.case-hero-media video'); return video?.videoWidth === 1280 && video.videoHeight === 800 && !video.paused })
+  await page.waitForFunction(() => { const video = document.querySelector('.case-hero-media video'); return video?.videoWidth === 1920 && video.videoHeight === 1080 && !video.paused })
   const image = page.locator('.development-case-figures img').first()
   await image.scrollIntoViewIfNeeded()
   await image.evaluate(el => el.decode())
@@ -1397,27 +1398,73 @@ test('the shared Google tag initializes once and stays mounted across client nav
   assert.deepEqual(errors, [])
 })
 
-test('Ollie animations use smaller WebP downloads and respect reduced motion', { timeout: 30_000 }, async t => {
+test('Ollie video previews defer downloads and respect reduced motion', { timeout: 30_000 }, async t => {
   for (const reducedMotion of ['no-preference', 'reduce']) {
     const { page, errors } = await session(t, { reducedMotion })
     const requests = new Set()
     page.on('request', request => requests.add(new URL(request.url()).pathname))
-    await page.goto(base + '/portfolio/artificial-intelligence/', { waitUntil: 'networkidle' })
-    const preview = page.locator('[data-portfolio-project="ask-ollie"] picture img')
-    await preview.evaluate(image => image.decode())
-    assert.ok((await preview.evaluate(image => image.currentSrc)).endsWith(reducedMotion === 'reduce' ? 'ask-ollie-poster.webp' : 'ask-ollie-card-1280.webp'))
+    await page.goto(base + '/portfolio/artificial-intelligence/', { waitUntil: 'domcontentloaded' })
+    const card = page.locator('[data-portfolio-project="ask-ollie"]')
+    await card.scrollIntoViewIfNeeded()
+    const preview = card.locator('video')
+    await page.waitForFunction(() => document.querySelector('[data-portfolio-project="ask-ollie"] video')?.poster.includes('/portfolio-videos/ollie-tablet-'))
+    const still = card.locator('img').first()
+    await still.evaluate(image => image.decode())
+    assert.ok((await still.evaluate(image => image.currentSrc)).includes('/portfolio-videos/ollie-tablet-'))
+    if (reducedMotion === 'reduce') {
+      assert.equal(await preview.locator('source').getAttribute('src'), null)
+      assert.equal([...requests].some(path => /ollie-tablet-.*\.mp4$/.test(path)), false)
+    } else {
+      await page.waitForFunction(() => {
+        const video = document.querySelector('[data-portfolio-project="ask-ollie"] video')
+        return video?.videoWidth === 1920 && video.videoHeight === 1080 && !video.paused
+      })
+    }
     assert.equal(requests.has('/assets/ai-cases/ask-ollie-conversation.gif'), false)
     await openOllie(page)
     const avatar = page.locator('.ollie-panel-avatar img')
     await avatar.evaluate(image => image.decode())
     assert.ok((await avatar.evaluate(image => image.currentSrc)).endsWith(reducedMotion === 'reduce' ? 'ollie-nav.webp' : 'ollie-ai-avatar-192.webp'))
     assert.equal(requests.has('/assets/ollie-ai-avatar.gif'), false)
-    await page.goto(base + '/portfolio/', { waitUntil: 'networkidle' })
+    await page.goto(base + '/portfolio/', { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(() => typeof document.querySelector('.site-nav-links a')?.onclick === 'function')
     const offscreen = page.locator('[data-portfolio-project="webmd-pharma-app"] video')
     assert.equal(await offscreen.getAttribute('poster'), null)
     assert.equal(await offscreen.locator('source').getAttribute('src'), null)
     assert.deepEqual(errors, [])
   }
+})
+
+test('alternate case-study videos use one native-size player with keyboard navigation', { timeout: 45_000 }, async t => {
+  const { page, errors } = await session(t, { viewport: { width: 390, height: 844 } })
+  for (const path of ['/portfolio/webmd-pharma/', '/portfolio/webmd-classroom/']) {
+    const requests = []
+    const collect = request => { if (request.url().endsWith('.mp4')) requests.push(request.url()) }
+    page.on('request', collect)
+    await page.goto(base + path, { waitUntil: 'networkidle' })
+    const gallery = page.locator('[data-case-video-gallery]')
+    await gallery.scrollIntoViewIfNeeded()
+    const tabs = gallery.getByRole('tab')
+    await tabs.first().focus()
+    await tabs.first().press('ArrowRight')
+    assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true')
+    assert.equal(await tabs.nth(1).evaluate(el => el === document.activeElement), true)
+    const second = await gallery.locator('video source').getAttribute('data-src')
+    await tabs.nth(1).press('Home')
+    assert.equal(await tabs.first().getAttribute('aria-selected'), 'true')
+    assert.notEqual(await gallery.locator('video source').getAttribute('data-src'), second)
+    await tabs.nth(1).click()
+    assert.equal(await gallery.locator('video').count(), 1)
+    assert.equal(await gallery.locator('video source').getAttribute('data-src'), second)
+    await page.waitForFunction(() => Boolean(document.querySelector('[data-case-video-gallery] video')?.poster))
+    assert.equal(await gallery.locator('video source').getAttribute('src'), null)
+    assert.equal(requests.length, 0, 'reduced motion loads posters without movies')
+    const ratio = await gallery.locator('video').evaluate(el => el.clientWidth / el.clientHeight)
+    assert.ok(Math.abs(ratio - 16 / 9) < .02)
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
+    page.off('request', collect)
+  }
+  assert.deepEqual(errors, [])
 })
 
 test('shared video previews and posters cover their frames across case studies and listings', { timeout: 60_000 }, async t => {

@@ -892,9 +892,13 @@ test('development projects have full case studies and portfolio cards preserve e
     assert.ok(video.length > 10000 && video.length < 2_000_000)
   }
   const html = (await Promise.all(['', '/design-systems', '/engineering', '/brand', '/artificial-intelligence'].map(category => readFile(`dist/portfolio${category}/index.html`, 'utf8')))).join('')
-  const videos = [...source.matchAll(/video:\s*['"]([^'"]+)['"]/g)].map(match => match[1]).filter(path => !path.includes('development-cases'))
-  assert.equal(videos.length, 14)
+  const registry = await readFile('src/data/portfolioVideos.ts', 'utf8')
+  const registered = new Map([...registry.matchAll(/(\w+): \{ src: '([^']+)'/g)].map(match => [match[1], match[2]]))
+  const videos = [...source.matchAll(/video:\s*(?:['"]([^'"]+)['"]|portfolioVideos\.(\w+)\.src)/g)]
+    .map(match => match[1] ?? registered.get(match[2])).filter(Boolean)
+  assert.equal(videos.length, 17)
   for (const video of videos) assert.ok(html.includes(video.replace(/^\.\//, '/')), video)
+
 })
 
 test('the shared chat launcher is crawl-safe and static documents never include a streamed page placeholder', async () => {

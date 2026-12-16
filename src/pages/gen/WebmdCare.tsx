@@ -1,3 +1,4 @@
+import { portfolioVideos } from '../../data/portfolioVideos'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
 import domainTransfer from '../../data/case-domain-transfer/webmd-care.json'
@@ -80,7 +81,7 @@ export default function TheWebMdCareSaaSPlatform() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/webmd-care.mp4" poster="./assets/optimized/hero/care.webp" title="WebMD Care" />
+          <CaseHeroVideo {...portfolioVideos.webmdCarePhone} title="WebMD Care" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -372,9 +373,10 @@ export default function TheWebMdCareSaaSPlatform() {
             </div>
           </div>
           <CaseStudyLoopVideo
-            src="./assets/video/webmd-care-figma.mp4"
-            poster="./assets/optimized/slots/14963.webp"
-            label="WebMD Care design workflow walkthrough"
+            {...portfolioVideos.webmdCareAd}
+            aspectRatio="16 / 9"
+            staticWhenReducedMotion
+            label="WebMD Care mobile app provider-search preview"
           />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">

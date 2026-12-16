@@ -1,3 +1,4 @@
+import { portfolioVideos } from '../../data/portfolioVideos'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
 import domainTransfer from '../../data/case-domain-transfer/digi.json'
@@ -81,7 +82,7 @@ export default function Digi() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/digi.mp4" poster="./assets/optimized/hero/digi.webp" title="Digi" />
+          <CaseHeroVideo {...portfolioVideos.digiLaptop} title="Digi" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">

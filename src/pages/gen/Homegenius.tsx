@@ -1,3 +1,4 @@
+import { portfolioVideos } from '../../data/portfolioVideos'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
 import domainTransfer from '../../data/case-domain-transfer/homegenius.json'
@@ -6,7 +7,7 @@ import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo } from '../../components/AutoplayVideo'
+import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -16,7 +17,6 @@ const imgImages = `${assetPathPrefix}/f8b33.png`;
 const imgImages1 = `${assetPathPrefix}/fafd2.png`;
 const imgImages2 = `${assetPathPrefix}/69c7b.png`;
 const imgImages3 = `${assetPathPrefix}/77c39.png`;
-const imgImageWebMdSearchFinalExperience1 = `${assetPathPrefix}/e2cef.png`;
 const imgBudgetStep = `${assetPathPrefix}/6ca99.png`;
 const imgAutofillStep = `${assetPathPrefix}/optimized/02f62.webp`;
 
@@ -88,7 +88,7 @@ export default function Homegenius() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/homegenius.mp4" poster="./assets/optimized/hero/homegenius.webp" title="Homegenius Wizard" />
+          <CaseHeroVideo {...portfolioVideos.homegeniusDesktopPink} title="Homegenius Wizard" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -422,13 +422,7 @@ export default function Homegenius() {
             </h2>
             <p className="font-['Hanken_Grotesk:Regular'] font-normal relative shrink-0 text-[1rem] text-black w-full">{"The familiar wizard pattern still needed a reason for each step. Working through that question helped me decide when to ask for more information and when to use what the product already knew. The later agent conversation kept those decisions tied to a purpose beyond completing the form."}</p>
           </div>
-          <div className="content-stretch flex flex-col h-[25rem] items-start overflow-clip relative rounded-detail shrink-0 w-full max-w-[37.5rem]">
-            <div className="content-stretch flex h-[40.49075rem] items-start p-[0.625rem] relative shrink-0 w-full">
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <img loading="lazy" decoding="async" alt="" className="absolute h-[69.46%] left-[-0.08%] max-w-none top-[-0.09%] w-full" src={imgImageWebMdSearchFinalExperience1} />
-              </div>
-            </div>
-          </div>
+          <CaseStudyLoopVideo {...portfolioVideos.homegeniusDesktopCoral} aspectRatio="16 / 9" staticWhenReducedMotion label="Homegenius buyer-to-agent guided questionnaire walkthrough" />
         </div>
         <CaseDomainTransfer content={domainTransfer} />
       </div>

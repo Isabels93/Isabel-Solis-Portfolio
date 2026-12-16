@@ -1,3 +1,5 @@
+import CaseVideoGallery from '../../components/CaseVideoGallery'
+import { portfolioVideos } from '../../data/portfolioVideos'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
 import domainTransfer from '../../data/case-domain-transfer/webmd-classroom.json'
@@ -77,7 +79,7 @@ export default function WebMdClassroom() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/classroom.mp4" poster="./assets/optimized/hero/classroom.webp" title="WebMD Classroom" />
+          <CaseHeroVideo {...portfolioVideos.classroomMedicareLaptop} title="WebMD Classroom" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -356,6 +358,10 @@ export default function WebMdClassroom() {
               I reviewed the lesson structure from the learner’s perspective. Supporting material needed to appear where it would help with the current task, so the person would not have to leave the lesson to work out its purpose.
             </p>
           </div>
+          <CaseVideoGallery label="Classroom learning experiences" clips={[
+            { label: 'Treatment planning', caption: 'WebMD Classroom treatment-planning course overview and learning content.', media: portfolioVideos.classroomTreatmentLaptop },
+            { label: 'Desktop learning overview', caption: 'An alternate desktop walkthrough of the WebMD Classroom learning experience.', media: portfolioVideos.classroomAlternateDesktop },
+          ]} />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[1rem] items-start justify-center leading-[normal] relative shrink-0 w-full">
