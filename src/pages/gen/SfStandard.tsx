@@ -436,6 +436,7 @@ export default function SfStandard() {
             </div>
           </div>
           <CaseStudyLoopVideo
+            className="case-study-loop-video--full-frame"
             src="./assets/video/sf-standard-final.mp4"
             poster="./assets/optimized/slots/9986.webp"
             label="SF Standard article experience walkthrough"

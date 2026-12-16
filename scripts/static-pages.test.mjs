@@ -872,7 +872,7 @@ test('48 contiguous-state remote pages have distinct content, honest coverage, a
   }
 })
 
-test('development projects have full case studies and portfolio cards preserve every animated preview', async () => {
+test('development projects have full case studies and portfolio cards preserve every enabled animated preview', async () => {
   const source = await readFile('src/data/caseStudies.ts', 'utf8')
   const development = await readFile('dist/portfolio/engineering/index.html', 'utf8')
   assert.equal((development.match(/data-portfolio-project=/g) ?? []).length, 4)
@@ -892,9 +892,11 @@ test('development projects have full case studies and portfolio cards preserve e
     assert.ok(video.length > 10000 && video.length < 2_000_000)
   }
   const html = (await Promise.all(['', '/design-systems', '/engineering', '/brand', '/artificial-intelligence'].map(category => readFile(`dist/portfolio${category}/index.html`, 'utf8')))).join('')
-  const videos = [...source.matchAll(/video:\s*['"]([^'"]+)['"]/g)].map(match => match[1]).filter(path => !path.includes('development-cases'))
+  assert.match(source, /slug: 'tmt',[\s\S]*?animateCard: false/)
+  const videos = [...source.matchAll(/video:\s*['"]([^'"]+)['"]/g)].map(match => match[1]).filter(path => !path.includes('development-cases') && path !== './assets/optimized/tmt-motion.mp4')
   assert.equal(videos.length, 14)
   for (const video of videos) assert.ok(html.includes(video.replace(/^\.\//, '/')), video)
+  assert.ok(!html.includes('/assets/optimized/tmt-motion.mp4'))
 })
 
 test('the shared chat launcher is crawl-safe and static documents never include a streamed page placeholder', async () => {

@@ -477,6 +477,19 @@
   gap: var(--section-gap);
 }
 
+/* Every case-study hero shares a 16:9 frame. Containing, rather than
+   cropping, each recording preserves device edges and the full composition. */
+.case-hero-video {
+  aspect-ratio: 16 / 9;
+  background: #fff;
+}
+
+.case-hero-video__media {
+  display: block;
+  object-fit: contain;
+  object-position: center;
+}
+
 .case-hero-copy {
   gap: 0.875rem;
 }
@@ -523,7 +536,14 @@
     display: grid;
     grid-row: span 2;
     grid-template-rows: subgrid;
+    align-items: stretch;
     justify-items: start;
+  }
+
+  /* The title card shares the video row, so paired desktop hero panels have
+     matching heights even when their text content differs. */
+  .case-hero-copy > .hero-card {
+    block-size: 100%;
   }
 
   .case-hero-media {
@@ -1285,6 +1305,16 @@
 
 .case-study-loop-video--tab {
   background: #f3f5fd;
+}
+
+/* The SF Standard phone walkthrough is supplied as a complete 16:9 composition.
+   Preserve the device bounds instead of using the older wide Figma crop. */
+.case-study-loop-video--full-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.case-study-loop-video--full-frame .case-study-loop-video__media {
+  object-fit: contain;
 }
 
 @container site-page (max-width: 1023px) {

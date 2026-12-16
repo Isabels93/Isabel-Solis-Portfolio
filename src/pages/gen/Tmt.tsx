@@ -6,7 +6,7 @@ import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo } from '../../components/AutoplayVideo'
+import { CaseHeroImage } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -87,7 +87,7 @@ export default function Tmt() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/optimized/tmt-motion.mp4" poster="./assets/hero/tmt.png" title="TMT" />
+          <CaseHeroImage src="./assets/images/tmt-phone-hero.png" title="TMT" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">

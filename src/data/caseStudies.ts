@@ -14,6 +14,8 @@ export type CaseStudy = {
   previewWebp?: string
   /** Larger animation for case-study media; cards keep the lighter preview. */
   caseStudyVideo?: string
+  /** Cards use a still thumbnail when motion does not add useful context. */
+  animateCard?: boolean
   /** Native video ratio reserves the correct frame before playback starts. */
   previewAspectRatio: string
   company?: CompanyLogoKey
@@ -42,9 +44,8 @@ export const caseStudies: CaseStudy[] = [
     eyebrow: 'Artificial Intelligence + Conversation Design',
     blurb: 'The design and implementation of my portfolio’s AI guide, connecting a clear conversational role with public evidence, follow-up context, and a bounded Cloudflare backend.',
     thumb: './assets/ai-cases/ask-ollie-poster.webp',
-    video: './assets/ai-cases/ask-ollie-conversation.gif',
-    previewWebp: './assets/ai-cases/ask-ollie-card-1280.webp',
-    caseStudyVideo: './assets/ai-cases/ask-ollie-conversation.webp',
+    video: './assets/video/ask-ollie.mp4',
+    caseStudyVideo: './assets/video/ask-ollie.mp4',
     previewAspectRatio: '1280 / 800',
     category: 'artificial-intelligence',
     to: '/portfolio/ask-ollie',
@@ -76,7 +77,7 @@ export const caseStudies: CaseStudy[] = [
     eyebrow: 'Design Systems + AI-native Delivery',
     blurb: 'How I carried shared foundations into my recent codebase prototypes, from reusable React patterns and CSS tokens to the review process around an AI-assisted change.',
     thumb: './assets/front-end-development/portfolio-1440.webp',
-    video: './assets/development-cases/design-systems-preview.mp4',
+    video: './assets/video/design-systems.mp4',
     previewAspectRatio: '1280 / 800',
     category: 'design-systems',
     to: '/portfolio/design-systems-in-practice',
@@ -232,8 +233,9 @@ export const caseStudies: CaseStudy[] = [
     headline: "Helping patients keep therapy on track between visits",
     eyebrow: 'Speech Therapy + Education + B2C',
     blurb: "I designed the Train My Tongue mobile experience around the practice a provider assigns and how a patient returns to it between visits.",
-    thumb: './assets/thumbs/tmt.jpg',
+    thumb: './assets/images/tmt-phone-hero.png',
     video: './assets/optimized/tmt-motion.mp4',
+    animateCard: false,
     previewAspectRatio: '500 / 400',
     category: 'ux',
     to: '/portfolio/tmt',

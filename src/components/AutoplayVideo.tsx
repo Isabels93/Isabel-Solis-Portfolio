@@ -178,14 +178,21 @@ type CaseHeroVideoProps = {
 
 export function CaseHeroVideo({ src, poster, title }: CaseHeroVideoProps) {
   return (
-    <div data-lightbox-exclude className="case-hero-media hero-card relative grid w-full min-w-0 overflow-hidden rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
-      <div aria-hidden className="aspect-video" />
+    <div data-lightbox-exclude className="case-hero-media case-hero-video hero-card relative grid w-full min-w-0 overflow-hidden rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
       <AutoplayVideo
         src={src}
         poster={poster}
         label={`${title} project preview`}
-        className="absolute inset-0 size-full object-cover"
+        className="case-hero-video__media absolute inset-0 size-full"
       />
+    </div>
+  )
+}
+
+export function CaseHeroImage({ src, title }: { src: string; title: string }) {
+  return (
+    <div data-lightbox-exclude className="case-hero-media case-hero-video hero-card relative grid w-full min-w-0 overflow-hidden rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
+      <img src={src} alt={`${title} project preview`} className="case-hero-video__media absolute inset-0 size-full" />
     </div>
   )
 }
