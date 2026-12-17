@@ -7,6 +7,7 @@ import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
 import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
+import { portfolioVideos } from '../../data/portfolioVideos'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -80,7 +81,7 @@ export default function AssociaBook() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/associa-book.mp4" poster="./assets/optimized/hero/associa.webp" title="The Associa Book" />
+          <CaseHeroVideo {...portfolioVideos.associaBookLaptop} title="The Associa Book" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">

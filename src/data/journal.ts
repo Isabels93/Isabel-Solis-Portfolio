@@ -1,3 +1,4 @@
+import { portfolioVideos } from './portfolioVideos'
 export type JournalPost = {
   title: string
   tags: string[]
@@ -47,8 +48,8 @@ export const journalPosts: JournalPost[] = [
   {
     title: "How to Conduct a Virtual Workshop Crazy 8's Exercise",
     tags: ['UX', 'Research'],
-    image: './assets/journal/workshop.jpg',
-    video: './assets/video/crazy8.mp4',
+    image: portfolioVideos.crazy8sLaptop.poster,
+    video: portfolioVideos.crazy8sLaptop.src,
     url: 'https://medium.com/design-bootcamp/how-to-conduct-a-virtual-crazy-8s-exercise-for-rapid-ideation-67d26c33efb0',
     date: 'Sep 22, 2024',
     read: '3 min read',

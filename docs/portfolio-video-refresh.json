@@ -1,0 +1,465 @@
+{
+  "resolution": [
+    1920,
+    1080
+  ],
+  "originals_preserved": true,
+  "videos": [
+    {
+      "id": "ollieTablet",
+      "source": "Ask Ollie - Tablet.mp4",
+      "src": "./assets/portfolio-videos/ollie-tablet-84cf5709e21e.mp4",
+      "poster": "./assets/portfolio-videos/ollie-tablet-a2170dfa8547.webp",
+      "video_sha256": "84cf5709e21e98799215e2b255582cd144c818f9673e96786c8e42316d9549ca",
+      "poster_sha256": "a2170dfa854799afbafeb027f33ab70d627fb0a18a6c0bb6d90711f471937432",
+      "bytes": 1866757,
+      "poster_bytes": 173006,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 39.5
+    },
+    {
+      "id": "associaDesktop",
+      "source": "Associa - Desktop Monitor - Sky 16x9.mp4",
+      "src": "./assets/portfolio-videos/associa-desktop-8ebe9fe7e515.mp4",
+      "poster": "./assets/portfolio-videos/associa-desktop-d25627b0604a.webp",
+      "video_sha256": "8ebe9fe7e515935e5a4c287e16125ff4113eb7c8330908912da60a6a6344a598",
+      "poster_sha256": "d25627b0604acbcbe7a1d645678b28f5724eca0a6218a96f56664089dd958292",
+      "bytes": 7883627,
+      "poster_bytes": 139372,
+      "poster_seconds": 2,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 50.97,
+      "release_status": "skipped"
+    },
+    {
+      "id": "associaBookLaptop",
+      "source": "Associa Book - Laptop Hero - Coral 16x9.mp4",
+      "src": "./assets/portfolio-videos/associa-book-laptop-dbd92d203b55.mp4",
+      "poster": "./assets/portfolio-videos/associa-book-laptop-6b52dd5b9f92.webp",
+      "video_sha256": "dbd92d203b5573a830b752f140abab2edc079bca04405db123ab47b9b7b219d3",
+      "poster_sha256": "6b52dd5b9f921f439aadc2da30e34442334a31e3cd134141c8a9e47f9efb1f81",
+      "bytes": 7391644,
+      "poster_bytes": 175872,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 36.2
+    },
+    {
+      "id": "atomicLaptop",
+      "source": "Atomic - MacBook Pro.mp4",
+      "src": "./assets/portfolio-videos/atomic-laptop-13cfd40ac463.mp4",
+      "poster": "./assets/portfolio-videos/atomic-laptop-474ec4678b54.webp",
+      "video_sha256": "13cfd40ac463489eb2f495e27369ef9f6ba7626265732d91580c7d89d8478219",
+      "poster_sha256": "474ec4678b54dd14b52364a38b2cd3debf5ca596c563acb92c08e4462cdcccc1",
+      "bytes": 6169362,
+      "poster_bytes": 122784,
+      "poster_seconds": 2,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 109.4
+    },
+    {
+      "id": "crazy8sLaptop",
+      "source": "Crazy8s - MacBook Pro.mp4",
+      "src": "./assets/portfolio-videos/crazy8s-laptop-8c18d24cfa8c.mp4",
+      "poster": "./assets/portfolio-videos/crazy8s-laptop-cc1b14be6934.webp",
+      "video_sha256": "8c18d24cfa8cb6349d62ee3de95ea579ba578cc348e145259019ef1730b3b1c1",
+      "poster_sha256": "cc1b14be6934d7ac2b2e1951649887cb4b5e453fd3a42a7410442015805bd140",
+      "bytes": 4378500,
+      "poster_bytes": 366950,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 31.17
+    },
+    {
+      "id": "designSystemsLaptop",
+      "source": "Design Systems - MacBook Pro.mp4",
+      "src": "./assets/portfolio-videos/design-systems-laptop-3b04277c391a.mp4",
+      "poster": "./assets/portfolio-videos/design-systems-laptop-65564bf06ab2.webp",
+      "video_sha256": "3b04277c391a0f5a4caca4a719c9ddbe16e74b0bdb8e6d934ecf2797850418a4",
+      "poster_sha256": "65564bf06ab29555e04da860e6b70ca349d7bf09672a02d178f1830731fa48a9",
+      "bytes": 983720,
+      "poster_bytes": 267410,
+      "poster_seconds": 6,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 11.3
+    },
+    {
+      "id": "digiLaptop",
+      "source": "Digi - MacBook Pro.mp4",
+      "src": "./assets/portfolio-videos/digi-laptop-51425ee2bb2e.mp4",
+      "poster": "./assets/portfolio-videos/digi-laptop-a62c21179a80.webp",
+      "video_sha256": "51425ee2bb2eff9b0b8dad8ae7fb9419d079b1d2d115863da7ccc3ed309cb15d",
+      "poster_sha256": "a62c21179a809a12713fe4a645984e18281b27d06afa3ac514291c801f6c090b",
+      "bytes": 1827496,
+      "poster_bytes": 119042,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 64.4
+    },
+    {
+      "id": "garageLaptop",
+      "source": "Good Sam My Garage - Laptop Hero - Apricot 16x9.mp4",
+      "src": "./assets/portfolio-videos/garage-laptop-daef68bcf06c.mp4",
+      "poster": "./assets/portfolio-videos/garage-laptop-3dad4a60cc74.webp",
+      "video_sha256": "daef68bcf06c6bd211ad7f79afb15ec9d0085688eef6c2cb299ba97edd38cfe9",
+      "poster_sha256": "3dad4a60cc74e30c169741c195c396a6c187ad1a41f84053def5db070beb800a",
+      "bytes": 404756,
+      "poster_bytes": 141332,
+      "poster_seconds": 2,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 24.0,
+      "duration": 10.79
+    },
+    {
+      "id": "homegeniusDesktopPink",
+      "source": "Homegenius - Desktop Monitor 1 - Pink 16x9.mp4",
+      "src": "./assets/portfolio-videos/homegenius-desktop-pink-fecedefac2fb.mp4",
+      "poster": "./assets/portfolio-videos/homegenius-desktop-pink-aa5d373736ef.webp",
+      "video_sha256": "fecedefac2fb4c1a17e8841d44934945eea9186e49267e84ac79ce1880e2dcb1",
+      "poster_sha256": "aa5d373736efb6f5d5e9bff7125f6d5af1b2f5720dc556d4b3761cce8b979bbf",
+      "bytes": 727701,
+      "poster_bytes": 146402,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 31.73
+    },
+    {
+      "id": "homegeniusDesktopCoral",
+      "source": "Homegenius - Desktop Monitor 2 - Coral 16x9.mp4",
+      "src": "./assets/portfolio-videos/homegenius-desktop-coral-b82a3b13cd39.mp4",
+      "poster": "./assets/portfolio-videos/homegenius-desktop-coral-21e6848d46fb.webp",
+      "video_sha256": "b82a3b13cd39f5d2f466489b57b54ff3be5bf89c9d83af5086c52baf32e702cb",
+      "poster_sha256": "21e6848d46fb299f499da26ea606164f38eee23d4dc3bbed2055b54e97be958e",
+      "bytes": 963078,
+      "poster_bytes": 148128,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 36.8
+    },
+    {
+      "id": "homegeniusLaptop",
+      "source": "Homegenius - Laptop Hero - Purple 16x9.mp4",
+      "src": "./assets/portfolio-videos/homegenius-laptop-f393b3b8734f.mp4",
+      "poster": "./assets/portfolio-videos/homegenius-laptop-c69b0b73cb17.webp",
+      "video_sha256": "f393b3b8734fe606c3fa66a5dd8cee60f5ec8708b21442c09a0f57ae0f810023",
+      "poster_sha256": "c69b0b73cb174e39551035e259fe21b41ffea3c9c42d9035bd1231efb508931e",
+      "bytes": 1214406,
+      "poster_bytes": 194348,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 33.63
+    },
+    {
+      "id": "sfSinglePhone",
+      "source": "SF Standard - Single Phone Hero - Apricot 16x9.mp4",
+      "src": "./assets/portfolio-videos/sf-single-phone-1820b44181e8.mp4",
+      "poster": "./assets/portfolio-videos/sf-single-phone-12d5159259d3.webp",
+      "video_sha256": "1820b44181e8c46d38c0f03f02c9897ac8caf8dc2ec79e66d87403953e78c75f",
+      "poster_sha256": "12d5159259d3dbaeacf22ed2c37ef637e2f2ed64de253289ce962a0582d74bab",
+      "bytes": 4839035,
+      "poster_bytes": 232790,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 42.47
+    },
+    {
+      "id": "sfThreePhone",
+      "source": "SF Standard - Three Phone Hero - Blue 16x9.mp4",
+      "src": "./assets/portfolio-videos/sf-three-phone-0458cd6d9a62.mp4",
+      "poster": "./assets/portfolio-videos/sf-three-phone-3a03ce177a13.webp",
+      "video_sha256": "0458cd6d9a62765f9d263f73c435871471cda3763d00a16a64f5cb1481ae3507",
+      "poster_sha256": "3a03ce177a13fbeab9bd386e21f520a6df7babcf4d3d377b9ef4c83a6e30c44f",
+      "bytes": 5385953,
+      "poster_bytes": 466522,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 39.3
+    },
+    {
+      "id": "webmdCareAd",
+      "source": "WebMD App Ad - 16x9.mp4",
+      "src": "./assets/portfolio-videos/webmd-care-ad-4d440f14e1d8.mp4",
+      "poster": "./assets/portfolio-videos/webmd-care-ad-ebd01769e43a.webp",
+      "video_sha256": "4d440f14e1d83fb7a9c43bc62d1bffe0cf23375679763d8ffd9ad6141ac1ffe5",
+      "poster_sha256": "ebd01769e43a33ea999fc9d043f154b6b809579e8fd5cd113ad04ba3e6a1694d",
+      "bytes": 4833425,
+      "poster_bytes": 325766,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 34.33
+    },
+    {
+      "id": "webmdCarePhone",
+      "source": "WebMD Care - Mobile Hero - Peach 16x9.mp4",
+      "src": "./assets/portfolio-videos/webmd-care-phone-4981ee4f97c2.mp4",
+      "poster": "./assets/portfolio-videos/webmd-care-phone-06825d38db26.webp",
+      "video_sha256": "4981ee4f97c2059294c18b51272baff2d3cfc5a37363a7c16e29e06a404dcec1",
+      "poster_sha256": "06825d38db267a6228b0d9adbdce516c2063e09618c4d0511e45e96aa62c2f06",
+      "bytes": 4609145,
+      "poster_bytes": 173650,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 37.73
+    },
+    {
+      "id": "classroomDesktop",
+      "source": "WebMD Classroom - Desktop Monitor - Sky 16x9.mp4",
+      "src": "./assets/portfolio-videos/classroom-desktop-71302b789f13.mp4",
+      "poster": "./assets/portfolio-videos/classroom-desktop-cad7710033a3.webp",
+      "video_sha256": "71302b789f13cdb9adc4f24136de294806fdf066183d4303ea4be159e43d481b",
+      "poster_sha256": "cad7710033a32660e79f081700428b08cfd550c2092769c19dce107395ccdd1d",
+      "bytes": 5576200,
+      "poster_bytes": 486716,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 48.73
+    },
+    {
+      "id": "classroomMedicareLaptop",
+      "source": "WebMD Classroom - Medicare - Apricot Hero 16x9.mp4",
+      "src": "./assets/portfolio-videos/classroom-medicare-laptop-1255ec5d3f08.mp4",
+      "poster": "./assets/portfolio-videos/classroom-medicare-laptop-9a3b75d020b3.webp",
+      "video_sha256": "1255ec5d3f08782ea1959f9da046e8fbf15b7e88e65bbbc41fc40afb4804275d",
+      "poster_sha256": "9a3b75d020b36b88796208771d46692576bc0fb1666322c55bfef9efa170eb61",
+      "bytes": 6988725,
+      "poster_bytes": 572226,
+      "poster_seconds": 2,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 48.73
+    },
+    {
+      "id": "classroomTreatmentLaptop",
+      "source": "WebMD Classroom - Treatment Plan - Pink Hero 16x9.mp4",
+      "src": "./assets/portfolio-videos/classroom-treatment-laptop-97fb179bbd8a.mp4",
+      "poster": "./assets/portfolio-videos/classroom-treatment-laptop-076808861e58.webp",
+      "video_sha256": "97fb179bbd8a17312b0168bbee233731c5309212b49165a974d5d865eeaaa2c6",
+      "poster_sha256": "076808861e58d4ec4abb3e6977994e6e3a5ba19ba9e289f1c4ade103256d7fbe",
+      "bytes": 7807320,
+      "poster_bytes": 435768,
+      "poster_seconds": 2,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 50.8
+    },
+    {
+      "id": "drugDesktop",
+      "source": "WebMD Drugs - Desktop Monitor - Purple 16x9.mp4",
+      "src": "./assets/portfolio-videos/drug-desktop-aff3c3443f40.mp4",
+      "poster": "./assets/portfolio-videos/drug-desktop-f8ef9f08ce7e.webp",
+      "video_sha256": "aff3c3443f40c324c9c73741ceb859e4c3a7bd806ec77ce51e5838c88d2dd1ab",
+      "poster_sha256": "f8ef9f08ce7eb1d91faf7fbaac1bc7f81a42bd34d534bff7bad37b417fb8c5eb",
+      "bytes": 6923523,
+      "poster_bytes": 254102,
+      "poster_seconds": 2,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 42.67
+    },
+    {
+      "id": "drugMobileBrowser",
+      "source": "WebMD Drugs - Mobile Browser Hero - Sky 16x9.mp4",
+      "src": "./assets/portfolio-videos/drug-mobile-browser-e040c07b77cb.mp4",
+      "poster": "./assets/portfolio-videos/drug-mobile-browser-231e0c032562.webp",
+      "video_sha256": "e040c07b77cb5402e2eb07bf8bf53d26a00db5adb2da3c62cf8b2cc5d684c541",
+      "poster_sha256": "231e0c032562e63ba35ab46198de10e518fdfe86ba4b894b564ec46a8c17ab8f",
+      "bytes": 5473542,
+      "poster_bytes": 183922,
+      "poster_seconds": 12,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 56.67
+    },
+    {
+      "id": "drugPhone",
+      "source": "WebMD Drugs - Original Phone - Coral 16x9.mp4",
+      "src": "./assets/portfolio-videos/drug-phone-c237ab47a629.mp4",
+      "poster": "./assets/portfolio-videos/drug-phone-2fa553693c17.webp",
+      "video_sha256": "c237ab47a62977d3fb59c73f9500802d9cb2619a9ab8014658e50fdb82b2ff3c",
+      "poster_sha256": "2fa553693c17c056ce1e6e15fbac3a7ca39791ffc1059093e7417cdee5ac073c",
+      "bytes": 6925205,
+      "poster_bytes": 126918,
+      "poster_seconds": 2,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 39.8
+    },
+    {
+      "id": "classroomAlternateDesktop",
+      "source": "WebMD Medicaid - Desktop Monitor - Pink 16x9.mp4",
+      "src": "./assets/portfolio-videos/classroom-alternate-desktop-6af4c1531781.mp4",
+      "poster": "./assets/portfolio-videos/classroom-alternate-desktop-bb46ea8bd38d.webp",
+      "video_sha256": "6af4c1531781e8271a6437ced4c97624b1abac778aa3acfb015953ed4f257f22",
+      "poster_sha256": "bb46ea8bd38d86242c5a9d2e26708506c94ec10a3fd97f1b4ea20666bb1d7fa6",
+      "bytes": 5588127,
+      "poster_bytes": 483384,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 48.73,
+      "release_status": "skipped"
+    },
+    {
+      "id": "drugMonographLaptop",
+      "source": "WebMD Pharma - Laptop Hero - Pink 16x9.mp4",
+      "src": "./assets/portfolio-videos/drug-monograph-laptop-cf7c2059f5a7.mp4",
+      "poster": "./assets/portfolio-videos/drug-monograph-laptop-51c7886ba69a.webp",
+      "video_sha256": "cf7c2059f5a7543294836c15e1ded9eee429673d08672ab087effe28ea5a56c4",
+      "poster_sha256": "51c7886ba69a75d6fd82b42f427e52b3fe174476e93908a7e1da0a9151a8edf9",
+      "bytes": 4946001,
+      "poster_bytes": 339178,
+      "poster_seconds": 2,
+      "optimization": "optimized",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 27.6,
+      "release_status": "skipped"
+    },
+    {
+      "id": "searchDesktopBlue",
+      "source": "WebMD Search - Desktop Monitor 1 - Blue 16x9.mp4",
+      "src": "./assets/portfolio-videos/search-desktop-blue-b9a1884f141d.mp4",
+      "poster": "./assets/portfolio-videos/search-desktop-blue-54e5070e5fa5.webp",
+      "video_sha256": "b9a1884f141d9736c097732d01e58cc69f6642fc59b5102a89ab93f0df4cb811",
+      "poster_sha256": "54e5070e5fa50abf16b934c859779733eca1bd192af4330787ab0a1da760b41b",
+      "bytes": 5129744,
+      "poster_bytes": 139256,
+      "poster_seconds": 12,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 61.67,
+      "release_status": "skipped"
+    },
+    {
+      "id": "searchDesktopApricot",
+      "source": "WebMD Search - Desktop Monitor 2 - Apricot 16x9.mp4",
+      "src": "./assets/portfolio-videos/search-desktop-apricot-2c3a42bbf746.mp4",
+      "poster": "./assets/portfolio-videos/search-desktop-apricot-5e4ffbe54e3d.webp",
+      "video_sha256": "2c3a42bbf74666c0cc43053c22853b9ed9d5635b95b3abec6ef106054665110e",
+      "poster_sha256": "5e4ffbe54e3d57ec15cc7be8a47e8f498051e34431b2812fcebc4296dc612121",
+      "bytes": 5067730,
+      "poster_bytes": 138222,
+      "poster_seconds": 12,
+      "optimization": "retained original",
+      "dimensions": [
+        1920,
+        1080
+      ],
+      "fps": 30.0,
+      "duration": 61.67,
+      "release_status": "skipped"
+    }
+  ],
+  "skipped_release_note": "Five replacements are deferred. Existing media remains for Associa desktop, the alternate Classroom desktop view, the drug monograph laptop view, and both WebMD Search recordings. Twenty prepared videos are included."
+}

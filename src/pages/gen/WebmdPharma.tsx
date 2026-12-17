@@ -1,3 +1,5 @@
+import CaseVideoGallery from '../../components/CaseVideoGallery'
+import { portfolioVideos } from '../../data/portfolioVideos'
 import AskOllieAbout from '../../components/AskOllieAbout'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
@@ -7,7 +9,7 @@ import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
+import { CaseHeroVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -76,7 +78,7 @@ export default function WebMdPharmaceuticalDatabase() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/pharma.mp4" poster="./assets/optimized/hero/pharma.webp" title="WebMD Pharmaceutical Database" />
+          <CaseHeroVideo {...portfolioVideos.drugDesktop} title="WebMD Pharmaceutical Database" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -345,11 +347,10 @@ export default function WebMdPharmaceuticalDatabase() {
               The WebMD Monograph redesign is live. The working experience shows how the information hierarchy gives medication details a clearer place on the page, with supporting tools positioned in relation to the questions they answer.
             </p>
           </div>
-          <CaseStudyLoopVideo
-            src="./assets/video/webmd-pharma-desktop.m4v"
-            poster="./assets/optimized/slots/10194.webp"
-            label="WebMD pharmaceutical database live product walkthrough"
-          />
+          <CaseVideoGallery label="Medication reference walkthroughs" clips={[
+            { label: 'Desktop reference', caption: 'WebMD drug monograph and detailed medication reference walkthrough.', media: portfolioVideos.drugMonographLaptop },
+            { label: 'Mobile browser', caption: 'WebMD medication lookup in a mobile browser.', media: portfolioVideos.drugMobileBrowser },
+          ]} />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[1rem] items-start justify-center leading-[normal] relative shrink-0 w-full">

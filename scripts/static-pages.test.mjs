@@ -107,7 +107,7 @@ test('robots and sitemap agree with the explicit build policy', async () => {
     const approaches = JSON.parse(await readFile('src/data/approach-index.json', 'utf8'))
     const toolkit = JSON.parse(await readFile('src/data/toolkit-index.json', 'utf8'))
     const states = JSON.parse(await readFile('src/data/remote-state-index.json', 'utf8'))
-    assert.equal(urls.length, 27 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
+    assert.equal(urls.length, 28 + skills.length + 2 + locations.length + 1 + approaches.length + toolkit.length + states.length)
     assert.equal(new Set(urls).size, urls.length)
   } else {
     assert.ok(html.includes('content="noindex, nofollow"'))
@@ -502,7 +502,7 @@ test('all public pages have one semantic main heading and case-study schema iden
 test('every case study explains domain transfer with distinct examples, working evidence links, and readable markup', async () => {
   const sections = JSON.parse(await readFile('src/data/case-sections.json', 'utf8'))
   const examples = new Set()
-  assert.equal(Object.keys(sections).length, 16)
+  assert.equal(Object.keys(sections).length, 17)
   for (const slug of Object.keys(sections)) {
     const content = JSON.parse(await readFile(`src/data/case-domain-transfer/${slug}.json`, 'utf8'))
     const html = await readFile(`dist/portfolio/${slug}/index.html`, 'utf8')
@@ -524,7 +524,7 @@ test('every case study explains domain transfer with distinct examples, working 
       assert.ok(!examples.has(item.text), `${slug}: examples are tailored to the project`)
       examples.add(item.text)
     }
-    assert.ok(html.includes(`href="/portfolio/${slug}/#${content.evidence.id}"`), slug)
+    assert.ok(html.includes(content.evidence.href ? `href="${content.evidence.href}"` : `href="/portfolio/${slug}/#${content.evidence.id}"`), slug)
     assert.ok(html.includes(`id="${content.evidence.id}"`), slug)
     assert.ok(sections[slug][content.evidence.id], `${slug}: registered evidence section`)
     assert.ok(html.indexOf('id="across-domains"') < html.indexOf('<footer'), `${slug}: before footer`)
@@ -532,7 +532,7 @@ test('every case study explains domain transfer with distinct examples, working 
     const work = graph.find(item => item['@type'] === 'CreativeWork')
     assert.ok(work.hasPart.some(item => item.url === `https://isabelcsolis.com/portfolio/${slug}/#across-domains`), slug)
   }
-  assert.equal(examples.size, 80)
+  assert.equal(examples.size, Object.keys(sections).length * 5)
 })
 
 test('portfolio guide routes readers to real case-study evidence and remains in the public sitemap', async () => {
@@ -872,7 +872,7 @@ test('48 contiguous-state remote pages have distinct content, honest coverage, a
   }
 })
 
-test('development projects have full case studies and portfolio cards preserve every enabled animated preview', async () => {
+test('development projects have full case studies and portfolio cards preserve every animated preview', async () => {
   const source = await readFile('src/data/caseStudies.ts', 'utf8')
   const development = await readFile('dist/portfolio/engineering/index.html', 'utf8')
   assert.equal((development.match(/data-portfolio-project=/g) ?? []).length, 4)
@@ -892,11 +892,13 @@ test('development projects have full case studies and portfolio cards preserve e
     assert.ok(video.length > 10000 && video.length < 2_000_000)
   }
   const html = (await Promise.all(['', '/design-systems', '/engineering', '/brand', '/artificial-intelligence'].map(category => readFile(`dist/portfolio${category}/index.html`, 'utf8')))).join('')
-  assert.match(source, /slug: 'tmt',[\s\S]*?animateCard: false/)
-  const videos = [...source.matchAll(/video:\s*['"]([^'"]+)['"]/g)].map(match => match[1]).filter(path => !path.includes('development-cases') && path !== './assets/optimized/tmt-motion.mp4')
-  assert.equal(videos.length, 14)
+  const registry = await readFile('src/data/portfolioVideos.ts', 'utf8')
+  const registered = new Map([...registry.matchAll(/(\w+): \{ src: '([^']+)'/g)].map(match => [match[1], match[2]]))
+  const videos = [...source.matchAll(/video:\s*(?:['"]([^'"]+)['"]|portfolioVideos\.(\w+)\.src)/g)]
+    .map(match => match[1] ?? registered.get(match[2])).filter(Boolean)
+  assert.equal(videos.length, 16)
   for (const video of videos) assert.ok(html.includes(video.replace(/^\.\//, '/')), video)
-  assert.ok(!html.includes('/assets/optimized/tmt-motion.mp4'))
+
 })
 
 test('the shared chat launcher is crawl-safe and static documents never include a streamed page placeholder', async () => {

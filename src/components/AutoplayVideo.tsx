@@ -8,13 +8,14 @@ type AutoplayVideoProps = {
   playWhenVisible?: boolean
   deferPoster?: boolean
   animatedImageWebp?: string
+  staticWhenReducedMotion?: boolean
 }
 
 /**
  * Muted inline playback is required by browsers for reliable autoplay.
  * Calling play again after mount also covers pages restored from the browser cache.
  */
-export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = true, deferPoster = false, animatedImageWebp }: AutoplayVideoProps) {
+export default function AutoplayVideo({ src, poster, className = '', label, playWhenVisible = true, deferPoster = false, animatedImageWebp, staticWhenReducedMotion = false }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [posterReady, setPosterReady] = useState(!deferPoster)
   const isAnimatedImage = /\.(?:gif|webp)(?:$|\?)/i.test(src)
@@ -27,9 +28,11 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
     let retryTimer: number | undefined
     let releaseTimer: number | undefined
     let isIntersecting = !playWhenVisible
+    const motion = staticWhenReducedMotion ? window.matchMedia('(prefers-reduced-motion: reduce)') : null
 
     const ensurePlayback = () => {
       setPosterReady(true)
+      if (motion?.matches) { video.pause(); return }
       // Let the initial document and its visible images finish before loops
       // compete for bandwidth. Posters remain available during this wait.
       if (playWhenVisible && document.readyState !== 'complete') {
@@ -74,6 +77,16 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
     const resumeWhenAllowed = () => {
       if (!playWhenVisible || isIntersecting) ensurePlayback()
     }
+    const onMotionChange = () => {
+      if (motion?.matches) {
+        window.clearTimeout(retryTimer)
+        window.clearTimeout(releaseTimer)
+        video.pause()
+        video.querySelector('source')?.removeAttribute('src')
+        video.load()
+      } else resumeWhenAllowed()
+    }
+    motion?.addEventListener('change', onMotionChange)
 
     if (typeof IntersectionObserver === 'undefined') isIntersecting = true
     resumeWhenAllowed()
@@ -122,8 +135,12 @@ export default function AutoplayVideo({ src, poster, className = '', label, play
       window.removeEventListener('load', resumeWhenAllowed)
       window.removeEventListener('focus', resumeWhenAllowed)
       window.removeEventListener('pageshow', resumeWhenAllowed)
+      motion?.removeEventListener('change', onMotionChange)
+      video.pause()
+      video.querySelector('source')?.removeAttribute('src')
+      video.load()
     }
-  }, [playWhenVisible, src])
+  }, [playWhenVisible, src, staticWhenReducedMotion])
 
   if (isAnimatedImage) {
     return <picture>
@@ -156,16 +173,18 @@ type CaseStudyLoopVideoProps = {
   poster: string
   label: string
   className?: string
+  aspectRatio?: string
+  staticWhenReducedMotion?: boolean
 }
 
 /**
  * Shared presentation for the wide, in-page walkthroughs used throughout the
  * case studies. The frame follows the 1280 × 647.852 media slot from Figma.
  */
-export function CaseStudyLoopVideo({ src, poster, label, className = '' }: CaseStudyLoopVideoProps) {
+export function CaseStudyLoopVideo({ src, poster, label, className = '', aspectRatio, staticWhenReducedMotion }: CaseStudyLoopVideoProps) {
   return (
-    <div data-lightbox-exclude className={`case-study-loop-video ${className}`.trim()}>
-      <AutoplayVideo src={src} poster={poster} label={label} className="case-study-loop-video__media" playWhenVisible />
+    <div data-lightbox-exclude className={`case-study-loop-video ${className}`.trim()} style={aspectRatio ? { aspectRatio } : undefined}>
+      <AutoplayVideo src={src} poster={poster} label={label} className="case-study-loop-video__media" playWhenVisible staticWhenReducedMotion={staticWhenReducedMotion} />
     </div>
   )
 }
@@ -184,15 +203,8 @@ export function CaseHeroVideo({ src, poster, title }: CaseHeroVideoProps) {
         poster={poster}
         label={`${title} project preview`}
         className="case-hero-video__media absolute inset-0 size-full"
+        staticWhenReducedMotion
       />
-    </div>
-  )
-}
-
-export function CaseHeroImage({ src, title }: { src: string; title: string }) {
-  return (
-    <div data-lightbox-exclude className="case-hero-media case-hero-video hero-card relative grid w-full min-w-0 overflow-hidden rounded-panel border border-solid border-[#e5e5e5] bg-white shadow-[0rem_0.0625rem_0.1875rem_0rem_rgba(0,0,0,0.1),0rem_0.0625rem_0.125rem_-0.0625rem_rgba(0,0,0,0.1)]">
-      <img src={src} alt={`${title} project preview`} className="case-hero-video__media absolute inset-0 size-full" />
     </div>
   )
 }

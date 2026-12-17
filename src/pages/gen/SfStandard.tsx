@@ -1,3 +1,4 @@
+import { portfolioVideos } from '../../data/portfolioVideos'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
 import domainTransfer from '../../data/case-domain-transfer/sf-standard.json'
@@ -44,7 +45,7 @@ export default function SfStandard() {
               </div>
             </div>
           </div>
-          <CaseHeroVideo src="./assets/video/sf-standard.mp4" poster="./assets/optimized/hero/sf.webp" title="SF Standard" />
+          <CaseHeroVideo {...portfolioVideos.sfSinglePhone} title="SF Standard" />
         </CaseHeroFrame>
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
@@ -436,9 +437,9 @@ export default function SfStandard() {
             </div>
           </div>
           <CaseStudyLoopVideo
-            className="case-study-loop-video--full-frame"
-            src="./assets/video/sf-standard-final.mp4"
-            poster="./assets/optimized/slots/9986.webp"
+            {...portfolioVideos.sfThreePhone}
+            aspectRatio="16 / 9"
+            staticWhenReducedMotion
             label="SF Standard article experience walkthrough"
           />
         </div>

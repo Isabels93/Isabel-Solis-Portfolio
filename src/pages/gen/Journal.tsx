@@ -1,3 +1,4 @@
+import { portfolioVideos } from '../../data/portfolioVideos'
 import SiteNav from '../../components/SiteNav'
 import { DotBackground, PageTag } from '../../components/ui'
 import SiteFooter from '../../components/SiteFooter'
@@ -404,10 +405,10 @@ export default function Journal() {
           </div>
           <div className="journal-card-row grid w-full grid-cols-1 items-stretch gap-6 md:gap-[2rem] md:grid-cols-3">
             <a href={articleLinks.crazy8} target="_blank" rel="noreferrer" aria-label="Read How to Conduct a Virtual Workshop Crazy 8's Exercise on Medium" className="journal-article-card group bg-white border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col items-center justify-center min-w-px relative rounded-detail">
-              <div className="h-[18.75rem] relative rounded-tl-[0.75rem] rounded-tr-[0.75rem] shrink-0 w-full overflow-hidden">
+              <div className="aspect-video relative rounded-tl-[0.75rem] rounded-tr-[0.75rem] shrink-0 w-full overflow-hidden">
                 <AutoplayVideo
-                  src="./assets/video/crazy8.mp4"
-                  poster="./assets/journal/workshop.jpg"
+                  {...portfolioVideos.crazy8sLaptop}
+                  staticWhenReducedMotion
                   label="Virtual Crazy 8s workshop article preview"
                   className="absolute inset-0 size-full object-cover"
                 />

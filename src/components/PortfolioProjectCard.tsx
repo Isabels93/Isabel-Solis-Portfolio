@@ -10,12 +10,11 @@ import developmentProjects from '../data/front-end-projects.json'
 export default function PortfolioProjectCard({ project }: { project: CaseStudy }) {
   const implementation = developmentProjects.find(item => item.repository === project.repository)
   const external = /^https?:/.test(project.to)
-  const showCardVideo = Boolean(project.video) && project.animateCard !== false
   return <article className="portfolio-project-card group" data-portfolio-project={project.slug}>
     <div className="portfolio-project-media">
-      {showCardVideo ? <>
+      {project.video ? <>
         {!project.previewWebp && <img src={project.thumb} alt="" width="1280" height="800" loading="lazy" decoding="async" className="portfolio-project-media__asset absolute inset-0 size-full" />}
-        <AutoplayVideo deferPoster src={project.video} animatedImageWebp={project.previewWebp} poster={project.thumb} label={`${project.title} preview`} className="portfolio-project-media__asset absolute inset-0 size-full" />
+        <AutoplayVideo deferPoster src={project.video} animatedImageWebp={project.previewWebp} poster={project.thumb} label={`${project.title} preview`} className="portfolio-project-media__asset absolute inset-0 size-full" staticWhenReducedMotion />
       </> : <img src={project.thumb} alt={`${project.title}: overview of the approach`} width="1280" height="800" loading="lazy" decoding="async" className="portfolio-project-media__asset absolute inset-0 size-full" />}
     </div>
     <div className="portfolio-project-copy">
