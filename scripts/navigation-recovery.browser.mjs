@@ -1467,7 +1467,7 @@ test('alternate case-study videos use one native-size player with keyboard navig
   assert.deepEqual(errors, [])
 })
 
-test('shared video previews and posters cover their frames across case studies and listings', { timeout: 60_000 }, async t => {
+test('shared video previews and posters preserve full devices across case studies and listings', { timeout: 60_000 }, async t => {
   const { page, errors } = await session(t)
   const paths = ['/portfolio/', '/portfolio/design-systems/', '/portfolio/webmd-search/', '/portfolio/sf-standard/', '/portfolio/webmd-care/', '/portfolio/my-garage/', '/journal/', '/about/']
   for (const width of [320,768,1440]) {
@@ -1487,7 +1487,7 @@ test('shared video previews and posters cover their frames across case studies a
       assert.ok(media.length > 0, `${path} has preview media`)
       for (const item of media) {
         assert.equal(item.shared, true, `${path}: ${item.source}`)
-        assert.equal(item.fit, 'cover', `${path} at ${width}: ${item.source}`)
+        assert.equal(item.fit, 'contain', `${path} at ${width}: ${item.source}`)
         assert.equal(item.position, '50% 50%')
         assert.ok(Math.abs(item.width - item.frame) <= 2, `${path} at ${width}: ${JSON.stringify(item)}`)
       }

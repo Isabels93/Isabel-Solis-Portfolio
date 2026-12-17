@@ -412,7 +412,7 @@
 .recruiter-evidence-card > img {
   width: 100%;
   aspect-ratio: 4 / 3;
-  object-fit: contain;
+  object-fit: contain !important;
 }
 
 @container recruiter-evidence (min-width: 36rem) {
@@ -484,7 +484,7 @@
   background: #fff;
 }
 
-.case-hero-video__media {
+.case-hero-video .case-hero-video__media {
   display: block;
   object-fit: contain;
   object-position: center;
@@ -1272,11 +1272,11 @@
   line-height: normal;
 }
 
-/* Every shared video preview, including its poster, fills the available frame.
-   Preserve proportions and crop excess rather than leaving letterboxed edges. */
+/* Every shared video preview, including its poster, fills the available frame
+   while preserving the complete device and composition. */
 .video-preview-fill {
   display: block;
-  object-fit: cover;
+  object-fit: contain !important;
   object-position: center;
 }
 
