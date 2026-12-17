@@ -34,9 +34,11 @@ export default function WebmdPharmaApp() {
     </header>
 
     <main id="content">
-      <section className="section-shell section-gap grid gap-8 md:grid-cols-2">
-        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Product</p><p>WebMD Pharmaceutical Database App</p></div>
-        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Focus</p><p>Mobile information architecture, navigation, content hierarchy, and interaction design</p></div>
+      <section className="section-shell section-gap grid gap-8 border-y border-[#c4c4c4] py-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Product</p><p>WebMD</p></div>
+        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Skills</p><p>UI Design<br />Prototyping<br />Native iOS<br />Native Android</p></div>
+        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">My role</p><p>Lead Product Designer</p></div>
+        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Source</p><p className="flex flex-col gap-1"><a href="https://apps.apple.com/us/app/webmd-symptom-checker/id295076329" target="_blank" rel="noreferrer" className="text-[#4a3aff] underline underline-offset-4">WebMD on the App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.webmd.android" target="_blank" rel="noreferrer" className="text-[#4a3aff] underline underline-offset-4">WebMD on Google Play ↗</a></p></div>
       </section>
 
       <section className="section-shell section-gap max-w-[75rem] space-y-6">

@@ -524,7 +524,7 @@ test('every case study explains domain transfer with distinct examples, working 
       assert.ok(!examples.has(item.text), `${slug}: examples are tailored to the project`)
       examples.add(item.text)
     }
-    assert.ok(html.includes(`href="/portfolio/${slug}/#${content.evidence.id}"`), slug)
+    assert.ok(html.includes(content.evidence.href ? `href="${content.evidence.href}"` : `href="/portfolio/${slug}/#${content.evidence.id}"`), slug)
     assert.ok(html.includes(`id="${content.evidence.id}"`), slug)
     assert.ok(sections[slug][content.evidence.id], `${slug}: registered evidence section`)
     assert.ok(html.indexOf('id="across-domains"') < html.indexOf('<footer'), `${slug}: before footer`)

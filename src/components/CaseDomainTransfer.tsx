@@ -3,7 +3,7 @@ import { Link } from '../lib/router'
 type DomainTransferContent = {
   project: string
   premise: string
-  evidence: { id: string; label: string }
+  evidence: { id: string; label: string; href?: string }
   applications: { domain: string; text: string }[]
   perspective: { title: string; text: string; adaptation: string }
 }
@@ -24,9 +24,9 @@ export default function CaseDomainTransfer({ content }: { content: DomainTransfe
           How this work applies <span className="whitespace-nowrap">across domains</span>
         </h2>
         <p className="w-full text-pretty font-['Hanken_Grotesk:Regular'] text-[1.0625rem] leading-[1.65] text-[#444]">{content.premise}</p>
-        <Link to={`/portfolio/${content.project}#${content.evidence.id}`} className="font-['Hanken_Grotesk:Medium'] text-[1rem] leading-relaxed font-medium text-[#4a3aff] underline underline-offset-4 hover:decoration-2">
-          {content.evidence.label}
-        </Link>
+        {content.evidence.href
+          ? <a href={content.evidence.href} target="_blank" rel="noreferrer" className="font-['Hanken_Grotesk:Medium'] text-[1rem] leading-relaxed font-medium text-[#4a3aff] underline underline-offset-4 hover:decoration-2">{content.evidence.label} ↗</a>
+          : <Link to={`/portfolio/${content.project}#${content.evidence.id}`} className="font-['Hanken_Grotesk:Medium'] text-[1rem] leading-relaxed font-medium text-[#4a3aff] underline underline-offset-4 hover:decoration-2">{content.evidence.label}</Link>}
       </div>
 
       <div className="w-full min-w-0">

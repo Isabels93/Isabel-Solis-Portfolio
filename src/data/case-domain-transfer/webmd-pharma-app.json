@@ -3,7 +3,8 @@
   "premise": "The mobile medication experience needed to help someone find a specific answer inside detailed reference material. The design problem was not to remove information, but to make the path to the relevant section clearer on a smaller screen.",
   "evidence": {
     "id": "solution",
-    "label": "Revisit the mobile medication experience"
+    "label": "Revisit the mobile medication experience",
+    "href": "https://apps.apple.com/us/app/webmd-symptom-checker/id295076329"
   },
   "applications": [
     {
