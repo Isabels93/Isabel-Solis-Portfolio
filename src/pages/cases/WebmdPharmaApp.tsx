@@ -34,16 +34,17 @@ export default function WebmdPharmaApp() {
     </header>
 
     <main id="content">
-      <section className="section-shell section-gap grid gap-8 border-y border-[#c4c4c4] py-8 sm:grid-cols-2 lg:grid-cols-4">
-        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Product</p><p>WebMD</p></div>
-        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Skills</p><p>UI Design<br />Prototyping<br />Native iOS<br />Native Android</p></div>
-        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">My role</p><p>Lead Product Designer</p></div>
-        <div><p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Source</p><p className="flex flex-col gap-1"><a href="https://apps.apple.com/us/app/webmd-symptom-checker/id295076329" target="_blank" rel="noreferrer" className="text-[#4a3aff] underline underline-offset-4">WebMD on the App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.webmd.android" target="_blank" rel="noreferrer" className="text-[#4a3aff] underline underline-offset-4">WebMD on Google Play ↗</a></p></div>
-      </section>
+      <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
+        <div className="border-[#c4c4c4] border-b border-solid border-t content-stretch grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:flex items-center relative shrink-0 w-full">
+          <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0"><div className="border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] h-full items-start min-w-px px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative text-black"><p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] text-[1.125rem] w-full">Product</p><p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] text-[1rem] w-full">WebMD</p></div></div>
+          <div className="border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative text-black"><p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] text-[1.125rem] w-full">Skills</p><p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] text-[1rem] w-full">UI Design<br />Prototyping<br />Native iOS<br />Native Android</p></div>
+          <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0"><div className="content-stretch flex flex-[1_0_0] flex-col gap-[1rem] h-full items-start min-w-px px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative text-black"><p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] text-[1.125rem] w-full">My Role</p><p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] text-[1rem] w-full">Lead Product Designer</p></div></div>
+          <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0"><div className="border-[#c4c4c4] lg:border-l border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] h-full items-start min-w-px px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative text-black"><p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] text-[1.125rem] w-full">Source</p><div className="flex flex-col gap-1 font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] text-[1rem] w-full"><a href="https://apps.apple.com/us/app/webmd-symptom-checker/id295076329" target="_blank" rel="noreferrer" className="underline">WebMD on the App Store ↗</a><a href="https://play.google.com/store/apps/details?id=com.webmd.android" target="_blank" rel="noreferrer" className="underline">WebMD on Google Play ↗</a></div></div></div>
+        </div>
+      </div>
 
-      <section className="section-shell section-gap max-w-[75rem] space-y-6">
-        <p className="text-sm font-semibold uppercase tracking-wider text-[#555]">Overview</p>
-        <h2 className="site-display-title">Making medication information easier to navigate on mobile.</h2>
+      <section className="content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 section-shell w-full">
+        <h2 className="site-display-title [word-break:break-word] font-['Hanken_Grotesk:SemiBold'] font-semibold leading-[normal] relative shrink-0 text-[#0a0a0a] w-full">The project</h2>
         <p>WebMD&apos;s Pharmaceutical Database gives people access to medication information, including uses, side effects, interactions, warnings, and patient reviews. While the platform offers substantial information, presenting it in a way that&apos;s easy to understand and navigate can be challenging, particularly on smaller screens.</p>
         <p>The goal was to improve the mobile experience by examining how people find, read, and interact with medication information. Rather than removing content, I focused on improving how that information was organized and presented so users could find what they needed without working through everything on the page.</p>
       </section>
