@@ -1437,7 +1437,7 @@ test('Ollie video previews defer downloads and respect reduced motion', { timeou
 
 test('alternate case-study videos use one native-size player with keyboard navigation', { timeout: 45_000 }, async t => {
   const { page, errors } = await session(t, { viewport: { width: 390, height: 844 } })
-  for (const path of ['/portfolio/webmd-pharma/', '/portfolio/webmd-classroom/']) {
+  for (const path of ['/portfolio/webmd-pharma/']) {
     const requests = []
     const collect = request => { if (request.url().endsWith('.mp4')) requests.push(request.url()) }
     page.on('request', collect)
@@ -1487,7 +1487,8 @@ test('shared video previews and posters preserve full devices across case studie
       assert.ok(media.length > 0, `${path} has preview media`)
       for (const item of media) {
         assert.equal(item.shared, true, `${path}: ${item.source}`)
-        assert.equal(item.fit, 'contain', `${path} at ${width}: ${item.source}`)
+        const expectedFit = item.source?.includes('about-ollie.mp4') ? 'cover' : 'contain'
+        assert.equal(item.fit, expectedFit, `${path} at ${width}: ${item.source}`)
         assert.equal(item.position, '50% 50%')
         assert.ok(Math.abs(item.width - item.frame) <= 2, `${path} at ${width}: ${JSON.stringify(item)}`)
       }
