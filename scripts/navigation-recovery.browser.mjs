@@ -652,7 +652,7 @@ test('portfolio cards open their case studies while development controls stay in
   await page.waitForURL('**/portfolio/my-garage/')
   await page.locator('#designing-the-vehicle-flow').waitFor()
   assert.equal(await page.locator('.development-case-focus article').count(), 2)
-  await page.waitForFunction(() => { const video = document.querySelector('.case-hero-media video'); return video?.videoWidth === 1920 && video.videoHeight === 1080 && !video.paused })
+  await page.waitForFunction(() => { const video = document.querySelector('.case-hero-media video'); return video?.videoWidth === 854 && video.videoHeight === 480 && !video.paused })
   const image = page.locator('.development-case-figures img').first()
   await image.scrollIntoViewIfNeeded()
   await image.evaluate(el => el.decode())
@@ -1417,7 +1417,7 @@ test('Ollie video previews defer downloads and respect reduced motion', { timeou
     } else {
       await page.waitForFunction(() => {
         const video = document.querySelector('[data-portfolio-project="ask-ollie"] video')
-        return video?.videoWidth === 1920 && video.videoHeight === 1080 && !video.paused
+        return video?.videoWidth === 854 && video.videoHeight === 480 && !video.paused
       })
     }
     assert.equal(requests.has('/assets/ai-cases/ask-ollie-conversation.gif'), false)
