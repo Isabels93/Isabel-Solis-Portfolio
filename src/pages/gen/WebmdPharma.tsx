@@ -349,7 +349,7 @@ export default function WebMdPharmaceuticalDatabase() {
           </div>
           <CaseVideoGallery label="Medication reference walkthroughs" clips={[
             { label: 'Desktop reference', caption: 'WebMD drug monograph and detailed medication reference walkthrough.', media: portfolioVideos.drugMonographLaptop },
-            { label: 'Mobile browser', caption: 'WebMD medication lookup in a mobile browser.', media: portfolioVideos.drugMobileBrowser },
+            { label: 'Mobile browser', caption: 'WebMD medication lookup in a mobile browser.', media: portfolioVideos.drugOriginalPhoneCoral },
           ]} />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">

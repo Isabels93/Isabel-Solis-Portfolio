@@ -21,9 +21,10 @@ export const portfolioVideos = {
   classroomTreatmentLaptop: { src: './assets/portfolio-videos/webmd-classroom-treatment-pink.mp4', poster: './assets/portfolio-videos/classroom-treatment-laptop-076808861e58.webp' },
   drugDesktop: { src: './assets/portfolio-videos/webmd-pharma-laptop-pink.mp4', poster: './assets/portfolio-videos/drug-desktop-f8ef9f08ce7e.webp' },
   drugMobileBrowser: { src: './assets/portfolio-videos/webmd-drugs-mobile-browser-sky.mp4', poster: './assets/portfolio-videos/drug-mobile-browser-231e0c032562.webp' },
+  drugOriginalPhoneCoral: { src: './assets/portfolio-videos/webmd-drugs-original-phone-coral.mp4', poster: './assets/portfolio-videos/drug-mobile-browser-231e0c032562.webp' },
   drugPhone: { src: './assets/portfolio-videos/drug-phone-c237ab47a629.mp4', poster: './assets/portfolio-videos/drug-phone-2fa553693c17.webp' },
   classroomAlternateDesktop: { src: './assets/video/classroom.mp4', poster: './assets/optimized/hero/classroom.webp' }, // Existing media retained for this release.
-  drugMonographLaptop: { src: './assets/video/webmd-pharma-desktop.m4v', poster: './assets/optimized/slots/10194.webp' }, // Existing media retained for this release.
+  drugMonographLaptop: { src: './assets/portfolio-videos/webmd-drugs-desktop-monitor-purple.mp4', poster: './assets/optimized/slots/10194.webp' },
   searchDesktopBlue: { src: './assets/portfolio-videos/webmd-search-desktop-blue.mp4', poster: './assets/thumbs/webmd-search.jpg' },
   searchDesktopApricot: { src: './assets/video/webmd-search.mp4', poster: './assets/optimized/hero/search.webp' }, // Existing media retained for this release.
 } satisfies Record<string, PortfolioVideo>

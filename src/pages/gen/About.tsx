@@ -204,7 +204,7 @@ export default function AboutMe() {
                       src="./assets/video/about-ollie.mp4"
                       poster="./assets/optimized/about-ollie-photo.webp"
                       label="Ollie outside of work"
-                      className="absolute inset-0 max-w-none object-cover pointer-events-none rounded-detail size-full"
+                      className="about-ollie-video absolute inset-0 max-w-none pointer-events-none rounded-detail size-full"
                     />
                   </div>
                 </div>

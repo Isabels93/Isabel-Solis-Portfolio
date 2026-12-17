@@ -1,4 +1,3 @@
-import CaseVideoGallery from '../../components/CaseVideoGallery'
 import { portfolioVideos } from '../../data/portfolioVideos'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import CaseDomainTransfer from '../../components/CaseDomainTransfer'
@@ -8,7 +7,7 @@ import CaseHeroFrame from '../../components/CaseHeroFrame'
 import SiteNav from '../../components/SiteNav'
 import SiteFooter from '../../components/SiteFooter'
 import { SiteCopyright } from '../../components/SiteFooter'
-import { CaseHeroVideo } from '../../components/AutoplayVideo'
+import { CaseHeroVideo, CaseStudyLoopVideo } from '../../components/AutoplayVideo'
 
 const assetPathPrefix = "./assets";
 const imgIconMedium = `${assetPathPrefix}/08e51.svg`;
@@ -84,15 +83,15 @@ export default function WebMdClassroom() {
       </div>
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="border-[#c4c4c4] border-b border-solid border-t content-stretch grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:flex items-center relative shrink-0 w-full">
-          <div className="flex flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-col gap-[1rem] h-full items-start px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative shrink-0 text-black w-full lg:w-auto xl:w-[26.6666875rem]">
+          <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
+            <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] h-full items-start min-w-0 px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative text-black w-full">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] w-full">{`Product `}</p>
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[1rem] w-full">
                 WebMD Classroom
               </p>
             </div>
           </div>
-          <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-col gap-[1rem] items-start px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative shrink-0 text-black w-full lg:w-auto xl:w-[26.6666875rem]">
+          <div className="[word-break:break-word] border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-0 px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative text-black w-full">
             <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] w-full">
               Skills
             </p>
@@ -108,8 +107,8 @@ export default function WebMdClassroom() {
               Accessibility
             </p>
           </div>
-          <div className="flex flex-row items-center self-stretch min-w-0">
-            <div className="[word-break:break-word] content-stretch flex flex-col gap-[1rem] h-full items-start px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative shrink-0 text-black w-full lg:w-auto xl:w-[26.6666875rem]">
+          <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0">
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[1rem] h-full items-start min-w-0 px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative text-black w-full">
               <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] w-full">
                 My Role
               </p>
@@ -358,10 +357,7 @@ export default function WebMdClassroom() {
               I reviewed the lesson structure from the learner’s perspective. Supporting material needed to appear where it would help with the current task, so the person would not have to leave the lesson to work out its purpose.
             </p>
           </div>
-          <CaseVideoGallery label="Classroom learning experiences" clips={[
-            { label: 'Treatment planning', caption: 'WebMD Classroom treatment-planning course overview and learning content.', media: portfolioVideos.classroomTreatmentLaptop },
-            { label: 'Desktop learning overview', caption: 'An alternate desktop walkthrough of the WebMD Classroom learning experience.', media: portfolioVideos.classroomAlternateDesktop },
-          ]} />
+          <CaseStudyLoopVideo {...portfolioVideos.classroomTreatmentLaptop} aspectRatio="16 / 9" staticWhenReducedMotion label="WebMD Classroom treatment-planning course overview and learning content" />
         </div>
         <div className="[word-break:break-word] border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="content-stretch flex flex-col gap-[1rem] items-start justify-center leading-[normal] relative shrink-0 w-full">

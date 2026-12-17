@@ -180,7 +180,7 @@ export default function Atomic() {
             </p>
           </div>
           <div className="content-stretch flex flex-col section-gap items-start relative shrink-0 w-full">
-            <div className="content-stretch flex gap-[1.5rem] items-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
+            <div className="content-stretch flex gap-[1.5rem] items-stretch relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
                 <div className="content-stretch flex gap-[1rem] items-center justify-center relative shrink-0 w-full flex-wrap">
                   <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">
@@ -231,7 +231,7 @@ export default function Atomic() {
                 <p className="[word-break:break-word] font-['Manrope:Regular'] font-normal leading-[1.6] relative shrink-0 text-[1.125rem] text-black w-full whitespace-pre-wrap">{`Turn  groups into larger interface patterns.`}</p>
               </div>
             </div>
-            <div className="content-stretch flex gap-[1.5rem] items-center relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
+            <div className="content-stretch flex gap-[1.5rem] items-stretch relative shrink-0 w-full max-md:flex-col max-md:items-stretch flex-wrap">
               <div className="bg-[#f9f9f9] border border-[#e6e6e6] border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] items-start min-w-px p-[1.5rem] relative rounded-detail">
                 <div className="content-stretch flex gap-[1rem] items-center justify-center relative shrink-0 w-full flex-wrap">
                   <div className="bg-[#e9dbec] content-stretch flex items-center justify-center relative rounded-detail shrink-0 size-[2rem]">

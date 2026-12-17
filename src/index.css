@@ -1280,6 +1280,39 @@
   object-position: center;
 }
 
+/* About's Ollie clip is a photographic moment, so it intentionally fills its
+   polaroid frame rather than inheriting the device-preview containment rule. */
+.about-ollie-video.video-preview-fill { object-fit: cover !important; }
+
+/* Case-study references share one clear text-link treatment. */
+.development-case a:not(.site-button),.ds-case main a:not(.site-button) {
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  transition: color 160ms ease, font-weight 160ms ease;
+}
+.development-case a:not(.site-button):hover,.development-case a:not(.site-button):focus-visible,.ds-case main a:not(.site-button):hover,.ds-case main a:not(.site-button):focus-visible { color: #4A3AFF !important; font-weight: 700 !important; }
+
+/* Generated and authored case studies share the same quiet default link state. */
+.case-study-section a:not(.site-button) {
+  color: inherit;
+  font-weight: 400;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  transition: color 160ms ease, font-weight 160ms ease;
+}
+.case-study-section a:not(.site-button):hover,.case-study-section a:not(.site-button):focus-visible { color: #4A3AFF !important; font-weight: 700 !important; cursor: pointer; }
+.case-study-intro-link { color: inherit; font-weight: 400; text-decoration: underline; text-underline-offset: .2em; transition: color 160ms ease, font-weight 160ms ease; }
+.case-study-intro-link:hover,.case-study-intro-link:focus-visible { color: #4A3AFF !important; font-weight: 700 !important; }
+
+/* A shared text-link affordance across the portfolio. Controls retain their
+   own component treatments, while ordinary links gain a clear hover state. */
+a[href]:not(.site-button):not(.site-nav-control):not(.portfolio-project-primary):hover,
+a[href]:not(.site-button):not(.site-nav-control):not(.portfolio-project-primary):focus-visible {
+  color: #4A3AFF !important;
+  font-weight: 700 !important;
+}
+
 /* Figma's in-page walkthrough slot is 1280 × 647.852. Keeping one shared
    frame prevents individual recordings from changing section height, while
    object-fit: cover reproduces the crop used by the Figma video fills. */

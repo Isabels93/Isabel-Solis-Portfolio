@@ -372,12 +372,6 @@ export default function TheWebMdCareSaaSPlatform() {
               <p className="leading-[normal]">Narrowing the search was only one part of the task. A provider profile needed to help someone judge the option, and the availability information needed to make the next step possible.</p>
             </div>
           </div>
-          <CaseStudyLoopVideo
-            {...portfolioVideos.webmdCareAd}
-            aspectRatio="16 / 9"
-            staticWhenReducedMotion
-            label="WebMD Care mobile app provider-search preview"
-          />
         </div>
         <div className="border-[#c4c4c4] border-solid border-t content-stretch flex flex-col section-gap items-start case-study-section relative shrink-0 w-full">
           <div className="[word-break:break-word] content-stretch flex flex-col gap-[1rem] items-start justify-center leading-[normal] relative shrink-0 w-full">
