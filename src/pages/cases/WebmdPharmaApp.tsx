@@ -32,7 +32,7 @@ export default function WebmdPharmaApp() {
       </CaseHeroFrame>
     </div>
 
-    <main id="content">
+    <main id="content" className="webmd-pharma-app-case">
       <div className="content-stretch flex flex-col items-start section-shell relative shrink-0 w-full">
         <div className="border-[#c4c4c4] border-b border-solid border-t content-stretch grid grid-cols-[minmax(0,1fr)] sm:grid-cols-2 lg:flex items-center relative shrink-0 w-full">
           <div className="flex flex-[1_0_0] flex-row items-center self-stretch min-w-0"><div className="border-[#c4c4c4] max-lg:border-b lg:border-r border-solid content-stretch flex flex-[1_0_0] flex-col gap-[1rem] h-full items-start min-w-px px-6 md:px-[2rem] py-8 md:py-10 lg:py-[3.75rem] relative text-black"><p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] text-[1.125rem] w-full">Product</p><p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] text-[1rem] w-full">WebMD</p></div></div>
