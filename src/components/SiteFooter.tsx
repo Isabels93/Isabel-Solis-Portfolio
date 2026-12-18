@@ -5,6 +5,7 @@ export const SOCIAL = {
   linkedin: 'https://www.linkedin.com/in/isabel-solis/',
   medium: 'https://medium.com/@isolis',
   figma: 'https://www.figma.com/@isabelsolis',
+  github: 'https://github.com/Isabels93',
 }
 
 export function SocialButtons({ className = '' }: { className?: string }) {
@@ -20,6 +21,9 @@ export function SocialButtons({ className = '' }: { className?: string }) {
       </a>
       <a href={SOCIAL.figma} target="_blank" rel="noreferrer" aria-label="Figma Community" className={base}>
         <img alt="" src="./assets/57606.svg" className="block h-[0.75rem] w-[0.4808125rem]" />
+      </a>
+      <a href={SOCIAL.github} target="_blank" rel="noreferrer" aria-label="GitHub" className={base}>
+        <img alt="" src="./assets/github.svg" className="block size-[0.75rem]" />
       </a>
     </div>
   )

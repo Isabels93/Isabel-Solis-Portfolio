@@ -1,3 +1,4 @@
+import { SOCIAL } from '../../components/SiteFooter'
 import InteractiveDotPattern from '../../components/InteractiveDotPattern'
 import SiteNav from '../../components/SiteNav'
 import { Link } from '../../lib/router'
@@ -107,6 +108,15 @@ export default function Contact() {
               <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">
                 medium.com/@isolis
               </p>
+            </div>
+          </a>
+          <a href={SOCIAL.github} target="_blank" rel="noreferrer" className="group transition-all duration-300 hover:-translate-y-1 hover:border-[#4a3aff]/40 hover:shadow-[0_0.875rem_1.875rem_rgba(74,58,255,0.12)] bg-white border border-[#e6e6e6] border-solid content-stretch flex gap-[1.125rem] items-end justify-center p-[2rem] relative rounded-panel shrink-0 w-full max-sm:flex-wrap">
+            <div className="bg-[#f3f5fd] flex items-center justify-center rounded-detail shrink-0 size-[3.125rem]">
+              <img loading="lazy" decoding="async" alt="" src="./assets/github.svg" className="block size-[1.375rem]" width="22" height="22" />
+            </div>
+            <div className="[word-break:break-word] content-stretch flex flex-[1_0_0] flex-col gap-[0.375rem] items-start min-w-px relative">
+              <p className="font-['Hanken_Grotesk:Bold'] font-bold leading-[1.625rem] relative shrink-0 text-[1.125rem] text-black w-full">GitHub</p>
+              <p className="font-['Hanken_Grotesk:Regular'] font-normal leading-[normal] relative shrink-0 text-[#444] text-[1rem] w-full">github.com/Isabels93</p>
             </div>
           </a>
         </div>
