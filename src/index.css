@@ -581,19 +581,22 @@
 
 /* This authored case study originally put the outer page shell on every
    section. Match the generated case-study structure: the rule and the copy
-   share the same reading width, with one half-gap on each side of a divider. */
+   share the same inset and one half-gap on each side of a divider. */
 .webmd-pharma-app-case .case-study-section.section-shell {
-  inline-size: min(100%, var(--site-content-width));
-  align-self: center;
+  inline-size: 100%;
+  align-self: stretch;
   padding-block: calc(var(--section-gap) / 2);
-  padding-inline: 0;
+  padding-inline: max(var(--section-inline), calc((100% - var(--site-content-width)) / 2));
+  border-block-start-color: transparent !important;
 }
 
-@container site-page (max-width: 1023px) {
-  .webmd-pharma-app-case .case-study-section.section-shell {
-    inline-size: 100%;
-    padding-inline: var(--section-inline);
-  }
+.webmd-pharma-app-case .case-study-section.section-shell::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: max(var(--section-inline), calc((100% - var(--site-content-width)) / 2));
+  block-size: 1px;
+  background: #c4c4c4;
 }
 
 [data-case-section] {
