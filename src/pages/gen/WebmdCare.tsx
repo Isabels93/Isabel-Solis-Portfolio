@@ -289,7 +289,11 @@ export default function TheWebMdCareSaaSPlatform() {
               The research made me look past the results list. A useful option still needed enough context for someone to decide whether to act on it.
             </p>
           </div>
-          <img loading="lazy" decoding="async" alt="" src="./assets/optimized/slots/14948.webp" className="shrink-0 w-full h-auto block rounded-detail" />
+          <CaseStudyLoopVideo
+            {...portfolioVideos.webmdCareAd}
+            aspectRatio="16 / 9"
+            label="WebMD Care provider-search experience walkthrough"
+          />
           <div className="content-stretch flex flex-col items-start relative shrink-0 w-full">
             <div className="[word-break:break-word] border border-[#ebebeb] border-solid content-stretch flex flex-col items-start leading-[normal] overflow-clip relative rounded-detail shrink-0 text-[1rem] text-black w-full">
               <div className="bg-[#f5f5f5] border-[#e6e6e6] border-b border-solid content-stretch flex font-['Hanken_Grotesk:Bold'] font-bold gap-4 md:gap-[3.75rem] items-start p-[1.5rem] relative shrink-0 w-full">

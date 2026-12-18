@@ -554,6 +554,10 @@
 
 /* Neighboring case-study groups share one gap across their separator. */
 .case-study-section {
+  /* Generated case studies use full-width flex rows. Keep each divider and
+     its content on the same shared reading measure instead of viewport-wide. */
+  inline-size: min(100%, var(--site-content-width));
+  align-self: center;
   padding-block: calc(var(--section-gap) / 2);
 }
 
